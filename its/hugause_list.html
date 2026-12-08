@@ -52,6 +52,11 @@ div.quick a.jisi:hover,active { color:#0076BD !important;}
             -o-tab-size: 2;
         }
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../css/gw-utils.css"><link rel="stylesheet" href="../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../css/rwd-tables.css">
+<script src="../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../css/rwd.css">
@@ -121,7 +126,7 @@ function calendarRede(today) {
 			<ul>
 			<li style="width:1220px;">
 							<a href="huga_list.html" class="jisi"><b>휴가결재요청 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u> &nbsp; &nbsp; | &nbsp; &nbsp;
-					<a href="../its2/work/jisi_list.html?itsid=user043" class="jisi">업무일지 지시사항 (<font style="color:#FF0000;font-weight:bold"><blink>0</blink></font>)</a>
+					<a href="../its2/work/jisi_list.html?itsid=user043" class="jisi">업무일지 지시사항 (<font class="gw-c-danger gw-fw-bold"><blink>0</blink></font>)</a>
 		 <span>|</span> <a href="https://www.itket.com/" target="_blank">쇼핑몰 바로가기</a> <span>|</span> <a href="ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
 			</li>
 			</ul>
@@ -208,16 +213,16 @@ a.under_dev { color:#aaa !important; }
 		<ul>
 			<li class="worker">
 				<dl id="pic_dl">
-					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dt id="picdt" style="background-color:#FFF; border:1px solid #DBDBDB; padding:9px 7px"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img class="gw-b-none" src="../its2/img/member/user043.jpg" width="110px" title="수정"></a></dt>
 					<dd id="name_id">
 			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
 				정진우 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
 					</dd>
 				</dl>
 			</li>
-			<li style="padding-bottom:20px;">
-				<dl style="border:1px solid #d8dcdd;">
-					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+			<li class="gw-pb-20">
+				<dl style="border:1px solid #d8dcdd">
+					<dt id="qmenu" style="background:#028a80; border-right:none; color:#fff; font-size:13px">퀵 메뉴 <a class="gw-c-b0c6cd" href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
 						
 					<dd style="border-right:none"><a href="todaywork_list.html">업무일지</a></dd>
 						
@@ -236,7 +241,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+					<dt style="background:#df862e; color:#fff; font-size:13px">업무관리</dt>
                                         <dd><a href="dissent_list.html" class="user019">소통합시다</a></dd>
 					<dd><a href="todaywork_list.html">업무일지</a></dd>
 					<dd><a href="newcrm/index.html">CRM</a></dd>
@@ -254,7 +259,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dt style="background:#278aca; color:#fff; font-size:13px">회 의</dt>
 					<dd><a href="monthly/index.html">월례회의</a></dd>
 					<dd><a href="sales/index.html">영업본부 주간회의</a></dd>
 					<dd><a href="tech/index.html">기술지원본부  주간회의</a></dd>
@@ -262,7 +267,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dt style="background:#bb4695; color:#fff; font-size:13px">일정관리</dt>
 					<dd><a href="car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
 					<dd><a href="../its2/car/cardrive_daily.html">차량운행일지</a></dd>
 					<dd><a href="schedule.html">외부일정 및 휴가</a></dd>
@@ -278,7 +283,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
             <li>
                 <dl>
-                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+                    <dt style="background:#32a56d; color:#fff; font-size:13px">게시판</dt>
 					<dd><a href="notice_list.html">사내공지</a></dd>
 					<dd><a href="free_list.html">칭찬합시다</a></dd>
                     <dd><a href="jean_list.html">제안/아이디어</a></dd>
@@ -287,7 +292,7 @@ a.under_dev { color:#aaa !important; }
             </li>
 			<li>
 				<dl>
-					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dt style="background:#837b3b; color:#fff; font-size:13px">직원정보</dt>
 					<dd><a href="#">직원 비상 연락망</a></dd>
 					<dd><a href="PCinfo.html">직원 PC 사양</a></dd>
 					<dd><a href="../its2/work/sawoo_dues.html">사우회비관리</a></dd>
@@ -295,13 +300,13 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dt style="background:#0296b6; color:#fff; font-size:13px">고객사 서비스</dt>
 					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
 				</dl>
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dt style="background:#d56e08; color:#fff; font-size:13px">통계자료</dt>
 					<dd><a href="ad-insight/index.html">광고인사이트</a></dd>
 					<dd><a href="../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
 					<dd><a href="naver/index.html">키워드광고 분석</a></dd>
@@ -310,7 +315,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dt style="background:#769204; color:#fff; font-size:13px">관리자메뉴</dt>
 					<dd><a href="hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
 					<dd><a href="mbr/member_list.html">직원정보관리</a></dd>
 				</dl>
@@ -419,12 +424,12 @@ table#set_tbl tbody tr td.bd_title:hover,active { color:#1681BE; }
 .pagination span.current { background:#0076BD; color:#fff; border-color:#0076BD; font-weight:bold; }
 .pagination a:hover { background:#eee; }
 </style>
-<div id="contents" style="background:#FFF; border-right:0px solid #CCC;width:1120px">
+<div class="gw-w-1120" id="contents" style="background:#FFF; border-right:0px solid #CCC">
 
-	<table width="1120px" border="0" cellpadding="0" cellspacing="0" style="margin-left:10px">
+	<table class="gw-ml-10 gw-w-1120" border="0" cellpadding="0" cellspacing="0">
 
            <tr><td height="10"></td></tr>
-           <tr><td style="font-size:36px;color:#4b4b4b;text-align:center">2026년 12월 직원 휴가 사용현황</td></tr>
+           <tr><td class="gw-c-4b4b4b gw-text-center" style="font-size:36px">2026년 12월 직원 휴가 사용현황</td></tr>
            <tr><td height="20"></td></tr>
 	   <form name="form1" action="hugause_list.html" method="post">
 	   <tr><td>
@@ -434,7 +439,7 @@ table#set_tbl tbody tr td.bd_title:hover,active { color:#1681BE; }
 			<a href="javascript:goMonth('2027-01');" title="다음달">&gt;</a>
 		</span>
 
-		<select name="sel_member" onChange="this.form.page.value='1'; this.form.submit();" style="width:160px; height:30px; font-weight:bold; margin-left:10px">
+		<select class="gw-fw-bold gw-ml-10" name="sel_member" onChange="this.form.page.value='1'; this.form.submit();" style="width:160px; height:30px">
 			<option value="">직원선택</option>
 <option value='user037'>조은영 주임</option><option value='user011'>이지훈 팀장</option><option value='user043'>정진우 대리</option><option value='user032'>강미영 과장</option><option value='user007'>한성민 주임</option><option value='user031'>정하은 부사장</option><option value='user030'>안시우 팀장</option><option value='user028'>황하준 대리</option><option value='user001'>오성민 대리</option><option value='user002'>권은영 차장</option><option value='user035'>안준서 이사</option><option value='user046'>안하윤 프로</option><option value='user016'>황서윤 주임</option><option value='user025'>김지민 대리</option><option value='user013'>박현우 대리</option><option value='user005'>강정은 차장</option><option value='user012'>한유진 대리</option><option value='user033'>서민호 대표이사</option><option value='user042'>이민준 대리</option><option value='user008'>윤도윤 팀장</option><option value='user022'>서은지 과장</option><option value='user017'>조상우 차장</option><option value='user004'>오정훈 대리</option><option value='user024'>장지유 팀장</option><option value='user015'>신정은 본부장</option><option value='user023'>조현정 대리</option><option value='user038'>황현정 팀장</option><option value='user009'>장윤서 차장</option><option value='online'>오픈마켓 </option><option value='user029'>박준호 대표이사</option><option value='user003'>강지원 팀장</option><option value='user044'>서태현 대리</option><option value='user040'>이동현 주임</option><option value='sunjin'>장지민 </option><option value='user041'>김다은 주임</option><option value='user026'>안윤서 주임</option><option value='user018'>윤준서 부장</option><option value='user021'>임수빈 과장</option><option value='user045'>정민호 본부장</option><option value='user010'>서예은 부장</option><option value='user027'>김민재 팀장</option><option value='user006'>장민재 대리</option><option value='user034'>오유진 이사</option><option value='user036'>박유진 대리</option><option value='user019'>강소영 본부장</option><option value='user014'>황민서 프로</option><option value='user039'>조도윤 주임</option><option value='user047'>윤서윤 주임</option><option value='user020'>한동현 주임</option>		</select>
 		<input type="hidden" name="sel_month" value="2026-12">
@@ -445,7 +450,7 @@ table#set_tbl tbody tr td.bd_title:hover,active { color:#1681BE; }
            <tr><td align="center">
                 <table width="100%" border="0" cellpadding="0" cellspacing="0">
                     <tr><td>
-                        <table id="set_tbl " width="1120px" border="0" cellspacing="1" cellpadding="0" style="background:#ABABAB">
+                        <table class="gw-w-1120" id="set_tbl " border="0" cellspacing="1" cellpadding="0" style="background:#ABABAB">
 			<colgroup>
 				<col width="50px"></col>
 				<col width="120px"></col>
@@ -467,771 +472,771 @@ table#set_tbl tbody tr td.bd_title:hover,active { color:#1681BE; }
 			<tbody>
                                    <tr style="background:#FFFFFF;height:40px">
                            <td align="center">77</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4372');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>조현정 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4372');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-31 (목)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4372');"><b>조현정 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4372');">2026-12-31 (목)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">76</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4326');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>박유진 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4326');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-31 (목)</a></td>
-                           <td align="center" style="line-height:1.5">오후반차</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4326');"><b>박유진 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4326');">2026-12-31 (목)</a></td>
+                           <td class="gw-lh-1_5" align="center">오후반차</td>
                            <td align="center">0.5일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">75</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4319');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>서은지 과장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4319');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-31 (목)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4319');"><b>서은지 과장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4319');">2026-12-31 (목)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">74</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4192');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>강정은 차장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4192');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-31 (목)</a></td>
-                           <td align="center" style="line-height:1.5">오전반차</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4192');"><b>강정은 차장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4192');">2026-12-31 (목)</a></td>
+                           <td class="gw-lh-1_5" align="center">오전반차</td>
                            <td align="center">0.5일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">73</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4379');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>안준서 이사</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4379');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-30 (수)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4379');"><b>안준서 이사</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4379');">2026-12-30 (수)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">72</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4251');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>오정훈 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4251');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-30 (수)</a></td>
-                           <td align="center" style="line-height:1.5">오후반차</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4251');"><b>오정훈 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4251');">2026-12-30 (수)</a></td>
+                           <td class="gw-lh-1_5" align="center">오후반차</td>
                            <td align="center">0.5일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">71</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4381');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>오성민 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4381');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-28 (월)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4381');"><b>오성민 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4381');">2026-12-28 (월)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">70</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4353');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>강미영 과장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4353');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-28 (월)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4353');"><b>강미영 과장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4353');">2026-12-28 (월)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">69</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4332');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>조은영 주임</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4332');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-28 (월)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4332');"><b>조은영 주임</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4332');">2026-12-28 (월)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">68</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4305');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>한유진 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4305');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-28 (월)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4305');"><b>한유진 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4305');">2026-12-28 (월)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">67</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4297');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>안하윤 프로</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4297');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-28 (월)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4297');"><b>안하윤 프로</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4297');">2026-12-28 (월)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">66</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4155');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>안시우 팀장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4155');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-28 (월)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4155');"><b>안시우 팀장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4155');">2026-12-28 (월)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">65</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4380');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>서은지 과장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4380');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-24 (목)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4380');"><b>서은지 과장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4380');">2026-12-24 (목)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">64</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4370');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>황하준 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4370');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-24 (목)</a></td>
-                           <td align="center" style="line-height:1.5">오후반차</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4370');"><b>황하준 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4370');">2026-12-24 (목)</a></td>
+                           <td class="gw-lh-1_5" align="center">오후반차</td>
                            <td align="center">0.5일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">63</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4363');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>박현우 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4363');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-24 (목)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4363');"><b>박현우 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4363');">2026-12-24 (목)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">62</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4327');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>박유진 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4327');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-24 (목)</a></td>
-                           <td align="center" style="line-height:1.5">반반차 (16:00~18:00)</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4327');"><b>박유진 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4327');">2026-12-24 (목)</a></td>
+                           <td class="gw-lh-1_5" align="center">반반차 (16:00~18:00)</td>
                            <td align="center">0.25일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">61</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4316');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>강소영 본부장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4316');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-24 (목)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4316');"><b>강소영 본부장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4316');">2026-12-24 (목)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">60</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4250');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>오정훈 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4250');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-24 (목)</a></td>
-                           <td align="center" style="line-height:1.5">오후반차</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4250');"><b>오정훈 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4250');">2026-12-24 (목)</a></td>
+                           <td class="gw-lh-1_5" align="center">오후반차</td>
                            <td align="center">0.5일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">59</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4242');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>김다은 주임</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4242');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-24 (목)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4242');"><b>김다은 주임</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4242');">2026-12-24 (목)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">58</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4191');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>강정은 차장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4191');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-24 (목)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4191');"><b>강정은 차장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4191');">2026-12-24 (목)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">57</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4341');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>김다은 주임</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4341');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-21 (월)</a></td>
-                           <td align="center" style="line-height:1.5">오후반차</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4341');"><b>김다은 주임</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4341');">2026-12-21 (월)</a></td>
+                           <td class="gw-lh-1_5" align="center">오후반차</td>
                            <td align="center">0.5일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">56</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4279');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>오성민 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4279');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-21 (월)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4279');"><b>오성민 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4279');">2026-12-21 (월)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">55</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4252');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>윤서윤 주임</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4252');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-21 (월)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4252');"><b>윤서윤 주임</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4252');">2026-12-21 (월)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">54</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4385');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>강지원 팀장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4385');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-18 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4385');"><b>강지원 팀장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4385');">2026-12-18 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">53</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4377');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>안준서 이사</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4377');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-18 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4377');"><b>안준서 이사</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4377');">2026-12-18 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">52</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4376');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>강미영 과장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4376');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-18 (금)</a></td>
-                           <td align="center" style="line-height:1.5">반반차 (14:00~16:00)</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4376');"><b>강미영 과장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4376');">2026-12-18 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">반반차 (14:00~16:00)</td>
                            <td align="center">0.25일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">51</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4361');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>조상우 차장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4361');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-18 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4361');"><b>조상우 차장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4361');">2026-12-18 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">50</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4355');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>안윤서 주임</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4355');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-18 (금)</a></td>
-                           <td align="center" style="line-height:1.5">반반차 (14:00~16:00)</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4355');"><b>안윤서 주임</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4355');">2026-12-18 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">반반차 (14:00~16:00)</td>
                            <td align="center">0.25일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">49</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4345');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>권은영 차장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4345');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-18 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4345');"><b>권은영 차장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4345');">2026-12-18 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">48</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4337');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>한유진 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4337');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-18 (금)</a></td>
-                           <td align="center" style="line-height:1.5">반반차 (09:00~11:00)</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4337');"><b>한유진 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4337');">2026-12-18 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">반반차 (09:00~11:00)</td>
                            <td align="center">0.25일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">47</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4334');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>황서윤 주임</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4334');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-18 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4334');"><b>황서윤 주임</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4334');">2026-12-18 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">46</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4331');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>안하윤 프로</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4331');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-18 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4331');"><b>안하윤 프로</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4331');">2026-12-18 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">45</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4329');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>황현정 팀장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4329');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-18 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4329');"><b>황현정 팀장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4329');">2026-12-18 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">44</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4328');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>김민재 팀장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4328');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-18 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4328');"><b>김민재 팀장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4328');">2026-12-18 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">43</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4325');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>박유진 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4325');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-18 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4325');"><b>박유진 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4325');">2026-12-18 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">42</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4324');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>강정은 차장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4324');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-18 (금)</a></td>
-                           <td align="center" style="line-height:1.5">반반차 (14:00~16:00)</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4324');"><b>강정은 차장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4324');">2026-12-18 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">반반차 (14:00~16:00)</td>
                            <td align="center">0.25일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">41</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4391');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>윤준서 부장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4391');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-16 (수)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4391');"><b>윤준서 부장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4391');">2026-12-16 (수)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">40</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4365');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>조상우 차장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4365');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-15 (화)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4365');"><b>조상우 차장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4365');">2026-12-15 (화)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">39</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4277');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>오성민 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4277');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-14 (월)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4277');"><b>오성민 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4277');">2026-12-14 (월)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">38</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4274');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>박현우 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4274');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-14 (월)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4274');"><b>박현우 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4274');">2026-12-14 (월)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">37</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4390');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>강정은 차장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4390');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-11 (금)</a></td>
-                           <td align="center" style="line-height:1.5">반반차 (14:00~16:00)</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4390');"><b>강정은 차장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4390');">2026-12-11 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">반반차 (14:00~16:00)</td>
                            <td align="center">0.25일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">36</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4389');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>김민재 팀장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4389');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-11 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4389');"><b>김민재 팀장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4389');">2026-12-11 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">35</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4388');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>강지원 팀장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4388');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-11 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4388');"><b>강지원 팀장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4388');">2026-12-11 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">34</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4387');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>임수빈 과장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4387');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-11 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4387');"><b>임수빈 과장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4387');">2026-12-11 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">33</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4386');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>권은영 차장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4386');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-11 (금)</a></td>
-                           <td align="center" style="line-height:1.5">반반차 (14:00~16:00)</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4386');"><b>권은영 차장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4386');">2026-12-11 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">반반차 (14:00~16:00)</td>
                            <td align="center">0.25일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">32</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4360');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>조상우 차장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4360');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-11 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4360');"><b>조상우 차장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4360');">2026-12-11 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">31</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4320');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>강미영 과장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4320');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-11 (금)</a></td>
-                           <td align="center" style="line-height:1.5">반반차 (14:00~16:00)</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4320');"><b>강미영 과장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4320');">2026-12-11 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">반반차 (14:00~16:00)</td>
                            <td align="center">0.25일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">30</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4245');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>박유진 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4245');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-11 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4245');"><b>박유진 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4245');">2026-12-11 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">29</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4079');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>오정훈 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4079');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-11 (금)</a></td>
-                           <td align="center" style="line-height:1.5">오후반차</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4079');"><b>오정훈 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4079');">2026-12-11 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">오후반차</td>
                            <td align="center">0.5일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">28</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4354');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>안윤서 주임</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4354');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-10 (목)</a></td>
-                           <td align="center" style="line-height:1.5">반반차 (16:00~18:00)</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4354');"><b>안윤서 주임</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4354');">2026-12-10 (목)</a></td>
+                           <td class="gw-lh-1_5" align="center">반반차 (16:00~18:00)</td>
                            <td align="center">0.25일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">27</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4378');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>안준서 이사</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4378');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-09 (수)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4378');"><b>안준서 이사</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4378');">2026-12-09 (수)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">26</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4338');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>황서윤 주임</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4338');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-09 (수)</a></td>
-                           <td align="center" style="line-height:1.5">오후반차</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4338');"><b>황서윤 주임</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4338');">2026-12-09 (수)</a></td>
+                           <td class="gw-lh-1_5" align="center">오후반차</td>
                            <td align="center">0.5일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">25</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4384');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>이동현 주임</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4384');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-07 (월)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4384');"><b>이동현 주임</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4384');">2026-12-07 (월)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">24</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4368');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>박유진 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4368');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-07 (월)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4368');"><b>박유진 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4368');">2026-12-07 (월)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">23</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4349');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>장윤서 차장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4349');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-07 (월)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4349');"><b>장윤서 차장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4349');">2026-12-07 (월)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">22</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4383');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>이동현 주임</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4383');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-04 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4383');"><b>이동현 주임</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4383');">2026-12-04 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">21</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4382');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>조현정 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4382');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-04 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4382');"><b>조현정 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4382');">2026-12-04 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">20</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4371');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>정민호 본부장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4371');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-04 (금)</a></td>
-                           <td align="center" style="line-height:1.5">반반차 (14:00~16:00)</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4371');"><b>정민호 본부장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4371');">2026-12-04 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">반반차 (14:00~16:00)</td>
                            <td align="center">0.25일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">19</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4364');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>한유진 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4364');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-04 (금)</a></td>
-                           <td align="center" style="line-height:1.5">반반차 (14:00~16:00)</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4364');"><b>한유진 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4364');">2026-12-04 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">반반차 (14:00~16:00)</td>
                            <td align="center">0.25일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">18</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4362');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>서예은 부장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4362');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-04 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4362');"><b>서예은 부장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4362');">2026-12-04 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">17</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4352');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>이지훈 팀장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4352');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-04 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4352');"><b>이지훈 팀장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4352');">2026-12-04 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">16</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4344');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>권은영 차장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4344');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-04 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4344');"><b>권은영 차장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4344');">2026-12-04 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">15</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4343');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>장지유 팀장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4343');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-04 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4343');"><b>장지유 팀장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4343');">2026-12-04 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">14</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4342');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>강지원 팀장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4342');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-04 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4342');"><b>강지원 팀장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4342');">2026-12-04 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">13</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4330');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>황현정 팀장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4330');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-04 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4330');"><b>황현정 팀장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4330');">2026-12-04 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">12</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4322');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>조은영 주임</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4322');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-04 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4322');"><b>조은영 주임</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4322');">2026-12-04 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">11</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4317');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>서은지 과장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4317');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-04 (금)</a></td>
-                           <td align="center" style="line-height:1.5">반반차 (14:00~16:00)</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4317');"><b>서은지 과장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4317');">2026-12-04 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">반반차 (14:00~16:00)</td>
                            <td align="center">0.25일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">10</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4309');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>황하준 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4309');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-04 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4309');"><b>황하준 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4309');">2026-12-04 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">9</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4244');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>박유진 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4244');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-04 (금)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4244');"><b>박유진 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4244');">2026-12-04 (금)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">0.75일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">8</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4374');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>한성민 주임</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4374');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-03 (목)</a></td>
-                           <td align="center" style="line-height:1.5">반반차 (09:00~11:00)</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4374');"><b>한성민 주임</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4374');">2026-12-03 (목)</a></td>
+                           <td class="gw-lh-1_5" align="center">반반차 (09:00~11:00)</td>
                            <td align="center">0.25일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">7</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4308');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>황하준 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4308');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-03 (목)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4308');"><b>황하준 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4308');">2026-12-03 (목)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">6</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4359');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>조도윤 주임</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4359');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-02 (수)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4359');"><b>조도윤 주임</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4359');">2026-12-02 (수)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">5</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4303');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>이민준 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4303');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-02 (수)</a></td>
-                           <td align="center" style="line-height:1.5">오후반차</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4303');"><b>이민준 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4303');">2026-12-02 (수)</a></td>
+                           <td class="gw-lh-1_5" align="center">오후반차</td>
                            <td align="center">0.5일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">4</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4154');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>안시우 팀장</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4154');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-02 (수)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4154');"><b>안시우 팀장</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4154');">2026-12-02 (수)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">3</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4375');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>한유진 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4375');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-01 (화)</a></td>
-                           <td align="center" style="line-height:1.5">반반차 (16:00~18:00)</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4375');"><b>한유진 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4375');">2026-12-01 (화)</a></td>
+                           <td class="gw-lh-1_5" align="center">반반차 (16:00~18:00)</td>
                            <td align="center">0.25일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFCCE;height:40px">
                            <td align="center">2</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4369');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>황하준 대리</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4369');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-01 (화)</a></td>
-                           <td align="center" style="line-height:1.5">오후반차</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4369');"><b>황하준 대리</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4369');">2026-12-01 (화)</a></td>
+                           <td class="gw-lh-1_5" align="center">오후반차</td>
                            <td align="center">0.5일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px">
                            <td align="center">1</td>
-                           <td align="center"><a href="javascript:calendarBox('/its/huga_read.php?num=4358');" style="font-size:13px;color:#0076BD;line-height:1.4"><b>조도윤 주임</b></a></td>
-                           <td align="center" style="line-height:1.4"><a href="javascript:hugaBox('/its/huga_read.php?num=4358');" style="font-size:13px;color:#0076BD;line-height:1.4;text-decoration:none;">2026-12-01 (화)</a></td>
-                           <td align="center" style="line-height:1.5">연차휴가</td>
+                           <td align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4" href="javascript:calendarBox('/its/huga_read.php?num=4358');"><b>조도윤 주임</b></a></td>
+                           <td class="gw-lh-1_4" align="center"><a class="gw-fs-13 gw-c-link gw-lh-1_4 gw-td-none" href="javascript:hugaBox('/its/huga_read.php?num=4358');">2026-12-01 (화)</a></td>
+                           <td class="gw-lh-1_5" align="center">연차휴가</td>
                            <td align="center">1일</td>
-			   <td align="left" style="padding-left:8px"></td>
+			   <td class="gw-pl-8" align="left"></td>
                           </tr>
 
 
@@ -1246,7 +1251,7 @@ table#set_tbl tbody tr td.bd_title:hover,active { color:#1681BE; }
 </div>
 <div style="width:100%; height:99px"></div>
 	<div id="both"></div>
-<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div class="gw-bt-0-solid-gray-300 gw-m-0-auto" style="background:#FFF">
 <div style="height:5px"></div>
 <script language="JavaScript" type="text/JavaScript">
 <!--
@@ -1263,24 +1268,24 @@ function kcpbox(ref) {
 //-->
 </script>
 <div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
-<div style="text-align:left">
-	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200"  border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="12"></td></tr>
 	   <tr><td align="center"><img src="image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="image/bottom_img_21.gif" border="0"></a></td></tr>
 	   <tr><td align="center"><img src="image/service_card.gif" border="0"></td></tr>
 	   <tr><td height="15"></td></tr>
 	</table>
 </div>
-<div style="text-align:left">
-	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="7"></td></tr>
 	   <tr><td width="1200px">
-		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+		<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 			<tr>
 				<td width="230" align="center"><a href="http://www.itket.com"><img src="image/itket_botlogo.gif" border="0"></a></td>
 				<td width="960" valign="top" align="center">
-					<table width="640" border="0" cellpadding="0" cellspacing="0">
-						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
+					<table class="gw-w-640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td class="gw-c-a2a2a2" width="445" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
 						    </td>
 						    <td align="right">
 						</td></tr>

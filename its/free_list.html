@@ -20,6 +20,11 @@ div.quick a.jisi:hover,active { color:#0076BD !important;}
 @import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
 
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../css/gw-utils.css"><link rel="stylesheet" href="../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../css/rwd-tables.css">
+<script src="../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../css/rwd.css">
@@ -57,7 +62,7 @@ function calendarRede(today) {
 //-->
 </script>
 <div id="wrap"><!-- 현재 1820px : 2023.02.08 -->
-	<div id="header" style="width:1320px">
+	<div class="gw-w-1320" id="header">
 		<div class="logo"><a href="index.html"><img src="../its2/img/common/img_logo.png" /></a></div>
 		<div class="quick">
 			<ul><li>
@@ -147,16 +152,16 @@ a.under_dev { color:#aaa !important; }
 		<ul>
 			<li class="worker">
 				<dl id="pic_dl">
-					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dt id="picdt" style="background-color:#FFF; border:1px solid #DBDBDB; padding:9px 7px"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img class="gw-b-none" src="../its2/img/member/user043.jpg" width="110px" title="수정"></a></dt>
 					<dd id="name_id">
 			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
 				정진우 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
 					</dd>
 				</dl>
 			</li>
-			<li style="padding-bottom:20px;">
-				<dl style="border:1px solid #d8dcdd;">
-					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+			<li class="gw-pb-20">
+				<dl style="border:1px solid #d8dcdd">
+					<dt id="qmenu" style="background:#028a80; border-right:none; color:#fff; font-size:13px">퀵 메뉴 <a class="gw-c-b0c6cd" href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
 						
 					<dd style="border-right:none"><a href="todaywork_list.html">업무일지</a></dd>
 						
@@ -175,7 +180,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+					<dt style="background:#df862e; color:#fff; font-size:13px">업무관리</dt>
                                         <dd><a href="dissent_list.html" class="user019">소통합시다</a></dd>
 					<dd><a href="todaywork_list.html">업무일지</a></dd>
 					<dd><a href="newcrm/index.html">CRM</a></dd>
@@ -193,7 +198,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dt style="background:#278aca; color:#fff; font-size:13px">회 의</dt>
 					<dd><a href="monthly/index.html">월례회의</a></dd>
 					<dd><a href="sales/index.html">영업본부 주간회의</a></dd>
 					<dd><a href="tech/index.html">기술지원본부  주간회의</a></dd>
@@ -201,7 +206,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dt style="background:#bb4695; color:#fff; font-size:13px">일정관리</dt>
 					<dd><a href="car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
 					<dd><a href="../its2/car/cardrive_daily.html">차량운행일지</a></dd>
 					<dd><a href="schedule.html">외부일정 및 휴가</a></dd>
@@ -217,7 +222,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
             <li>
                 <dl>
-                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+                    <dt style="background:#32a56d; color:#fff; font-size:13px">게시판</dt>
 					<dd><a href="notice_list.html">사내공지</a></dd>
 					<dd><a href="free_list.html">칭찬합시다</a></dd>
                     <dd><a href="jean_list.html">제안/아이디어</a></dd>
@@ -226,7 +231,7 @@ a.under_dev { color:#aaa !important; }
             </li>
 			<li>
 				<dl>
-					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dt style="background:#837b3b; color:#fff; font-size:13px">직원정보</dt>
 					<dd><a href="#">직원 비상 연락망</a></dd>
 					<dd><a href="PCinfo.html">직원 PC 사양</a></dd>
 					<dd><a href="../its2/work/sawoo_dues.html">사우회비관리</a></dd>
@@ -234,13 +239,13 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dt style="background:#0296b6; color:#fff; font-size:13px">고객사 서비스</dt>
 					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
 				</dl>
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dt style="background:#d56e08; color:#fff; font-size:13px">통계자료</dt>
 					<dd><a href="ad-insight/index.html">광고인사이트</a></dd>
 					<dd><a href="../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
 					<dd><a href="naver/index.html">키워드광고 분석</a></dd>
@@ -249,7 +254,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dt style="background:#769204; color:#fff; font-size:13px">관리자메뉴</dt>
 					<dd><a href="hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
 					<dd><a href="mbr/member_list.html">직원정보관리</a></dd>
 				</dl>
@@ -339,14 +344,14 @@ button.fw_btn:hover,active {
 	color:#0089d6;
 }
 </style>
-<div id="contents" style="background:#FFF;width:1170px;margin-left:10px">
+<div class="gw-ml-10 gw-w-1170" id="contents" style="background:#FFF">
 
-	<table width="1170px" border="0" cellpadding="0" cellspacing="0">
+	<table class="gw-w-1170" border="0" cellpadding="0" cellspacing="0">
            <tr><td><img src="image/title/chingchan_title.jpg" border="0"></td></tr>
            <tr><td height="50px" align="right"><a href="free_write.html"><button class="fw_btn">칭찬글 쓰기</button></a></td></tr>
            <tr><td height="2"></td></tr>
            <tr><td align="center">
-                        <table id="tbl_list" width="1170px" border="0" cellspacing="0" cellpadding="0">
+                        <table class="gw-w-1170" id="tbl_list" border="0" cellspacing="0" cellpadding="0">
 				<colgroup>
 					<col width="60px" />
 					<col />
@@ -366,201 +371,201 @@ button.fw_btn:hover,active {
 				<tbody>
                                    <tr>
                            <td>77</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=289&page=1&list_num=0&s_opt=&s_con='><font style="color:">경영리더회의(9. 7) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-09-09 09:25:09</td>
-                           <td style="text-align:right;padding-right:30px;">32</td>
+                           <td style="text-align:right; padding-right:30px">32</td>
                           </tr>
 
 
                          <tr>
                            <td>76</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=288&page=1&list_num=1&s_opt=&s_con='><font style="color:">경영리더회의(8.31) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-09-02 17:16:11</td>
-                           <td style="text-align:right;padding-right:30px;">21</td>
+                           <td style="text-align:right; padding-right:30px">21</td>
                           </tr>
 
 
                          <tr>
                            <td>75</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=287&page=1&list_num=2&s_opt=&s_con='><font style="color:">경영리더회의(8.24) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-09-02 17:13:20</td>
-                           <td style="text-align:right;padding-right:30px;">17</td>
+                           <td style="text-align:right; padding-right:30px">17</td>
                           </tr>
 
 
                          <tr>
                            <td>74</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=286&page=1&list_num=3&s_opt=&s_con='><font style="color:">경영리더회의(8.17) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-09-02 16:26:28</td>
-                           <td style="text-align:right;padding-right:30px;">17</td>
+                           <td style="text-align:right; padding-right:30px">17</td>
                           </tr>
 
 
                          <tr>
                            <td>73</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=285&page=1&list_num=4&s_opt=&s_con='><font style="color:">경영리더회의(8.10) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-08-25 15:28:42</td>
-                           <td style="text-align:right;padding-right:30px;">19</td>
+                           <td style="text-align:right; padding-right:30px">19</td>
                           </tr>
 
 
                          <tr>
                            <td>72</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=284&page=1&list_num=5&s_opt=&s_con='><font style="color:">경영리더회의(8.3) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-08-25 15:25:32</td>
-                           <td style="text-align:right;padding-right:30px;">21</td>
+                           <td style="text-align:right; padding-right:30px">21</td>
                           </tr>
 
 
                          <tr>
                            <td>71</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=283&page=1&list_num=6&s_opt=&s_con='><font style="color:">경영리더회의(7.27) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-08-04 15:06:08</td>
-                           <td style="text-align:right;padding-right:30px;">29</td>
+                           <td style="text-align:right; padding-right:30px">29</td>
                           </tr>
 
 
                          <tr>
                            <td>70</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=282&page=1&list_num=7&s_opt=&s_con='><font style="color:">경영리더회의(7.20) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-08-04 15:01:36</td>
-                           <td style="text-align:right;padding-right:30px;">14</td>
+                           <td style="text-align:right; padding-right:30px">14</td>
                           </tr>
 
 
                          <tr>
                            <td>69</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=281&page=1&list_num=8&s_opt=&s_con='><font style="color:">경영리더회의(7.13) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-07-15 14:38:42</td>
-                           <td style="text-align:right;padding-right:30px;">29</td>
+                           <td style="text-align:right; padding-right:30px">29</td>
                           </tr>
 
 
                          <tr>
                            <td>68</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=280&page=1&list_num=9&s_opt=&s_con='><font style="color:">경영리더회의(7.6) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-07-08 11:12:20</td>
-                           <td style="text-align:right;padding-right:30px;">30</td>
+                           <td style="text-align:right; padding-right:30px">30</td>
                           </tr>
 
 
                          <tr>
                            <td>67</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=279&page=1&list_num=10&s_opt=&s_con='><font style="color:">경영리더회의(6.29) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-07-03 10:58:17</td>
-                           <td style="text-align:right;padding-right:30px;">20</td>
+                           <td style="text-align:right; padding-right:30px">20</td>
                           </tr>
 
 
                          <tr>
                            <td>66</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=278&page=1&list_num=11&s_opt=&s_con='><font style="color:">경영리더회의(6.22) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-07-03 10:53:20</td>
-                           <td style="text-align:right;padding-right:30px;">14</td>
+                           <td style="text-align:right; padding-right:30px">14</td>
                           </tr>
 
 
                          <tr>
                            <td>65</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=277&page=1&list_num=12&s_opt=&s_con='><font style="color:">경영리더회의(6.15) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-06-24 15:42:23</td>
-                           <td style="text-align:right;padding-right:30px;">14</td>
+                           <td style="text-align:right; padding-right:30px">14</td>
                           </tr>
 
 
                          <tr>
                            <td>64</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=276&page=1&list_num=13&s_opt=&s_con='><font style="color:">경영리더회의(6.8) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-06-11 09:36:21</td>
-                           <td style="text-align:right;padding-right:30px;">22</td>
+                           <td style="text-align:right; padding-right:30px">22</td>
                           </tr>
 
 
                          <tr>
                            <td>63</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=275&page=1&list_num=14&s_opt=&s_con='><font style="color:">경영리더회의(6.1) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-06-04 11:46:56</td>
-                           <td style="text-align:right;padding-right:30px;">13</td>
+                           <td style="text-align:right; padding-right:30px">13</td>
                           </tr>
 
 
                          <tr>
                            <td>62</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=274&page=1&list_num=15&s_opt=&s_con='><font style="color:">경영리더회의(5.25) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-05-29 13:45:52</td>
-                           <td style="text-align:right;padding-right:30px;">17</td>
+                           <td style="text-align:right; padding-right:30px">17</td>
                           </tr>
 
 
                          <tr>
                            <td>61</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=273&page=1&list_num=16&s_opt=&s_con='><font style="color:">경영리더회의(5.18) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-05-26 10:18:09</td>
-                           <td style="text-align:right;padding-right:30px;">17</td>
+                           <td style="text-align:right; padding-right:30px">17</td>
                           </tr>
 
 
                          <tr>
                            <td>60</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=272&page=1&list_num=17&s_opt=&s_con='><font style="color:">경영리더회의(5.11) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-05-19 10:40:53</td>
-                           <td style="text-align:right;padding-right:30px;">29</td>
+                           <td style="text-align:right; padding-right:30px">29</td>
                           </tr>
 
 
                          <tr>
                            <td>59</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=271&page=1&list_num=18&s_opt=&s_con='><font style="color:">경영리더회의(5.04) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-05-12 14:25:32</td>
-                           <td style="text-align:right;padding-right:30px;">30</td>
+                           <td style="text-align:right; padding-right:30px">30</td>
                           </tr>
 
 
                          <tr>
                            <td>58</td>
-                           <td style="text-align:left; padding-left:30px;">
+                           <td style="text-align:left; padding-left:30px">
                                <a href='free_read.html?num=270&page=1&list_num=19&s_opt=&s_con='><font style="color:">경영리더회의(4.27) 각 팀별 칭찬내용 모음</font></a>&nbsp;&nbsp;                           </td>
-                           <td style="text-align:right;padding-right:30px;">서수진 본부장</td>
+                           <td style="text-align:right; padding-right:30px">서수진 본부장</td>
                            <td>2026-04-28 10:21:22</td>
-                           <td style="text-align:right;padding-right:30px;">30</td>
+                           <td style="text-align:right; padding-right:30px">30</td>
                           </tr>
 
 
@@ -579,7 +584,7 @@ button.fw_btn:hover,active {
 
 </div>
 	<div id="both"></div>
-<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div class="gw-bt-0-solid-gray-300 gw-m-0-auto" style="background:#FFF">
 <div style="height:5px"></div>
 <script language="JavaScript" type="text/JavaScript">
 <!--
@@ -596,24 +601,24 @@ function kcpbox(ref) {
 //-->
 </script>
 <div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
-<div style="text-align:left">
-	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200"  border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="12"></td></tr>
 	   <tr><td align="center"><img src="image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="image/bottom_img_21.gif" border="0"></a></td></tr>
 	   <tr><td align="center"><img src="image/service_card.gif" border="0"></td></tr>
 	   <tr><td height="15"></td></tr>
 	</table>
 </div>
-<div style="text-align:left">
-	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="7"></td></tr>
 	   <tr><td width="1200px">
-		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+		<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 			<tr>
 				<td width="230" align="center"><a href="http://www.itket.com"><img src="image/itket_botlogo.gif" border="0"></a></td>
 				<td width="960" valign="top" align="center">
-					<table width="640" border="0" cellpadding="0" cellspacing="0">
-						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
+					<table class="gw-w-640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td class="gw-c-a2a2a2" width="445" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
 						    </td>
 						    <td align="right">
 						</td></tr>

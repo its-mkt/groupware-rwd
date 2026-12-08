@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>그룹웨어 모바일 표 시안</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--gw-font-base); color: var(--gw-text); background: #e9ecef; letter-spacing: var(--gw-ls-default); }
+  button, input, select { font: inherit; letter-spacing: inherit; }
+
+  /* ---------- 데스크톱에서 보는 소개 + 폰 틀 ---------- */
+  .intro { max-width: 1240px; margin: 0 auto; padding: 32px 20px 8px; }
+  .intro h1 { font-size: var(--gw-fs-page); margin: 0 0 6px; }
+  .intro p { margin: 0; color: var(--gw-text-muted); font-size: 14px; line-height: 1.6; }
+  .tabs { max-width: 1240px; margin: 16px auto 0; padding: 0 20px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tabs button { height: 36px; padding: 0 14px; border: 1px solid var(--gw-border); background: #fff; border-radius: 0; cursor: pointer; font-size: 13px; }
+  .tabs button[aria-selected="true"] { background: var(--gw-blue-800); border-color: var(--gw-blue-800); color: #fff; }
+  .stage { max-width: 1240px; margin: 0 auto; padding: 20px; display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+  .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .phone-wrap h2 { margin: 0; font-size: 14px; color: var(--gw-text-muted); font-weight: 700; }
+  .phone { width: 390px; height: 780px; background: #fff; border-radius: 36px; border: 10px solid #1d1f22; overflow: hidden; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,.18); }
+  .screen { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; background: #f5f6f8; -webkit-overflow-scrolling: touch; }
+  .notes { width: 380px; font-size: 13.5px; line-height: 1.65; }
+  .notes h3 { font-size: 16px; margin: 0 0 8px; }
+  .notes ul { margin: 0 0 14px; padding-left: 18px; }
+  .notes li { margin: 3px 0; }
+  .notes .num { display: inline-block; min-width: 54px; font-weight: 700; color: var(--gw-blue-500); font-family: var(--gw-font-numeric); }
+  .notes .bad { color: var(--gw-red-strong); }
+  .notes table { border-collapse: collapse; width: 100%; margin: 4px 0 14px; font-size: 13px; }
+  .notes td, .notes th { border: 1px solid var(--gw-border-light); padding: 6px 8px; text-align: left; }
+  .notes th { background: var(--gw-gray-50); }
+  .pane { display: none; } .pane.on { display: contents; }
+
+  /* 실제 휴대폰에서는 틀 없이 꽉 차게 */
+  @media (max-width: 767px) {
+    body { background: #f5f6f8; }
+    .intro, .notes, .phone-wrap h2 { display: none; }
+    .pane .phone-wrap:first-child { display: none; } /* 휴대폰에서는 제안 화면만 */
+    .tabs { position: sticky; top: 0; z-index: 30; margin: 0; padding: 8px 12px; background: #fff; border-bottom: 1px solid var(--gw-border-light); overflow-x: auto; flex-wrap: nowrap; }
+    .tabs button { flex: none; }
+    .stage { padding: 0; display: block; }
+    .phone { width: 100%; height: auto; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+    .screen { position: static; overflow: visible; min-height: calc(100vh - 53px); }
+  }
+
+  /* ---------- 앱 공통 ---------- */
+  .appbar { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--gw-border-light); }
+  .appbar .row1 { height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 4px; }
+  .ibtn { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: none; border-radius: 0; color: var(--gw-text); cursor: pointer; }
+  .ibtn svg { width: 22px; height: 22px; }
+  .appbar h1 { flex: 1; font-size: 17px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cat-dot { width: 8px; height: 8px; border-radius: 0; display: inline-block; margin-right: 6px; vertical-align: middle; }
+
+  /* 검색 조건: 한 줄 칩 + 펼치면 시트 */
+  .filters { display: flex; gap: 6px; padding: 0 12px 10px; overflow-x: auto; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip { flex: none; height: 32px; padding: 0 12px; border: 1px solid var(--gw-border); border-radius: 0; background: #fff; font-size: 13px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; color: var(--gw-text); }
+  .chip.on { border-color: var(--gw-blue-500); color: var(--gw-blue-500); background: var(--gw-blue-50); font-weight: 700; }
+  .chip svg { width: 14px; height: 14px; }
+  .search { margin: 0 12px 10px; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--gw-gray-75); border-radius: 0; color: var(--gw-text-subtle); }
+  .search input { flex: 1; border: 0; background: none; height: 100%; outline: none; font-size: 15px; color: var(--gw-text); min-width: 0; }
+  .search svg { width: 18px; height: 18px; flex: none; }
+  .resultbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 6px; font-size: 12.5px; color: var(--gw-text-muted); }
+  .resultbar b { color: var(--gw-text); }
+
+  .group-h { position: sticky; top: var(--bar-h, 0px); z-index: 5; padding: 8px 14px; font-size: 12.5px; font-weight: 700; color: var(--gw-text-muted); background: #f5f6f8; display: flex; justify-content: space-between; }
+
+  /* ---------- 패턴 A: 요약 카드 ---------- */
+  .list { list-style: none; margin: 0; padding: 0 10px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .item { background: #fff; border-radius: 0; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; cursor: pointer; border: 1px solid transparent; text-align: left; width: 100%; color: inherit; }
+  .item:active { background: var(--gw-gray-50); }
+  .item.urgent { border-color: #f2c94c; background: #fffbea; }
+  .item .t { font-size: 15.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .item .s { grid-column: 1 / -1; font-size: 13.5px; color: var(--gw-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .m { grid-column: 1 / -1; font-size: 12.5px; color: var(--gw-text-muted); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .item .m span + span::before { content: '·'; margin-right: 6px; color: var(--gw-gray-450); }
+  .num { font-family: var(--gw-font-numeric); font-variant-numeric: tabular-nums; }
+  .badge { height: 22px; padding: 0 8px; border-radius: 0; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; }
+  .b-req { background: #e6f4ea; color: #1e7b34; }
+  .b-done { background: var(--gw-gray-100); color: var(--gw-text-muted); }
+  .b-go { background: var(--gw-blue-50); color: var(--gw-blue-600); }
+  .b-warn { background: #fdecea; color: #c62828; }
+  .b-hl { background: #fff3c4; color: #8a6500; }
+
+  /* 상세 시트 */
+  .sheet-dim { position: absolute; inset: 0; background: rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 82%; background: #fff; border-radius: 0; transform: translateY(100%); transition: transform .25s cubic-bezier(.2,.8,.2,1); z-index: 41; display: flex; flex-direction: column; }
+  .sheet.open { transform: none; } .sheet-dim.open { opacity: 1; pointer-events: auto; }
+  @media (max-width: 767px) { .sheet-dim, .sheet { position: fixed; } }
+  .sheet .grab { width: 40px; height: 4px; border-radius: 0; background: var(--gw-gray-300); margin: 8px auto 4px; flex: none; }
+  .sheet .hd { padding: 6px 18px 12px; border-bottom: 1px solid var(--gw-border-light); flex: none; }
+  .sheet .hd h3 { margin: 0 0 4px; font-size: 18px; }
+  .sheet .bd { overflow-y: auto; padding: 4px 18px 8px; }
+  .kv { display: grid; grid-template-columns: 92px 1fr; gap: 0 12px; margin: 0; }
+  .kv dt, .kv dd { padding: 11px 0; border-bottom: 1px solid var(--gw-gray-100); margin: 0; font-size: 14px; }
+  .kv dt { color: var(--gw-text-muted); }
+  .kv dd { font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
+  .sheet .ft { padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--gw-border-light); display: flex; gap: 8px; flex: none; }
+  .btn { flex: 1; height: 48px; border-radius: 0; border: 1px solid var(--gw-border); background: #fff; font-size: 15px; font-weight: 700; cursor: pointer; color: var(--gw-text); }
+  .btn.primary { background: var(--gw-blue-500); border-color: var(--gw-blue-500); color: #fff; }
+  a.tel { color: var(--gw-blue-500); text-decoration: none; }
+
+  /* ---------- 패턴 B: 매트릭스 ---------- */
+  .seg { display: flex; margin: 0 12px 10px; background: var(--gw-gray-100); border-radius: 0; padding: 3px; }
+  .seg button { flex: 1; height: 34px; border: 0; background: none; border-radius: 0; font-size: 13.5px; cursor: pointer; color: var(--gw-text-muted); }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--gw-text); font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .mx-wrap { margin: 0 10px 12px; background: #fff; border-radius: 0; overflow: hidden; }
+  .mx-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  table.mx { border-collapse: separate; border-spacing: 0; font-size: 13.5px; min-width: 100%; }
+  table.mx th, table.mx td { height: 44px; padding: 0 12px; white-space: nowrap; border-bottom: 1px solid var(--gw-gray-100); text-align: right; }
+  table.mx thead th { position: sticky; top: 0; background: var(--gw-gray-50); font-size: 12px; color: var(--gw-text-muted); font-weight: 700; z-index: 2; }
+  table.mx .stick { position: sticky; left: 0; background: #fff; text-align: left; font-weight: 700; z-index: 1; box-shadow: 1px 0 0 var(--gw-gray-150); min-width: 84px; }
+  table.mx thead .stick { background: var(--gw-gray-50); z-index: 3; }
+  table.mx .cur { background: var(--gw-blue-50); }
+  table.mx thead .cur { color: var(--gw-blue-600); }
+  table.mx .tot { font-weight: 700; background: var(--gw-gray-50); }
+  table.mx td.z { color: var(--gw-gray-450); }
+  .mx-hint { font-size: 12px; color: var(--gw-text-subtle); padding: 0 14px 8px; display: flex; align-items: center; gap: 4px; }
+  .rank { list-style: none; margin: 0; padding: 0 10px 16px; }
+  .rank li { background: #fff; border-radius: 0; padding: 10px 14px; margin-bottom: 6px; display: grid; grid-template-columns: 22px 1fr auto; gap: 2px 10px; align-items: center; }
+  .rank .r { font-weight: 700; color: var(--gw-text-subtle); font-size: 13px; }
+  .rank .n { font-weight: 700; font-size: 15px; }
+  .rank .v { font-weight: 700; font-size: 16px; text-align: right; }
+  .rank .bar { grid-column: 2 / -1; height: 6px; background: var(--gw-gray-100); border-radius: 0; overflow: hidden; }
+  .rank .bar i { display: block; height: 100%; background: var(--gw-blue-500); border-radius: 0; }
+  .rank .sub { grid-column: 2 / -1; font-size: 12px; color: var(--gw-text-muted); }
+
+  /* ---------- 패턴 C: 묶음 목록 (업무일지) ---------- */
+  .acc { margin: 0 10px 8px; background: #fff; border-radius: 0; overflow: hidden; }
+  .acc > button { width: 100%; height: 52px; border: 0; background: none; display: flex; align-items: center; gap: 10px; padding: 0 14px; cursor: pointer; font-size: 15px; font-weight: 700; color: var(--gw-text); text-align: left; }
+  .acc > button .cnt { margin-left: auto; font-size: 12.5px; font-weight: 400; color: var(--gw-text-muted); }
+  .acc > button svg { width: 18px; height: 18px; transition: transform .2s; color: var(--gw-text-subtle); flex: none; }
+  .acc.open > button svg { transform: rotate(180deg); }
+  .acc .rows { display: none; border-top: 1px solid var(--gw-gray-100); }
+  .acc.open .rows { display: block; }
+  .wrow { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 10px 14px; border-bottom: 1px solid var(--gw-gray-100); }
+  .wrow:last-child { border-bottom: 0; }
+  .wrow .n { font-weight: 700; font-size: 14.5px; }
+  .wrow .n small { font-weight: 400; color: var(--gw-text-muted); margin-left: 4px; font-size: 12.5px; }
+  .wrow .tm { font-size: 12.5px; color: var(--gw-text-muted); text-align: right; }
+  .wrow .d { grid-column: 1 / -1; font-size: 13px; color: var(--gw-blue-600); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wrow.miss .tm { color: var(--gw-red-strong); font-weight: 700; }
+  .wrow.miss .d { color: var(--gw-text-subtle); }
+  .summary { margin: 0 10px 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .summary div { background: #fff; border-radius: 0; padding: 10px 12px; }
+  .summary b { display: block; font-size: 20px; font-family: var(--gw-font-numeric); }
+  .summary span { font-size: 12px; color: var(--gw-text-muted); }
+  .summary .warn b { color: var(--gw-red-strong); }
+
+  .fab { position: sticky; bottom: 16px; margin: 0 16px 0 auto; display: flex; width: max-content; height: 52px; padding: 0 20px; border-radius: 0; border: 0; background: var(--gw-blue-500); color: #fff; font-size: 15px; font-weight: 700; align-items: center; gap: 6px; box-shadow: var(--gw-shadow-sm); cursor: pointer; }
+  .fab svg { width: 20px; height: 20px; }
+
+  /* 이전 화면(지금 자동 카드) 미리보기 */
+  .before .bcard { background: #fff; border: 1px solid var(--gw-border-light); border-radius: 0; margin: 0 10px 10px; padding: 6px 12px; }
+  .before .bcard div { display: grid; grid-template-columns: 84px 1fr; padding: 7px 0; border-bottom: 1px dashed var(--gw-gray-150); font-size: 13px; }
+  .before .bcard div:last-child { border-bottom: 0; }
+  .before .bcard span { color: var(--gw-text-subtle); }
+  .before .ruler { margin: 0 10px 10px; font-size: 12px; color: var(--gw-red-strong); font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="intro">
+    <h1>그룹웨어 모바일 표 시안</h1>
+    <p>휴대폰에서 표를 "모든 칸을 카드로 펼치는" 대신, 화면마다 직원이 알고 싶은 것에 먼저 답하도록 다시 짠 예시입니다. 카드를 누르면 상세가 아래에서 올라오고, 탭으로 표 유형을 바꿔 볼 수 있습니다. 휴대폰으로 열면 틀 없이 실제 크기로 보입니다.</p>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-pane="list">A. 목록 (배송)</button>
+    <button role="tab" aria-selected="false" data-pane="matrix">B. 매트릭스 (월별 견적)</button>
+    <button role="tab" aria-selected="false" data-pane="group">C. 묶음 목록 (업무일지)</button>
+  </div>
+
+  <div class="stage">
+    <!-- ===== A. 목록 ===== -->
+    <div class="pane on" data-pane="list">
+      <div class="phone-wrap"><h2>지금 (자동 카드)</h2>
+        <div class="phone"><div class="screen before" id="beforeList"></div></div>
+      </div>
+      <div class="phone-wrap"><h2>제안 (요약 카드 + 상세 시트)</h2>
+        <div class="phone"><div class="screen" id="scrList">
+          <div class="appbar">
+            <div class="row1">
+              <button class="ibtn" aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+              <h1><span class="cat-dot" style="background:var(--gw-cat-work)"></span>배송요청</h1>
+              <button class="ibtn" aria-label="새 배송요청"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+            <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="고객사·품목 검색" enterkeyhint="search"></label>
+            <div class="filters" id="fl">
+              <button class="chip on" data-f="mine">내 건만</button>
+              <button class="chip" data-f="req">요청</button>
+              <button class="chip" data-f="done">완료</button>
+              <button class="chip">2026년 12월 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+              <button class="chip">배송자 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+            </div>
+          </div>
+          <div class="resultbar"><span><b id="cnt">0</b>건</span><span>최근 요청일 순</span></div>
+          <div id="listGroups"></div>
+          <div class="sheet-dim" id="dim"></div>
+          <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+            <div class="grab"></div>
+            <div class="hd"><h3 id="shT"></h3><div id="shS" style="font-size:13px;color:var(--gw-text-muted)"></div></div>
+            <div class="bd"><dl class="kv" id="shKV"></dl></div>
+            <div class="ft"><button class="btn" id="shClose">닫기</button><button class="btn primary">배송 처리</button></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="notes">
+        <h3>목록 표 → 요약 카드</h3>
+        <ul>
+          <li>카드 한 장을 <b>3줄</b>로: ① 고객사 + 상태 ② 대표품목 ③ 요청일·지역·배송자</li>
+          <li>나머지 칸(No, 건수, 등록일시, 영업자…)은 카드를 누르면 <b>상세 시트</b>에서</li>
+          <li>상단은 검색창 + 자주 쓰는 조건 칩. "내 건만"을 기본으로</li>
+          <li>날짜로 묶고 묶음 제목은 위에 붙어 있게 (어디쯤인지 안 잃게)</li>
+          <li>강조 행(노란 배경)은 카드 테두리·배경으로 살림</li>
+        </ul>
+        <table>
+          <tr><th></th><th>지금</th><th>제안</th></tr>
+          <tr><td>카드 1장 높이</td><td class="bad">약 383px</td><td>약 92px</td></tr>
+          <tr><td>50건 길이</td><td class="bad">약 24화면</td><td>약 6화면</td></tr>
+          <tr><td>한 화면에 보이는 건수</td><td class="bad">1~2건</td><td>7~8건</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== B. 매트릭스 ===== -->
+    <div class="pane" data-pane="matrix">
+      <div class="phone-wrap"><h2>지금 (자동 카드)</h2>
+        <div class="phone"><div class="screen before" id="beforeMx"></div></div>
+      </div>
+      <div class="phone-wrap"><h2>제안 (지표 전환 + 첫 열 고정)</h2>
+        <div class="phone"><div class="screen" id="scrMx">
+          <div class="appbar">
+            <div class="row1">
+              <button class="ibtn" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+              <h1><span class="cat-dot" style="background:var(--gw-cat-stats)"></span>2026년 월별 견적처리건수</h1>
+            </div>
+            <div class="seg" id="mxMetric">
+              <button aria-pressed="false" data-m="0">기존</button>
+              <button aria-pressed="false" data-m="1">신규</button>
+              <button aria-pressed="true" data-m="2">합계</button>
+            </div>
+            <div class="seg" id="mxView" style="margin-top:-4px">
+              <button aria-pressed="true" data-v="table">표로 보기</button>
+              <button aria-pressed="false" data-v="rank">이번 달 순위</button>
+            </div>
+          </div>
+          <div id="mxBody"></div>
+        </div></div>
+      </div>
+      <div class="notes">
+        <h3>사람 × 기간 숫자표 → 지표 하나씩</h3>
+        <ul>
+          <li>원래 표는 12개월 × (기존·신규·합계) = <b>36칸</b>이라 카드로 바꾸면 사람마다 36줄</li>
+          <li>지표를 위에서 고르면 한 번에 <b>12칸</b>만: 이름 열은 붙어 있고 달만 옆으로 밀기</li>
+          <li>처음 열 때 <b>이번 달이 보이게</b> 자동으로 밀어 두고, 이번 달 칸에 색</li>
+          <li>휴대폰에서 자주 묻는 "이번 달 누가 몇 건?"은 <b>순위 보기</b>로 바로 답</li>
+          <li>0은 흐리게 → 값 있는 칸이 눈에 띔. 합계 행·열은 굵게</li>
+        </ul>
+        <table>
+          <tr><th></th><th>지금</th><th>제안</th></tr>
+          <tr><td>사람 1명</td><td class="bad">37줄 카드</td><td>한 줄</td></tr>
+          <tr><td>달끼리 비교</td><td class="bad">불가</td><td>옆으로 밀며 비교</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== C. 묶음 목록 ===== -->
+    <div class="pane" data-pane="group">
+      <div class="phone-wrap"><h2>지금 (자동 카드)</h2>
+        <div class="phone"><div class="screen before" id="beforeWork"></div></div>
+      </div>
+      <div class="phone-wrap"><h2>제안 (본부·팀으로 묶고 접기)</h2>
+        <div class="phone"><div class="screen" id="scrWork">
+          <div class="appbar">
+            <div class="row1">
+              <button class="ibtn" aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+              <h1><span class="cat-dot" style="background:var(--gw-cat-work)"></span>업무일지</h1>
+            </div>
+            <div class="filters">
+              <button class="chip on">12/07 (월) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+              <button class="chip" id="onlyMiss">미작성만</button>
+              <button class="chip">내 팀</button>
+              <button class="chip">본부 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+            </div>
+          </div>
+          <div style="height:10px"></div>
+          <div class="summary" id="wSum"></div>
+          <div id="wGroups"></div>
+          <button class="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>일지쓰기</button>
+          <div style="height:16px"></div>
+        </div></div>
+      </div>
+      <div class="notes">
+        <h3>긴 목록 → 묶고 접기 + 요약 먼저</h3>
+        <ul>
+          <li>맨 위에 <b>작성·미작성 숫자</b>: 휴대폰에서 가장 많이 확인하는 것</li>
+          <li>본부·팀(원래 행 색으로 구분하던 것)을 <b>접는 묶음</b>으로. 내 팀은 펼친 채로</li>
+          <li>한 사람 = 2줄: 이름·직급·작성시간 / 핵심담당업무(한 줄 말줄임)</li>
+          <li>미작성은 빨간 글자로, "미작성만" 칩으로 바로 걸러 보기</li>
+          <li>"일지쓰기"는 엄지 닿는 오른쪽 아래에 떠 있게</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+
+  /* ---------- 탭 ---------- */
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.dataset.pane === b.dataset.pane));
+    if (b.dataset.pane === 'matrix') scrollCur();
+  }));
+
+  /* ---------- 더미 데이터 ---------- */
+  const people = ['장윤서', '임수빈', '박현우', '조상우', '강미영', '윤준서', '강지원', '신정은', '김민재', '오정훈', '장지유', '서예은'];
+  const me = '장윤서';
+  const items = ['HP EliteBook 6 G1i 16', 'HP Z1 Tower G1i (U7 / 32GB / 256GB)', 'EPSON 복합기', 'APPLE iPad Pro 11 M5 256GB', '260 G9 MINI i3, 8GB', 'FTP CABLE NMC-USF630, CAT.6, 3M', 'Windows Server IoT 2022 Standard', 'HP Z2 Tower G1 (U7, 16GB, 1TB)', 'KVM CABLE ATEN 2L-5203U', 'HP Z4 G5 Workstation', 'HPE DL20 G11 4SFF', 'HP Series 5 Pro 24 WUXGA Monitor'];
+  const rows = [];
+  for (let i = 0; i < 24; i++) {
+    const day = 15 - Math.floor(i / 3);
+    rows.push({
+      no: 50 - i, date: '2026-12-' + String(day).padStart(2, '0'),
+      comp: (i % 4 === 1 ? '(주)' : '') + '샘플기업' + String(72 - i * 3 + (i % 5)).padStart(3, '0'),
+      item: items[i % items.length], qty: (i * 7) % 23 + 1, kinds: (i * 5) % 9 + 1,
+      area: '서울특별시 샘플구 샘플로 ' + (900 - i * 17), driver: i % 3 === 0 ? me : people[(i * 5) % people.length],
+      sales: people[(i * 7 + 3) % people.length], reg: '26/12/0' + (7 - (i % 4)) + ' 1' + (i % 8) + ':' + String((i * 13) % 60).padStart(2, '0'),
+      state: i < 10 ? '요청' : i < 13 ? '배송중' : '완료', hl: i > 2 && i < 9,
+      phone: '010-0000-' + String(1000 + i).padStart(4, '0'),
+    });
+  }
+
+  /* ---------- 지금(자동 카드) 미리보기 ---------- */
+  const bList = $('#beforeList');
+  bList.innerHTML = '<div style="height:12px"></div><div class="ruler">카드 1장 ≈ 383px · 50건 ≈ 24화면</div>';
+  rows.slice(0, 4).forEach(r => {
+    const c = h('div', 'bcard');
+    [['No', r.no], ['배송요청일', r.date], ['고객사', r.comp], ['대표품목', r.item], ['건수[품목수]', r.qty + ' [ ' + r.kinds + ' ]'], ['배송지역', r.area], ['배송자', r.driver], ['영업자', r.sales], ['등록일시', r.reg], ['상태', r.state]]
+      .forEach(([k, v]) => c.append(h('div', '', '<span>' + k + '</span><b>' + v + '</b>')));
+    bList.append(c);
+  });
+
+  /* ---------- A. 요약 카드 ---------- */
+  const badge = s => '<span class="badge ' + (s === '요청' ? 'b-req' : s === '배송중' ? 'b-go' : 'b-done') + '">' + s + '</span>';
+  const f = { mine: true, req: false, done: false, q: '' };
+  function renderList() {
+    const box = $('#listGroups'); box.innerHTML = '';
+    const shown = rows.filter(r => (!f.mine || r.driver === me || r.sales === me) && (!f.req || r.state === '요청') && (!f.done || r.state === '완료') && (!f.q || (r.comp + r.item).toLowerCase().includes(f.q.toLowerCase())));
+    $('#cnt').textContent = shown.length;
+    const byDate = {};
+    shown.forEach(r => (byDate[r.date] = byDate[r.date] || []).push(r));
+    Object.keys(byDate).forEach(d => {
+      const dt = new Date(d), wd = '일월화수목금토'[dt.getDay()];
+      box.append(h('div', 'group-h', '<span>' + d.slice(5).replace('-', '/') + ' (' + wd + ')</span><span>' + byDate[d].length + '건</span>'));
+      const ul = h('ul', 'list');
+      byDate[d].forEach(r => {
+        const li = h('li'); const b = h('button', 'item' + (r.hl ? ' urgent' : ''));
+        b.innerHTML = '<span class="t">' + r.comp + '</span>' + badge(r.state)
+          + '<span class="s">' + r.item + (r.kinds > 1 ? ' 외 ' + (r.kinds - 1) + '종' : '') + '</span>'
+          + '<span class="m"><span>' + r.area.replace('서울특별시 ', '') + '</span><span>배송 ' + r.driver + '</span><span class="num">' + r.qty + '대</span></span>';
+        b.addEventListener('click', () => openSheet(r));
+        li.append(b); ul.append(li);
+      });
+      box.append(ul);
+    });
+    if (!shown.length) box.append(h('p', '', '<span style="display:block;text-align:center;color:var(--gw-text-muted);padding:40px 0">조건에 맞는 배송요청이 없습니다</span>'));
+    const bar = $('#scrList .appbar'); $('#scrList').style.setProperty('--bar-h', bar.offsetHeight + 'px');
+  }
+  $('#fl').addEventListener('click', e => {
+    const c = e.target.closest('.chip[data-f]'); if (!c) return;
+    const k = c.dataset.f; f[k] = !f[k];
+    if (k === 'req' && f.req) f.done = false; if (k === 'done' && f.done) f.req = false;
+    document.querySelectorAll('#fl .chip[data-f]').forEach(x => x.classList.toggle('on', !!f[x.dataset.f]));
+    renderList();
+  });
+  $('#q').addEventListener('input', e => { f.q = e.target.value.trim(); renderList(); });
+  function openSheet(r) {
+    $('#shT').textContent = r.comp;
+    $('#shS').innerHTML = badge(r.state) + ' &nbsp;No ' + r.no;
+    $('#shKV').innerHTML = [['배송요청일', r.date], ['대표품목', r.item], ['건수[품목수]', r.qty + ' [' + r.kinds + ']'], ['배송지역', r.area], ['배송자', r.driver], ['영업자', r.sales], ['연락처', '<a class="tel" href="tel:' + r.phone + '">' + r.phone + '</a>'], ['등록일시', r.reg]]
+      .map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('');
+    $('#sheet').classList.add('open'); $('#dim').classList.add('open');
+  }
+  const closeSheet = () => { $('#sheet').classList.remove('open'); $('#dim').classList.remove('open'); };
+  $('#dim').addEventListener('click', closeSheet); $('#shClose').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+  renderList();
+
+  /* ---------- B. 매트릭스 ---------- */
+  const reps = ['강소영', '박현우', '윤준서', '임수빈', '조상우', '서예은', '김민재', '신정은', '오정훈'];
+  const CUR = 12; // 이번 달
+  const mx = reps.map((n, i) => ({ n, v: Array.from({ length: 12 }, (_, m) => { const a = m + 1 > CUR ? 0 : ((i * 37 + m * 11) % 23) * (i % 4 ? 1 : 0); const b = m + 1 > CUR ? 0 : ((i * 13 + m * 7) % 9); return [a, b, a + b]; }) }));
+  let metric = 2, view = 'table';
+  const bMx = $('#beforeMx');
+  bMx.innerHTML = '<div style="height:12px"></div><div class="ruler">영업대표 1명 = 37줄</div>';
+  mx.slice(0, 2).forEach(p => { const c = h('div', 'bcard'); c.append(h('div', '', '<span>영업대표</span><b>' + p.n + '</b>')); p.v.slice(0, 5).forEach((v, m) => ['기존', '신규', '합계'].forEach((k, j) => c.append(h('div', '', '<span>' + (m + 1) + '월 ' + k + '</span><b>' + v[j] + '</b>')))); bMx.append(c); });
+  function renderMx() {
+    const box = $('#mxBody'); box.innerHTML = '';
+    if (view === 'table') {
+      box.append(h('div', 'mx-hint', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 8 3 12l4 4M17 8l4 4-4 4M3 12h18"/></svg>옆으로 밀어 다른 달 보기 · 이름은 고정'));
+      const wrap = h('div', 'mx-wrap'), sc = h('div', 'mx-scroll'), t = h('table', 'mx');
+      let th = '<thead><tr><th class="stick">영업대표</th>';
+      for (let m = 1; m <= 12; m++) th += '<th class="' + (m === CUR ? 'cur' : '') + '">' + m + '월</th>';
+      th += '<th class="tot">합계</th></tr></thead><tbody>';
+      const colTot = Array(13).fill(0);
+      mx.forEach(p => {
+        let tr = '<tr><td class="stick">' + p.n + '</td>', sum = 0;
+        p.v.forEach((v, m) => { const x = v[metric]; sum += x; colTot[m] += x; tr += '<td class="num' + (m + 1 === CUR ? ' cur' : '') + (x ? '' : ' z') + '">' + x + '</td>'; });
+        colTot[12] += sum; th += tr + '<td class="num tot">' + sum + '</td></tr>';
+      });
+      th += '<tr><td class="stick tot">합계</td>' + colTot.map((x, m) => '<td class="num tot' + (m + 1 === CUR ? ' cur' : '') + '">' + x + '</td>').join('') + '</tr></tbody>';
+      t.innerHTML = th; sc.append(t); wrap.append(sc); box.append(wrap);
+      scrollCur();
+    } else {
+      const list = mx.map(p => ({ n: p.n, x: p.v[CUR - 1][metric], prev: p.v[CUR - 2][metric] })).sort((a, b) => b.x - a.x);
+      const max = Math.max(1, ...list.map(r => r.x));
+      box.append(h('div', 'resultbar', '<span><b>' + CUR + '월</b> ' + ['기존', '신규', '합계'][metric] + ' 기준</span><span>지난달 대비</span>'));
+      const ul = h('ul', 'rank');
+      list.forEach((r, i) => {
+        const d = r.x - r.prev;
+        ul.append(h('li', '', '<span class="r">' + (i + 1) + '</span><span class="n">' + r.n + '</span><span class="v num">' + r.x + '건</span><span class="bar"><i style="width:' + (r.x / max * 100) + '%"></i></span><span class="sub">지난달 ' + r.prev + '건 · ' + (d > 0 ? '▲ ' + d : d < 0 ? '▼ ' + (-d) : '변동 없음') + '</span>'));
+      });
+      box.append(ul);
+    }
+  }
+  function scrollCur() {
+    requestAnimationFrame(() => { const sc = $('#mxBody .mx-scroll'); const c = sc && sc.querySelector('thead .cur'); if (c) sc.scrollLeft = c.offsetLeft - sc.clientWidth + c.offsetWidth + 70; });
+  }
+  $('#mxMetric').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; metric = +b.dataset.m; $('#mxMetric').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderMx(); });
+  $('#mxView').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; view = b.dataset.v; $('#mxView').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderMx(); });
+  renderMx();
+
+  /* ---------- C. 묶음 목록 ---------- */
+  const groups = [
+    { name: '경영지원본부 · 경영지원팀', mine: false, ppl: [['조두준', '팀장', '17:48', '경영지원팀 총괄(회계,인사,급여,부가세,법인카드,총무)'], ['윤하은', '대리', '17:50', '경리·부가세신고·지출결의서·매출정리'], ['박지훈', '대리', '', '경리·부가세신고·지출결의서·매출정리'], ['강민지', '주임', '17:39', '경리·부가세신고·오픈마켓정산']] },
+    { name: '영업본부 · 마케팅팀', mine: true, ppl: [['최지우', '팀장', '18:51', '마케팅팀 총괄 (마케팅, 디자인)'], ['정진우', '대리', '17:42', 'UI/UX, 웹 퍼블리싱, 웹 개발'], ['이수연', '주임', '18:01', '웹디자인 및 프로모션 디자인'], ['임서현', '대리', '', '키워드 광고 관리, SNS 마케팅']] },
+    { name: '영업본부 · 영업지원팀', mine: false, ppl: [['이보은', '팀장', '19:51', '구매및발주 총괄 / Vendor사 계약·자료보고'], ['장도윤', '대리', '18:29', '구매지원(매입등록,물품입고,창고이동,재고장)'], ['이하린', '주임', '18:06', '구매지원(매입등록,물품입고,창고이동,재고장)']] },
+    { name: '영업본부 · 온라인사업팀', mine: false, ppl: [['임로운', '팀장', '18:54', '온라인사업팀 총괄(오픈마켓, 온라인몰)'], ['윤우진', '차장', '18:38', '온라인마켓 관리, 노트북·모니터'], ['박민서', '대리', '', '온라인마켓 관리'], ['김서윤', '대리', '17:52', '온라인 마켓관리 및 온라인팀 지원']] },
+  ];
+  let onlyMiss = false;
+  const bW = $('#beforeWork');
+  bW.innerHTML = '<div style="height:12px"></div><div class="ruler">사람 1명 ≈ 268px · 37명 ≈ 13화면</div>';
+  groups[0].ppl.slice(0, 3).forEach((p, i) => { const c = h('div', 'bcard'); [['순서', i + 1], ['소속본부', '경영지원본부'], ['소속팀', '경영지원팀'], ['이름', p[0] + ' ' + p[1]], ['업무수행일자', '12/07 (월)'], ['작성시간', p[2] ? '2026-12-07 ' + p[2] + ':54' : '-'], ['핵심담당업무', p[3]]].forEach(([k, v]) => c.append(h('div', '', '<span>' + k + '</span><b>' + v + '</b>'))); bW.append(c); });
+  function renderWork() {
+    const all = groups.flatMap(g => g.ppl), miss = all.filter(p => !p[2]).length;
+    $('#wSum').innerHTML = '<div><b>' + all.length + '</b><span>전체</span></div><div><b>' + (all.length - miss) + '</b><span>작성</span></div><div class="warn"><b>' + miss + '</b><span>미작성</span></div>';
+    const box = $('#wGroups'); box.innerHTML = '';
+    groups.forEach(g => {
+      const ppl = g.ppl.filter(p => !onlyMiss || !p[2]); if (!ppl.length) return;
+      const m = g.ppl.filter(p => !p[2]).length;
+      const a = h('section', 'acc' + (g.mine || onlyMiss ? ' open' : ''));
+      const btn = h('button', '', (g.mine ? '<span class="badge b-go">내 팀</span>' : '') + '<span>' + g.name + '</span><span class="cnt">' + (g.ppl.length - m) + '/' + g.ppl.length + (m ? ' · <b style="color:var(--gw-red-strong)">미작성 ' + m + '</b>' : '') + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>');
+      btn.setAttribute('aria-expanded', a.classList.contains('open'));
+      btn.addEventListener('click', () => { a.classList.toggle('open'); btn.setAttribute('aria-expanded', a.classList.contains('open')); });
+      const rs = h('div', 'rows');
+      ppl.forEach(p => rs.append(h('div', 'wrow' + (p[2] ? '' : ' miss'), '<span class="n">' + p[0] + '<small>' + p[1] + '</small></span><span class="tm num">' + (p[2] || '미작성') + '</span><span class="d">' + p[3] + '</span>')));
+      a.append(btn, rs); box.append(a);
+    });
+  }
+  $('#onlyMiss').addEventListener('click', e => { onlyMiss = !onlyMiss; e.currentTarget.classList.toggle('on', onlyMiss); renderWork(); });
+  renderWork();
+})();
+</script>
+</body>
+</html>

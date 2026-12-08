@@ -47,6 +47,11 @@ a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
 #topwrap { width:2000px !important; margin:0 auto;  }
 #topmenu { width:2000px !important; margin:0 auto; }
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><link rel="stylesheet" href="../../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -60,7 +65,7 @@ a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
 		<li style="width:50%; float:left; padding:8px 0px 8px 20px;">
 			&bull; <a href="../index.html">그룹웨어홈</a> 〉 <a href="index.html">광고홈</a>
 		</li>
-		<li style="width:50%; float:right; text-align:right; padding:8px 10px 8px 0px">
+		<li class="gw-text-right" style="width:50%; float:right; padding:8px 10px 8px 0px">
 					정진우님 &nbsp; &nbsp;
 			<a href="#">로그아웃</a>
 		                        <a href="visitor_trace.html"><b>▶ 아이티켓 방문자 로그 데이터</b></a> &nbsp; &nbsp;
@@ -165,7 +170,7 @@ input.picker { text-align:center; height:28px; color:#666; border:1px solid #bbb
 				<col width="1300px" />
 				<col width="700px" />
 			</colgroup>
-                        <tr><td colspan="2" style="padding:0px 0px 40px 0px; text-align:center"><a href="visitor_trace.html" class="title">아이티켓 방문자 로그 데이터</a></td></tr>
+                        <tr><td class="gw-text-center" colspan="2" style="padding:0px 0px 40px 0px"><a href="visitor_trace.html" class="title">아이티켓 방문자 로그 데이터</a></td></tr>
 			<form name="frm" id="frm" enctype="multipart/form-data" method="get">
 			<tr><td>
                                         <select name="media" class="sel" style="font-size:9pt" onChange="this.form.submit();">
@@ -194,7 +199,7 @@ input.picker { text-align:center; height:28px; color:#666; border:1px solid #bbb
 					&nbsp;<a href="cadkorea_trace.html">캐드코리아방문자로그</a>
 
 				</td>
-				<td style="text-align:right;">
+				<td class="gw-text-right">
 				<input type="text" id="datepicker1" name="sdate" class="picker" value= "2026-12-08"> ～
 				<input type="text" id="datepicker2" name="edate" class="picker" value= "2026-12-08">
 					&nbsp;
@@ -206,7 +211,7 @@ input.picker { text-align:center; height:28px; color:#666; border:1px solid #bbb
 			</form>
 			<tr><td colspan="2" width="100%" height="20px"></td></tr>
 			<tr><td valign="top" colspan="2">
-				<table id="notice_tbl" width="2000px" border="1" cellpadding="0" cellspacing="0" style="table-layout:fixed1">
+				<table class="gw-w-2000" id="notice_tbl" border="1" cellpadding="0" cellspacing="0" style="table-layout:fixed1">
 				<colgroup>
 					<col width="80px" />
 					<col width="160px" />
@@ -224,9 +229,9 @@ input.picker { text-align:center; height:28px; color:#666; border:1px solid #bbb
                                         <th>접속날짜</th>
                                         <th>IP</th>
                                         <th>접속페이지(URL)</th>
-                                        <th style="line-height:1.4">포털에서<br>클릭한 단어</th>
+                                        <th class="gw-lh-1_4">포털에서<br>클릭한 단어</th>
                                         <th>직전검색어 (연관)</th>
-                                        <th style="line-height:1.4">등록된<br>키워드여부</th>
+                                        <th class="gw-lh-1_4">등록된<br>키워드여부</th>
                                         <th>포털명</th>
                                         <th>사용기기</th>
                                    </tr>

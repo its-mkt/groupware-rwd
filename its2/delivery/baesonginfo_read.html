@@ -33,13 +33,18 @@ A:link,A:active,A:visited{text-decoration:none;color:'#333333';}
 A:hover {text-decoration:none; color:'ff3300'}
 </style>
 
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
 <script src="../../css/rwd.js" defer></script>
 <!-- rwd:end -->
 </head>
-<body bgcolor="#FFFFFF" style="margin:0; padding:0;text-align:left;" onLoad="document.LoginCheck1.ID.focus();">
+<body class="gw-m-0 gw-p-0 gw-text-left" bgcolor="#FFFFFF" onLoad="document.LoginCheck1.ID.focus();">
 <script type="text/javascript" src="http://code.jquery.com/jquery-latest.min.js"></script>
 <script>
 <!--
@@ -74,7 +79,7 @@ table#delivery_add_tbl input.inp_txt { padding-left:12px; height:28px !important
 button.insujeung { padding:5px 20px;background-color:#E2E2E2; border:1px solid #999; color:#000; }
 button.insujeung:hover,active { padding:5px 20px;background-color:#015CB7; border:1px solid #333; color:#FFF; }
 </style>
-<p style="padding:0px 30px 0px 0px;text-align:right"><button class="insujeung" onClick="javascript:window.close();insu_BOX('insu_sheetnew.html?index_no=10204');";>인수증 출력</button></p>
+<p class="gw-text-right" style="padding:0px 30px 0px 0px"><button class="insujeung" onClick="javascript:window.close();insu_BOX('insu_sheetnew.html?index_no=10204');";>인수증 출력</button></p>
 <h3 style="padding:0px 0px 0px 35px">배송정보</h3>
 <table id="delivery_tbl" border="0" cellpadding="0" cellspacing="1">
 <colgroup>
@@ -135,7 +140,7 @@ button.insujeung:hover,active { padding:5px 20px;background-color:#015CB7; borde
 		<a href="delivery_modify.html?index_no=10204"><button class="bs_btn">수정</button></a>
 </p>
 <p style="margin:0;padding:20px 0px 0px 30px;font-weight:bold;font-size:20px">배송품목</p>
-<p style="text-align:right;font-size:12px;color:#888;padding-right:30px">순서 1번이 대표품목 입니다.</p>
+<p class="gw-text-right gw-fs-12 gw-c-gray-550 gw-pr-30">순서 1번이 대표품목 입니다.</p>
 <table id="delivery_add_tbl" border="0" cellpadding="0" cellspacing="1">
 <colgroup>
         <col width="120px" />
@@ -177,10 +182,10 @@ button.insujeung:hover,active { padding:5px 20px;background-color:#015CB7; borde
         </tr>
 </tbody>
 </table>
-<p style="text-align:right;padding-right:30px;color:#888;font-size:12px">
+<p class="gw-text-right gw-pr-30 gw-c-gray-550 gw-fs-12">
 	<a href="baesongitem_modify.html?index_no=10204&mode=pre"><button class="bs_btn">배송품목 수정</button></a>
 </p>
-<p style="padding:0px;text-align:center">
+<p class="gw-p-0 gw-text-center">
 	<a href="javascript:window.close();"><button style="padding:7px 20px">창닫기</button></a>
 </p>
 

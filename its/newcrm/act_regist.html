@@ -727,6 +727,11 @@ label a { text-decoration: none; font-size:11px; }
     }
   </script>
 
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -1028,7 +1033,7 @@ jQuery(function () {
                             <i class="fas fa-search"></i> <!-- 돋보기 아이콘 -->
                         </div>
                     </div>
-                    <div class="customer-hint" style="font-size:11px;color:#666;margin-top:4px;">(직접입력 불가 · 검색/클릭으로 고객사 선택)</div>
+                    <div class="customer-hint gw-fs-11 gw-c-muted" style="margin-top:4px">(직접입력 불가 · 검색/클릭으로 고객사 선택)</div>
                 </div>
 
                 <script>
@@ -1168,7 +1173,7 @@ function goBackOrClose() {
 }
 </script>
         </table>
-        <p style="margin:10px 0px 0px 0px; text-align:left; color:blue">※ '고객사'는 반드시 <font color=red>『검색후 선택하여』</font> 입력해야 합니다. &nbsp; 고객등록없이 저장 안됩니다.</p>
+        <p class="gw-text-left" style="margin:10px 0px 0px 0px; color:blue">※ '고객사'는 반드시 <font color=red>『검색후 선택하여』</font> 입력해야 합니다. &nbsp; 고객등록없이 저장 안됩니다.</p>
     <div class="button-container">
   <button type="button" class="button back-buttonb" onclick="goBackOrClose()">이전으로</button>
            <button type="button" class="button save-buttonb" onclick="validateAndSubmit();">저장</button>

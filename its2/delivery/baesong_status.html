@@ -33,13 +33,18 @@ A:link,A:active,A:visited{text-decoration:none;color:'#333333';}
 A:hover {text-decoration:none; color:'ff3300'}
 </style>
 
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
 <script src="../../css/rwd.js" defer></script>
 <!-- rwd:end -->
 </head>
-<body bgcolor="#FFFFFF" style="margin:0; padding:0;text-align:left;" onLoad="document.LoginCheck1.ID.focus();">
+<body class="gw-m-0 gw-p-0 gw-text-left" bgcolor="#FFFFFF" onLoad="document.LoginCheck1.ID.focus();">
 <script>
 <!--
 function frmCheck(){
@@ -88,7 +93,7 @@ table#status_tbl tr td { background:#FFF; text-align:left; padding:5px 10px; }
 	<tr>
 		<th>변경후 상태</th>
 		<td>
-			<select name="status" style="padding:5px; font-weight:bold; color:#0076bd;width:100px">
+			<select class="gw-p-5 gw-fw-bold gw-c-link" name="status" style="width:100px">
 				<option value="">선택</option>
 				<option value="1">요청</option>
 				<option value="2">보류</option>

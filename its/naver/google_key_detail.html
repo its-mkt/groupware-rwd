@@ -73,6 +73,11 @@ function keyWindow(ref) {
 //-->
 </script>
 
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -92,13 +97,13 @@ function keyWindow(ref) {
 	<tbody>
 	<tr>
 		<th>캠페인</th>
-		<td style="text-align:left;padding-left:20px"></td>
+		<td class="gw-text-left gw-pl-20"></td>
 		<th>그룹명</th>
-		<td style="text-align:left;padding-left:20px"></td>
+		<td class="gw-text-left gw-pl-20"></td>
 	</tr>
 	<tr>
 		<th style="border-bottom:1px solid #ccc">관리팀(자)</th>
-		<td colspan="3" style="background:#ffffff;text-align:left;padding-left:20px;border-bottom:1px solid #ccc"></td>
+		<td class="gw-text-left gw-pl-20" colspan="3" style="background:#ffffff; border-bottom:1px solid #ccc"></td>
 	</tr>
 	</tbody>
 </table>
@@ -109,12 +114,12 @@ function keyWindow(ref) {
 	<li style="width:62%; float:left; padding:0px 0px 10px 5px; font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:666;font-weight:500">
 	키워드(<font color="#0076bd">AI�멸났吏��</font>) 날짜별 운영현황 &nbsp; <a href="key_monthly_report.html?keyword=AI%EF%BF%BD%C2%9D%EB%A9%B8%EB%82%AC%EF%A7%9E%C2%80%EF%BF%BD%C2%8A%EF%BF%BD&s_date=2026.12.01&e_date=2026.12.07"><img src="img/btn_key_month.gif" border="0"></a>
 	&nbsp; &nbsp;
-	<span style="font-size:12px">
+	<span class="gw-fs-12">
 	<input type="radio" name="weekend" value="y"  checked  onChange="this.form.submit();";>주말포함 &nbsp;
 	<input type="radio" name="weekend" value="n"   onChange="this.form.submit();">주말제외
 	</span>
 	</li>
-	<li style="width:38%; float:left;text-align:right;padding-bottom:10px">
+	<li class="gw-text-right gw-pb-10" style="width:38%; float:left">
 	<input type="hidden" name="keyword" value="AI�멸났吏��">
 
         <select class="sel" name="s_y" id="s_y">
@@ -177,7 +182,7 @@ function keyWindow(ref) {
 	</thead>
 	<tbody>
 	   <tr>
-		<th colspan="11" style="padding:20px;text-align:center">지정한 기간 (<font color="#0076bd">2026.12.01 ~ 2026.12.07</font> ) 에 조건에 맞는 데이터가 없습니다.</th>
+		<th class="gw-text-center" colspan="11" style="padding:20px">지정한 기간 (<font color="#0076bd">2026.12.01 ~ 2026.12.07</font> ) 에 조건에 맞는 데이터가 없습니다.</th>
 	   </tr>
 	   <tr>
 		<td class="tdcolor">합계</td>
@@ -214,8 +219,8 @@ function keyWindow(ref) {
 		<td class="header" >일평균 노출수</td>
 	   </tr>
 		   <tr>
-		<td rowspan="11" style="border-bottom:0px solid #ccc;text-align:center;">
-			<p style="padding-bottom:20px;color:#666">키워드</p>
+		<td class="gw-text-center" rowspan="11" style="border-bottom:0px solid #ccc">
+			<p class="gw-pb-20 gw-c-muted">키워드</p>
 			<p style="color:#0076bd;font-family:'Noto Sans KR',sans-serif;font-size:17px">AI�멸났吏��</p><br><br>
 			2026 . 12 . 01 <br>~ <br>2026 . 12 . 07		</td>
 		<td class="right">0</td>
@@ -353,7 +358,7 @@ function keyWindow(ref) {
 		<th class="sum">계 / 평균</th>
 		<th class="right sum">0</th>
 		<th class="right sum">0</th>
-		<th class="rank sum" style="color:#0076bd">2위 (0)</th>
+		<th class="rank sum gw-c-link">2위 (0)</th>
 		<th colspan="2" class="sum">0 /  / 0</th>
 		<th class="sum">0.00</th>
 		<th class="sum right">0</th>

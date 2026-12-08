@@ -129,6 +129,11 @@ html, body {
 
 
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -1376,7 +1381,7 @@ function scReadBOX(ref) {
               </div>
             </th>
             <th class="th-filter-sc-step">
-              <select name="sc_Step" class="sel" style="min-width:65px;padding:0;" onChange="this.form.submit();">
+              <select name="sc_Step" class="sel gw-p-0" style="min-width:65px" onChange="this.form.submit();">
                                 <option value="">영업단계</option>
                 <option value="기회인지">기회인지</option>
                 <option value="견적">견적</option>
@@ -1389,7 +1394,7 @@ function scReadBOX(ref) {
               </select>
             </th>
             <th class="th-filter-salesman">
-                            <select class="sel" name="Salesman" onChange="this.form.submit();" style="background:#CEFFDA;min-width:65px;padding:0;">
+                            <select class="sel gw-p-0" name="Salesman" onChange="this.form.submit();" style="background:#CEFFDA; min-width:65px">
                 <option value="정진우" selected>정진우</option><option value='all'>전체</option><option value="조은영">조은영</option><option value="이지훈">이지훈</option><option value="강미영">강미영</option><option value="권은영">권은영</option><option value="안준서">안준서</option><option value="박현우">박현우</option><option value="강정은">강정은</option><option value="조상우">조상우</option><option value="오정훈">오정훈</option><option value="장지유">장지유</option><option value="신정은">신정은</option><option value="강지원">강지원</option><option value="윤준서">윤준서</option><option value="서예은">서예은</option><option value="김민재">김민재</option><option value="강소영">강소영</option><option value="윤서윤">윤서윤</option>              </select>
                           </th>
           </tr>
@@ -1429,7 +1434,7 @@ function scReadBOX(ref) {
 
         <tbody>
                   <tr style="background-color:#FFF">
-            <td colspan="11" style="text-align:center">검색된 활동정보가 없습니다.</td>
+            <td class="gw-text-center" colspan="11">검색된 활동정보가 없습니다.</td>
           </tr>
         
           <tr>

@@ -98,7 +98,8 @@
   --gw-space-30: 30px;
   --gw-space-40: 40px;
 
-  /* ---- primitive: 모서리 ---- */
+  /* ---- primitive: 모서리 ----
+     표준은 직각(--gw-radius = 0). sm~full 은 관측값 기록용으로만 남기고 새 스타일에는 쓰지 않는다 */
   --gw-radius-none: 0;
   --gw-radius-sm: 3px;
   --gw-radius-md: 4px;
@@ -150,4 +151,8 @@
   --gw-fs-section: var(--gw-fs-20);
   --gw-fs-page: var(--gw-fs-26);
   --gw-fs-display: var(--gw-fs-36);
+
+  /* 모서리: 모든 요소 직각 (원래 그룹웨어가 모두 직각, 사용자 지시 2026-12-08) */
+  --gw-radius: var(--gw-radius-none);
+  --gw-radius-card: var(--gw-radius);
 }

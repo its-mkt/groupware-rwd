@@ -862,6 +862,11 @@ span.magnifier:hover,active { opacity:1.0; color:#000; cursor:pointer; }
 </style>
 
 <script type="text/javascript" src="smarteditor/js/HuskyEZCreator.js" charset="utf-8"></script>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -884,7 +889,7 @@ span.magnifier:hover,active { opacity:1.0; color:#000; cursor:pointer; }
             <div class="form-group small">
                 <label class="company-label">
                     <span>업체명 <font color="#DD3300">＊</font></span>
-                    <span id="dupleIcon" class="magnifier" onclick="checkCompany()">&#128269; 중복체크</span>&nbsp;&nbsp;&nbsp;<span class="company-hint" style="font-size:11px;">(개인 &#8594; 이름(개인) )</span>
+                    <span id="dupleIcon" class="magnifier" onclick="checkCompany()">&#128269; 중복체크</span>&nbsp;&nbsp;&nbsp;<span class="company-hint gw-fs-11">(개인 &#8594; 이름(개인) )</span>
                 </label>
                 <div id="duple_msg" style="margin-top:2px; margin-bottom:4px; font-size: 12px; color: #555;"></div>
                 <input type="text" name="company" id="company" value=""
@@ -967,7 +972,7 @@ span.magnifier:hover,active { opacity:1.0; color:#000; cursor:pointer; }
             <div class="form-group small">
                 <label class="black">사업자번호</label>
                 <input type="text" name="bizno" id="bizno" placeholder="예: 1234567890" inputmode="numeric" autocomplete="off">
-                <div id="bizno_msg" style="margin-top:4px;font-size:12px;display:none;"></div>
+                <div class="gw-fs-12" id="bizno_msg" style="margin-top:4px; display:none"></div>
             </div>
             <div class="form-group small">
                 <label class="black">업태</label>
@@ -1048,14 +1053,14 @@ span.magnifier:hover,active { opacity:1.0; color:#000; cursor:pointer; }
                 <label class="black">사업장주소</label>
                 <div class="input-group">
                 <input type="text" name="address" id="address" class="form-control" style="width:500px !important"> &nbsp; &nbsp;
-                <button type="button" style="font-size:12px; border:1px solid #bbb;padding:9px 10px" onclick="execDaumPostcode()">주소검색</button>
+                <button class="gw-fs-12 gw-b-1-solid-gray-400" type="button" style="padding:9px 10px" onclick="execDaumPostcode()">주소검색</button>
                 </div>
-                <div class="contact-one-hint" style="margin-top:6px;font-size:12px;line-height:1.5;text-align:left;"><span style="color:#DD3300;font-weight:bold;">※</span><span style="color:#000;font-weight:normal;"> 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신</span></div>
+                <div class="contact-one-hint gw-fs-12 gw-lh-1_5 gw-text-left" style="margin-top:6px"><span class="gw-fw-bold" style="color:#DD3300">※</span><span class="gw-c-strong gw-fw-normal"> 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신</span></div>
             </div>
         </div>
 
 <!-- 카카오 주소검색 iframe이 뜰 영역 -->
-<div id="wrap" style="display:none;position:relative;width:100%;height:400px;margin-top:10px;"><button type="button" onclick="closeDaumPostcode()" style="position:absolute; top:55px; right:20px;padding:0px 15px; z-index:10;font-size:12px; border:1px solid #bbb; height:32px">닫기</button></div>
+<div id="wrap" style="display:none;position:relative;width:100%;height:400px;margin-top:10px;"><button class="gw-fs-12 gw-b-1-solid-gray-400" type="button" onclick="closeDaumPostcode()" style="position:absolute; top:55px; right:20px; padding:0px 15px; z-index:10; height:32px">닫기</button></div>
 
 <!-- 카카오 API 스크립트 -->
 <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
@@ -1149,11 +1154,8 @@ function closeDaumPostcode() {
         </div>
 </div>
 </form>
-<div id="duplePopup" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%);
-     width:350px; height:150px; box-sizing:border-box;
-     background:#fff; border:1px solid #ccc; padding:20px; z-index:9999; box-shadow: 2px 2px 10px rgba(0,0,0,0.2); font-family: '맑은 고딕', sans-serif; text-align:center;
-     flex-direction:column; align-items:center; justify-content:center;">
-  <div id="duplePopupMsg" style="margin-bottom: 15px; font-size:12px; color:#333; line-height:1.5;"></div>
+<div class="gw-text-center" id="duplePopup" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); width:350px; height:150px; box-sizing:border-box; background:#fff; border:1px solid #ccc; padding:20px; z-index:9999; box-shadow: 2px 2px 10px rgba(0,0,0,0.2); font-family: '맑은 고딕', sans-serif; flex-direction:column; align-items:center; justify-content:center">
+  <div class="gw-fs-12 gw-c-text gw-lh-1_5" id="duplePopupMsg" style="margin-bottom: 15px"></div>
   <button type="button" class="duple-popup-ok" onclick="closeDuplePopup()">확인</button>
 </div>
 <div id="duplePopupOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;

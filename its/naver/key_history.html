@@ -99,6 +99,11 @@ function checkBox(ref) {
 //-->
 </script>
 
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -118,17 +123,17 @@ function checkBox(ref) {
 	<tbody>
 	<tr>
 		<th>캠페인</th>
-		<td style="text-align:left;padding-left:20px"></td>
+		<td class="gw-text-left gw-pl-20"></td>
 		<th>그룹명</th>
-		<td style="text-align:left;padding-left:20px"></td>
+		<td class="gw-text-left gw-pl-20"></td>
 	</tr>
 	<tr>
 		<th style="border-bottom:1px solid #ccc">관리팀(자)</th>
-		<td style="background:#ffffff;text-align:left;padding-left:20px;border-bottom:1px solid #ccc"></td>
+		<td class="gw-text-left gw-pl-20" style="background:#ffffff; border-bottom:1px solid #ccc"></td>
 		<th style="border-bottom:1px solid #ccc">다른 키워드 검색</th>
-		<td style="text-align:left;padding-left:20px;border-bottom:1px solid #ccc">
+		<td class="gw-text-left gw-pl-20" style="border-bottom:1px solid #ccc">
 			<form name="srch" method="post" action="key_history.html?s_date=2026.12.01&e_date=2026.12.31">
-				<input type="text" name="keyword" value="HP��ъㅽ�댁" style="width:200px; height:25px; border:1px solid #bbb;text-align:left;padding-left:10px">
+				<input class="gw-b-1-solid-gray-400 gw-text-left gw-pl-10" type="text" name="keyword" value="HP��ъㅽ�댁" style="width:200px; height:25px">
 				<button type="submit" class="submit">검색</button>
 			</form>
 		</td>
@@ -140,9 +145,9 @@ function checkBox(ref) {
 <div style="margin-bottom:10px">
 	<ul>
 	<li style="width:45%; float:left; padding:0px 0px 10px 5px; font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:666;font-weight:500">
-		날짜별 <font color=blue>HP��ъㅽ�댁</font> 광고상황 &nbsp; &nbsp; &nbsp; <span style="color:#0076bd">현재상태 : <font color=black>체크시작안함</font></span>
+		날짜별 <font color=blue>HP��ъㅽ�댁</font> 광고상황 &nbsp; &nbsp; &nbsp; <span class="gw-c-link">현재상태 : <font color=black>체크시작안함</font></span>
 	</li>
-	<li style="width:55%; float:left;text-align:right;padding-bottom:10px">
+	<li class="gw-text-right gw-pb-10" style="width:55%; float:left">
 
 	광고기간 : &nbsp;
 	<input type="hidden" name="keyword" value="HP��ъㅽ�댁">
@@ -186,14 +191,14 @@ function checkBox(ref) {
 	</thead>
 	<tbody>
 	   <tr>
-		<th colspan="11" style="padding:20px;text-align:center">지정한 기간 (<font color="#0076bd">2026.12.01 ~ 2026.12.31</font> ) 에 조건에 맞는 데이터가 없습니다.</th>
+		<th class="gw-text-center" colspan="11" style="padding:20px">지정한 기간 (<font color="#0076bd">2026.12.01 ~ 2026.12.31</font> ) 에 조건에 맞는 데이터가 없습니다.</th>
 	   </tr>
 	   <tr>
 		<td class="tdcolor" style="height:70px">합계</td>
 		<td class="right tdcolor">0</td>
 		<td class="right tdcolor">0</td>
 		<td class="tdcolor">0</td>
-		<td class="tdcolor" colspan="8" style="text-align:right;padding-right:30px;"></td>
+		<td style="text-align:right; padding-right:30px" class="tdcolor" colspan="8"></td>
 	   </tr>
 	
 	</tbody>

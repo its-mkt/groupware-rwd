@@ -47,6 +47,11 @@ a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
 #topwrap #topmenu { }
 #wrap { }
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><link rel="stylesheet" href="../../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -147,7 +152,7 @@ span.opti:hover,active { border:1px solid #333; background:#444; color:#fff; }
                 <li style="width:70%; float:left; padding:8px 0px 8px 20px;">
                         &bull; <a href="../index.html">그룹웨어홈</a>
                 </li>
-                <li style="width:30%; float:right; text-align:right; padding:8px 10px 8px 0px">
+                <li class="gw-text-right" style="width:30%; float:right; padding:8px 10px 8px 0px">
                                         정진우님 &nbsp; &nbsp;
                         <a href="#">로그아웃</a>
                                 </li>
@@ -156,15 +161,15 @@ span.opti:hover,active { border:1px solid #333; background:#444; color:#fff; }
 </div>
 <div class="gocust">
 	<ul>
-	   <li style="width:49%;text-align:left;float:left;padding-top:9px">
+	   <li class="gw-text-left" style="width:49%; float:left; padding-top:9px">
 		<span>거래업체수 : 총 8,534개</span>
 	   </li>
-	   <li style="width:50%; text-align:right;float:right">
+	   <li class="gw-text-right" style="width:50%; float:right">
                 <a href="index.html" class="gocustomer">고객사</a>
                 <a href="sale_list.html" class="gocustomer">매출현황</a>
                 <a href="customer_sale_list.html" class="gocustomer">고객사별 매출정보</a>
                 <a href="#" class="gocustomer">고객사별 연간매출</a>
-                <a href="#" class="gocustomer">연도별 거래고객정보 <span style="color:red;font-weight:bold">&#9733;</span></a>
+                <a href="#" class="gocustomer">연도별 거래고객정보 <span class="gw-c-danger gw-fw-bold">&#9733;</span></a>
                 <a href="salesman_yearly.html" class="gocustomer">영업대표별 연간매출</a>
 	   </li>
 	</ul>
@@ -188,7 +193,7 @@ span.opti:hover,active { border:1px solid #333; background:#444; color:#fff; }
 					<span id="processing"></span>
 				&nbsp; &nbsp; &nbsp;
 						</td>
-				<td style="text-align:right;padding-bottom:10px">
+				<td class="gw-text-right gw-pb-10">
 				<select name="s_opt" id="s_opt">
 					<option value="">선택</option>
 					<option value="company">고객사</option>
@@ -199,7 +204,7 @@ span.opti:hover,active { border:1px solid #333; background:#444; color:#fff; }
 			</td></tr>
 			</form>
 			<tr><td valign="top" colspan="2">
-				<table id="notice_tbl" width="1700px" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed">
+				<table class="gw-w-1700" id="notice_tbl" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed">
 				<colgroup>
                                         <col width="50px" />
                                         <col width="200px" />
@@ -241,7 +246,7 @@ span.opti:hover,active { border:1px solid #333; background:#444; color:#fff; }
 		</table>
 </div>
 	<div id="both"></div>
-<div style="background:#FFF; border-top:1px solid #CCC;margin:0 auto">
+<div class="gw-m-0-auto" style="background:#FFF; border-top:1px solid #CCC">
 <div style="height:5px"></div>
 <script language="JavaScript" type="text/JavaScript">
 <!--
@@ -258,7 +263,7 @@ function kcpbox(ref) {
 //-->
 </script>
 <div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
-<div style="text-align:center">
+<div class="gw-text-center">
 	<table width="100%"  border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="12"></td></tr>
 	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
@@ -266,7 +271,7 @@ function kcpbox(ref) {
 	   <tr><td height="15"></td></tr>
 	</table>
 </div>
-<div style="text-align:center">
+<div class="gw-text-center">
 	<table width="100%" border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="7"></td></tr>
 	   <tr><td width="100%">
@@ -275,7 +280,7 @@ function kcpbox(ref) {
 				<td width="30%" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
 				<td width="70%" valign="top" align="center">
 					<table width="100%" border="0" cellpadding="0" cellspacing="0">
-						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						<tr><td class="gw-c-a2a2a2" width="445" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
 						    </td>
 						    <td align="right">
 						</td></tr>

@@ -64,6 +64,11 @@ div.quick a.jisi:active {
     cursor:pointer;         /* 마우스 올리면 손가락 커서 */
 }
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../css/rwd-tables.css">
+<script src="../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../css/rwd.css">
@@ -210,16 +215,16 @@ a.under_dev { color:#aaa !important; }
 		<ul>
 			<li class="worker">
 				<dl id="pic_dl">
-					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dt id="picdt" style="background-color:#FFF; border:1px solid #DBDBDB; padding:9px 7px"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img class="gw-b-none" src="../its2/img/member/user043.jpg" width="110px" title="수정"></a></dt>
 					<dd id="name_id">
 			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
 				정진우 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
 					</dd>
 				</dl>
 			</li>
-			<li style="padding-bottom:20px;">
-				<dl style="border:1px solid #d8dcdd;">
-					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+			<li class="gw-pb-20">
+				<dl style="border:1px solid #d8dcdd">
+					<dt id="qmenu" style="background:#028a80; border-right:none; color:#fff; font-size:13px">퀵 메뉴 <a class="gw-c-b0c6cd" href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
 						
 					<dd style="border-right:none"><a href="todaywork_list.html">업무일지</a></dd>
 						
@@ -238,7 +243,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+					<dt style="background:#df862e; color:#fff; font-size:13px">업무관리</dt>
                                         <dd><a href="dissent_list.html" class="user019">소통합시다</a></dd>
 					<dd><a href="todaywork_list.html">업무일지</a></dd>
 					<dd><a href="newcrm/index.html">CRM</a></dd>
@@ -256,7 +261,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dt style="background:#278aca; color:#fff; font-size:13px">회 의</dt>
 					<dd><a href="monthly/index.html">월례회의</a></dd>
 					<dd><a href="sales/index.html">영업본부 주간회의</a></dd>
 					<dd><a href="tech/index.html">기술지원본부  주간회의</a></dd>
@@ -264,7 +269,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dt style="background:#bb4695; color:#fff; font-size:13px">일정관리</dt>
 					<dd><a href="car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
 					<dd><a href="../its2/car/cardrive_daily.html">차량운행일지</a></dd>
 					<dd><a href="schedule.html">외부일정 및 휴가</a></dd>
@@ -280,7 +285,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
             <li>
                 <dl>
-                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+                    <dt style="background:#32a56d; color:#fff; font-size:13px">게시판</dt>
 					<dd><a href="notice_list.html">사내공지</a></dd>
 					<dd><a href="free_list.html">칭찬합시다</a></dd>
                     <dd><a href="jean_list.html">제안/아이디어</a></dd>
@@ -289,7 +294,7 @@ a.under_dev { color:#aaa !important; }
             </li>
 			<li>
 				<dl>
-					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dt style="background:#837b3b; color:#fff; font-size:13px">직원정보</dt>
 					<dd><a href="#">직원 비상 연락망</a></dd>
 					<dd><a href="PCinfo.html">직원 PC 사양</a></dd>
 					<dd><a href="../its2/work/sawoo_dues.html">사우회비관리</a></dd>
@@ -297,13 +302,13 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dt style="background:#0296b6; color:#fff; font-size:13px">고객사 서비스</dt>
 					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
 				</dl>
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dt style="background:#d56e08; color:#fff; font-size:13px">통계자료</dt>
 					<dd><a href="ad-insight/index.html">광고인사이트</a></dd>
 					<dd><a href="../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
 					<dd><a href="naver/index.html">키워드광고 분석</a></dd>
@@ -312,7 +317,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dt style="background:#769204; color:#fff; font-size:13px">관리자메뉴</dt>
 					<dd><a href="hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
 					<dd><a href="mbr/member_list.html">직원정보관리</a></dd>
 				</dl>
@@ -570,9 +575,9 @@ a.vellip-link img.vellip{
 </style>
 	<div id="contents">
 
-	<div class="jaego_t"><font style="color:#222222;font-family:'Noto Sans KR',sans-serif; font-size:20px; letter-spacing:-.5px; font-weight:500;">주요일정</font> <span style="color:red; padding-left:105px; font-size:13px;"></span></div>
+	<div class="jaego_t"><font style="color:#222222;font-family:'Noto Sans KR',sans-serif; font-size:20px; letter-spacing:-.5px; font-weight:500;">주요일정</font> <span class="gw-c-danger gw-fs-13" style="padding-left:105px"></span></div>
 	<div style="width:1147px; border:1px solid #cccccc;margin:0px 0px 8px 10px;">
-		<div class="LAY_1" style="padding:0px;text-align:center">
+		<div class="LAY_1 gw-p-0 gw-text-center">
 		<table id="jaego_list_tbl" width="100%" height="100%" border="0" cellpadding="0" cellspacing="0">
 			<colgroup>
 				<col width="140" />
@@ -605,7 +610,7 @@ a.vellip-link img.vellip{
 			</tr>
 		</thead>
 		</table-->
-		<table id="main_tbl" border="0" cellpadding="0" cellspacing="1" style="margin-left:10px">
+		<table class="gw-ml-10" id="main_tbl" border="0" cellpadding="0" cellspacing="1">
 		<colgroup>
 			<col width="470px" />
 			<col width="290px" />
@@ -685,9 +690,9 @@ a.vellip-link img.vellip{
 				<td valign="top">
 				</td>
 				<td valign="top">
-<div style='display: flex; margin-bottom: 0px;'><div style='width:100px; font-weight:bold;'>안준서 이사</div><div style='flex:1;'>
+<div style='display: flex; margin-bottom: 0px;'><div class="gw-fw-bold" style='width:100px'>안준서 이사</div><div style='flex:1;'>
                       <a href='javascript:calendarBox("/its/calendar_view.php?mydate=&num=30398&param=1");'>연차휴가</a> 
-                      </div></div><div style='display: flex; margin-bottom: 0px;'><div style='width:100px; font-weight:bold;'>황서윤 주임</div><div style='flex:1;'>
+                      </div></div><div style='display: flex; margin-bottom: 0px;'><div class="gw-fw-bold" style='width:100px'>황서윤 주임</div><div style='flex:1;'>
                       <a href='javascript:calendarBox("/its/calendar_view.php?mydate=&num=30305&param=1");'>오후반차</a> 
                       </div></div>				</td>
 			</tr>
@@ -731,7 +736,7 @@ div:hover.tip span {
 }
 </style>
 
-	<table id="main_tbl" border="0" cellpadding="0" cellspacing="1" style="margin-left:10px">
+	<table class="gw-ml-10" id="main_tbl" border="0" cellpadding="0" cellspacing="1">
 	<tbody>
 		<tr>
 		<td>
@@ -762,14 +767,14 @@ div:hover.tip span {
 	<col width='52px' />
 </colgroup>
 <tr>
-<th style='color:red;'>일</th>
+<th class="gw-c-danger">일</th>
 <th>월</th>
 <th>화</th>
 <th>수</th>
 <th>목</th>
 <th>금</th>
 <th style='color:blue;'>토</th>
-</tr><tr><td class='red' style='color:red;'><a href=javascript:calendarRede('2026-11-01')>1</a></div></td><td><a href=javascript:calendarRede('2026-11-02')>2</a></div></td><td><a href=javascript:calendarRede('2026-11-03')>3</a></div></td><td><a href=javascript:calendarRede('2026-11-04')>4</a></div></td><td><a href=javascript:calendarRede('2026-11-05')>5</a></div></td><td><a href=javascript:calendarRede('2026-11-06')>6</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2026-11-07')>7</a></div></td></tr><tr><td class='red' style='color:red;'><a href=javascript:calendarRede('2026-11-08')>8</a></div></td><td><a href=javascript:calendarRede('2026-11-09')>9</a></div></td><td><a href=javascript:calendarRede('2026-11-10')>10</a></div></td><td><a href=javascript:calendarRede('2026-11-11')>11</a></div></td><td><a href=javascript:calendarRede('2026-11-12')>12</a></div></td><td><a href=javascript:calendarRede('2026-11-13')>13</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2026-11-14')>14</a></div></td></tr><tr><td class='red' style='color:red;'><a href=javascript:calendarRede('2026-11-15')>15</a></div></td><td><a href=javascript:calendarRede('2026-11-16')>16</a></div></td><td><a href=javascript:calendarRede('2026-11-17')>17</a></div></td><td><a href=javascript:calendarRede('2026-11-18')>18</a></div></td><td><a href=javascript:calendarRede('2026-11-19')>19</a></div></td><td><a href=javascript:calendarRede('2026-11-20')>20</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2026-11-21')>21</a></div></td></tr><tr><td class='red' style='color:red;'><a href=javascript:calendarRede('2026-11-22')>22</a></div></td><td><a href=javascript:calendarRede('2026-11-23')>23</a></div></td><td><a href=javascript:calendarRede('2026-11-24')>24</a></div></td><td><a href=javascript:calendarRede('2026-11-25')>25</a></div></td><td><a href=javascript:calendarRede('2026-11-26')>26</a></div></td><td><a href=javascript:calendarRede('2026-11-27')>27</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2026-11-28')>28</a></div></td></tr><tr><td class='red' style='color:red;'><a href=javascript:calendarRede('2026-11-29')>29</a></div></td><td><a href=javascript:calendarRede('2026-11-30')>30</a></div></td><td></td>
+</tr><tr><td class="red gw-c-danger"><a href=javascript:calendarRede('2026-11-01')>1</a></div></td><td><a href=javascript:calendarRede('2026-11-02')>2</a></div></td><td><a href=javascript:calendarRede('2026-11-03')>3</a></div></td><td><a href=javascript:calendarRede('2026-11-04')>4</a></div></td><td><a href=javascript:calendarRede('2026-11-05')>5</a></div></td><td><a href=javascript:calendarRede('2026-11-06')>6</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2026-11-07')>7</a></div></td></tr><tr><td class="red gw-c-danger"><a href=javascript:calendarRede('2026-11-08')>8</a></div></td><td><a href=javascript:calendarRede('2026-11-09')>9</a></div></td><td><a href=javascript:calendarRede('2026-11-10')>10</a></div></td><td><a href=javascript:calendarRede('2026-11-11')>11</a></div></td><td><a href=javascript:calendarRede('2026-11-12')>12</a></div></td><td><a href=javascript:calendarRede('2026-11-13')>13</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2026-11-14')>14</a></div></td></tr><tr><td class="red gw-c-danger"><a href=javascript:calendarRede('2026-11-15')>15</a></div></td><td><a href=javascript:calendarRede('2026-11-16')>16</a></div></td><td><a href=javascript:calendarRede('2026-11-17')>17</a></div></td><td><a href=javascript:calendarRede('2026-11-18')>18</a></div></td><td><a href=javascript:calendarRede('2026-11-19')>19</a></div></td><td><a href=javascript:calendarRede('2026-11-20')>20</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2026-11-21')>21</a></div></td></tr><tr><td class="red gw-c-danger"><a href=javascript:calendarRede('2026-11-22')>22</a></div></td><td><a href=javascript:calendarRede('2026-11-23')>23</a></div></td><td><a href=javascript:calendarRede('2026-11-24')>24</a></div></td><td><a href=javascript:calendarRede('2026-11-25')>25</a></div></td><td><a href=javascript:calendarRede('2026-11-26')>26</a></div></td><td><a href=javascript:calendarRede('2026-11-27')>27</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2026-11-28')>28</a></div></td></tr><tr><td class="red gw-c-danger"><a href=javascript:calendarRede('2026-11-29')>29</a></div></td><td><a href=javascript:calendarRede('2026-11-30')>30</a></div></td><td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -787,16 +792,16 @@ div:hover.tip span {
 	<col width='52px' />
 </colgroup>
 <tr>
-<th style='color:red;'>일</th>
+<th class="gw-c-danger">일</th>
 <th>월</th>
 <th>화</th>
 <th>수</th>
 <th>목</th>
 <th>금</th>
 <th style='color:blue;'>토</th>
-</tr><tr><td class='red' style='color:red;' style='background:#F7F7F7 !important;'></td>
+</tr><tr><td class="red gw-c-danger" style='background:#F7F7F7 !important;'></td>
 <td style='background:#F7F7F7 !important;'></td>
-<td><a href=javascript:calendarRede('2026-12-01')>1</a></div></td><td><a href=javascript:calendarRede('2026-12-02')>2</a></div></td><td><a href=javascript:calendarRede('2026-12-03')>3</a></div></td><td><a href=javascript:calendarRede('2026-12-04')>4</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2026-12-05')>5</a></div></td></tr><tr><td class='red' style='color:red;'><a href=javascript:calendarRede('2026-12-06')>6</a></div></td><td><a href=javascript:calendarRede('2026-12-07')>7</a></div></td><td style='background:#ABFF8E;'><a href=javascript:calendarRede('2026-12-08')>8</a></div></td><td><a href=javascript:calendarRede('2026-12-09')>9</a></div></td><td><a href=javascript:calendarRede('2026-12-10')>10</a></div></td><td><a href=javascript:calendarRede('2026-12-11')>11</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2026-12-12')>12</a></div></td></tr><tr><td class='red' style='color:red;'><a href=javascript:calendarRede('2026-12-13')>13</a></div></td><td><a href=javascript:calendarRede('2026-12-14')>14</a></div></td><td><a href=javascript:calendarRede('2026-12-15')>15</a></div></td><td><a href=javascript:calendarRede('2026-12-16')>16</a></div></td><td><a href=javascript:calendarRede('2026-12-17')>17</a></div></td><td><a href=javascript:calendarRede('2026-12-18')>18</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2026-12-19')>19</a></div></td></tr><tr><td class='red' style='color:red;'><a href=javascript:calendarRede('2026-12-20')>20</a></div></td><td><a href=javascript:calendarRede('2026-12-21')>21</a></div></td><td><a href=javascript:calendarRede('2026-12-22')>22</a></div></td><td><a href=javascript:calendarRede('2026-12-23')>23</a></div></td><td><a href=javascript:calendarRede('2026-12-24')>24</a></div></td><td style='background:#FFC9CB;'><a href=javascript:calendarRede('2026-12-25')>25</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2026-12-26')>26</a></div></td></tr><tr><td class='red' style='color:red;'><a href=javascript:calendarRede('2026-12-27')>27</a></div></td><td><a href=javascript:calendarRede('2026-12-28')>28</a></div></td><td><a href=javascript:calendarRede('2026-12-29')>29</a></div></td><td><a href=javascript:calendarRede('2026-12-30')>30</a></div></td><td><a href=javascript:calendarRede('2026-12-31')>31</a></div></td><td style='background:#F7F7F7 !important;'></td>
+<td><a href=javascript:calendarRede('2026-12-01')>1</a></div></td><td><a href=javascript:calendarRede('2026-12-02')>2</a></div></td><td><a href=javascript:calendarRede('2026-12-03')>3</a></div></td><td><a href=javascript:calendarRede('2026-12-04')>4</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2026-12-05')>5</a></div></td></tr><tr><td class="red gw-c-danger"><a href=javascript:calendarRede('2026-12-06')>6</a></div></td><td><a href=javascript:calendarRede('2026-12-07')>7</a></div></td><td style='background:#ABFF8E;'><a href=javascript:calendarRede('2026-12-08')>8</a></div></td><td><a href=javascript:calendarRede('2026-12-09')>9</a></div></td><td><a href=javascript:calendarRede('2026-12-10')>10</a></div></td><td><a href=javascript:calendarRede('2026-12-11')>11</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2026-12-12')>12</a></div></td></tr><tr><td class="red gw-c-danger"><a href=javascript:calendarRede('2026-12-13')>13</a></div></td><td><a href=javascript:calendarRede('2026-12-14')>14</a></div></td><td><a href=javascript:calendarRede('2026-12-15')>15</a></div></td><td><a href=javascript:calendarRede('2026-12-16')>16</a></div></td><td><a href=javascript:calendarRede('2026-12-17')>17</a></div></td><td><a href=javascript:calendarRede('2026-12-18')>18</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2026-12-19')>19</a></div></td></tr><tr><td class="red gw-c-danger"><a href=javascript:calendarRede('2026-12-20')>20</a></div></td><td><a href=javascript:calendarRede('2026-12-21')>21</a></div></td><td><a href=javascript:calendarRede('2026-12-22')>22</a></div></td><td><a href=javascript:calendarRede('2026-12-23')>23</a></div></td><td><a href=javascript:calendarRede('2026-12-24')>24</a></div></td><td style='background:#FFC9CB;'><a href=javascript:calendarRede('2026-12-25')>25</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2026-12-26')>26</a></div></td></tr><tr><td class="red gw-c-danger"><a href=javascript:calendarRede('2026-12-27')>27</a></div></td><td><a href=javascript:calendarRede('2026-12-28')>28</a></div></td><td><a href=javascript:calendarRede('2026-12-29')>29</a></div></td><td><a href=javascript:calendarRede('2026-12-30')>30</a></div></td><td><a href=javascript:calendarRede('2026-12-31')>31</a></div></td><td style='background:#F7F7F7 !important;'></td>
 <td class='blue' style='color:blue;' style='background:#F7F7F7 !important;'></td>
 </tr></table></td>
 					<td valign="top">
@@ -811,19 +816,19 @@ div:hover.tip span {
 	<col width='52px' />
 </colgroup>
 <tr>
-<th style='color:red;'>일</th>
+<th class="gw-c-danger">일</th>
 <th>월</th>
 <th>화</th>
 <th>수</th>
 <th>목</th>
 <th>금</th>
 <th style='color:blue;'>토</th>
-</tr><tr><td class='red' style='color:red;'></td>
+</tr><tr><td class="red gw-c-danger"></td>
 <td></td>
 <td></td>
 <td></td>
 <td></td>
-<td><a href=javascript:calendarRede('2027-01-01')>1</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2027-01-02')>2</a></div></td></tr><tr><td class='red' style='color:red;'><a href=javascript:calendarRede('2027-01-03')>3</a></div></td><td><a href=javascript:calendarRede('2027-01-04')>4</a></div></td><td><a href=javascript:calendarRede('2027-01-05')>5</a></div></td><td><a href=javascript:calendarRede('2027-01-06')>6</a></div></td><td><a href=javascript:calendarRede('2027-01-07')>7</a></div></td><td><a href=javascript:calendarRede('2027-01-08')>8</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2027-01-09')>9</a></div></td></tr><tr><td class='red' style='color:red;'><a href=javascript:calendarRede('2027-01-10')>10</a></div></td><td><a href=javascript:calendarRede('2027-01-11')>11</a></div></td><td><a href=javascript:calendarRede('2027-01-12')>12</a></div></td><td><a href=javascript:calendarRede('2027-01-13')>13</a></div></td><td><a href=javascript:calendarRede('2027-01-14')>14</a></div></td><td><a href=javascript:calendarRede('2027-01-15')>15</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2027-01-16')>16</a></div></td></tr><tr><td class='red' style='color:red;'><a href=javascript:calendarRede('2027-01-17')>17</a></div></td><td><a href=javascript:calendarRede('2027-01-18')>18</a></div></td><td><a href=javascript:calendarRede('2027-01-19')>19</a></div></td><td><a href=javascript:calendarRede('2027-01-20')>20</a></div></td><td><a href=javascript:calendarRede('2027-01-21')>21</a></div></td><td><a href=javascript:calendarRede('2027-01-22')>22</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2027-01-23')>23</a></div></td></tr><tr><td class='red' style='color:red;'><a href=javascript:calendarRede('2027-01-24')>24</a></div></td><td><a href=javascript:calendarRede('2027-01-25')>25</a></div></td><td><a href=javascript:calendarRede('2027-01-26')>26</a></div></td><td><a href=javascript:calendarRede('2027-01-27')>27</a></div></td><td><a href=javascript:calendarRede('2027-01-28')>28</a></div></td><td><a href=javascript:calendarRede('2027-01-29')>29</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2027-01-30')>30</a></div></td></tr><tr><td class='red' style='color:red;'><a href=javascript:calendarRede('2027-01-31')>31</a></div></td><td></td>
+<td><a href=javascript:calendarRede('2027-01-01')>1</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2027-01-02')>2</a></div></td></tr><tr><td class="red gw-c-danger"><a href=javascript:calendarRede('2027-01-03')>3</a></div></td><td><a href=javascript:calendarRede('2027-01-04')>4</a></div></td><td><a href=javascript:calendarRede('2027-01-05')>5</a></div></td><td><a href=javascript:calendarRede('2027-01-06')>6</a></div></td><td><a href=javascript:calendarRede('2027-01-07')>7</a></div></td><td><a href=javascript:calendarRede('2027-01-08')>8</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2027-01-09')>9</a></div></td></tr><tr><td class="red gw-c-danger"><a href=javascript:calendarRede('2027-01-10')>10</a></div></td><td><a href=javascript:calendarRede('2027-01-11')>11</a></div></td><td><a href=javascript:calendarRede('2027-01-12')>12</a></div></td><td><a href=javascript:calendarRede('2027-01-13')>13</a></div></td><td><a href=javascript:calendarRede('2027-01-14')>14</a></div></td><td><a href=javascript:calendarRede('2027-01-15')>15</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2027-01-16')>16</a></div></td></tr><tr><td class="red gw-c-danger"><a href=javascript:calendarRede('2027-01-17')>17</a></div></td><td><a href=javascript:calendarRede('2027-01-18')>18</a></div></td><td><a href=javascript:calendarRede('2027-01-19')>19</a></div></td><td><a href=javascript:calendarRede('2027-01-20')>20</a></div></td><td><a href=javascript:calendarRede('2027-01-21')>21</a></div></td><td><a href=javascript:calendarRede('2027-01-22')>22</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2027-01-23')>23</a></div></td></tr><tr><td class="red gw-c-danger"><a href=javascript:calendarRede('2027-01-24')>24</a></div></td><td><a href=javascript:calendarRede('2027-01-25')>25</a></div></td><td><a href=javascript:calendarRede('2027-01-26')>26</a></div></td><td><a href=javascript:calendarRede('2027-01-27')>27</a></div></td><td><a href=javascript:calendarRede('2027-01-28')>28</a></div></td><td><a href=javascript:calendarRede('2027-01-29')>29</a></div></td><td class='blue' style='color:blue;'><a href=javascript:calendarRede('2027-01-30')>30</a></div></td></tr><tr><td class="red gw-c-danger"><a href=javascript:calendarRede('2027-01-31')>31</a></div></td><td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -841,7 +846,7 @@ div:hover.tip span {
 
 
 <div id="bbs_img"><img src="../its2/img/common/text_notice2.gif" /></div>
-	<table id="main_tbl" border="0" cellpadding="0" cellspacing="1" style="margin-left:10px">
+	<table class="gw-ml-10" id="main_tbl" border="0" cellpadding="0" cellspacing="1">
 		<colgroup>
 			<col width="210px" />
 			<col width="210px" />
@@ -862,11 +867,11 @@ div:hover.tip span {
 			<tr>
 <td valign='top'>                    <dl>
                         <dt>연차</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30412&param=1');" title="">
                                 이동현 주임                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">연차휴가</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">연차휴가</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -875,11 +880,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>연차</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30364&param=1');" title="">
                                 박유진 대리                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">연차휴가</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">연차휴가</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -888,11 +893,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30410&param=2');" title="샘플기업065 서버랙 1EA 납품 건">
                                 오정훈 대리                            </a>
                             <br />조은영 주임<br />                        </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">08:00~18:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">08:00~18:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -901,11 +906,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>회의</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30390&param=2');" title="[샘플기업146] 스토리지 및 FC 스위치 방화벽 셋팅작업">
                                 안시우 팀장                            </a>
                             <br />서은지 과장<br />                        </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">09:00~18:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">09:00~18:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -914,11 +919,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>교육</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30396&param=2');" title="샘플기업085 서버 교육">
                                 한동현 주임                            </a>
                             <br />안하윤 프로<br />                        </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">09:00~18:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">09:00~18:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -927,11 +932,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30425&param=2');" title="납품">
                                 장윤서 차장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">10:00~16:06</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">10:00~16:06</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -940,11 +945,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30419&param=2');" title="납품및 용산픽업">
                                 임수빈 과장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">10:00~17:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">10:00~17:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -953,11 +958,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30426&param=2');" title="샘플기업060(샘플기업073) Z4 G5 회수">
                                 강미영 과장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">11:00~15:23</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">11:00~15:23</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -966,11 +971,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30409&param=2');" title="(주)샘플기업010 Lenovo P5 TWR 1EA 납품">
                                 서태현 대리                            </a>
                             <br />박준호 대표이사<br />                        </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">13:00~15:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">13:00~15:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -979,11 +984,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>회의</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30408&param=2');" title="[샘플기업089] 2027 원익그룹 계열사 OA장비 도입 건 관련 협력사(비즈마켓) 미팅">
                                 조상우 차장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">13:00~16:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">13:00~16:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -993,11 +998,11 @@ div:hover.tip span {
 				</td>
 <td valign='top' style='background:#E9FDC2;'>                    <dl>
                         <dt>정기</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30407&param=2');" title="샘플센터001 PC 정기점검">
                                 서은지 과장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">09:00~10:08</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">09:00~10:08</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1006,11 +1011,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>정기</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30391&param=2');" title="[샘플기업145] 유지보수 서버 점검">
                                 안시우 팀장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">09:00~13:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">09:00~13:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1019,11 +1024,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30420&param=2');" title="납품및 용산픽업">
                                 임수빈 과장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">09:00~17:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">09:00~17:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1032,11 +1037,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30350&param=2');" title="납품">
                                 장윤서 차장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">10:00~17:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">10:00~17:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1045,11 +1050,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30367&param=2');" title="[샘플기업127] HPE DL20 G11 1EA 외 납품 및 설치">
                                 박현우 대리                            </a>
                             <br />안하윤 프로<br />                        </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">10:30~12:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">10:30~12:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1058,11 +1063,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>기타</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30320&param=2');" title="OMNIDESK MINI AI  M05-0000kr 설치및 방문">
                                 서예은 부장                            </a>
                             <br />서은지 과장<br />                        </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">13:00~16:30</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">13:00~16:30</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1071,11 +1076,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30415&param=2');" title="[샘플기업062] HPE DL360 G11 4EA 납품 이후 담당자 미팅">
                                 박현우 대리                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">13:00~17:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">13:00~17:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1085,11 +1090,11 @@ div:hover.tip span {
 				</td>
 <td valign='top'>                    <dl>
                         <dt>연차</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30398&param=1');" title="">
                                 안준서 이사                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">연차휴가</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">연차휴가</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1098,11 +1103,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>오후</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30305&param=1');" title="">
                                 황서윤 주임                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">오후반차</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">오후반차</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1111,11 +1116,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>회의</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30365&param=2');" title="[샘플기업147] 나스 위탁관리 요청 유지보수 미팅">
                                 안시우 팀장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">09:00~13:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">09:00~13:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1124,11 +1129,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30421&param=2');" title="납품및 용산픽업">
                                 임수빈 과장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">10:00~17:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">10:00~17:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1137,11 +1142,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>A/S</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30368&param=2');" title="샘플기업097 방화벽 장애 점검">
                                 박유진 대리                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">11:00~17:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">11:00~17:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1150,11 +1155,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>회의</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30430&param=2');" title="[샘플기업136] 미수금 채권 이행 관련 미팅">
                                 조상우 차장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">13:00~16:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">13:00~16:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1163,11 +1168,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30352&param=2');" title="샘플기업005 - HPE DL380 G11 1대 납품 설치">
                                 윤준서 부장                            </a>
                             <br />오성민 대리<br />황민서 프로<br />                        </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">13:10~17:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">13:10~17:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1177,11 +1182,11 @@ div:hover.tip span {
 				</td>
 <td valign='top'>                    <dl>
                         <dt>반반</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30338&param=1');" title="">
                                 안윤서 주임                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">16:00~18:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">16:00~18:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1190,11 +1195,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>회의</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30431&param=2');" title="GPU서버 제안 관련 미팅">
                                 강지원 팀장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">09:00~13:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">09:00~13:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1203,11 +1208,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30353&param=2');" title="샘플대학교009 -HPE DL380 G11 2대 납품 설치">
                                 윤준서 부장                            </a>
                             <br />오성민 대리<br />                        </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">10:00~17:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">10:00~17:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1216,11 +1221,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30422&param=2');" title="납품및 용산픽업">
                                 임수빈 과장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">10:00~17:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">10:00~17:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1229,11 +1234,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30403&param=2');" title="[샘플조합002] Synology DS925neo+ 1EA 설치 방문">
                                 한동현 주임                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">13:00~16:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">13:00~16:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1243,11 +1248,11 @@ div:hover.tip span {
 				</td>
 <td valign='top'>                    <dl>
                         <dt>연차</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30347&param=1');" title="">
                                 조상우 차장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">연차휴가</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">연차휴가</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1256,11 +1261,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>연차</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30428&param=1');" title="">
                                 강지원 팀장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">연차휴가</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">연차휴가</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1269,11 +1274,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>연차</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30427&param=1');" title="">
                                 임수빈 과장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">연차휴가</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">연차휴가</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1282,11 +1287,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>연차</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30434&param=1');" title="">
                                 김민재 팀장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">연차휴가</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">연차휴가</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1295,11 +1300,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>연차</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30088&param=1');" title="">
                                 박유진 대리                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">연차휴가</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">연차휴가</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1308,11 +1313,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>오후</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=29623&param=1');" title="">
                                 오정훈 대리                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">오후반차</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">오후반차</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1321,11 +1326,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>반반</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30424&param=1');" title="">
                                 권은영 차장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">14:00~16:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">14:00~16:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1334,11 +1339,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>반반</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30435&param=1');" title="">
                                 강정은 차장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">14:00~16:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">14:00~16:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1347,11 +1352,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30387&param=2');" title="삼성PC DM501THA-UR782 - Ultra7 4대 외 납품">
                                 서예은 부장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">09:00~15:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">09:00~15:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1360,11 +1365,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30418&param=2');" title="샘플기업146기술 - 라오스 공안 병원 스토리지 & 네트워크 장비 셋팅">
                                 윤준서 부장                            </a>
-                            <br /><font style='color:#0076BD'>기술지원요청</font>                        </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">09:00~18:00</dd>
+                            <br /><font class="gw-c-link">기술지원요청</font>                        </dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">09:00~18:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1373,11 +1378,11 @@ div:hover.tip span {
 
                     <dl>
                         <dt>납품</dt>
-                        <dd style="width:100px;padding-left:10px;border-right:0px solid #DDD">
+                        <dd class="gw-pl-10 gw-br-0-solid-gray-200" style="width:100px">
                             <a href="javascript:calendarBox('/its/calendar_view.php?mydate=&num=30423&param=2');" title="납품및 용산픽업">
                                 임수빈 과장                            </a>
                                                     </dd>
-                        <dd class="date" style="text-align:left;width:75px;border-left:0px solid #bbb">09:30~15:00</dd>
+                        <dd class="date" style="width:75px; text-align:left; border-left:0px solid #bbb">09:30~15:00</dd>
                     </dl>
                     <dl id="both"></dl>
 
@@ -1390,7 +1395,7 @@ div:hover.tip span {
 		</table>
 
 <div id="bbs_img"><a href="../its2/mroom/mroom_list.html"><img src="../its2/img/common/text_notice7.png" /></a></div>
-        <table id="main_tbl" border="0" cellpadding="0" cellspacing="1" style="margin-left:10px">
+        <table class="gw-ml-10" id="main_tbl" border="0" cellpadding="0" cellspacing="1">
                 <colgroup>
                         <col width="210px" />
                         <col width="210px" />
@@ -1412,7 +1417,7 @@ div:hover.tip span {
 <td valign='top'>  </td><td valign='top' style='background:#E9FDC2;'>            <dl>
                 <dt style="width:46px;">210호</dt>
                 <dd style="width:80px"><a href="javascript:calendarBox('/its2/mroom/mroom_read.php?num=1158');" title="HP 최혜진 부장 방문 미팅">10:30~12:00</a></dd>
-                <dd style="text-align:left;width:80px;">정하은 부사장</dd>
+                <dd class="gw-text-left" style="width:80px">정하은 부사장</dd>
             </dl>
             <dl id="both"></dl>
 
@@ -1422,7 +1427,7 @@ div:hover.tip span {
 
 <div id="bbs_img"><img src="../its2/img/common/text_notice.gif" /></div>
 
-		<table id="bbs_tbl" border="0" cellpadding="0" cellspacing="1" style="margin-left:10px">
+		<table style="margin-left:10px" id="bbs_tbl" border="0" cellpadding="0" cellspacing="1">
 		<colgroup>
 			<col width="100px" />
 			<col width="646px" />
@@ -1664,7 +1669,7 @@ div:hover.tip span {
 
 	<div id="both"></div>
 </div>
-<div style="background:#FFF; margin-top:20px; border-top:0px solid #CCC;">
+<div class="gw-bt-0-solid-gray-300" style="background:#FFF; margin-top:20px">
 <div style="height:5px"></div>
 <script language="JavaScript" type="text/JavaScript">
 <!--
@@ -1681,7 +1686,7 @@ function kcpbox(ref) {
 //-->
 </script>
 <div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
-<div style="text-align:left">
+<div class="gw-text-left">
 	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="12"></td></tr>
 	   <tr><td align="center"><img src="image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="image/bottom_img_21.gif" border="0"></a></td></tr>
@@ -1689,7 +1694,7 @@ function kcpbox(ref) {
 	   <tr><td height="15"></td></tr>
 	</table>
 </div>
-<div style="text-align:left">
+<div class="gw-text-left">
 	<table width="1200" border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="7"></td></tr>
 	   <tr><td width="1200px">
@@ -1698,7 +1703,7 @@ function kcpbox(ref) {
 				<td width="230" align="center"><a href="http://www.itket.com"><img src="image/itket_botlogo.gif" border="0"></a></td>
 				<td width="960" valign="top" align="center">
 					<table width="640" border="0" cellpadding="0" cellspacing="0">
-						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
+						<tr><td class="gw-c-a2a2a2" width="445" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
 						    </td>
 						    <td align="right">
 						</td></tr>

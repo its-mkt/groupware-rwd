@@ -52,6 +52,11 @@ div.quick a.jisi:hover,active { color:#0076BD !important;}
             -o-tab-size: 2;
         }
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../css/gw-utils.css"><link rel="stylesheet" href="../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../css/rwd-tables.css">
+<script src="../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../css/rwd.css">
@@ -121,7 +126,7 @@ function calendarRede(today) {
 			<ul>
 			<li style="width:1220px;">
 							<a href="huga_list.html" class="jisi"><b>휴가결재요청 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u> &nbsp; &nbsp; | &nbsp; &nbsp;
-					<a href="../its2/work/jisi_list.html?itsid=user043" class="jisi">업무일지 지시사항 (<font style="color:#FF0000;font-weight:bold"><blink>0</blink></font>)</a>
+					<a href="../its2/work/jisi_list.html?itsid=user043" class="jisi">업무일지 지시사항 (<font class="gw-c-danger gw-fw-bold"><blink>0</blink></font>)</a>
 		 <span>|</span> <a href="https://www.itket.com/" target="_blank">쇼핑몰 바로가기</a> <span>|</span> <a href="ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
 			</li>
 			</ul>
@@ -208,16 +213,16 @@ a.under_dev { color:#aaa !important; }
 		<ul>
 			<li class="worker">
 				<dl id="pic_dl">
-					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dt id="picdt" style="background-color:#FFF; border:1px solid #DBDBDB; padding:9px 7px"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img class="gw-b-none" src="../its2/img/member/user043.jpg" width="110px" title="수정"></a></dt>
 					<dd id="name_id">
 			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
 				정진우 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
 					</dd>
 				</dl>
 			</li>
-			<li style="padding-bottom:20px;">
-				<dl style="border:1px solid #d8dcdd;">
-					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+			<li class="gw-pb-20">
+				<dl style="border:1px solid #d8dcdd">
+					<dt id="qmenu" style="background:#028a80; border-right:none; color:#fff; font-size:13px">퀵 메뉴 <a class="gw-c-b0c6cd" href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
 						
 					<dd style="border-right:none"><a href="todaywork_list.html">업무일지</a></dd>
 						
@@ -236,7 +241,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+					<dt style="background:#df862e; color:#fff; font-size:13px">업무관리</dt>
                                         <dd><a href="dissent_list.html" class="user019">소통합시다</a></dd>
 					<dd><a href="todaywork_list.html">업무일지</a></dd>
 					<dd><a href="newcrm/index.html">CRM</a></dd>
@@ -254,7 +259,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dt style="background:#278aca; color:#fff; font-size:13px">회 의</dt>
 					<dd><a href="monthly/index.html">월례회의</a></dd>
 					<dd><a href="sales/index.html">영업본부 주간회의</a></dd>
 					<dd><a href="tech/index.html">기술지원본부  주간회의</a></dd>
@@ -262,7 +267,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dt style="background:#bb4695; color:#fff; font-size:13px">일정관리</dt>
 					<dd><a href="car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
 					<dd><a href="../its2/car/cardrive_daily.html">차량운행일지</a></dd>
 					<dd><a href="schedule.html">외부일정 및 휴가</a></dd>
@@ -278,7 +283,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
             <li>
                 <dl>
-                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+                    <dt style="background:#32a56d; color:#fff; font-size:13px">게시판</dt>
 					<dd><a href="notice_list.html">사내공지</a></dd>
 					<dd><a href="free_list.html">칭찬합시다</a></dd>
                     <dd><a href="jean_list.html">제안/아이디어</a></dd>
@@ -287,7 +292,7 @@ a.under_dev { color:#aaa !important; }
             </li>
 			<li>
 				<dl>
-					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dt style="background:#837b3b; color:#fff; font-size:13px">직원정보</dt>
 					<dd><a href="#">직원 비상 연락망</a></dd>
 					<dd><a href="PCinfo.html">직원 PC 사양</a></dd>
 					<dd><a href="../its2/work/sawoo_dues.html">사우회비관리</a></dd>
@@ -295,13 +300,13 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dt style="background:#0296b6; color:#fff; font-size:13px">고객사 서비스</dt>
 					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
 				</dl>
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dt style="background:#d56e08; color:#fff; font-size:13px">통계자료</dt>
 					<dd><a href="ad-insight/index.html">광고인사이트</a></dd>
 					<dd><a href="../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
 					<dd><a href="naver/index.html">키워드광고 분석</a></dd>
@@ -310,7 +315,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dt style="background:#769204; color:#fff; font-size:13px">관리자메뉴</dt>
 					<dd><a href="hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
 					<dd><a href="mbr/member_list.html">직원정보관리</a></dd>
 				</dl>
@@ -386,15 +391,15 @@ table#set_tbl tbody tr td.bd_title:hover,active { color:#1681BE; }
 </style>
 <div id="contents" style="background:#FFF;">
 	<p style="padding:30px 0px 20px;font-size:33px;font-weight:500;text-align:center;font-family:'nanumGothic',sans-serif;">영업대표 셋팅요청정보 통계</p>
-	<table width="1000px" border="0" cellpadding="0" cellspacing="0" style="margin-left:10px;">
+	<table class="gw-ml-10 gw-w-1000" border="0" cellpadding="0" cellspacing="0">
 
            <tr><td height="10"></td></tr>
            <tr><td height="40">
 		<table border="0" cellpadding="0" cellspacing="0">
 		<tr>
-		<td style="width:300px; padding-bottom: 10px;">&nbsp; &nbsp; &nbsp; 
+		<td class="gw-pb-10" style="width:300px">&nbsp; &nbsp; &nbsp; 
 		<form name="form11" method="get" action="setting_statics.html">
-                월별보기 &nbsp; <select name="sel_month" style="width:150px;height:25px; font-size:12px;color:#000" onChange="this.form.submit()";>
+                월별보기 &nbsp; <select class="gw-fs-12 gw-c-strong" name="sel_month" style="width:150px; height:25px" onChange="this.form.submit()";>
 				<option value=''>2026년 12월</option><option value='2024-10'>2024년 10월</option><option value='2024-09'>2024년 09월</option><option value='2024-08'>2024년 08월</option><option value='2024-07'>2024년 07월</option><option value='2024-06'>2024년 06월</option><option value='2024-05'>2024년 05월</option><option value='2024-04'>2024년 04월</option><option value='2024-03'>2024년 03월</option><option value='2024-02'>2024년 02월</option><option value='2024-01'>2024년 01월</option><option value='2023-12'>2023년 12월</option><option value='2023-11'>2023년 11월</option><option value='2023-10'>2023년 10월</option><option value='2023-09'>2023년 09월</option><option value='2023-08'>2023년 08월</option><option value='2023-07'>2023년 07월</option><option value='2023-06'>2023년 06월</option><option value='2023-05'>2023년 05월</option><option value='2023-04'>2023년 04월</option><option value='2023-03'>2023년 03월</option><option value='2023-02'>2023년 02월</option><option value='2023-01'>2023년 01월</option><option value='2022-12'>2022년 12월</option><option value='2022-11'>2022년 11월</option><option value='2022-10'>2022년 10월</option><option value='2022-09'>2022년 09월</option><option value='2022-08'>2022년 08월</option><option value='2022-07'>2022년 07월</option><option value='2022-06'>2022년 06월</option><option value='2022-05'>2022년 05월</option><option value='2022-04'>2022년 04월</option><option value='2022-03'>2022년 03월</option><option value='2022-02'>2022년 02월</option><option value='2022-01'>2022년 01월</option><option value='2021-12'>2021년 12월</option><option value='2021-11'>2021년 11월</option><option value='2021-10'>2021년 10월</option><option value='2021-09'>2021년 09월</option><option value='2021-08'>2021년 08월</option><option value='2021-07'>2021년 07월</option><option value='2021-06'>2021년 06월</option><option value='2021-05'>2021년 05월</option><option value='2021-04'>2021년 04월</option><option value='2021-03'>2021년 03월</option><option value='2021-02'>2021년 02월</option><option value='2021-01'>2021년 01월</option><option value='2020-12'>2020년 12월</option><option value='2020-11'>2020년 11월</option><option value='2020-10'>2020년 10월</option><option value='2020-09'>2020년 09월</option><option value='2020-08'>2020년 08월</option><option value='2020-07'>2020년 07월</option><option value='2020-06'>2020년 06월</option><option value='2020-05'>2020년 05월</option><option value='2020-04'>2020년 04월</option><option value='2020-03'>2020년 03월</option><option value='2020-02'>2020년 02월</option><option value='2020-01'>2020년 01월</option><option value='2019-12'>2019년 12월</option><option value='2019-11'>2019년 11월</option><option value='2019-10'>2019년 10월</option><option value='2019-09'>2019년 09월</option><option value='2019-08'>2019년 08월</option><option value='2019-07'>2019년 07월</option><option value='2019-06'>2019년 06월</option><option value='2019-05'>2019년 05월</option><option value='2019-04'>2019년 04월</option><option value='2019-03'>2019년 03월</option><option value='2019-02'>2019년 02월</option><option value='2019-01'>2019년 01월</option><option value='2018-12'>2018년 12월</option><option value='2018-11'>2018년 11월</option><option value='2018-10'>2018년 10월</option><option value='2018-09'>2018년 09월</option><option value='2018-08'>2018년 08월</option><option value='2018-07'>2018년 07월</option><option value='2018-06'>2018년 06월</option><option value='2018-05'>2018년 05월</option><option value='2018-04'>2018년 04월</option><option value='2018-03'>2018년 03월</option><option value='2018-02'>2018년 02월</option><option value='2018-01'>2018년 01월</option><option value='2017-12'>2017년 12월</option><option value='2017-11'>2017년 11월</option><option value='2017-10'>2017년 10월</option><option value='2017-09'>2017년 09월</option><option value='2017-08'>2017년 08월</option><option value='1503968545-'>1503968545년 월</option>                </select>
 		&nbsp; &nbsp; &nbsp;
 		<a href="setting_engineer.html">엔지니어통계</a>
@@ -402,7 +407,7 @@ table#set_tbl tbody tr td.bd_title:hover,active { color:#1681BE; }
                 </td>
 		<td width="100px">
                 </td>
-		<td style="width:340px;text-align:right">
+		<td class="gw-text-right" style="width:340px">
 		</td>
 		</tr>
 		</table>
@@ -434,9 +439,9 @@ table#set_tbl tbody tr td.bd_title:hover,active { color:#1681BE; }
 			</thead>
 			<tbody>
                                    <tr style="background:#FFFFFF;height:50px">
-                           <td align="center" colspan="2" style="color:#000;font-size:15px">합계</td>
-                           <td align="center" style="color:#000;font-size:15px">0</td>
-                           <td align="center" style="color:#000;font-size:15px">0</td>
+                           <td class="gw-c-strong gw-fs-15" align="center" colspan="2">합계</td>
+                           <td class="gw-c-strong gw-fs-15" align="center">0</td>
+                           <td class="gw-c-strong gw-fs-15" align="center">0</td>
                            <td align="center"></td>
                            <td align="center"></td>
                            <td align="center"></td>
@@ -452,7 +457,7 @@ table#set_tbl tbody tr td.bd_title:hover,active { color:#1681BE; }
 </div>
 <div style="width:100%; height:99px"></div>
 	<div id="both"></div>
-<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div class="gw-bt-0-solid-gray-300 gw-m-0-auto" style="background:#FFF">
 <div style="height:5px"></div>
 <script language="JavaScript" type="text/JavaScript">
 <!--
@@ -469,24 +474,24 @@ function kcpbox(ref) {
 //-->
 </script>
 <div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
-<div style="text-align:left">
-	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200"  border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="12"></td></tr>
 	   <tr><td align="center"><img src="image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="image/bottom_img_21.gif" border="0"></a></td></tr>
 	   <tr><td align="center"><img src="image/service_card.gif" border="0"></td></tr>
 	   <tr><td height="15"></td></tr>
 	</table>
 </div>
-<div style="text-align:left">
-	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="7"></td></tr>
 	   <tr><td width="1200px">
-		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+		<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 			<tr>
 				<td width="230" align="center"><a href="http://www.itket.com"><img src="image/itket_botlogo.gif" border="0"></a></td>
 				<td width="960" valign="top" align="center">
-					<table width="640" border="0" cellpadding="0" cellspacing="0">
-						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
+					<table class="gw-w-640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td class="gw-c-a2a2a2" width="445" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
 						    </td>
 						    <td align="right">
 						</td></tr>

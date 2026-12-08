@@ -8,6 +8,11 @@
 <title>ITS신규서버  그룹웨어</title>
 <link type="text/css" rel="stylesheet" href="../its2/include/css/default.css" />
 <script type="text/javascript" src="../its2/include/js/lib/jquery.min.js"></script>
+<!-- gwu:start --><link rel="stylesheet" href="../css/gw-utils.css"><link rel="stylesheet" href="../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../css/rwd-tables.css">
+<script src="../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../css/rwd.css">
@@ -74,7 +79,7 @@ a#as_button { text-decoration: none; }
 a#as_button:hover,active { text-decoration: underline; color:#0076BD; }
 </style>
 <div style="width:100%;padding:10px 0px 0px 0px; background:#FFF;" align="left">
-	<table width="2400px" border="0" cellpadding="0" cellspacing="0">
+	<table class="gw-w-2400" border="0" cellpadding="0" cellspacing="0">
        	    <tr>
             	<td  valign="top">
             		<table width="100%" border="0" cellpadding="0" cellspacing="0">
@@ -95,7 +100,7 @@ a#as_button:hover,active { text-decoration: underline; color:#0076BD; }
 <tr style="height:35px">
 <td width="80" style="padding:9px 0px 0px 20px"><a href="engineer_schedule.html?J_Year=2026&J_Mon=11"><img src="image/month_pre.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;<a href="engineer_schedule.html?J_Year=2027&J_Mon=1"><img src="image/month_next.gif" border="0" align="absmiddle"></a></td>
 <td width="500"><a href="car_reservation.html?month=2026-12" target="new"><font style="font-size:17px"><b>2026년 12월</b></font></a> &nbsp; &nbsp; &nbsp; 
-<a href="javascript:AS_BOX('ascompany_list.php');" style="cursor:pointer;font-size:15px" id="as_button">♠ 유지보수업체 현황 ♠</a>
+<a class="gw-fs-15" href="javascript:AS_BOX('ascompany_list.php');" style="cursor:pointer" id="as_button">♠ 유지보수업체 현황 ♠</a>
 </td>
 <td align="right"><div align="right">
 <select name="CurYYYY" style="font-size:12px;font-family:dotum;color:#333333">
@@ -152,7 +157,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 <td height="3" colspan="3"><input type="hidden" name="AllDay" value="31"></td>
  </tr>
 <tr>
-<td colspan="3" align="left" valign="top" style="padding-left:20px">
+<td class="gw-pl-20" colspan="3" align="left" valign="top">
         <table  id="schedule_tb" width="100%" border="0" align="center" cellpadding="0" cellspacing="1">
 		<thead>
                 <tr>
@@ -176,7 +181,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 					</td></tr>
      		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
      		<tr><td width="100%" height="7"></td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30378&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30378&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				박유진&nbsp; 
 				09:00~16:00&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_ascha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="샘플기업018 방화벽 다운그레이드 작업">
@@ -184,7 +189,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 				샘플기업018
 
 </td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30383&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30383&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				서은지&nbsp; 
 				09:00~17:08&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_ascha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="Rocky Linux -> NVIDIA driver load">
@@ -192,7 +197,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 				샘플기업082
 
 </td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30384&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30384&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				오성민&nbsp; 
 				10:00~11:30&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_ascha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="DL20 IP 부여">
@@ -200,11 +205,11 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 				샘플기업036
 
 </td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30238&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">안시우&nbsp; 08:40~16:27&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_meecha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플기업146기술 - 라오스 공안 병원 PJT 기술 관련 미팅">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand; vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30238&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">안시우&nbsp; 08:40~16:27&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_meecha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플기업146기술 - 라오스 공안 병원 PJT 기술 관련 미팅">
 
 				&nbsp;&nbsp;
 				샘플기업146기술</td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30383&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">한동현&nbsp; 09:00~17:08&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_ascha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="Rocky Linux -> NVIDIA driver load">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand; vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30383&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">한동현&nbsp; 09:00~17:08&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_ascha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="Rocky Linux -> NVIDIA driver load">
 
 				&nbsp;&nbsp;
 				샘플기업082</td></tr>
@@ -221,11 +226,11 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 					</td></tr>
      		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
      		<tr><td width="100%" height="7"></td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30373&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">박유진&nbsp; 11:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플대학교008 GPU 서버 납품">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand; vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30373&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">박유진&nbsp; 11:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플대학교008 GPU 서버 납품">
 
 				&nbsp;&nbsp;
 				샘플대학교008</td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30385&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">안윤서&nbsp; 09:00~17:23&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="위플랫, 샘플협회005 서버 납품">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand; vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30385&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">안윤서&nbsp; 09:00~17:23&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="위플랫, 샘플협회005 서버 납품">
 
 				&nbsp;&nbsp;
 				위플랫,샘플협회005</td></tr>
@@ -242,7 +247,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 					</td></tr>
      		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
      		<tr><td width="100%" height="7"></td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30371&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30371&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				서은지&nbsp; 
 				15:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_selcha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="DS925neo+ 2대 1차 설치">
@@ -250,15 +255,15 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 				샘플기업023
 
 </td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30333&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">오성민<br>안윤서&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="HPE DL380 Gen12 6507P 8c 1P 2x32GB-R 8SFF NS204i-u">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand; vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30333&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">오성민<br>안윤서&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="HPE DL380 Gen12 6507P 8c 1P 2x32GB-R 8SFF NS204i-u">
 
 				&nbsp;&nbsp;
 				샘플기업084</td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30371&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">안하윤&nbsp; 15:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="DS925neo+ 2대 1차 설치">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand; vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30371&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">안하윤&nbsp; 15:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="DS925neo+ 2대 1차 설치">
 
 				&nbsp;&nbsp;
 				샘플기업023</td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30374&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">박유진&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플대학교008 GPU 서버 납품">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand; vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30374&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">박유진&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플대학교008 GPU 서버 납품">
 
 				&nbsp;&nbsp;
 				샘플대학교008</td></tr>
@@ -275,7 +280,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 					</td></tr>
      		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
      		<tr><td width="100%" height="7"></td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30294&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30294&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				윤준서&nbsp; 
 				09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_selcha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="샘플기업146기술 - 라오스 공안 병원 스토리지 & 네트워크 장비 셋팅">
@@ -283,7 +288,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 				샘플기업146기술
 
 </td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30313&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30313&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				한동현&nbsp; 
 				09:00~16:00&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_educha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="샘플기업085 서버 교육">
@@ -291,7 +296,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 				샘플기업085
 
 </td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30400&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30400&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				오성민&nbsp; 
 				14:00~15:17&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_selcha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="Synology DiskStation DS925+ 1대 외 설치">
@@ -299,7 +304,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 				샘플기업083
 
 </td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30413&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30413&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				정민호&nbsp; 
 				10:00~13:00&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_educha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="HPE 서버 OJT 교육">
@@ -307,7 +312,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 				샘플기업085
 
 </td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30417&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30417&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				서은지&nbsp; 
 				09:00~11:16&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_ascha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="샘플기업023 Hyper backup 복원 작업">
@@ -315,11 +320,11 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 				샘플기업023
 
 </td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30294&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">황민서&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플기업146기술 - 라오스 공안 병원 스토리지 & 네트워크 장비 셋팅">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand; vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30294&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">황민서&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플기업146기술 - 라오스 공안 병원 스토리지 & 네트워크 장비 셋팅">
 
 				&nbsp;&nbsp;
 				샘플기업146기술</td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30313&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">안하윤&nbsp; 09:00~16:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_educha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플기업085 서버 교육">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand; vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30313&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">안하윤&nbsp; 09:00~16:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_educha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플기업085 서버 교육">
 
 				&nbsp;&nbsp;
 				샘플기업085</td></tr>
@@ -364,7 +369,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 					</td></tr>
      		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
      		<tr><td width="100%" height="7"></td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30390&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30390&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				안시우&nbsp; 
 				09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_meecha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="[샘플기업146] 스토리지 및 FC 스위치 방화벽 셋팅작업">
@@ -372,7 +377,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 				샘플기업146
 
 </td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30396&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30396&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				한동현&nbsp; 
 				09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_educha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="샘플기업085 서버 교육">
@@ -380,11 +385,11 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 				샘플기업085
 
 </td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30390&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">서은지&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_meecha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="[샘플기업146] 스토리지 및 FC 스위치 방화벽 셋팅작업">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand; vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30390&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">서은지&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_meecha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="[샘플기업146] 스토리지 및 FC 스위치 방화벽 셋팅작업">
 
 				&nbsp;&nbsp;
 				샘플기업146</td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30396&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">안하윤&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_educha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플기업085 서버 교육">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand; vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30396&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">안하윤&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_educha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플기업085 서버 교육">
 
 				&nbsp;&nbsp;
 				샘플기업085</td></tr>
@@ -396,12 +401,12 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 </td>
 <td height="160" align="right" valign="top" style="background:#FFF44A">
 	<table width="100%" border="0" cellpadding="0" cellspacing="0">
-     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #6F3C00;font-weight:bold" align="center">
+     		<tr><td class="gw-fw-bold" width="100%" height="28" valign="middle"  style="BACKGROUND-COLOR: #6F3C00" align="center">
 						<font style='color:#FFFFFF;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/8</font> 			&nbsp;&nbsp;<font color=white><b>TODAY</b></font>&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-08','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
 					</td></tr>
      		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
      		<tr><td width="100%" height="7"></td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30391&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30391&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				안시우&nbsp; 
 				09:00~13:00&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_yuji.gif" style="cursor:pointer" border="0" align="absmiddle" alt="[샘플기업145] 유지보수 서버 점검">
@@ -409,7 +414,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 				샘플기업145
 
 </td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30407&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30407&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				서은지&nbsp; 
 				09:00~10:08&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_yuji.gif" style="cursor:pointer" border="0" align="absmiddle" alt="샘플센터001 PC 정기점검">
@@ -417,11 +422,11 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 				샘플센터001
 
 </td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30320&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">서은지&nbsp; 13:00~16:30&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_etccha2.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="OMNIDESK MINI AI  M05-0000kr 설치및 방문">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand; vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30320&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">서은지&nbsp; 13:00~16:30&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_etccha2.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="OMNIDESK MINI AI  M05-0000kr 설치및 방문">
 
 				&nbsp;&nbsp;
 				샘플병원002</td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30367&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">안하윤&nbsp; 10:30~12:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="[샘플기업127] HPE DL20 G11 1EA 외 납품 및 설치">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand; vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30367&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">안하윤&nbsp; 10:30~12:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="[샘플기업127] HPE DL20 G11 1EA 외 납품 및 설치">
 
 				&nbsp;&nbsp;
 				샘플기업127</td></tr>
@@ -438,7 +443,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 					</td></tr>
      		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
      		<tr><td width="100%" height="7"></td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30365&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30365&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				안시우&nbsp; 
 				09:00~13:00&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_meecha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="[샘플기업147] 나스 위탁관리 요청 유지보수 미팅">
@@ -446,7 +451,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 				샘플기업147
 
 </td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30368&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30368&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				박유진&nbsp; 
 				11:00~17:00&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_ascha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="샘플기업097 방화벽 장애 점검">
@@ -454,7 +459,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 				샘플기업097
 
 </td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30352&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">오성민<br>황민서&nbsp; 13:10~17:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플기업005 - HPE DL380 G11 1대 납품 설치">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand; vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30352&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">오성민<br>황민서&nbsp; 13:10~17:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플기업005 - HPE DL380 G11 1대 납품 설치">
 
 				&nbsp;&nbsp;
 				샘플기업005</td></tr>
@@ -471,7 +476,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 					</td></tr>
      		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
      		<tr><td width="100%" height="7"></td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30403&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30403&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				한동현&nbsp; 
 				13:00~16:00&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_selcha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="[샘플조합002] Synology DS925neo+ 1EA 설치 방문">
@@ -479,7 +484,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 				샘플조합002
 
 </td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30353&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">오성민&nbsp; 10:00~17:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플대학교009 -HPE DL380 G11 2대 납품 설치">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand; vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30353&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">오성민&nbsp; 10:00~17:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플대학교009 -HPE DL380 G11 2대 납품 설치">
 
 				&nbsp;&nbsp;
 				샘플대학교009</td></tr>
@@ -496,7 +501,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 					</td></tr>
      		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
      		<tr><td width="100%" height="7"></td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30418&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')"><font color=red>기술지원요청</font>&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="샘플기업146기술 - 라오스 공안 병원 스토리지 & 네트워크 장비 셋팅">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30418&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')"><font color=red>기술지원요청</font>&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="샘플기업146기술 - 라오스 공안 병원 스토리지 & 네트워크 장비 셋팅">
 
 				&nbsp;&nbsp;
 				샘플기업146기술</td></tr>
@@ -554,7 +559,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 					</td></tr>
      		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
      		<tr><td width="100%" height="7"></td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30432&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')"><font color=red>기술지원요청</font>&nbsp; 10:00~17:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="[샘플기업096] HP Z4 G5 1EA 외 납품, 설치">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30432&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')"><font color=red>기술지원요청</font>&nbsp; 10:00~17:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="[샘플기업096] HP Z4 G5 1EA 외 납품, 설치">
 
 				&nbsp;&nbsp;
 				샘플기업096</td></tr>
@@ -571,7 +576,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 					</td></tr>
      		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
      		<tr><td width="100%" height="7"></td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30402&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">서은지<br>안윤서&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="GPU서버 납품 및 설치">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand; vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30402&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">서은지<br>안윤서&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="GPU서버 납품 및 설치">
 
 				&nbsp;&nbsp;
 				샘플기업081</td></tr>
@@ -588,7 +593,7 @@ table#schedule_tb thead tr th:last-child { border-right: none; }
 					</td></tr>
      		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
      		<tr><td width="100%" height="7"></td></tr>
-		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30433&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+		<tr><td class="gw-p-4-0-4-8 gw-c-text" style="cursor:hand" onClick="res=window.open('calendar_view.html?mydate=&num=30433&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
 				서은지&nbsp; 
 				15:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;
 				<img src="image/ico_yuji.gif" style="cursor:pointer" border="0" align="absmiddle" alt="샘플의원001">
@@ -846,7 +851,7 @@ table#statics td { font-size:18px; color:#0076BD; }
 	</table>
 </div>
 	<div id="both"></div>
-<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div class="gw-bt-0-solid-gray-300 gw-m-0-auto" style="background:#FFF">
 <div style="height:5px"></div>
 <script language="JavaScript" type="text/JavaScript">
 <!--
@@ -863,24 +868,24 @@ function kcpbox(ref) {
 //-->
 </script>
 <div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
-<div style="text-align:left">
-	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200"  border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="12"></td></tr>
 	   <tr><td align="center"><img src="image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="image/bottom_img_21.gif" border="0"></a></td></tr>
 	   <tr><td align="center"><img src="image/service_card.gif" border="0"></td></tr>
 	   <tr><td height="15"></td></tr>
 	</table>
 </div>
-<div style="text-align:left">
-	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="7"></td></tr>
 	   <tr><td width="1200px">
-		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+		<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 			<tr>
 				<td width="230" align="center"><a href="http://www.itket.com"><img src="image/itket_botlogo.gif" border="0"></a></td>
 				<td width="960" valign="top" align="center">
-					<table width="640" border="0" cellpadding="0" cellspacing="0">
-						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
+					<table class="gw-w-640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td class="gw-c-a2a2a2" width="445" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
 						    </td>
 						    <td align="right">
 						</td></tr>

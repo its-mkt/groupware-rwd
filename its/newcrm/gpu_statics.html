@@ -129,6 +129,11 @@ html, body {
 
 
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -2081,7 +2086,7 @@ html, body {
 
             <!-- 3: 영업단계 컬럼 위에 단계 필터 -->
                         <th class="th-filter-sc-step">
-              <select name="sc_Step" id="sc_Step_filter" class="sel sc-step-filter-sel" data-stage-bg="#FFFFFF" style="min-width:0;max-width:none;width:100%;padding:0;box-sizing:border-box;background:#FFFFFF;" onChange="this.form.submit();">
+              <select name="sc_Step" id="sc_Step_filter" class="sel sc-step-filter-sel gw-p-0" data-stage-bg="#FFFFFF" style="min-width:0; max-width:none; width:100%; box-sizing:border-box; background:#FFFFFF" onChange="this.form.submit();">
                                 <option value="" style="background:#FFFFFF;color:#222;">전체 영업단계</option>
                 <option value="기회인지" style="background:#FFFFFF;color:#222;">기회인지</option>
                 <option value="견적" style="background:#FFFFFF;color:#222;">견적</option>
@@ -2101,7 +2106,7 @@ html, body {
 
             <!-- 5~13: 고객유형 ~ 최종활동 → 필터 없음 -->
             <th class="th-filter-newold" colspan="2">
-                <select name="NewOld" class="sel sc-newold-filter-sel" style="min-width:70px;max-width:70px;width:70px;padding:0;box-sizing:border-box" onChange="this.form.submit();">
+                <select name="NewOld" class="sel sc-newold-filter-sel gw-p-0" style="min-width:70px; max-width:70px; width:70px; box-sizing:border-box" onChange="this.form.submit();">
                                     <option value="">기존/신규</option>
                     <option value="기존">기존</option>
                     <option value="신규">신규</option>
@@ -2109,7 +2114,7 @@ html, body {
             </th>
             <th class="empty-cell"></th>
             <th class="th-filter-sales-month" colspan="1">
-                <select name="sales_month" class="sel sc-sales-month-filter-sel" style="min-width:80px;max-width:80px;width:80px;padding:0;box-sizing:border-box" onChange="this.form.submit();">
+                <select name="sales_month" class="sel sc-sales-month-filter-sel gw-p-0" style="min-width:80px; max-width:80px; width:80px; box-sizing:border-box" onChange="this.form.submit();">
                 <option value=''>매출발생월</option><option value='2028-12'>2028-12</option><option value='2027-12'>2027-12</option><option value='2027-11'>2027-11</option><option value='2027-08'>2027-08</option><option value='2027-07'>2027-07</option><option value='2027-06'>2027-06</option><option value='2027-05'>2027-05</option><option value='2027-04'>2027-04</option><option value='2027-03'>2027-03</option><option value='2027-02'>2027-02</option><option value='2027-01'>2027-01</option><option value='2026-12'>2026-12</option><option value='2026-11'>2026-11</option><option value='2026-10'>2026-10</option><option value='2026-09'>2026-09</option><option value='2026-08'>2026-08</option><option value='2026-07'>2026-07</option><option value='2026-06'>2026-06</option>
                 </select>
             </th>
@@ -2165,7 +2170,7 @@ html, body {
         </thead>
         <tbody>
           <tr style="background-color:#FFF">
-            <td colspan="12" style="text-align:center">
+            <td class="gw-text-center" colspan="12">
                등록된 영업기회가 없습니다.
             </td>
           </tr>

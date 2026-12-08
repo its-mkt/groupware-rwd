@@ -64,6 +64,11 @@ div.quick a.jisi:active {
     cursor:pointer;         /* 마우스 올리면 손가락 커서 */
 }
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -210,16 +215,16 @@ a.under_dev { color:#aaa !important; }
 		<ul>
 			<li class="worker">
 				<dl id="pic_dl">
-					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dt id="picdt" style="background-color:#FFF; border:1px solid #DBDBDB; padding:9px 7px"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img class="gw-b-none" src="../img/member/user043.jpg" width="110px" title="수정"></a></dt>
 					<dd id="name_id">
 			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
 				정진우 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
 					</dd>
 				</dl>
 			</li>
-			<li style="padding-bottom:20px;">
-				<dl style="border:1px solid #d8dcdd;">
-					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+			<li class="gw-pb-20">
+				<dl style="border:1px solid #d8dcdd">
+					<dt id="qmenu" style="background:#028a80; border-right:none; color:#fff; font-size:13px">퀵 메뉴 <a class="gw-c-b0c6cd" href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
 						
 					<dd style="border-right:none"><a href="../../its/todaywork_list.html">업무일지</a></dd>
 						
@@ -238,7 +243,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+					<dt style="background:#df862e; color:#fff; font-size:13px">업무관리</dt>
                                         <dd><a href="../../its/dissent_list.html" class="user019">소통합시다</a></dd>
 					<dd><a href="../../its/todaywork_list.html">업무일지</a></dd>
 					<dd><a href="../../its/newcrm/index.html">CRM</a></dd>
@@ -256,7 +261,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dt style="background:#278aca; color:#fff; font-size:13px">회 의</dt>
 					<dd><a href="../../its/monthly/index.html">월례회의</a></dd>
 					<dd><a href="../../its/sales/index.html">영업본부 주간회의</a></dd>
 					<dd><a href="../../its/tech/index.html">기술지원본부  주간회의</a></dd>
@@ -264,7 +269,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dt style="background:#bb4695; color:#fff; font-size:13px">일정관리</dt>
 					<dd><a href="../../its/car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
 					<dd><a href="../car/cardrive_daily.html">차량운행일지</a></dd>
 					<dd><a href="../../its/schedule.html">외부일정 및 휴가</a></dd>
@@ -280,7 +285,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
             <li>
                 <dl>
-                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+                    <dt style="background:#32a56d; color:#fff; font-size:13px">게시판</dt>
 					<dd><a href="../../its/notice_list.html">사내공지</a></dd>
 					<dd><a href="../../its/free_list.html">칭찬합시다</a></dd>
                     <dd><a href="../../its/jean_list.html">제안/아이디어</a></dd>
@@ -289,7 +294,7 @@ a.under_dev { color:#aaa !important; }
             </li>
 			<li>
 				<dl>
-					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dt style="background:#837b3b; color:#fff; font-size:13px">직원정보</dt>
 					<dd><a href="#">직원 비상 연락망</a></dd>
 					<dd><a href="../../its/PCinfo.html">직원 PC 사양</a></dd>
 					<dd><a href="sawoo_dues.html">사우회비관리</a></dd>
@@ -297,13 +302,13 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dt style="background:#0296b6; color:#fff; font-size:13px">고객사 서비스</dt>
 					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
 				</dl>
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dt style="background:#d56e08; color:#fff; font-size:13px">통계자료</dt>
 					<dd><a href="../../its/ad-insight/index.html">광고인사이트</a></dd>
 					<dd><a href="../quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
 					<dd><a href="../../its/naver/index.html">키워드광고 분석</a></dd>
@@ -312,7 +317,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dt style="background:#769204; color:#fff; font-size:13px">관리자메뉴</dt>
 					<dd><a href="../../its/hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
 					<dd><a href="../../its/mbr/member_list.html">직원정보관리</a></dd>
 				</dl>
@@ -384,27 +389,27 @@ function dailyworkLogBOX(url) {
 select { border:1px solid #bbb; height:27px; }
 </style>
 <div id="contents">
-<div style="padding-left:10px"><a href="todaywork_list.html"><img src="#" border="0"></a></div>
+<div class="gw-pl-10"><a href="todaywork_list.html"><img src="#" border="0"></a></div>
 <div id="todaywork_list_tbl" style="padding-top:30px">
 <div class='notice' style='width:1340px'><ul>			<li>
 			<img src="../../its/image/ico/ico_bub.gif" border="0" align="absmiddle">&nbsp;
-			<a href="notice_read.html?UID=713"><font style="font-size:11px;color:#666666"><b>취업규칙 개정 및 변경 신고 완료 안내</a></font> [<font color="#FF3300">0</font>]</b>
+			<a href="notice_read.html?UID=713"><font class="gw-fs-11 gw-c-muted"><b>취업규칙 개정 및 변경 신고 완료 안내</a></font> [<font color="#FF3300">0</font>]</b>
 			</li>
 			<li>
 			<img src="../../its/image/ico/ico_bub.gif" border="0" align="absmiddle">&nbsp;
-			<a href="notice_read.html?UID=710"><font style="font-size:11px;color:#666666"><b>2026년 워라밸+4.5 프로젝트 시행 안내</a></font> [<font color="#FF3300">0</font>]</b>
+			<a href="notice_read.html?UID=710"><font class="gw-fs-11 gw-c-muted"><b>2026년 워라밸+4.5 프로젝트 시행 안내</a></font> [<font color="#FF3300">0</font>]</b>
 			</li>
 			<li>
 			<img src="../../its/image/ico/ico_bub.gif" border="0" align="absmiddle">&nbsp;
-			<a href="notice_read.html?UID=708"><font style="font-size:11px;color:#666666"><b>2026년 7월 일부 조직개편 및 이에 따른 인사발령 사항을 아래와 같이 공지합니다.</a></font> [<font color="#FF3300">0</font>]</b>
+			<a href="notice_read.html?UID=708"><font class="gw-fs-11 gw-c-muted"><b>2026년 7월 일부 조직개편 및 이에 따른 인사발령 사항을 아래와 같이 공지합니다.</a></font> [<font color="#FF3300">0</font>]</b>
 			</li>
 			<li>
 			<img src="../../its/image/ico/ico_bub.gif" border="0" align="absmiddle">&nbsp;
-			<a href="notice_read.html?UID=706"><font style="font-size:11px;color:#666666"><b>기아 PV5 법인차량 운영 및 관리 안내 공지사항</a></font> [<font color="#FF3300">0</font>]</b>
+			<a href="notice_read.html?UID=706"><font class="gw-fs-11 gw-c-muted"><b>기아 PV5 법인차량 운영 및 관리 안내 공지사항</a></font> [<font color="#FF3300">0</font>]</b>
 			</li>
 			<li>
 			<img src="../../its/image/ico/ico_bub.gif" border="0" align="absmiddle">&nbsp;
-			<a href="notice_read.html?UID=705"><font style="font-size:11px;color:#666666"><b>워라밸 4.5 시행에 따른 연차제도 변경(반반차 사용방법) 안내</a></font> [<font color="#FF3300">0</font>]</b>
+			<a href="notice_read.html?UID=705"><font class="gw-fs-11 gw-c-muted"><b>워라밸 4.5 시행에 따른 연차제도 변경(반반차 사용방법) 안내</a></font> [<font color="#FF3300">0</font>]</b>
 			</li>
 </ul></div>	<div class="btn">
 		<button class='btn' onclick="location.href='../../its/todaywork_list_ex.html?sch=mi'">내업무일지</button> 
@@ -426,7 +431,7 @@ select { border:1px solid #bbb; height:27px; }
 			</select>
 			<select name="itsid" style="font-family:dotum;font-size:12px;color:#333333;padding:4px 10px 4px" onChange="this.form.submit()";>
 <option value=''>직원선택</option><option value=''>직원선택</option><option value='user037'>조은영</option><option value='user011'>이지훈</option><option value='user043'>정진우</option><option value='user032'>강미영</option><option value='user007'>한성민</option><option value='user030'>안시우</option><option value='user028'>황하준</option><option value='user001'>오성민</option><option value='user002'>권은영</option><option value='user035'>안준서</option><option value='user046'>안하윤</option><option value='user016'>황서윤</option><option value='user025'>김지민</option><option value='user013'>박현우</option><option value='user005'>강정은</option><option value='user012'>한유진</option><option value='user042'>이민준</option><option value='user008'>윤도윤</option><option value='user022'>서은지</option><option value='user017'>조상우</option><option value='user004'>오정훈</option><option value='user024'>장지유</option><option value='user015'>신정은</option><option value='user023'>조현정</option><option value='user038'>황현정</option><option value='user009'>장윤서</option><option value='user003'>강지원</option><option value='user044'>서태현</option><option value='user040'>이동현</option><option value='sunjin'>장지민</option><option value='user041'>김다은</option><option value='user026'>안윤서</option><option value='user018'>윤준서</option><option value='user021'>임수빈</option><option value='user045'>정민호</option><option value='user010'>서예은</option><option value='user027'>김민재</option><option value='user006'>장민재</option><option value='user036'>박유진</option><option value='user014'>황민서</option><option value='user039'>조도윤</option><option value='user047'>윤서윤</option><option value='user020'>한동현</option>			</select>
-		<input type="text" name="srch_str" style="border:1px solid #bbb; height:25px; width:150px;padding:0px 0px 0px 5px;font-size:12px" value="">
+		<input class="gw-b-1-solid-gray-400 gw-fs-12" type="text" name="srch_str" style="height:25px; width:150px; padding:0px 0px 0px 5px" value="">
 		<input type="image" src="../img/btn_worksrch.gif" onClick="this.form.submit();">
 
 		</div>
@@ -453,7 +458,7 @@ select { border:1px solid #bbb; height:27px; }
 		<col />
 	</colgroup>
 	<thead>
-		<tr height="50px" style="background-color:#EBEBEB;font-size:13px;color:#4B4B4B">
+		<tr class="gw-fs-13 gw-c-4b4b4b" height="50px" style="background-color:#EBEBEB">
 			<th>순서</th>
 			<th>소속본부</th>
 			<th>소속팀</th>
@@ -465,337 +470,337 @@ select { border:1px solid #bbb; height:27px; }
 	</thead>
 	<tbody>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#f0e6dc">1</td>
+			<td style="background:#f0e6dc; text-align:right; padding-right:20px">1</td>
 			<td style="background:#f0e6dc">경영지원본부</td>
-			<td style="background:#f0e6dc;text-align:right;padding-right:10px">경영지원팀</td>
-			<td style="background:#f0e6dc; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95894">윤도윤 팀장</a>&nbsp;</td>
+			<td style="background:#f0e6dc; text-align:right; padding-right:10px">경영지원팀</td>
+			<td style="background:#f0e6dc; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95894">윤도윤 팀장</a>&nbsp;</td>
 			<td style="background:#f0e6dc">12/07 (월)</td>
 			<td style="background:#f0e6dc">2026-12-07 17:48:54</td>
-			<td style="background:#f0e6dc;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">경영지원팀 총괄(회계,인사,급여,부가세,법인카드,총무)</td>
+			<td style="background:#f0e6dc; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">경영지원팀 총괄(회계,인사,급여,부가세,법인카드,총무)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#f0e6dc">2</td>
+			<td style="background:#f0e6dc; text-align:right; padding-right:20px">2</td>
 			<td style="background:#f0e6dc">경영지원본부</td>
-			<td style="background:#f0e6dc;text-align:right;padding-right:10px">경영지원팀</td>
-			<td style="background:#f0e6dc; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95896">황하준 대리</a>&nbsp;</td>
+			<td style="background:#f0e6dc; text-align:right; padding-right:10px">경영지원팀</td>
+			<td style="background:#f0e6dc; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95896">황하준 대리</a>&nbsp;</td>
 			<td style="background:#f0e6dc">12/07 (월)</td>
 			<td style="background:#f0e6dc">2026-12-07 17:50:43</td>
-			<td style="background:#f0e6dc;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">경영지원팀(경리.부가세신고,지출결의서,매출정리,오픈마켓정산)</td>
+			<td style="background:#f0e6dc; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">경영지원팀(경리.부가세신고,지출결의서,매출정리,오픈마켓정산)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#f0e6dc">3</td>
+			<td style="background:#f0e6dc; text-align:right; padding-right:20px">3</td>
 			<td style="background:#f0e6dc">경영지원본부</td>
-			<td style="background:#f0e6dc;text-align:right;padding-right:10px">경영지원팀</td>
-			<td style="background:#f0e6dc; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95895">장민재 대리</a>&nbsp;</td>
+			<td style="background:#f0e6dc; text-align:right; padding-right:10px">경영지원팀</td>
+			<td style="background:#f0e6dc; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95895">장민재 대리</a>&nbsp;</td>
 			<td style="background:#f0e6dc">12/07 (월)</td>
 			<td style="background:#f0e6dc">2026-12-07 17:50:22</td>
-			<td style="background:#f0e6dc;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">경영지원팀(경리.부가세신고,지출결의서,매출정리,오픈마켓정산)</td>
+			<td style="background:#f0e6dc; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">경영지원팀(경리.부가세신고,지출결의서,매출정리,오픈마켓정산)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#f0e6dc">4</td>
+			<td style="background:#f0e6dc; text-align:right; padding-right:20px">4</td>
 			<td style="background:#f0e6dc">경영지원본부</td>
-			<td style="background:#f0e6dc;text-align:right;padding-right:10px">경영지원팀</td>
-			<td style="background:#f0e6dc; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95892">한성민 주임</a>&nbsp;</td>
+			<td style="background:#f0e6dc; text-align:right; padding-right:10px">경영지원팀</td>
+			<td style="background:#f0e6dc; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95892">한성민 주임</a>&nbsp;</td>
 			<td style="background:#f0e6dc">12/07 (월)</td>
 			<td style="background:#f0e6dc">2026-12-07 17:39:57</td>
-			<td style="background:#f0e6dc;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">경영지원팀(경리.부가세신고,지출결의서,매출정리,오픈마켓정산)</td>
+			<td style="background:#f0e6dc; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">경영지원팀(경리.부가세신고,지출결의서,매출정리,오픈마켓정산)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#f0e6dc">5</td>
+			<td style="background:#f0e6dc; text-align:right; padding-right:20px">5</td>
 			<td style="background:#f0e6dc">경영지원본부</td>
-			<td style="background:#f0e6dc;text-align:right;padding-right:10px">경영지원팀</td>
-			<td style="background:#f0e6dc; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95901">장윤서 차장</a>&nbsp;</td>
+			<td style="background:#f0e6dc; text-align:right; padding-right:10px">경영지원팀</td>
+			<td style="background:#f0e6dc; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95901">장윤서 차장</a>&nbsp;</td>
 			<td style="background:#f0e6dc">12/07 (월)</td>
 			<td style="background:#f0e6dc">2026-12-07 17:57:27</td>
-			<td style="background:#f0e6dc;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">경영지원팀(고객사 납품배송 및 관리)</td>
+			<td style="background:#f0e6dc; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">경영지원팀(고객사 납품배송 및 관리)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#f0e6dc">6</td>
+			<td style="background:#f0e6dc; text-align:right; padding-right:20px">6</td>
 			<td style="background:#f0e6dc">경영지원본부</td>
-			<td style="background:#f0e6dc;text-align:right;padding-right:10px">경영지원팀</td>
-			<td style="background:#f0e6dc; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95890">임수빈 과장</a>&nbsp;</td>
+			<td style="background:#f0e6dc; text-align:right; padding-right:10px">경영지원팀</td>
+			<td style="background:#f0e6dc; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95890">임수빈 과장</a>&nbsp;</td>
 			<td style="background:#f0e6dc">12/07 (월)</td>
 			<td style="background:#f0e6dc">2026-12-07 17:21:44</td>
-			<td style="background:#f0e6dc;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">경영지원팀(법인차량관리,고객사 납품배송,용산구매제품픽업)</td>
+			<td style="background:#f0e6dc; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">경영지원팀(법인차량관리,고객사 납품배송,용산구매제품픽업)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#E8F7CD">7</td>
+			<td style="background:#E8F7CD; text-align:right; padding-right:20px">7</td>
 			<td style="background:#E8F7CD">영업본부</td>
-			<td style="background:#E8F7CD;text-align:right;padding-right:10px">영업기획/기술영업</td>
-			<td style="background:#E8F7CD; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95908">안준서 이사</a>&nbsp;</td>
+			<td style="background:#E8F7CD; text-align:right; padding-right:10px">영업기획/기술영업</td>
+			<td style="background:#E8F7CD; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95908">안준서 이사</a>&nbsp;</td>
 			<td style="background:#E8F7CD">12/07 (월)</td>
 			<td style="background:#E8F7CD">2026-12-07 18:20:55</td>
-			<td style="background:#E8F7CD;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">기술영업지원, 영업대표 기술교육, 영업본부(경영위원회)</td>
+			<td style="background:#E8F7CD; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">기술영업지원, 영업대표 기술교육, 영업본부(경영위원회)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#f0d5f8">8</td>
+			<td style="background:#f0d5f8; text-align:right; padding-right:20px">8</td>
 			<td style="background:#f0d5f8">영업본부</td>
-			<td style="background:#f0d5f8;text-align:right;padding-right:10px">마케팅팀</td>
-			<td style="background:#f0d5f8; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95914">황현정 팀장</a>&nbsp;</td>
+			<td style="background:#f0d5f8; text-align:right; padding-right:10px">마케팅팀</td>
+			<td style="background:#f0d5f8; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95914">황현정 팀장</a>&nbsp;</td>
 			<td style="background:#f0d5f8">12/07 (월)</td>
 			<td style="background:#f0d5f8">2026-12-07 18:51:33</td>
-			<td style="background:#f0d5f8;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">마케팅팀 총괄 (마케팅, 디자인)</td>
+			<td style="background:#f0d5f8; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">마케팅팀 총괄 (마케팅, 디자인)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#f0d5f8">9</td>
+			<td style="background:#f0d5f8; text-align:right; padding-right:20px">9</td>
 			<td style="background:#f0d5f8">영업본부</td>
-			<td style="background:#f0d5f8;text-align:right;padding-right:10px">마케팅팀</td>
-			<td style="background:#f0d5f8; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95902">김지민 대리</a>&nbsp;</td>
+			<td style="background:#f0d5f8; text-align:right; padding-right:10px">마케팅팀</td>
+			<td style="background:#f0d5f8; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95902">김지민 대리</a>&nbsp;</td>
 			<td style="background:#f0d5f8">12/07 (월)</td>
 			<td style="background:#f0d5f8">2026-12-07 17:59:40</td>
-			<td style="background:#f0d5f8;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">키워드 광고 관리, 디자인 업무 및 SNS 마케팅 관리</td>
+			<td style="background:#f0d5f8; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">키워드 광고 관리, 디자인 업무 및 SNS 마케팅 관리</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#f0d5f8">10</td>
+			<td style="background:#f0d5f8; text-align:right; padding-right:20px">10</td>
 			<td style="background:#f0d5f8">영업본부</td>
-			<td style="background:#f0d5f8;text-align:right;padding-right:10px">마케팅팀</td>
-			<td style="background:#f0d5f8; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95893">정진우 대리</a>&nbsp;</td>
+			<td style="background:#f0d5f8; text-align:right; padding-right:10px">마케팅팀</td>
+			<td style="background:#f0d5f8; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95893">정진우 대리</a>&nbsp;</td>
 			<td style="background:#f0d5f8">12/07 (월)</td>
 			<td style="background:#f0d5f8">2026-12-07 17:42:27</td>
-			<td style="background:#f0d5f8;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">UI/UX, 웹 퍼블리싱, 웹 개발</td>
+			<td style="background:#f0d5f8; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">UI/UX, 웹 퍼블리싱, 웹 개발</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#f0d5f8">11</td>
+			<td style="background:#f0d5f8; text-align:right; padding-right:20px">11</td>
 			<td style="background:#f0d5f8">영업본부</td>
-			<td style="background:#f0d5f8;text-align:right;padding-right:10px">마케팅팀</td>
-			<td style="background:#f0d5f8; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95904">김다은 주임</a>&nbsp;</td>
+			<td style="background:#f0d5f8; text-align:right; padding-right:10px">마케팅팀</td>
+			<td style="background:#f0d5f8; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95904">김다은 주임</a>&nbsp;</td>
 			<td style="background:#f0d5f8">12/07 (월)</td>
 			<td style="background:#f0d5f8">2026-12-07 18:01:26</td>
-			<td style="background:#f0d5f8;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">웹디자인 및 프로모션 디자인</td>
+			<td style="background:#f0d5f8; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">웹디자인 및 프로모션 디자인</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#d1eaae">12</td>
+			<td style="background:#d1eaae; text-align:right; padding-right:20px">12</td>
 			<td style="background:#d1eaae">영업본부</td>
-			<td style="background:#d1eaae;text-align:right;padding-right:10px">영업지원팀</td>
-			<td style="background:#d1eaae; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95918">이지훈 팀장</a>&nbsp;</td>
+			<td style="background:#d1eaae; text-align:right; padding-right:10px">영업지원팀</td>
+			<td style="background:#d1eaae; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95918">이지훈 팀장</a>&nbsp;</td>
 			<td style="background:#d1eaae">12/07 (월)</td>
 			<td style="background:#d1eaae">2026-12-07 19:51:27</td>
-			<td style="background:#d1eaae;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">구매및발주(총판및시장매입)총괄/Vendor사(계약,자료보고)총괄/HP-PPFR총괄</td>
+			<td style="background:#d1eaae; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">구매및발주(총판및시장매입)총괄/Vendor사(계약,자료보고)총괄/HP-PPFR총괄</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#d1eaae">13</td>
+			<td style="background:#d1eaae; text-align:right; padding-right:20px">13</td>
 			<td style="background:#d1eaae">영업본부</td>
-			<td style="background:#d1eaae;text-align:right;padding-right:10px">영업지원팀</td>
-			<td style="background:#d1eaae; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95911">이민준 대리</a>&nbsp;</td>
+			<td style="background:#d1eaae; text-align:right; padding-right:10px">영업지원팀</td>
+			<td style="background:#d1eaae; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95911">이민준 대리</a>&nbsp;</td>
 			<td style="background:#d1eaae">12/07 (월)</td>
 			<td style="background:#d1eaae">2026-12-07 18:29:01</td>
-			<td style="background:#d1eaae;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">구매지원(매입등록,물품입고,창고이동,재고장)</td>
+			<td style="background:#d1eaae; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">구매지원(매입등록,물품입고,창고이동,재고장)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#d1eaae">14</td>
+			<td style="background:#d1eaae; text-align:right; padding-right:20px">14</td>
 			<td style="background:#d1eaae">영업본부</td>
-			<td style="background:#d1eaae;text-align:right;padding-right:10px">영업지원팀</td>
-			<td style="background:#d1eaae; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95906">황서윤 주임</a>&nbsp;</td>
+			<td style="background:#d1eaae; text-align:right; padding-right:10px">영업지원팀</td>
+			<td style="background:#d1eaae; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95906">황서윤 주임</a>&nbsp;</td>
 			<td style="background:#d1eaae">12/07 (월)</td>
 			<td style="background:#d1eaae">2026-12-07 18:06:34</td>
-			<td style="background:#d1eaae;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">구매지원(매입등록,물품입고,창고이동,재고장)</td>
+			<td style="background:#d1eaae; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">구매지원(매입등록,물품입고,창고이동,재고장)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#b2daa2">15</td>
+			<td style="background:#b2daa2; text-align:right; padding-right:20px">15</td>
 			<td style="background:#b2daa2">영업본부</td>
-			<td style="background:#b2daa2;text-align:right;padding-right:10px">온라인사업팀</td>
-			<td style="background:#b2daa2; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95915">김민재 팀장</a>&nbsp;</td>
+			<td style="background:#b2daa2; text-align:right; padding-right:10px">온라인사업팀</td>
+			<td style="background:#b2daa2; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95915">김민재 팀장</a>&nbsp;</td>
 			<td style="background:#b2daa2">12/07 (월)</td>
 			<td style="background:#b2daa2">2026-12-07 18:54:12</td>
-			<td style="background:#b2daa2;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">온라인사업팀 총괄(오픈마켓,온라인마켓,HP BASE제품),Poly,Lenovo 노트북</td>
+			<td style="background:#b2daa2; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">온라인사업팀 총괄(오픈마켓,온라인마켓,HP BASE제품),Poly,Lenovo 노트북</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#b2daa2">16</td>
+			<td style="background:#b2daa2; text-align:right; padding-right:20px">16</td>
 			<td style="background:#b2daa2">영업본부</td>
-			<td style="background:#b2daa2;text-align:right;padding-right:10px">온라인사업팀</td>
-			<td style="background:#b2daa2; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95913">강정은 차장</a>&nbsp;</td>
+			<td style="background:#b2daa2; text-align:right; padding-right:10px">온라인사업팀</td>
+			<td style="background:#b2daa2; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95913">강정은 차장</a>&nbsp;</td>
 			<td style="background:#b2daa2">12/07 (월)</td>
 			<td style="background:#b2daa2">2026-12-07 18:38:29</td>
-			<td style="background:#b2daa2;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">온라인마켓 관리, BNB, BPC, 3DConnexion, surface</td>
+			<td style="background:#b2daa2; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">온라인마켓 관리, BNB, BPC, 3DConnexion, surface</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#b2daa2">17</td>
+			<td style="background:#b2daa2; text-align:right; padding-right:20px">17</td>
 			<td style="background:#b2daa2">영업본부</td>
-			<td style="background:#b2daa2;text-align:right;padding-right:10px">온라인사업팀</td>
-			<td style="background:#b2daa2; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95905">서태현 대리</a>&nbsp;</td>
+			<td style="background:#b2daa2; text-align:right; padding-right:10px">온라인사업팀</td>
+			<td style="background:#b2daa2; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95905">서태현 대리</a>&nbsp;</td>
 			<td style="background:#b2daa2">12/07 (월)</td>
 			<td style="background:#b2daa2">2026-12-07 18:02:04</td>
-			<td style="background:#b2daa2;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">온라인마켓 관리, BNB, BPC, 3DConnexion, 모니터</td>
+			<td style="background:#b2daa2; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">온라인마켓 관리, BNB, BPC, 3DConnexion, 모니터</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#b2daa2">18</td>
+			<td style="background:#b2daa2; text-align:right; padding-right:20px">18</td>
 			<td style="background:#b2daa2">영업본부</td>
-			<td style="background:#b2daa2;text-align:right;padding-right:10px">온라인사업팀</td>
-			<td style="background:#b2daa2; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95897">한유진 대리</a>&nbsp;</td>
+			<td style="background:#b2daa2; text-align:right; padding-right:10px">온라인사업팀</td>
+			<td style="background:#b2daa2; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95897">한유진 대리</a>&nbsp;</td>
 			<td style="background:#b2daa2">12/07 (월)</td>
 			<td style="background:#b2daa2">2026-12-07 17:52:58</td>
-			<td style="background:#b2daa2;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">온라인 마켓관리 및 온라인팀 지원</td>
+			<td style="background:#b2daa2; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">온라인 마켓관리 및 온라인팀 지원</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#c5fcdf">19</td>
+			<td style="background:#c5fcdf; text-align:right; padding-right:20px">19</td>
 			<td style="background:#c5fcdf">영업본부</td>
-			<td style="background:#c5fcdf;text-align:right;padding-right:10px">ISR팀</td>
-			<td style="background:#c5fcdf; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95910">장지유 팀장</a>&nbsp;</td>
+			<td style="background:#c5fcdf; text-align:right; padding-right:10px">ISR팀</td>
+			<td style="background:#c5fcdf; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95910">장지유 팀장</a>&nbsp;</td>
 			<td style="background:#c5fcdf">12/07 (월)</td>
 			<td style="background:#c5fcdf">2026-12-07 18:26:28</td>
-			<td style="background:#c5fcdf;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">기존거래처 및 고객사 등급 분류관리 / 데스크탑, 모바일 워크스테이션 영업 및 키워드담당</td>
+			<td style="background:#c5fcdf; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">기존거래처 및 고객사 등급 분류관리 / 데스크탑, 모바일 워크스테이션 영업 및 키워드담당</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#c5fcdf">20</td>
+			<td style="background:#c5fcdf; text-align:right; padding-right:20px">20</td>
 			<td style="background:#c5fcdf">영업본부</td>
-			<td style="background:#c5fcdf;text-align:right;padding-right:10px">ISR팀</td>
-			<td style="background:#c5fcdf; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95912">조상우 차장</a>&nbsp;</td>
+			<td style="background:#c5fcdf; text-align:right; padding-right:10px">ISR팀</td>
+			<td style="background:#c5fcdf; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95912">조상우 차장</a>&nbsp;</td>
 			<td style="background:#c5fcdf">12/07 (월)</td>
 			<td style="background:#c5fcdf">2026-12-07 18:29:04</td>
-			<td style="background:#c5fcdf;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">HPE 서버, GPU서버, AI서버 (Advantech)</td>
+			<td style="background:#c5fcdf; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">HPE 서버, GPU서버, AI서버 (Advantech)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#c5fcdf">21</td>
+			<td style="background:#c5fcdf; text-align:right; padding-right:20px">21</td>
 			<td style="background:#c5fcdf">영업본부</td>
-			<td style="background:#c5fcdf;text-align:right;padding-right:10px">ISR팀</td>
-			<td style="background:#c5fcdf; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95885">강미영 과장</a>&nbsp;</td>
+			<td style="background:#c5fcdf; text-align:right; padding-right:10px">ISR팀</td>
+			<td style="background:#c5fcdf; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95885">강미영 과장</a>&nbsp;</td>
 			<td style="background:#c5fcdf">12/07 (월)</td>
 			<td style="background:#c5fcdf">2026-12-07 16:28:46</td>
-			<td style="background:#c5fcdf;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">기존 A고객사 영업및관리 / HPE,Lenovo 서버,GPU서버 관심 키워드 담당 (집중교육)</td>
+			<td style="background:#c5fcdf; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">기존 A고객사 영업및관리 / HPE,Lenovo 서버,GPU서버 관심 키워드 담당 (집중교육)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#c5fcdf">22</td>
+			<td style="background:#c5fcdf; text-align:right; padding-right:20px">22</td>
 			<td style="background:#c5fcdf">영업본부</td>
-			<td style="background:#c5fcdf;text-align:right;padding-right:10px">ISR팀</td>
-			<td style="background:#c5fcdf; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95891">박현우 대리</a>&nbsp;</td>
+			<td style="background:#c5fcdf; text-align:right; padding-right:10px">ISR팀</td>
+			<td style="background:#c5fcdf; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95891">박현우 대리</a>&nbsp;</td>
 			<td style="background:#c5fcdf">12/07 (월)</td>
 			<td style="background:#c5fcdf">2026-12-07 17:34:32</td>
-			<td style="background:#c5fcdf;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">기존 A고객사 영업및관리 / GstarCAD 영업 및 관리 / HPE, Dell 서버 관심 키워드 담당 (집중교육)</td>
+			<td style="background:#c5fcdf; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">기존 A고객사 영업및관리 / GstarCAD 영업 및 관리 / HPE, Dell 서버 관심 키워드 담당 (집중교육)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#c5fcdf">23</td>
+			<td style="background:#c5fcdf; text-align:right; padding-right:20px">23</td>
 			<td style="background:#c5fcdf">영업본부</td>
-			<td style="background:#c5fcdf;text-align:right;padding-right:10px">ISR팀</td>
-			<td style="background:#c5fcdf; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95920">오정훈 대리</a>&nbsp;</td>
+			<td style="background:#c5fcdf; text-align:right; padding-right:10px">ISR팀</td>
+			<td style="background:#c5fcdf; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95920">오정훈 대리</a>&nbsp;</td>
 			<td style="background:#c5fcdf">12/07 (월)</td>
 			<td style="background:#c5fcdf">2026-12-07 20:45:01</td>
-			<td style="background:#c5fcdf;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">고객사 영업및관리 / 데스크탑, 모바일워크스테이션(부), 내부서포트</td>
+			<td style="background:#c5fcdf; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">고객사 영업및관리 / 데스크탑, 모바일워크스테이션(부), 내부서포트</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#c5fcdf">24</td>
+			<td style="background:#c5fcdf; text-align:right; padding-right:20px">24</td>
 			<td style="background:#c5fcdf">영업본부</td>
-			<td style="background:#c5fcdf;text-align:right;padding-right:10px">ISR팀</td>
-			<td style="background:#c5fcdf; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95898">윤서윤 주임</a>&nbsp;</td>
+			<td style="background:#c5fcdf; text-align:right; padding-right:10px">ISR팀</td>
+			<td style="background:#c5fcdf; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95898">윤서윤 주임</a>&nbsp;</td>
 			<td style="background:#c5fcdf">12/07 (월)</td>
 			<td style="background:#c5fcdf">2026-12-07 17:54:10</td>
-			<td style="background:#c5fcdf;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">내부 서포트</td>
+			<td style="background:#c5fcdf; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">내부 서포트</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#efe5b0">25</td>
+			<td style="background:#efe5b0; text-align:right; padding-right:20px">25</td>
 			<td style="background:#efe5b0">영업본부</td>
-			<td style="background:#efe5b0;text-align:right;padding-right:10px">DataScience팀</td>
-			<td style="background:#efe5b0; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95909">강지원 팀장</a>&nbsp;</td>
+			<td style="background:#efe5b0; text-align:right; padding-right:10px">DataScience팀</td>
+			<td style="background:#efe5b0; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95909">강지원 팀장</a>&nbsp;</td>
 			<td style="background:#efe5b0">12/07 (월)</td>
 			<td style="background:#efe5b0">2026-12-07 18:25:19</td>
-			<td style="background:#efe5b0;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">GPU서버, AI서버 (HPE, ASUS, Gigabyte)</td>
+			<td style="background:#efe5b0; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">GPU서버, AI서버 (HPE, ASUS, Gigabyte)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#efe5b0">26</td>
+			<td style="background:#efe5b0; text-align:right; padding-right:20px">26</td>
 			<td style="background:#efe5b0">영업본부</td>
-			<td style="background:#efe5b0;text-align:right;padding-right:10px">DataScience팀</td>
-			<td style="background:#efe5b0; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95886">서예은 부장</a>&nbsp;</td>
+			<td style="background:#efe5b0; text-align:right; padding-right:10px">DataScience팀</td>
+			<td style="background:#efe5b0; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95886">서예은 부장</a>&nbsp;</td>
 			<td style="background:#efe5b0">12/07 (월)</td>
 			<td style="background:#efe5b0">2026-12-07 16:36:40</td>
-			<td style="background:#efe5b0;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">기존거래업체관리 / NAS(Synology,QNAP,Seagate Storage) 키워드담당</td>
+			<td style="background:#efe5b0; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">기존거래업체관리 / NAS(Synology,QNAP,Seagate Storage) 키워드담당</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#efe5b0">27</td>
+			<td style="background:#efe5b0; text-align:right; padding-right:20px">27</td>
 			<td style="background:#efe5b0">영업본부</td>
-			<td style="background:#efe5b0;text-align:right;padding-right:10px">DataScience팀</td>
-			<td style="background:#efe5b0; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95917">윤준서 부장</a>&nbsp;</td>
+			<td style="background:#efe5b0; text-align:right; padding-right:10px">DataScience팀</td>
+			<td style="background:#efe5b0; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95917">윤준서 부장</a>&nbsp;</td>
 			<td style="background:#efe5b0">12/07 (월)</td>
 			<td style="background:#efe5b0">2026-12-07 19:42:44</td>
-			<td style="background:#efe5b0;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">Dell, 이중화솔루션, UPS, 전자칠판, 사이니지, HP POLY (화상회의)</td>
+			<td style="background:#efe5b0; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">Dell, 이중화솔루션, UPS, 전자칠판, 사이니지, HP POLY (화상회의)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#efe5b0">28</td>
+			<td style="background:#efe5b0; text-align:right; padding-right:20px">28</td>
 			<td style="background:#efe5b0">영업본부</td>
-			<td style="background:#efe5b0;text-align:right;padding-right:10px">DataScience팀</td>
-			<td style="background:#efe5b0; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95907">권은영 차장</a>&nbsp;</td>
+			<td style="background:#efe5b0; text-align:right; padding-right:10px">DataScience팀</td>
+			<td style="background:#efe5b0; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95907">권은영 차장</a>&nbsp;</td>
 			<td style="background:#efe5b0">12/07 (월)</td>
 			<td style="background:#efe5b0">2026-12-07 18:09:35</td>
-			<td style="background:#efe5b0;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">GPU서버, AI서버 (SuperMicro, Mitac(구. TYAN))</td>
+			<td style="background:#efe5b0; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">GPU서버, AI서버 (SuperMicro, Mitac(구. TYAN))</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#b6e9ff">29</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:20px">29</td>
 			<td style="background:#b6e9ff">기술지원본부</td>
-			<td style="background:#b6e9ff;text-align:right;padding-right:10px">기술지원팀</td>
-			<td style="background:#b6e9ff; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95916">안시우 팀장</a>&nbsp;</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:10px">기술지원팀</td>
+			<td style="background:#b6e9ff; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95916">안시우 팀장</a>&nbsp;</td>
 			<td style="background:#b6e9ff">12/07 (월)</td>
 			<td style="background:#b6e9ff">2026-12-07 19:27:50</td>
-			<td style="background:#b6e9ff;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">기술지원팀 총괄 (서버,네트워크,유지보수)</td>
+			<td style="background:#b6e9ff; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">기술지원팀 총괄 (서버,네트워크,유지보수)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#b6e9ff">30</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:20px">30</td>
 			<td style="background:#b6e9ff">기술지원본부</td>
-			<td style="background:#b6e9ff;text-align:right;padding-right:10px">기술지원팀</td>
-			<td style="background:#b6e9ff; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95919">서은지 과장</a>&nbsp;</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:10px">기술지원팀</td>
+			<td style="background:#b6e9ff; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95919">서은지 과장</a>&nbsp;</td>
 			<td style="background:#b6e9ff">12/07 (월)</td>
 			<td style="background:#b6e9ff">2026-12-07 19:57:14</td>
-			<td style="background:#b6e9ff;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">GPU 서버(정) 및 기술지원+유지보수(서버,워크스테이션,PC,노트북외)</td>
+			<td style="background:#b6e9ff; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">GPU 서버(정) 및 기술지원+유지보수(서버,워크스테이션,PC,노트북외)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#b6e9ff">31</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:20px">31</td>
 			<td style="background:#b6e9ff">기술지원본부</td>
-			<td style="background:#b6e9ff;text-align:right;padding-right:10px">기술지원팀</td>
-			<td style="background:#b6e9ff; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95903">오성민 대리</a>&nbsp;</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:10px">기술지원팀</td>
+			<td style="background:#b6e9ff; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95903">오성민 대리</a>&nbsp;</td>
 			<td style="background:#b6e9ff">12/07 (월)</td>
 			<td style="background:#b6e9ff">2026-12-07 18:00:29</td>
-			<td style="background:#b6e9ff;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">UPS(정),유지보수 및 기술지원(서버,워크스테이션,PC,노트북외)</td>
+			<td style="background:#b6e9ff; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">UPS(정),유지보수 및 기술지원(서버,워크스테이션,PC,노트북외)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#b6e9ff">32</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:20px">32</td>
 			<td style="background:#b6e9ff">기술지원본부</td>
-			<td style="background:#b6e9ff;text-align:right;padding-right:10px">기술지원팀</td>
-			<td style="background:#b6e9ff; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95889">조현정 대리</a>&nbsp;</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:10px">기술지원팀</td>
+			<td style="background:#b6e9ff; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95889">조현정 대리</a>&nbsp;</td>
 			<td style="background:#b6e9ff">12/07 (월)</td>
 			<td style="background:#b6e9ff">2026-12-07 17:15:37</td>
-			<td style="background:#b6e9ff;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">기술지원+유지보수(서버,워크스테이션,PC,노트북외)</td>
+			<td style="background:#b6e9ff; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">기술지원+유지보수(서버,워크스테이션,PC,노트북외)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#b6e9ff">33</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:20px">33</td>
 			<td style="background:#b6e9ff">기술지원본부</td>
-			<td style="background:#b6e9ff;text-align:right;padding-right:10px">기술지원팀</td>
-			<td style="background:#b6e9ff; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95921">안윤서 주임</a>&nbsp;</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:10px">기술지원팀</td>
+			<td style="background:#b6e9ff; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95921">안윤서 주임</a>&nbsp;</td>
 			<td style="background:#b6e9ff">12/07 (월)</td>
 			<td style="background:#b6e9ff">2026-12-08 09:08:22</td>
-			<td style="background:#b6e9ff;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">기술지원+유지보수(서버,워크스테이션,PC,노트북외)</td>
+			<td style="background:#b6e9ff; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">기술지원+유지보수(서버,워크스테이션,PC,노트북외)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#b6e9ff">34</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:20px">34</td>
 			<td style="background:#b6e9ff">기술지원본부</td>
-			<td style="background:#b6e9ff;text-align:right;padding-right:10px">기술지원팀</td>
-			<td style="background:#b6e9ff; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95899">한동현 주임</a>&nbsp;</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:10px">기술지원팀</td>
+			<td style="background:#b6e9ff; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95899">한동현 주임</a>&nbsp;</td>
 			<td style="background:#b6e9ff">12/07 (월)</td>
 			<td style="background:#b6e9ff">2026-12-07 17:54:40</td>
-			<td style="background:#b6e9ff;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">GPU 서버 및 기술지원+유지보수(서버,워크스테이션,PC,노트북외)</td>
+			<td style="background:#b6e9ff; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">GPU 서버 및 기술지원+유지보수(서버,워크스테이션,PC,노트북외)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#b6e9ff">35</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:20px">35</td>
 			<td style="background:#b6e9ff">기술지원본부</td>
-			<td style="background:#b6e9ff;text-align:right;padding-right:10px">기술지원팀</td>
-			<td style="background:#b6e9ff; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95900">안하윤 프로</a>&nbsp;</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:10px">기술지원팀</td>
+			<td style="background:#b6e9ff; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95900">안하윤 프로</a>&nbsp;</td>
 			<td style="background:#b6e9ff">12/07 (월)</td>
 			<td style="background:#b6e9ff">2026-12-07 17:57:11</td>
-			<td style="background:#b6e9ff;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">기술지원+유지보수(서버,워크스테이션,PC,노트북외)</td>
+			<td style="background:#b6e9ff; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">기술지원+유지보수(서버,워크스테이션,PC,노트북외)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#b6e9ff">36</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:20px">36</td>
 			<td style="background:#b6e9ff">기술지원본부</td>
-			<td style="background:#b6e9ff;text-align:right;padding-right:10px">기술지원팀</td>
-			<td style="background:#b6e9ff; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95887">황민서 프로</a>&nbsp;</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:10px">기술지원팀</td>
+			<td style="background:#b6e9ff; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95887">황민서 프로</a>&nbsp;</td>
 			<td style="background:#b6e9ff">12/07 (월)</td>
 			<td style="background:#b6e9ff">2026-12-07 17:11:54</td>
-			<td style="background:#b6e9ff;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">기술지원+유지보수(서버,워크스테이션,PC,노트북외)</td>
+			<td style="background:#b6e9ff; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">기술지원+유지보수(서버,워크스테이션,PC,노트북외)</td>
 		</tr>
 		<tr height="35">
-			<td style="text-align:right;padding-right:20px;background:#b6e9ff">37</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:20px">37</td>
 			<td style="background:#b6e9ff">기술지원본부</td>
-			<td style="background:#b6e9ff;text-align:right;padding-right:10px">기술지원팀</td>
-			<td style="background:#b6e9ff; text-align:left; padding-left:10px;"><a href="todaywork_read.html?UID=95888">조도윤 주임</a>&nbsp;</td>
+			<td style="background:#b6e9ff; text-align:right; padding-right:10px">기술지원팀</td>
+			<td style="background:#b6e9ff; text-align:left; padding-left:10px"><a href="todaywork_read.html?UID=95888">조도윤 주임</a>&nbsp;</td>
 			<td style="background:#b6e9ff">12/07 (월)</td>
 			<td style="background:#b6e9ff">2026-12-07 17:12:01</td>
-			<td style="background:#b6e9ff;font-size:11px;text-align:left;padding:5px;color:#4c88bf;word-break: break-all;line-height:1.7">아이마켓코리아 파견근무(OA부분) _정</td>
+			<td style="background:#b6e9ff; word-break: break-all; font-size:11px; text-align:left; padding:5px; color:#4c88bf; line-height:1.7">아이마켓코리아 파견근무(OA부분) _정</td>
 		</tr>
 	</tbody>
 	</table>
@@ -814,7 +819,7 @@ select { border:1px solid #bbb; height:27px; }
 </div>
 
 	<div id="both"></div>
-<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div class="gw-bt-0-solid-gray-300 gw-m-0-auto" style="background:#FFF">
 <div style="height:5px"></div>
 <script language="JavaScript" type="text/JavaScript">
 <!--
@@ -831,7 +836,7 @@ function kcpbox(ref) {
 //-->
 </script>
 <div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
-<div style="text-align:left">
+<div class="gw-text-left">
 	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="12"></td></tr>
 	   <tr><td align="center"><img src="../../its/image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../../its/image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../../its/image/bottom_img_21.gif" border="0"></a></td></tr>
@@ -839,7 +844,7 @@ function kcpbox(ref) {
 	   <tr><td height="15"></td></tr>
 	</table>
 </div>
-<div style="text-align:left">
+<div class="gw-text-left">
 	<table width="1200" border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="7"></td></tr>
 	   <tr><td width="1200px">
@@ -848,7 +853,7 @@ function kcpbox(ref) {
 				<td width="230" align="center"><a href="http://www.itket.com"><img src="../../its/image/itket_botlogo.gif" border="0"></a></td>
 				<td width="960" valign="top" align="center">
 					<table width="640" border="0" cellpadding="0" cellspacing="0">
-						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../../its/image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../../its/image/bottom_location.gif" border="0" align="absmiddle"></a>
+						<tr><td class="gw-c-a2a2a2" width="445" align="left"><a href="#" class="company"><img src="../../its/image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../../its/image/bottom_location.gif" border="0" align="absmiddle"></a>
 						    </td>
 						    <td align="right">
 						</td></tr>

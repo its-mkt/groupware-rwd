@@ -55,6 +55,11 @@ function keyWindow(ref) {
 //-->
 </script>
 
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -86,11 +91,11 @@ function keyWindow(ref) {
 	   </tr>
 	   <tr>
 		<th>중단사유</th>
-		<td><input type="text" name="stop_reason" style="width:95%;font-size:12px;color:#000" value=""></td>
+		<td><input class="gw-fs-12 gw-c-strong" type="text" name="stop_reason" style="width:95%" value=""></td>
 	   </tr>
 	   <tr>
 		<th>재시작사유</th>
-		<td><input type="text" name="start_reason"  style="width:95%;font-size:12px;color:#000" value=""></td>
+		<td><input class="gw-fs-12 gw-c-strong" type="text" name="start_reason"  style="width:95%" value=""></td>
 	   </tr>
 	</tbody>
 	<tfoot>
@@ -103,7 +108,7 @@ function keyWindow(ref) {
 	</tfoot>
 	</form>
 </table>
-<div style="clear:both; overflow:hidden; text-align:center; margin-top:50px;">
+<div class="gw-text-center" style="clear:both; overflow:hidden; margin-top:50px">
 	<button type="button" class="btn" onClick="location.href='holding_reason.html?keyword=A100';">중단사유 전체보기</button>
 </div>
 </div>

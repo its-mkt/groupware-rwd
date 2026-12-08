@@ -157,6 +157,11 @@ function aaa(chkbox)
 }
 
 </script>
+<!-- gwu:start --><link rel="stylesheet" href="../css/gw-utils.css"><link rel="stylesheet" href="../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../css/rwd-tables.css">
+<script src="../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../css/rwd.css">
@@ -166,7 +171,7 @@ function aaa(chkbox)
 
 <body marginwidth="0" marginheight="0" leftmargin="0" topmargin="0" style="background-color:#FAFAFA">
 <center>
-<table id="schedule" width="1060px" border="0" cellpadding="0" cellspacing="0">
+<table class="gw-w-1060" id="schedule" border="0" cellpadding="0" cellspacing="0">
     <tr><td height="10px"></td></tr>
     <tr>
       <td align="center" style="font-family:'Pretendard','Lato',sans-serif;font-size:26px;font-weight:500;color:#0076bd">
@@ -182,8 +187,8 @@ function aaa(chkbox)
     <tr><td width="1060px" valign="top" align="center">
         <table width="100%" border="0" cellpadding="0" cellspacing="1" bgcolor="#0073BB">
           <tr height="35" bgcolor="#FFFFFF">
-            <td width="15%" align="center" style="background-color:#0075BD; color:#FFF;"><b>차량예약기간</b></td>
-            <td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+            <td class="gw-c-white" width="15%" align="center" style="background-color:#0075BD"><b>차량예약기간</b></td>
+            <td class="gw-p-0-0-0-10" width="85%" bgcolor="#FFFFFF">
                 <input type="date" name="sdate" class="date_txt" value="2026-12-01"> &nbsp;
                 <select name="dur1_sh" class="sel1">
                     <option value="">선택</option>
@@ -225,24 +230,24 @@ function aaa(chkbox)
     <tr><td height="20"></td></tr>
     <tr><td style="padding:0px 0px 5px 0px;font-size:15px;font-weight:bold">외출정보 입력</td></tr>
     <tr><td width="1060px" valign="top" align="center">
-        <table width="1060px" border="0" cellpadding="0" cellspacing="1" bgcolor="#BBB">
+        <table class="gw-w-1060" border="0" cellpadding="0" cellspacing="1" bgcolor="#BBB">
         <tr height="35" bgcolor="#FFFFFF">
             <td width="15%" align="center" bgcolor="#F0F0F0"><b>외출목적</b></td>
-            <td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
-                <input type="text" name="schedule" value="" style="width:750px; height:30px;border:solid 1px #BBBBBB;color:#333333"> (50자 이내)
+            <td class="gw-p-0-0-0-10" width="85%" bgcolor="#FFFFFF">
+                <input class="gw-c-text" type="text" name="schedule" value="" style="width:750px; height:30px; border:solid 1px #BBBBBB"> (50자 이내)
             </td>
         </tr>
         <tr height="35" bgcolor="#FFFFFF">
             <td width="15%" align="center" bgcolor="#F0F0F0"><b>업무내용 상세입력</b></td>
-            <td width="85%" bgcolor="#FFFFFF" style="padding:10px">
-                <p style="font-weight:bold;color:#dd3320">실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부</p>
+            <td class="gw-p-10" width="85%" bgcolor="#FFFFFF">
+                <p class="gw-fw-bold" style="color:#dd3320">실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부</p>
                 <textarea name="detail" cols="100%" rows="3" style="width:830px; border:solid 1px #BBBBBB;padding:10px;color:#333"></textarea>
             </td>
         </tr>
         <tr height="35" bgcolor="#FFFFFF">
             <td width="15%" align="center" bgcolor="#F0F0F0"><b>방문지역<br>(경유지)</b></td>
             <td width="85%" bgcolor="#FFFFFF" style="padding:7px 0px 7px 10px">
-                <input type="text" name="via" size="66" value="" maxlength="64" style="height:26px;border:solid 1px #BBBBBB;color:#333333">
+                <input class="gw-c-text" type="text" name="via" size="66" value="" maxlength="64" style="height:26px; border:solid 1px #BBBBBB">
                 (경유지)<br><div style="height:5px;"></div> ※<br>
                 ※ 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인
             </td>
@@ -254,7 +259,7 @@ function aaa(chkbox)
             <td width="85%" bgcolor="#FFFFFF" style="padding:10px 0px 10px 10px">
                 <div style="display: inline-block;">
                     <span style="font-size:12px;color:red;font-weight:bold;letter-spacing:1px">'<font color='#444'>차량예약기간</font>' 먼저 선택</span><br><br>
-                <select name="car" id="carSelect" style="width:180px; font-size:12px;color:#333;height:30px; border:1px solid #bbb">
+                <select class="gw-fs-12 gw-c-text gw-b-1-solid-gray-400" name="car" id="carSelect" style="width:180px; height:30px">
                     <option value="">선택</option>
                     <option value="레이 11나1001">레이 11나1001</option>
                     <option value="레이 13라1003">레이 13라1003</option>
@@ -268,7 +273,7 @@ function aaa(chkbox)
                 <!--<br>※ K5수리중입니다.<BR>대체차량은 <span style="color:red;font-weight:bold">'기타'를 선택하여</span><br>등록하시고,임수빈과장에게<BR>직접 배차요청하세요.-->
                 </div>
 
-                <div style="display: inline-block; width:600px; margin-left:30px; vertical-align: top; border:1px solid #0076bd; padding:10px 10px 10px 10px;line-height:1.5; font-family:'Pretendard',sans-serif; font-weight:500">
+                <div class="gw-w-600" style="display: inline-block; margin-left:30px; vertical-align: top; border:1px solid #0076bd; padding:10px 10px 10px 10px; line-height:1.5; font-family:'Pretendard',sans-serif; font-weight:500">
 1번. 레이 11나1001 &nbsp; <span class='car-state' data-car="레이 11나1001">-----</span> ( 총누적거리: <font color=blue>51,199</font> Km / 11월 운행거리: <font color=blue>7,502</font> Km ) <br>
 2번. 레이 13라1003 &nbsp; <span class='car-state' data-car="레이 13라1003">-----</span> ( 총누적거리: <font color=blue>71,991</font> Km / 11월 운행거리: <font color=blue>6,409</font> Km ) <br>
 3번. K5 14마1004 &nbsp; <span class='car-state' data-car="K5 14마1004">-----</span> ( 총누적거리: <font color=blue>33,885</font> Km / 11월 운행거리: <font color=blue>2,486</font> Km ) <br>
@@ -280,7 +285,7 @@ function aaa(chkbox)
 
         <tr height="35" bgcolor="#FFFFFF">
             <td width="15%" align="center" bgcolor="#F0F0F0"><b> 운전자</b></td>
-            <td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+            <td class="gw-p-0-0-0-10" width="85%" bgcolor="#FFFFFF">
                 <select id="driver" name="driver" class="sel">
 <option value='정진우'>정진우 대리</option><option value='조은영'>조은영 주임</option><option value='이지훈'>이지훈 팀장</option><option value='정진우'>정진우 대리</option><option value='강미영'>강미영 과장</option><option value='한성민'>한성민 주임</option><option value='안시우'>안시우 팀장</option><option value='황하준'>황하준 대리</option><option value='오성민'>오성민 대리</option><option value='권은영'>권은영 차장</option><option value='안준서'>안준서 이사</option><option value='안하윤'>안하윤 프로</option><option value='황서윤'>황서윤 주임</option><option value='김지민'>김지민 대리</option><option value='박현우'>박현우 대리</option><option value='강정은'>강정은 차장</option><option value='한유진'>한유진 대리</option><option value='이민준'>이민준 대리</option><option value='윤도윤'>윤도윤 팀장</option><option value='서은지'>서은지 과장</option><option value='조상우'>조상우 차장</option><option value='오정훈'>오정훈 대리</option><option value='장지유'>장지유 팀장</option><option value='조현정'>조현정 대리</option><option value='황현정'>황현정 팀장</option><option value='장윤서'>장윤서 차장</option><option value='강지원'>강지원 팀장</option><option value='서태현'>서태현 대리</option><option value='김다은'>김다은 주임</option><option value='안윤서'>안윤서 주임</option><option value='윤준서'>윤준서 부장</option><option value='임수빈'>임수빈 과장</option><option value='서예은'>서예은 부장</option><option value='김민재'>김민재 팀장</option><option value='장민재'>장민재 대리</option><option value='오유진'>오유진 이사</option><option value='박유진'>박유진 대리</option><option value='황민서'>황민서 프로</option><option value='윤서윤'>윤서윤 주임</option><option value='한동현'>한동현 주임</option>                </select> &nbsp; <font style='color:#dd3300; font-size:12px; font-weight:bold'>(차량운행후 운행일지 작성자)</font>
             </td>
@@ -288,14 +293,14 @@ function aaa(chkbox)
 
         <tr height="35" bgcolor="#FFFFFF">
             <td width="15%" align="center" bgcolor="#F0F0F0"><b><font color=red>*</font> 방문업체명</b></td>
-            <td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+            <td class="gw-p-0-0-0-10" width="85%" bgcolor="#FFFFFF">
                 <input type="text" name="company" value="" class="inp_txt_150"> ( 방문업체가 복수인 경우 콤마(,)로 구분)
             </td>
         </tr>
 
         <tr height="35" bgcolor="#FFFFFF">
             <td width="15%" align="center" bgcolor="#F0F0F0"><b>방문업체 영업대표명</b></td>
-            <td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+            <td class="gw-p-0-0-0-10" width="85%" bgcolor="#FFFFFF">
                 <select name="salesman" class="sel">
                     <option value="">선택</option>
 <option value='조은영'>조은영</option><option value='이지훈'>이지훈</option><option value='정진우'>정진우</option><option value='강미영'>강미영</option><option value='한성민'>한성민</option><option value='안시우'>안시우</option><option value='황하준'>황하준</option><option value='오성민'>오성민</option><option value='권은영'>권은영</option><option value='안하윤'>안하윤</option><option value='황서윤'>황서윤</option><option value='김지민'>김지민</option><option value='박현우'>박현우</option><option value='강정은'>강정은</option><option value='한유진'>한유진</option><option value='이민준'>이민준</option><option value='윤도윤'>윤도윤</option><option value='서은지'>서은지</option><option value='조상우'>조상우</option><option value='오정훈'>오정훈</option><option value='장지유'>장지유</option><option value='조현정'>조현정</option><option value='황현정'>황현정</option><option value='장윤서'>장윤서</option><option value='오픈마켓'>오픈마켓</option><option value='강지원'>강지원</option><option value='서태현'>서태현</option><option value='장지민'>장지민</option><option value='김다은'>김다은</option><option value='안윤서'>안윤서</option><option value='윤준서'>윤준서</option><option value='임수빈'>임수빈</option><option value='서예은'>서예은</option><option value='김민재'>김민재</option><option value='장민재'>장민재</option><option value='박유진'>박유진</option><option value='황민서'>황민서</option><option value='윤서윤'>윤서윤</option><option value='한동현'>한동현</option>                </select> &nbsp; ( 없으면 선택하지 않아도 됨 )
@@ -304,7 +309,7 @@ function aaa(chkbox)
 
         <tr height="52" bgcolor="#FFFFFF">
             <td width="15%" align="center" bgcolor="#F0F0F0"><font color=blue><b>동행직원</b></font></td>
-            <td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+            <td class="gw-p-0-0-0-10" width="85%" bgcolor="#FFFFFF">
                 <font color=darkblue><b>기술지원요청</b></font>
                 <input type="checkbox" name="yeyak" id="yeyak" value="y" onClick="aaa(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                 동행직원 이름&nbsp;
@@ -315,16 +320,16 @@ function aaa(chkbox)
 
         <tr height="35" bgcolor="#FFFFFF">
             <td width="15%" align="center" bgcolor="#F0F0F0"><b>직출여부</b></td>
-            <td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+            <td class="gw-p-0-0-0-10" width="85%" bgcolor="#FFFFFF">
                 직출합니다 <input type="checkbox" name="jikchul" value="Y"> &nbsp; &nbsp; ★ 체크시 현장으로 직접출근으로 간주합니다.
             </td>
         </tr>
 
         <tr height="35" bgcolor="#FFFFFF">
             <td width="15%" align="center" bgcolor="#F0F0F0"><b><font color=red>*</font> 카드리더기 지참</b></td>
-            <td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+            <td class="gw-p-0-0-0-10" width="85%" bgcolor="#FFFFFF">
                 지참시 체크 <input type="checkbox" name="cardreader" value="Y"> &nbsp; &nbsp; 지참 외출자
-                <input type="text" name="cardman" size="10" style="height:26px;border:solid 1px #BBBBBB;color:#333">
+                <input class="gw-c-text" type="text" name="cardman" size="10" style="height:26px; border:solid 1px #BBBBBB">
             </td>
         </tr>
 
@@ -334,7 +339,7 @@ function aaa(chkbox)
     <tr><td height="30"></td></tr>
     <tr><td height="40">
         <ul style="list-style-type:none">
-        <li style="width:60%;float:right;text-align:left">
+        <li class="gw-text-left" style="width:60%; float:right">
             <a href="#" onclick="goBackOrClose(); return false;"><img src="image/btn/btn_schedcancel.gif" border="0"></a> &nbsp; &nbsp; &nbsp; &nbsp;
             <a href="javascript:checkForm()"><img src="image/btn/btn_schedsave.gif" border="0"></a> &nbsp; &nbsp;
         </li>

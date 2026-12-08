@@ -90,7 +90,7 @@
 | 보조 버튼 | `--gw-gray-50` | `--gw-text` | `--gw-border` | 검색·보기·초기화 등 대부분 |
 | 진한 버튼 | `--gw-gray-700` | 흰색 | `--gw-gray-750` | 신규등록 등 목록 상단 동작 |
 
-- 높이는 `--gw-control-md`(28px), 큰 버튼은 `--gw-control-lg`(35px). 좌우 여백 10px, 모서리 `--gw-radius-sm`(3px), 글자 12px.
+- 높이는 `--gw-control-md`(28px), 큰 버튼은 `--gw-control-lg`(35px). 좌우 여백 10px, 모서리 `--gw-radius`(0, 직각), 글자 12px.
 - 삭제처럼 되돌릴 수 없는 동작은 보조 버튼에 글자만 `--gw-text-danger`.
 
 ### 입력창·선택 상자
@@ -106,8 +106,13 @@
 - 일요일·공휴일 글자 `--gw-red`, 토요일 `--gw-blue-day`.
 - 칸 배경 `--gw-gray-75`, 오늘 `--gw-green-today`, 공휴일 칸 `--gw-pink-holiday`.
 
+### 모서리 (모든 요소)
+- 모든 요소의 모서리는 `--gw-radius`(0, 직각)이다. 원래 그룹웨어가 모두 직각이라 그대로 맞춘다. 카드·패널은 `--gw-radius-card`(= `--gw-radius`).
+- 구분은 모서리 대신 1px 테두리(`--gw-border-light`)나 배경색 차이로 한다.
+- 버튼·입력창·검색창·조건 칩·상태 배지·세그먼트·더보기 버튼·바텀 시트·팝업·햄버거 버튼까지 예외 없이 직각. 상태 점·시트 손잡이도 네모로 둔다.
+
 ### 팝업·레이어
-- 흰 배경, 그림자 `--gw-shadow-md`, 모서리 `--gw-radius-lg`(6px).
+- 흰 배경, 그림자 `--gw-shadow-md`, 모서리 `--gw-radius`(0).
 
 ### 상태 글자
 - 미결재 건수처럼 확인이 필요한 숫자는 `--gw-text-danger`.
@@ -121,7 +126,7 @@
 
 ```css
 .my-table th { background: var(--gw-bg-table-head); border: 1px solid var(--gw-border-light); }
-.my-btn { height: var(--gw-control-md); border-radius: var(--gw-radius-sm); }
+.my-btn { height: var(--gw-control-md); border-radius: var(--gw-radius); }
 ```
 
 - 페이지 HTML에는 아직 넣지 않았다. 적용은 다음 개선 작업에서 한다.
@@ -136,3 +141,4 @@
 - **표 머리 배경**: 7가지 중 메인의 연파랑 `#e0f1fd`를 표준으로 정했다. 대표색과 같은 계열이기 때문이다.
 - **버튼**: 5종 이상을 3종(주·보조·진한)으로 줄였다.
 - **간격**: 관측값이 5px 단위라 4px 단위로 바꾸지 않고 5px 단위를 유지했다.
+- **모서리 (사용자 지시, 2026-12-08)**: 원래 그룹웨어가 모두 직각이므로 카드뿐 아니라 버튼·입력창·칩·배지·팝업까지 모든 모서리를 0으로 정했다 (`--gw-radius: 0`). `--gw-radius-sm`~`full` 은 관측값 기록용으로만 남긴다.

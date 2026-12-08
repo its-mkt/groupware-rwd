@@ -279,6 +279,11 @@ function send_post(){
 
 //-->
 </script>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -290,8 +295,8 @@ function send_post(){
   <div id="epaywrap">
 	<table id="stamp_tbl" border="0" cellpadding="0" cellspacing="0">
 	   <tr>
-		<td style="width:255px; height:85px;text-align:center;"><img src="../image/logo/itket_logo.jpg" border="0" id="logo"></td>
-		<td id="stamp" style="width:560px; text-align:right">
+		<td class="gw-text-center" style="width:255px; height:85px"><img src="../image/logo/itket_logo.jpg" border="0" id="logo"></td>
+		<td class="gw-text-right" id="stamp" style="width:560px">
 			<table id="stamp_tbl1" border="0" cellpadding="0" cellspacing="0">
 			   <tr>
 				<th rowspan="2">결<br>재</th>
@@ -314,10 +319,10 @@ function send_post(){
 		<div id="epayform_title"><img src="../image/title/epayform_title.jpg" border="0"></div>
 		<table id="total_account" border="0" cellpadding="0" cellspacing="0">
 		   <tr>
-			<td style="width:600px; height:40px;padding-left:30px">
+			<td class="gw-pl-30" style="width:600px; height:40px">
 				<span style="width:430px">일금 <input type="input" id="sum1" name="sum1">원정</span>
 			</td>
-			<td style="text-align:right;padding-right:10px;">
+			<td class="gw-text-right gw-pr-10">
 				<span class="right">(￦ <input type="input" id="sum2" name="sum2" readonly> )</span>
 			</td>
 		   </tr>
@@ -343,7 +348,7 @@ function send_post(){
 					<input type="text" id="datepicker2" name="jichul_day" class="txt_200" value="년 월 일">
 				</td>
 				<th style="border-left:1px dashed #bbb">인</th>
-				<td style="text-align:left;padding-left:10px;">
+				<td style="text-align:left; padding-left:10px">
 					<select name="accountName" class="accSel">
 						<option value="">선택</option>
 						<option value="복리후생비">복리후생비</option>
@@ -555,10 +560,10 @@ function send_post(){
 		</tr>
 	   </table>
 	</div>
-	<p style="font-size:11px;color:#888;margin-top:10px;line-height:1.5">※ 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는<br> <font color='#0076bd'>더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다</font></p>
+	<p class="gw-fs-11 gw-c-gray-550 gw-lh-1_5" style="margin-top:10px">※ 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는<br> <font color='#0076bd'>더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다</font></p>
 	</div>
 	<table ID="epay_tbl" border="0" cellpadding="0" cellspacing="0">
-			    <tr><td colspan="4" height="40px" style="text-align:center">
+			    <tr><td class="gw-text-center" colspan="4" height="40px">
                 		<a href="javascript:window.close();"><img src="../image/btn/btn_cancel.gif" border="0"></a> &nbsp; &nbsp; &nbsp;
                 		<a href="javascript:send_post()"><img src="../image/btn/btn_registsave.gif" border="0"></a>
 				</td></tr>

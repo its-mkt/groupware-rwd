@@ -209,15 +209,20 @@ button.noline { border:none; background-color:none; }
 -->
 </style>
 
+<!-- gwu:start --><link rel="stylesheet" href="../css/gw-utils.css"><link rel="stylesheet" href="../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../css/rwd-tables.css">
+<script src="../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../css/rwd.css">
 <script src="../css/rwd.js" defer></script>
 <!-- rwd:end -->
 </head>
-<body  style="margin:0;padding:20px 0px 28px 0px;background-color:#FFFFFF">
+<body class="gw-m-0"  style="padding:20px 0px 28px 0px; background-color:#FFFFFF">
 <form name="form1" action="#" method="post" enctype="multipart/form-data" onsubmit="return checkForm();">
-<div style="width:940px;margin:0 auto;overflow:hidden;border:3px solid #333;background-color:#FFF">
+<div class="gw-m-0-auto gw-w-940" style="overflow:hidden; border:3px solid #333; background-color:#FFF">
     <div id="title">휴일/연장근무 계획서</div>
     <table id="head1" width="100%" border="0" cellpadding="0" cellspacing="0">
 	<tr>
@@ -242,12 +247,12 @@ button.noline { border:none; background-color:none; }
 			</table>
 		</th>
 		<td width="25px" height="110px">결<br><br>재</td>
-		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>담당</th></tr><tr><td class="tdstamp"><img src="../its2/img/member/user043_stamp.jpg" width="75px" style="border:none"></td></tr></table></td>
-		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>팀장</th></tr><tr><td class="tdstamp"><img src="../its2/img/member/blank_stamp.jpg" width="76px" style="border:none"></td></tr></table></td>
-		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>부장</th></tr><tr><td class="tdstamp"><img src="../its2/img/member/slash_stamp.jpg" width="76px" style="border:none"></td></tr></table></td>
-		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>본부장</th></tr><tr><td class="tdstamp"><img src="../its2/img/member/blank_stamp.jpg" width="76px" style="border:none"></td></tr></table></td>
-		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>부사장</th></tr><tr><td class="tdstamp"><img src="../its2/img/member/slash_stamp.jpg" width="76px" style="border:none"></td></tr></table></td>
-		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>대표이사</th></tr><tr><td class="tdstamp"><img src="../its2/img/member/slash_stamp.jpg" width="76px" style="border:none"></td></tr></table></td>
+		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>담당</th></tr><tr><td class="tdstamp"><img class="gw-b-none" src="../its2/img/member/user043_stamp.jpg" width="75px"></td></tr></table></td>
+		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>팀장</th></tr><tr><td class="tdstamp"><img class="gw-b-none" src="../its2/img/member/blank_stamp.jpg" width="76px"></td></tr></table></td>
+		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>부장</th></tr><tr><td class="tdstamp"><img class="gw-b-none" src="../its2/img/member/slash_stamp.jpg" width="76px"></td></tr></table></td>
+		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>본부장</th></tr><tr><td class="tdstamp"><img class="gw-b-none" src="../its2/img/member/blank_stamp.jpg" width="76px"></td></tr></table></td>
+		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>부사장</th></tr><tr><td class="tdstamp"><img class="gw-b-none" src="../its2/img/member/slash_stamp.jpg" width="76px"></td></tr></table></td>
+		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>대표이사</th></tr><tr><td class="tdstamp"><img class="gw-b-none" src="../its2/img/member/slash_stamp.jpg" width="76px"></td></tr></table></td>
 	</tr>
 	<tr>
 		<th colspan="8" class="bigtitle">아래와 같이 휴일/연장 근무를 신청합니다.</th>
@@ -284,12 +289,12 @@ button.noline { border:none; background-color:none; }
 	 </tr>
          <tr>
 		<th>근 무 직 원</th>
-		<td colspan="2"><input type="text" name="asistants" class="inp_txt_300"> &nbsp;  <span style="color:red">※ 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성</span></td>
+		<td colspan="2"><input type="text" name="asistants" class="inp_txt_300"> &nbsp;  <span class="gw-c-danger">※ 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성</span></td>
 	 </tr>
     </table>
 </div>
-	<div style="text-align:center; padding:30px 0px 10px;">
-    <div style="text-align:center; padding:30px 0px 10px;">
+	<div class="gw-text-center" style="padding:30px 0px 10px">
+    <div class="gw-text-center" style="padding:30px 0px 10px">
         <button class="noline" type="button" onclick="window.close();">
             <img src="image/btn/btn_schedcancel.gif" border="0" alt="취소">
         </button>

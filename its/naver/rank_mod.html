@@ -54,6 +54,11 @@ function keyWindow(ref) {
 //-->
 </script>
 
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -86,21 +91,21 @@ function keyWindow(ref) {
 	   <tr>
 		<th>체크 및 수정일시</th>
 		<td>
-		    <input type="text" name="udate" size="15" style="text-align:center" value="2026-12-08 11:05:01"></td>
+		    <input class="gw-text-center" type="text" name="udate" size="15" value="2026-12-08 11:05:01"></td>
 		</td>
 	   </tr>
 	   <tr>
 		<th>입찰금액 및 순위 수정내용</th>
 		<td>
-		  현재 <input type="number" name="bef" style="width:70px; text-align:right" maxlength="6" value="0" placeholder="현재"> &nbsp; &nbsp; &nbsp;
-		  수정 <input type="number" name="aft" style="width:70px; text-align:right" maxlength="6" value="0" placeholder="수정"> &nbsp; &nbsp; &nbsp;
-		  순위 <input type="number" name="ranking" style="width:30px; text-align:right" maxlength="2" value="0" placeholder="순위"> 
+		  현재 <input class="gw-text-right" type="number" name="bef" style="width:70px" maxlength="6" value="0" placeholder="현재"> &nbsp; &nbsp; &nbsp;
+		  수정 <input class="gw-text-right" type="number" name="aft" style="width:70px" maxlength="6" value="0" placeholder="수정"> &nbsp; &nbsp; &nbsp;
+		  순위 <input class="gw-text-right" type="number" name="ranking" style="width:30px" maxlength="2" value="0" placeholder="순위"> 
 		</td>
 	   </tr>
 	   <tr>
 		<th>추후 후속작업</th>
 		<td>
-		    <input type="text" name="policy" size="40" style="text-align:left" value=""></td>
+		    <input class="gw-text-left" type="text" name="policy" size="40" value=""></td>
 		</td>
 	   </tr>
 	</tbody>

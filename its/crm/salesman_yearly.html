@@ -47,6 +47,11 @@ a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
 #topwrap #topmenu { }
 #wrap { }
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><link rel="stylesheet" href="../../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -130,7 +135,7 @@ span.btn a { color:#eee;  }
                 <li style="width:70%; float:left; padding:8px 0px 8px 20px;">
                         &bull; <a href="../index.html">그룹웨어홈</a>
                 </li>
-                <li style="width:30%; float:right; text-align:right; padding:8px 10px 8px 0px">
+                <li class="gw-text-right" style="width:30%; float:right; padding:8px 10px 8px 0px">
                                         정진우님 &nbsp; &nbsp;
                         <a href="#">로그아웃</a>
                                 </li>
@@ -139,15 +144,15 @@ span.btn a { color:#eee;  }
 </div>
 <div class="gocust">
 	<ul>
-	   <li style="width:49%;text-align:left;float:left;padding-top:9px">
+	   <li class="gw-text-left" style="width:49%; float:left; padding-top:9px">
 		<span>거래업체수 : 총 5,816개</span>
 	   </li>
-	   <li style="width:50%; text-align:right;float:right">
+	   <li class="gw-text-right" style="width:50%; float:right">
                 <a href="index.html" class="gocustomer">고객사</a>
                 <a href="sale_list.html" class="gocustomer">매출현황</a>
                 <a href="customer_sale_list.html" class="gocustomer">고객사별 매출정보</a>
                 <a href="#" class="gocustomer">고객사별 연간매출</a>
-                <a href="#" class="gocustomer">연도별 거래고객정보 <span style="color:red;font-weight:bold">&#9733;</span></a>
+                <a href="#" class="gocustomer">연도별 거래고객정보 <span class="gw-c-danger gw-fw-bold">&#9733;</span></a>
                 <a href="salesman_yearly.html" class="gocustomer">영업대표별 연간매출</a>
 	   </li>
 	</ul>
@@ -158,7 +163,7 @@ span.btn a { color:#eee;  }
 				<col width="50%" />
 				<col width="50%" />
 			</colgroup>
-                        <tr><td colspan="2" style="padding:0px 0px 20px 0px; text-align:center">
+                        <tr><td class="gw-text-center" colspan="2" style="padding:0px 0px 20px 0px">
 					<a href="salesman_yearly.html" class="title">영업대표별 연간매출정보</a>
 			</td></tr>
 			<form name="cForm" action="salesman_yearly.html" method="post" enctype="multipart/form-data">
@@ -179,7 +184,7 @@ span.btn a { color:#eee;  }
             <input type="hidden" name="select_str" value="">
      </form>
 			<tr><td valign="top" colspan="2">
-				<table id="notice_tbl" width="1700px" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed;border-left:1px solid #51aeb9;border-right:1px solid #51aeb9;border-bottom:1px solid #51aeb9;">
+				<table class="gw-w-1700" id="notice_tbl" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed;border-left:1px solid #51aeb9;border-right:1px solid #51aeb9;border-bottom:1px solid #51aeb9;">
 				<colgroup>
 					<col width="90px" />
 
@@ -246,7 +251,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#ff3581">-43.0<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%8B%A0%EC%A0%95%EC%9D%80&sdate=2025.01.01&edate=2025.12.31">8,636,788,396</a></td>
                                         <td class="right" style="background-color:;color:#">8.6<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%8B%A0%EC%A0%95%EC%9D%80&sdate=2026.01.01&edate=2026.12.31">4,816,491,123</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%8B%A0%EC%A0%95%EC%9D%80&sdate=2026.01.01&edate=2026.12.31">4,816,491,123</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#ff3581">-5.0<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">312,852,563</td>
                                         <td class="right" style="background-color:#def2d3">37,763,117</td>
@@ -278,7 +283,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%8B%A0%EC%A0%95%EC%9D%80&sdate=2026.01.01&edate=2026.12.31"><font color="#888">8</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%8B%A0%EC%A0%95%EC%9D%80&sdate=2026.01.01&edate=2026.12.31"><font color="#888">8</font></a></td>
                                         <td class="center"></td>
 
 
@@ -298,7 +303,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#">29.3<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%95%88%EC%A4%80%EC%84%9C&sdate=2025.01.01&edate=2025.12.31">66,163,068</a></td>
                                         <td class="right" style="background-color:;color:#ff3581">-60.6<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%95%88%EC%A4%80%EC%84%9C&sdate=2026.01.01&edate=2026.12.31">22,866,036</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%95%88%EC%A4%80%EC%84%9C&sdate=2026.01.01&edate=2026.12.31">22,866,036</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#">118.6<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">921,764,787</td>
                                         <td class="right" style="background-color:#def2d3">86,283,823</td>
@@ -330,7 +335,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%95%88%EC%A4%80%EC%84%9C&sdate=2026.01.01&edate=2026.12.31"><font color="#888">15</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%95%88%EC%A4%80%EC%84%9C&sdate=2026.01.01&edate=2026.12.31"><font color="#888">15</font></a></td>
                                         <td class="center"></td>
 
 
@@ -350,7 +355,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#">0.0<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%A0%95%EC%A7%84%EC%9A%B0&sdate=2025.01.01&edate=2025.12.31">0</a></td>
                                         <td class="right" style="background-color:;color:#">0.0<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%A0%95%EC%A7%84%EC%9A%B0&sdate=2026.01.01&edate=2026.12.31">0</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%A0%95%EC%A7%84%EC%9A%B0&sdate=2026.01.01&edate=2026.12.31">0</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#">0.0<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">0</td>
                                         <td class="right" style="background-color:#def2d3">0</td>
@@ -382,7 +387,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%A0%95%EC%A7%84%EC%9A%B0&sdate=2026.01.01&edate=2026.12.31"><font color="#888">0</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%A0%95%EC%A7%84%EC%9A%B0&sdate=2026.01.01&edate=2026.12.31"><font color="#888">0</font></a></td>
                                         <td class="center"></td>
 
 
@@ -402,7 +407,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#">29.4<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%9D%B4%EC%A7%80%ED%9B%88&sdate=2025.01.01&edate=2025.12.31">710,304,973</a></td>
                                         <td class="right" style="background-color:;color:#ff3581">-72.2<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%9D%B4%EC%A7%80%ED%9B%88&sdate=2026.01.01&edate=2026.12.31">4,805,652,067</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%9D%B4%EC%A7%80%ED%9B%88&sdate=2026.01.01&edate=2026.12.31">4,805,652,067</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#">49.6<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">312,852,563</td>
                                         <td class="right" style="background-color:#def2d3">37,763,117</td>
@@ -434,7 +439,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%9D%B4%EC%A7%80%ED%9B%88&sdate=2026.01.01&edate=2026.12.31"><font color="#888">24</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%9D%B4%EC%A7%80%ED%9B%88&sdate=2026.01.01&edate=2026.12.31"><font color="#888">24</font></a></td>
                                         <td class="center"></td>
 
 
@@ -454,7 +459,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#ff3581">-37.7<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EA%B9%80%EB%AF%BC%EC%9E%AC&sdate=2025.01.01&edate=2025.12.31">1,629,660,718</a></td>
                                         <td class="right" style="background-color:;color:#">24.9<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EA%B9%80%EB%AF%BC%EC%9E%AC&sdate=2026.01.01&edate=2026.12.31">3,237,536,427</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EA%B9%80%EB%AF%BC%EC%9E%AC&sdate=2026.01.01&edate=2026.12.31">3,237,536,427</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#">88.0<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">3,232,060,323</td>
                                         <td class="right" style="background-color:#def2d3">315,139,999</td>
@@ -486,7 +491,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EA%B9%80%EB%AF%BC%EC%9E%AC&sdate=2026.01.01&edate=2026.12.31"><font color="#888">26</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EA%B9%80%EB%AF%BC%EC%9E%AC&sdate=2026.01.01&edate=2026.12.31"><font color="#888">26</font></a></td>
                                         <td class="center"></td>
 
 
@@ -506,7 +511,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#">5081.8<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EA%B0%95%EC%A0%95%EC%9D%80&sdate=2025.01.01&edate=2025.12.31">6,522,643,604</a></td>
                                         <td class="right" style="background-color:;color:#ff3581">-12.3<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EA%B0%95%EC%A0%95%EC%9D%80&sdate=2026.01.01&edate=2026.12.31">8,641,263,974</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EA%B0%95%EC%A0%95%EC%9D%80&sdate=2026.01.01&edate=2026.12.31">8,641,263,974</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#">215.3<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">949,537,769</td>
                                         <td class="right" style="background-color:#def2d3">70,563,137</td>
@@ -538,7 +543,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EA%B0%95%EC%A0%95%EC%9D%80&sdate=2026.01.01&edate=2026.12.31"><font color="#888">56</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EA%B0%95%EC%A0%95%EC%9D%80&sdate=2026.01.01&edate=2026.12.31"><font color="#888">56</font></a></td>
                                         <td class="center"></td>
 
 
@@ -558,7 +563,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#">280.9<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%9E%A5%EC%A7%80%EC%9C%A0&sdate=2025.01.01&edate=2025.12.31">8,675,439,621</a></td>
                                         <td class="right" style="background-color:;color:#ff3581">-23.9<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%9E%A5%EC%A7%80%EC%9C%A0&sdate=2026.01.01&edate=2026.12.31">7,001,587,117</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%9E%A5%EC%A7%80%EC%9C%A0&sdate=2026.01.01&edate=2026.12.31">7,001,587,117</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#ff3581">-61.9<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">1,536,439,126</td>
                                         <td class="right" style="background-color:#def2d3">949,537,769</td>
@@ -590,7 +595,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%9E%A5%EC%A7%80%EC%9C%A0&sdate=2026.01.01&edate=2026.12.31"><font color="#888">46</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%9E%A5%EC%A7%80%EC%9C%A0&sdate=2026.01.01&edate=2026.12.31"><font color="#888">46</font></a></td>
                                         <td class="center"></td>
 
 
@@ -610,7 +615,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#">96.5<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%A1%B0%EC%83%81%EC%9A%B0&sdate=2025.01.01&edate=2025.12.31">4,338,372,290</a></td>
                                         <td class="right" style="background-color:;color:#">24.3<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%A1%B0%EC%83%81%EC%9A%B0&sdate=2026.01.01&edate=2026.12.31">6,042,755,366</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%A1%B0%EC%83%81%EC%9A%B0&sdate=2026.01.01&edate=2026.12.31">6,042,755,366</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#">67.8<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">1,536,439,126</td>
                                         <td class="right" style="background-color:#def2d3">145,719,043</td>
@@ -642,7 +647,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%A1%B0%EC%83%81%EC%9A%B0&sdate=2026.01.01&edate=2026.12.31"><font color="#888">37</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%A1%B0%EC%83%81%EC%9A%B0&sdate=2026.01.01&edate=2026.12.31"><font color="#888">37</font></a></td>
                                         <td class="center"></td>
 
 
@@ -662,7 +667,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#">0.0<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EA%B0%95%EB%AF%B8%EC%98%81&sdate=2025.01.01&edate=2025.12.31">693,631,625</a></td>
                                         <td class="right" style="background-color:;color:#">0.0<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EA%B0%95%EB%AF%B8%EC%98%81&sdate=2026.01.01&edate=2026.12.31">5,213,324,177</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EA%B0%95%EB%AF%B8%EC%98%81&sdate=2026.01.01&edate=2026.12.31">5,213,324,177</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#">149.4<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">5,467,261,064</td>
                                         <td class="right" style="background-color:#def2d3">669,481,277</td>
@@ -694,7 +699,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EA%B0%95%EB%AF%B8%EC%98%81&sdate=2026.01.01&edate=2026.12.31"><font color="#888">62</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EA%B0%95%EB%AF%B8%EC%98%81&sdate=2026.01.01&edate=2026.12.31"><font color="#888">62</font></a></td>
                                         <td class="center"></td>
 
 
@@ -714,7 +719,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#">0.0<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EB%B0%95%ED%98%84%EC%9A%B0&sdate=2025.01.01&edate=2025.12.31">299,477,331</a></td>
                                         <td class="right" style="background-color:;color:#">0.0<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EB%B0%95%ED%98%84%EC%9A%B0&sdate=2026.01.01&edate=2026.12.31">1,052,821,851</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EB%B0%95%ED%98%84%EC%9A%B0&sdate=2026.01.01&edate=2026.12.31">1,052,821,851</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#">303.6<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">5,467,261,064</td>
                                         <td class="right" style="background-color:#def2d3">669,481,277</td>
@@ -746,7 +751,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EB%B0%95%ED%98%84%EC%9A%B0&sdate=2026.01.01&edate=2026.12.31"><font color="#888">124</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EB%B0%95%ED%98%84%EC%9A%B0&sdate=2026.01.01&edate=2026.12.31"><font color="#888">124</font></a></td>
                                         <td class="center"></td>
 
 
@@ -766,7 +771,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#">0.0<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%98%A4%EC%A0%95%ED%9B%88&sdate=2025.01.01&edate=2025.12.31">522,989,191</a></td>
                                         <td class="right" style="background-color:;color:#">0.0<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%98%A4%EC%A0%95%ED%9B%88&sdate=2026.01.01&edate=2026.12.31">6,655,869,058</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%98%A4%EC%A0%95%ED%9B%88&sdate=2026.01.01&edate=2026.12.31">6,655,869,058</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#">591.2<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">5,467,261,064</td>
                                         <td class="right" style="background-color:#def2d3">669,481,277</td>
@@ -798,7 +803,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%98%A4%EC%A0%95%ED%9B%88&sdate=2026.01.01&edate=2026.12.31"><font color="#888">88</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%98%A4%EC%A0%95%ED%9B%88&sdate=2026.01.01&edate=2026.12.31"><font color="#888">88</font></a></td>
                                         <td class="center"></td>
 
 
@@ -818,7 +823,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#">0.0<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%A1%B0%EC%9D%80%EC%98%81&sdate=2025.01.01&edate=2025.12.31">0</a></td>
                                         <td class="right" style="background-color:;color:#">0.0<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%A1%B0%EC%9D%80%EC%98%81&sdate=2026.01.01&edate=2026.12.31">798,303,667</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%A1%B0%EC%9D%80%EC%98%81&sdate=2026.01.01&edate=2026.12.31">798,303,667</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#">0.0<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">0</td>
                                         <td class="right" style="background-color:#def2d3">0</td>
@@ -850,7 +855,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%A1%B0%EC%9D%80%EC%98%81&sdate=2026.01.01&edate=2026.12.31"><font color="#888">31</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%A1%B0%EC%9D%80%EC%98%81&sdate=2026.01.01&edate=2026.12.31"><font color="#888">31</font></a></td>
                                         <td class="center"></td>
 
 
@@ -870,7 +875,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#">0.0<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%9C%A4%EC%84%9C%EC%9C%A4&sdate=2025.01.01&edate=2025.12.31">0</a></td>
                                         <td class="right" style="background-color:;color:#">0.0<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%9C%A4%EC%84%9C%EC%9C%A4&sdate=2026.01.01&edate=2026.12.31">6,436,090</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%9C%A4%EC%84%9C%EC%9C%A4&sdate=2026.01.01&edate=2026.12.31">6,436,090</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#">0.0<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">0</td>
                                         <td class="right" style="background-color:#def2d3">0</td>
@@ -902,7 +907,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%9C%A4%EC%84%9C%EC%9C%A4&sdate=2026.01.01&edate=2026.12.31"><font color="#888">3</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%9C%A4%EC%84%9C%EC%9C%A4&sdate=2026.01.01&edate=2026.12.31"><font color="#888">3</font></a></td>
                                         <td class="center"></td>
 
 
@@ -922,7 +927,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#">2.5<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EA%B0%95%EC%A7%80%EC%9B%90&sdate=2025.01.01&edate=2025.12.31">1,405,371,762</a></td>
                                         <td class="right" style="background-color:;color:#ff3581">-6.0<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EA%B0%95%EC%A7%80%EC%9B%90&sdate=2026.01.01&edate=2026.12.31">9,436,861,064</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EA%B0%95%EC%A7%80%EC%9B%90&sdate=2026.01.01&edate=2026.12.31">9,436,861,064</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#">53.9<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">1,536,439,126</td>
                                         <td class="right" style="background-color:#def2d3">145,719,043</td>
@@ -954,7 +959,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EA%B0%95%EC%A7%80%EC%9B%90&sdate=2026.01.01&edate=2026.12.31"><font color="#888">42</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EA%B0%95%EC%A7%80%EC%9B%90&sdate=2026.01.01&edate=2026.12.31"><font color="#888">42</font></a></td>
                                         <td class="center"></td>
 
 
@@ -974,7 +979,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#">38.5<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%84%9C%EC%98%88%EC%9D%80&sdate=2025.01.01&edate=2025.12.31">1,372,292,644</a></td>
                                         <td class="right" style="background-color:;color:#ff3581">-1.0<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%84%9C%EC%98%88%EC%9D%80&sdate=2026.01.01&edate=2026.12.31">6,860,615,353</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%84%9C%EC%98%88%EC%9D%80&sdate=2026.01.01&edate=2026.12.31">6,860,615,353</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#ff3581">-13.5<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">1,536,439,126</td>
                                         <td class="right" style="background-color:#def2d3">949,537,769</td>
@@ -1006,7 +1011,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%84%9C%EC%98%88%EC%9D%80&sdate=2026.01.01&edate=2026.12.31"><font color="#888">71</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%84%9C%EC%98%88%EC%9D%80&sdate=2026.01.01&edate=2026.12.31"><font color="#888">71</font></a></td>
                                         <td class="center"></td>
 
 
@@ -1026,7 +1031,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#ff3581">-74.6<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%9C%A4%EC%A4%80%EC%84%9C&sdate=2025.01.01&edate=2025.12.31">5,929,908,221</a></td>
                                         <td class="right" style="background-color:;color:#">526.1<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%9C%A4%EC%A4%80%EC%84%9C&sdate=2026.01.01&edate=2026.12.31">5,422,999,730</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%9C%A4%EC%A4%80%EC%84%9C&sdate=2026.01.01&edate=2026.12.31">5,422,999,730</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#">7.7<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">1,536,439,126</td>
                                         <td class="right" style="background-color:#def2d3">553,804,081</td>
@@ -1058,7 +1063,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%9C%A4%EC%A4%80%EC%84%9C&sdate=2026.01.01&edate=2026.12.31"><font color="#888">60</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%9C%A4%EC%A4%80%EC%84%9C&sdate=2026.01.01&edate=2026.12.31"><font color="#888">60</font></a></td>
                                         <td class="center"></td>
 
 
@@ -1078,7 +1083,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#">149.0<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EA%B6%8C%EC%9D%80%EC%98%81&sdate=2025.01.01&edate=2025.12.31">8,387,928,513</a></td>
                                         <td class="right" style="background-color:;color:#">27.1<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EA%B6%8C%EC%9D%80%EC%98%81&sdate=2026.01.01&edate=2026.12.31">2,047,536,606</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EA%B6%8C%EC%9D%80%EC%98%81&sdate=2026.01.01&edate=2026.12.31">2,047,536,606</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#">38.9<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">1,536,439,126</td>
                                         <td class="right" style="background-color:#def2d3">145,719,043</td>
@@ -1110,7 +1115,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EA%B6%8C%EC%9D%80%EC%98%81&sdate=2026.01.01&edate=2026.12.31"><font color="#888">58</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EA%B6%8C%EC%9D%80%EC%98%81&sdate=2026.01.01&edate=2026.12.31"><font color="#888">58</font></a></td>
                                         <td class="center"></td>
 
 
@@ -1130,7 +1135,7 @@ span.btn a { color:#eee;  }
                                         <td class="right" style="background-color:;color:#">0.0<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:;border-left:"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%98%A4%ED%94%88%EB%A7%88%EC%BC%93&sdate=2025.01.01&edate=2025.12.31">0</a></td>
                                         <td class="right" style="background-color:;color:#">0.0<font color="#555555">%</font></td>
-                                        <td class="right" style="background-color:#def2d3;border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%98%A4%ED%94%88%EB%A7%88%EC%BC%93&sdate=2026.01.01&edate=2026.12.31">0</a></td>
+                                        <td class="right" style="background-color:#def2d3; border-left:1px solid #51aeb9"><a href="salesman_yearly_performance.html?s_opt=salesman&s_con=%EC%98%A4%ED%94%88%EB%A7%88%EC%BC%93&sdate=2026.01.01&edate=2026.12.31">0</a></td>
                                         <td class="right" style="background-color:#def2d3;color:#">0.0<font color="#555555">%</font></td>
                                         <td class="right" style="background-color:#def2d3">1,602,262,899</td>
                                         <td class="right" style="background-color:#def2d3">949,537,769</td>
@@ -1162,7 +1167,7 @@ span.btn a { color:#eee;  }
                                         <td class="center"></td>
 
 
-                                        <td class="center" style="border-left:1px solid #51aeb9"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%98%A4%ED%94%88%EB%A7%88%EC%BC%93&sdate=2026.01.01&edate=2026.12.31"><font color="#888">0</font></a></td>
+                                        <td style="border-left:1px solid #51aeb9" class="center"><a href="customer_sale_list.html?s_opt=salesman&s_con=%EC%98%A4%ED%94%88%EB%A7%88%EC%BC%93&sdate=2026.01.01&edate=2026.12.31"><font color="#888">0</font></a></td>
                                         <td class="center"></td>
 
 
@@ -1175,7 +1180,7 @@ span.btn a { color:#eee;  }
 		</table>
 </div>
 	<div id="both"></div>
-<div style="background:#FFF; border-top:1px solid #CCC;margin:0 auto">
+<div class="gw-m-0-auto" style="background:#FFF; border-top:1px solid #CCC">
 <div style="height:5px"></div>
 <script language="JavaScript" type="text/JavaScript">
 <!--
@@ -1192,7 +1197,7 @@ function kcpbox(ref) {
 //-->
 </script>
 <div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
-<div style="text-align:center">
+<div class="gw-text-center">
 	<table width="100%"  border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="12"></td></tr>
 	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
@@ -1200,7 +1205,7 @@ function kcpbox(ref) {
 	   <tr><td height="15"></td></tr>
 	</table>
 </div>
-<div style="text-align:center">
+<div class="gw-text-center">
 	<table width="100%" border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="7"></td></tr>
 	   <tr><td width="100%">
@@ -1209,7 +1214,7 @@ function kcpbox(ref) {
 				<td width="30%" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
 				<td width="70%" valign="top" align="center">
 					<table width="100%" border="0" cellpadding="0" cellspacing="0">
-						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						<tr><td class="gw-c-a2a2a2" width="445" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
 						    </td>
 						    <td align="right">
 						</td></tr>

@@ -76,6 +76,11 @@ function keyWindow(ref) {
 //-->
 </script>
 
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -95,17 +100,17 @@ function keyWindow(ref) {
 	<tbody>
 	<tr>
 		<th>캠페인</th>
-		<td style="text-align:left;padding-left:20px"></td>
+		<td class="gw-text-left gw-pl-20"></td>
 		<th>그룹명</th>
-		<td style="text-align:left;padding-left:20px"></td>
+		<td class="gw-text-left gw-pl-20"></td>
 	</tr>
 	<tr>
 		<th style="border-bottom:1px solid #ccc">관리팀(자)</th>
-		<td style="background:#ffffff;text-align:left;padding-left:20px;border-bottom:1px solid #ccc"></td>
+		<td class="gw-text-left gw-pl-20" style="background:#ffffff; border-bottom:1px solid #ccc"></td>
 		<th style="border-bottom:1px solid #ccc">다른 키워드 검색</th>
-		<td style="text-align:left;padding-left:20px;border-bottom:1px solid #ccc">
+		<td class="gw-text-left gw-pl-20" style="border-bottom:1px solid #ccc">
 			<form name="srch" method="post" action="key_detail.html?s_date=2026.12.01&e_date=2026.12.08">
-				<input type="text" name="keyword" value="HP��ъㅽ�댁" style="width:200px; height:25px; border:1px solid #bbb;text-align:left;padding-left:10px">
+				<input class="gw-b-1-solid-gray-400 gw-text-left gw-pl-10" type="text" name="keyword" value="HP��ъㅽ�댁" style="width:200px; height:25px">
 				<button type="submit" class="submit">검색</button>
 			</form>
 		</td>
@@ -119,12 +124,12 @@ function keyWindow(ref) {
 	<li style="width:62%; float:left; padding:0px 0px 10px 5px; font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:666;font-weight:500">
 	키워드(<font color="#0076bd">HP��ъㅽ�댁</font>) 날짜별 운영현황 &nbsp; <a href="key_monthly_report.html?keyword=HP%EF%BF%BD%C2%9B%C2%8C%EF%BF%BD%C2%81%D1%8A%C2%8A%E3%85%BD%C2%85%C2%8C%EF%BF%BD%C2%9D%EB%8C%81%C2%85%C2%98&s_date=2026.12.01&e_date=2026.12.08"><img src="img/btn_key_month.gif" border="0"></a>
 	&nbsp; &nbsp;
-	<span style="font-size:12px">
+	<span class="gw-fs-12">
 	<input type="radio" name="weekend" value="y"  checked  onChange="this.form.submit();";>주말포함 &nbsp;
 	<input type="radio" name="weekend" value="n"   onChange="this.form.submit();">주말제외
 	</span>
 	</li>
-	<li style="width:38%; float:left;text-align:right;padding-bottom:10px">
+	<li class="gw-text-right gw-pb-10" style="width:38%; float:left">
 	<input type="hidden" name="keyword" value="HP��ъㅽ�댁">
 
         <select class="sel" name="s_y" id="s_y">
@@ -187,13 +192,13 @@ function keyWindow(ref) {
 	</thead>
 	<tbody>
 	   <tr>
-		<th colspan="11" style="padding:20px;text-align:center">지정한 기간 (<font color="#0076bd">2026.12.01 ~ 2026.12.08</font> ) 에 조건에 맞는 데이터가 없습니다.</th>
+		<th class="gw-text-center" colspan="11" style="padding:20px">지정한 기간 (<font color="#0076bd">2026.12.01 ~ 2026.12.08</font> ) 에 조건에 맞는 데이터가 없습니다.</th>
 	   </tr>
 	   <tr>
 		<td class="tdcolor" style="height:70px">합계</td>
 		<td class="tdcolor"></td>
 		<td class="right tdcolor">0</td>
-		<td class="right tdcolor" style="line-height:1.8">0<br>0/일</td>
+		<td class="right tdcolor gw-lh-1_8">0<br>0/일</td>
 		<td class="tdcolor"></td>
 		<td class="tdcolor">0<br>0.0/일</td>
 		<td class="right tdcolor">0.00</td>
@@ -222,8 +227,8 @@ function keyWindow(ref) {
                 <td class="header">총 적용기간<br>월평균<br>예상 광고비</td>
 	   </tr>
 		   <tr>
-		<td rowspan="11" style="border-bottom:0px solid #ccc;text-align:center;">
-			<p style="padding-bottom:20px;color:#666">키워드</p>
+		<td class="gw-text-center" rowspan="11" style="border-bottom:0px solid #ccc">
+			<p class="gw-pb-20 gw-c-muted">키워드</p>
 			<p style="color:#0076bd;font-family:'Noto Sans KR',sans-serif;font-size:17px">HP��ъㅽ�댁</p><br><br>
 			2026 . 12 . 01 <br>~ <br>2026 . 12 . 08		</td>
 		<td class="right">0</td>
@@ -361,7 +366,7 @@ function keyWindow(ref) {
 		<th class="sum">계 / 평균</th>
 		<th class="right sum">0</th>
 		<th class="right sum">0</th>
-		<th class="rank sum" style="color:#0076bd">2위 (0)</th>
+		<th class="rank sum gw-c-link">2위 (0)</th>
 		<th class="sum">0 /  / 0</th>
 		<th class="sum">0.00</th>
 		<th class="sum right">0</th>
