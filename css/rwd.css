@@ -1,13 +1,87 @@
 /* ==========================================================================
    그룹웨어 반응형(RWD) 공용 스타일
    - 모든 페이지에 _tools/rwd.js 가 자동으로 연결한다 (원본 CSS 는 건드리지 않음)
-   - 1024px 초과(데스크톱)는 원래 화면 그대로 두고, 그 이하에서만 덮어쓴다
    - html.rwd 클래스는 css/rwd.js 가 붙인다 (JS 가 꺼져도 CSS 만으로 기본 동작)
+   - 구간 (데스크톱 우선, max-width)
+       > 1280  데스크톱   : 원래 배치. 고정 폭(#wrap 2100px 등)만 풀어 화면보다 넓으면 줄인다
+       ≤ 1280  노트북     : 위와 같고 여백·왼쪽 메뉴를 조금 좁힌다
+       ≤ 1024  태블릿     : 왼쪽 메뉴 → 서랍, 넓은 표 → 화면 폭/가로 스크롤
+       ≤  768  휴대폰     : 표 → 카드·세로 배치
+       ≤  480  작은 휴대폰: 여백·이름표 폭 축소 (최소 지원 폭 360px)
+   - 고정 폭 상자(width:1147px 등)는 "원래 폭이 상한, 좁으면 줄어듦(max-width:100%)" 으로 맞춘다.
+     넓은 모니터에서 억지로 늘리지 않는다
    ========================================================================== */
 
 /* 공통: 햄버거 버튼·오버레이는 데스크톱에서 숨김 */
 .rwd-nav-btn,
 .rwd-nav-dim { display: none; }
+
+/* ---------- 모든 폭 공통: rwd.js 가 붙이는 도우미 ---------- */
+/* 가로 스크롤 래퍼 (rwd.js 가 줄여도 넓은 표·블록을 감싼다) */
+.rwd-x {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  margin-bottom: 10px;
+  position: relative;
+}
+.rwd-x > table { margin-left: 0 !important; margin-right: 0 !important; }
+.rwd-x.rwd-x-hint { background:
+    linear-gradient(to right, #fff 30%, rgba(255,255,255,0)) left center / 24px 100% no-repeat local,
+    linear-gradient(to left, #fff 30%, rgba(255,255,255,0)) right center / 24px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.18), rgba(0,0,0,0)) left center / 10px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.18), rgba(0,0,0,0)) right center / 10px 100% no-repeat scroll;
+}
+/* 화면 폭에 맞춰 줄인 표: 고정 칸 너비를 풀어 내용에 따라 나눈다 */
+table.rwd-fit { table-layout: auto !important; }
+table.rwd-fit > colgroup > col, table.rwd-fit > col { width: auto !important; }
+table.rwd-fit > * > tr > th[width], table.rwd-fit > * > tr > td[width] { width: auto !important; }
+
+/* ---------- 데스크톱·노트북 (> 1024px) ----------
+   원본은 #wrap 2100px·#contents min-width 1478px 고정이라 2100px 보다 좁은 화면은 모두 가로 스크롤이 생겼다.
+   배치(왼쪽 메뉴 + 본문)는 그대로 두고 고정 폭만 풀어 본문이 남은 폭을 쓰게 한다. */
+@media (min-width: 1025px) {
+  html, body { min-width: 0 !important; }
+  div#wrap, div#wrap_full {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    clear: both; /* 위쪽 float 메뉴 옆에 끼어 폭이 0 이 되는 것 방지 (crm·naver) */
+  }
+  /* width:100% + padding-right:30px 로 30px 넘치던 헤더 */
+  div#wrap div#header, div#wrap_full div#header { width: auto !important; box-sizing: border-box; }
+  /* 본문: float 대신 새 블록 문맥(flow-root) → 왼쪽 메뉴 옆의 남은 폭을 꽉 채우고 아래로 떨어지지 않는다 */
+  div#wrap div#contents, div#wrap div#contents1, div#wrap div#contents2, div#wrap div#contents_900,
+  div#wrap_full div#contents, div#wrap_full div#contents1, div#wrap_full div#contents2, div#wrap_full div#contents_900 {
+    float: none !important;
+    display: flow-root;
+    width: auto !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+    padding-right: 12px; /* 오른쪽 끝에 붙지 않게 */
+  }
+  /* 본문 안 고정 폭 상자·표: 원래 폭이 상한, 자리가 좁으면 줄어든다
+     (인라인 width 는 그대로 두고 max-width 만 건다 — 넓은 화면에서는 원래와 같다) */
+  div#contents div[style*="width"], div#contents1 div[style*="width"], div#contents2 div[style*="width"],
+  div#contents_900 div[style*="width"],
+  div#contents table[width], div#contents1 table[width], div#contents2 table[width], div#contents_900 table[width],
+  div#contents table[style*="width"], div#contents1 table[style*="width"], div#contents2 table[style*="width"],
+  div#contents_900 table[style*="width"] { max-width: 100%; }
+}
+
+/* ---------- 노트북 (1025 ~ 1280px) ---------- */
+@media (min-width: 1025px) and (max-width: 1280px) {
+  div#wrap div#side { width: 124px !important; }
+  div#wrap div#side ul li dl dt { font-size: 13px; }
+  div#wrap div#side ul li dl dd { font-size: 12px; padding: 7px 5px !important; }
+  div#wrap div#side ul li.worker img { max-width: 100%; height: auto; }
+  div#wrap div#side ul li.worker dl dt { box-sizing: border-box; }
+  /* 시즌 장식이 로고·상단 링크와 겹치지 않게 */
+  .gw-santa, div#header [class^="gws-"] { display: none !important; }
+}
 
 @media (max-width: 1024px) {
   /* 띄어쓰기 없는 긴 글자가 화면 밖으로 나가지 않게 (칸 최소폭에는 영향 없음) */
@@ -25,30 +99,12 @@
 
   /* ---------- 공통 미디어 ---------- */
   img, video, canvas, iframe, embed, object { max-width: 100%; }
-  img { height: auto; }
+  /* 높이만 지정한 그림(height="28" 버튼 등)은 그 높이를 지킨다 — 비율 유지는 폭이 지정된 그림만 */
+  img:not([height]), img[width][height] { height: auto; }
   iframe { max-width: 100% !important; }
   input, select, textarea, button { max-width: 100%; box-sizing: border-box; }
   textarea { width: 100% !important; }
   pre { white-space: pre-wrap; word-break: break-word; }
-
-  /* 가로 스크롤 래퍼 (rwd.js 가 넓은 표·블록을 감싼다) */
-  .rwd-x {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
-    margin-bottom: 10px;
-    position: relative;
-  }
-  .rwd-x > table { margin-left: 0 !important; margin-right: 0 !important; }
-  .rwd-x.rwd-x-hint { background:
-      linear-gradient(to right, #fff 30%, rgba(255,255,255,0)) left center / 24px 100% no-repeat local,
-      linear-gradient(to left, #fff 30%, rgba(255,255,255,0)) right center / 24px 100% no-repeat local,
-      radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.18), rgba(0,0,0,0)) left center / 10px 100% no-repeat scroll,
-      radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.18), rgba(0,0,0,0)) right center / 10px 100% no-repeat scroll;
-  }
 
   /* ---------- 기본 레이아웃 (#wrap / #header / #side / #contents) ---------- */
   div#wrap, div#wrap_full {
@@ -81,6 +137,7 @@
     box-sizing: content-box;
   }
   div#header div.logo img { height: 34px !important; width: auto !important; }
+  div#header div.logo a { display: inline-block; vertical-align: middle; }
   html:not(.rwd-has-side) div#header div.logo { padding-left: 12px !important; }
   /* 상단 링크(전자결재·회원정보 등): 로고 아래 한 줄 가로 스크롤 */
   div#header div.quick {
@@ -144,6 +201,15 @@
   div#side ul li dl dt { font-size: 15px; padding: 13px 10px !important; cursor: pointer; }
   div#side ul li dl dd { font-size: 14px; padding: 11px 16px !important; }
   div#side ul li dl dd a { display: block; }
+  /* 서랍 메뉴: 펼칠 수 있는 분류에 +/− 표시, 지금 페이지 메뉴 강조 */
+  div#side ul li dl:not(#pic_dl) > dt:not(#qmenu):not(#picdt) { position: relative; }
+  div#side ul li dl:not(#pic_dl) > dt:not(#qmenu):not(#picdt)::after {
+    content: '+'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+    font-size: 20px; font-weight: 400; line-height: 1;
+  }
+  div#side ul li dl.active:not(#pic_dl) > dt:not(#qmenu):not(#picdt)::after { content: '\2212'; }
+  div#side dd a.rwd-current { color: #0b6bcb !important; font-weight: 700; }
+  div#side dd:has(> a.rwd-current) { background: #eef5fd !important; box-shadow: inset 4px 0 0 #0b6bcb; }
   div#side ul li.worker { margin: 0 12px 16px !important; }
   div#side ul li.worker img { max-width: 160px; }
 
@@ -209,11 +275,6 @@
   div#pasing { line-height: 2.6; }
   a.pagenation, a.pagenation_cur { margin: 16px 2px; padding: 9px 12px; }
 
-  /* 화면 폭에 맞춰 줄인 표: 고정 칸 너비를 풀어 내용에 따라 나눈다 */
-  table.rwd-fit { table-layout: auto !important; }
-  table.rwd-fit > colgroup > col, table.rwd-fit > col { width: auto !important; }
-  table.rwd-fit > * > tr > th[width], table.rwd-fit > * > tr > td[width] { width: auto !important; }
-
   /* 표 셀: 줄바꿈 허용(단, 날짜·숫자처럼 nowrap 지정된 칸은 유지) */
   td, th { word-break: keep-all; }
 
@@ -223,6 +284,11 @@
 
 /* ---------- 휴대폰 (≤ 768px) ---------- */
 @media (max-width: 768px) {
+  /* 체크박스·라디오는 손가락으로 누를 수 있게 20px (원래 13px) */
+  body input[type="checkbox"]:not(.screen-reader-only):not(.sr-only), body input[type="radio"]:not(.screen-reader-only):not(.sr-only) {
+    width: 20px !important; height: 20px !important; margin: 4px 6px 4px 2px; vertical-align: middle;
+  }
+
   body { font-size: 13px; }
 
   /* 입력칸 확대 방지: iOS 는 16px 미만이면 포커스 시 확대된다 */
@@ -347,7 +413,8 @@
   table.rwd-cards-2 > * > tr > td[data-label=""], table.rwd-cards-2 > * > tr > th[data-label=""] { padding-left: 0 !important; }
   table.rwd-cards-2 > * > tr > td:last-child { border-bottom: 1px dashed #eee !important; }
   table.rwd-cards td > *:not(input):not(select):not(button) { max-width: 100%; }
-  table.rwd-cards td img { max-width: 100%; height: auto; }
+  table.rwd-cards td img { max-width: 100%; }
+  table.rwd-cards td img:not([height]), table.rwd-cards td img[width][height] { height: auto; }
 
   /* 항목명|값 입력 표 → 2칸 격자 */
   table.rwd-form { display: block !important; width: 100% !important; height: auto !important; margin-left: 0 !important; margin-right: 0 !important; border: 1px solid #d5d5d5 !important; border-bottom: 0 !important; box-sizing: border-box; background: #fff; }
@@ -397,6 +464,22 @@
 
   /* 세 칸짜리 달력 등 가로 나열 블록 세로로 */
   .rwd-stack { display: block !important; width: 100% !important; float: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+}
+
+/* ---------- 작은 휴대폰 (≤ 480px, 최소 지원 폭 360px) ---------- */
+@media (max-width: 480px) {
+  /* 좌우 여백을 줄여 내용 폭 확보 */
+  div#contents, div#contents1, div#contents2, div#contents_900, div#contents_full { padding-left: 8px !important; padding-right: 8px !important; }
+  html.rwd-has-wrap div#wrap, html.rwd-plain body { padding-left: 8px !important; padding-right: 8px !important; }
+  /* 카드 이름표 폭 축소 (6.5em → 5.5em) */
+  table.rwd-cards > * > tr > td, table.rwd-cards > tr > td,
+  table.rwd-cards > * > tr > th, table.rwd-cards > tr > th { padding-left: calc(5.5em + 8px) !important; }
+  table.rwd-cards td[data-label]::before, table.rwd-cards th[data-label]::before { width: 5.5em !important; }
+  table.rwd-cards td[data-label=""], table.rwd-cards th[data-label=""],
+  table.rwd-cards-2 > * > tr > td, table.rwd-cards-2 > * > tr > th { padding-left: 0 !important; }
+  table.rwd-cards > * > tr:not(.rwd-head), table.rwd-cards > tr:not(.rwd-head) { padding: 6px 10px; }
+  /* 항목명|값 격자: 항목명 칸을 조금 좁게 */
+  table.rwd-form > * > tr, table.rwd-form > tr { grid-template-columns: minmax(4.5em, 28%) minmax(0, 1fr); }
 }
 
 /* 인쇄할 때는 원래 화면 */

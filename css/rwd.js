@@ -3,7 +3,7 @@
    - 모든 페이지에 _tools/rwd.js 가 자동으로 연결한다
    - 1) 왼쪽 메뉴(#side)를 모바일 서랍 메뉴로 열고 닫는 버튼
    - 2) 화면보다 넓은 고정폭 블록·표를 화면 폭에 맞추고, 그래도 넓으면 가로 스크롤로 감싼다
-   - 1024px 초과(데스크톱)에서는 아무것도 바꾸지 않고, 바꿨던 것도 되돌린다
+   - 1024px 초과(데스크톱)에서는 모바일 변환을 되돌리고, 화면보다 넓은 고정폭 상자·표만 맞춘다 (fitDesktop)
    ========================================================================== */
 (function () {
   'use strict';
@@ -68,6 +68,21 @@
       var a = e.target.closest ? e.target.closest('a[href]') : null;
       if (a && !/^(#|javascript:)/i.test(a.getAttribute('href') || '')) set(false);
     });
+    // 지금 보고 있는 페이지의 메뉴를 표시하고, 그 분류를 펼쳐 둔다
+    try {
+      var here = location.pathname.replace(/\/index\.html?$/, '/');
+      var links = side.querySelectorAll('dd a[href]');
+      for (var li = 0; li < links.length; li++) {
+        var lp = links[li].pathname ? links[li].pathname.replace(/\/index\.html?$/, '/') : '';
+        if (lp && lp === here) {
+          links[li].classList.add('rwd-current');
+          links[li].setAttribute('aria-current', 'page');
+          var dl = links[li].closest('dl');
+          if (dl) dl.classList.add('active');
+          break;
+        }
+      }
+    } catch (e) {}
     var onChange = function () { if (!isMobile()) set(false); };
     if (mq && mq.addEventListener) mq.addEventListener('change', onChange);
     else window.addEventListener('resize', onChange);
@@ -430,6 +445,24 @@
         }
       }
       if (squeezed < 2) continue;
+      // 여러 칸짜리 바깥 표(달력 등)의 칸 안에 든 표라면, 눌린 원인은 바깥 표이므로 바깥 표를 스크롤로
+      var outer = null, pc = t.parentElement ? t.parentElement.closest('td, th') : null;
+      while (pc) {
+        if (pc.parentElement && pc.parentElement.cells && pc.parentElement.cells.length > 1) outer = pc.closest('table');
+        var ot = pc.closest('table');
+        pc = ot && ot.parentElement ? ot.parentElement.closest('td, th') : null;
+      }
+      if (outer) {
+        if (outer.closest('.rwd-x') || /rwd-(cards|form|panels)/.test(outer.className)) continue;
+        var ow = doc.createElement('div');
+        ow.className = 'rwd-x rwd-x-hint';
+        outer.parentNode.insertBefore(ow, outer);
+        ow.appendChild(outer);
+        remember(outer);
+        outer.style.setProperty('min-width', Math.min(Math.max(colCount(outer) * 120, 560), 1600) + 'px', 'important');
+        outer.classList.add('rwd-keep');
+        continue;
+      }
       // 먼저 칸 수가 적어도 카드로 바꿔 본다
       t.__rwdSqueezed = true;
       cardify(t.parentElement);
@@ -450,7 +483,7 @@
     // 1) 안쪽 표부터: 칸보다 넓은 고정폭 표는 100% 로
     for (var i = tables.length - 1; i >= 0; i--) {
       var t = tables[i];
-      if (t.closest('#side, #header')) continue;
+      if (t.closest('#side, #header') || t.classList.contains('rwd-keep')) continue; // 가로 스크롤로 되돌린 표는 다시 줄이지 않는다
       var a = viewAvail(t);
       if (!a || t.offsetWidth <= a + 1) continue;
       remember(t);
@@ -633,6 +666,78 @@
 
   /* 작은 손질: 글자가 잘리는 입력칸, 글자가 세로로 쪼개지는 좁은 float 칸 */
   function fitControls(scope) {
+    var vw0 = root.clientWidth, k0, el0, cs0, r0;
+    // a) 휴대폰에서 16px 미만 입력칸은 누르면 화면이 확대되므로 16px 로 (페이지 CSS 가 !important 여도)
+    var inps = scope.querySelectorAll('input, select, textarea');
+    for (k0 = 0; k0 < inps.length; k0++) {
+      el0 = inps[k0];
+      if (/^(checkbox|radio|button|submit|image|reset|file|hidden)$/.test(el0.type) || el0.closest('#side')) continue;
+      if (parseFloat(getComputedStyle(el0).fontSize) < 16) { remember(el0); el0.style.setProperty('font-size', '16px', 'important'); }
+    }
+    // b) 12px 미만 글자는 12px 로 (읽기 어려움)
+    var tw = doc.createTreeWalker(scope, NodeFilter.SHOW_TEXT, null, false), tn, seen = [];
+    while ((tn = tw.nextNode())) {
+      if (!tn.nodeValue || tn.nodeValue.trim().length < 2) continue;
+      el0 = tn.parentElement;
+      if (!el0 || el0.__rwdFont || el0.closest('#side, script, style, .screen-reader-only, .sr-only')) continue;
+      el0.__rwdFont = true; seen.push(el0);
+      var fs0 = parseFloat(getComputedStyle(el0).fontSize);
+      if (fs0 && fs0 < 12 && el0.offsetWidth) { remember(el0); el0.style.setProperty('font-size', '12px', 'important'); }
+    }
+    for (k0 = 0; k0 < seen.length; k0++) seen[k0].__rwdFont = false;
+    // c) 데스크톱 좌표로 놓여 화면 밖에 있는 떠 있는 버튼(left:1000px 등)은 화면 오른쪽 안으로
+    var flo0 = scope.querySelectorAll('div, a, span, button, ul');
+    for (k0 = 0; k0 < flo0.length; k0++) {
+      el0 = flo0[k0];
+      cs0 = getComputedStyle(el0);
+      if (cs0.position !== 'fixed' && cs0.position !== 'absolute') continue;
+      if (el0.closest('#side, .rwd-x, nav')) continue;
+      r0 = el0.getBoundingClientRect();
+      if (!r0.width || r0.width > vw0 * 0.6 || r0.left < vw0 - 2) continue; // 화면 밖(오른쪽)으로 완전히 나간 것만
+      remember(el0);
+      el0.style.setProperty('left', 'auto', 'important');
+      el0.style.setProperty('right', '12px', 'important');
+    }
+    // d) 말줄임(…)으로 잘린 요약 줄은 휴대폰에서 줄바꿈해 다 보여 준다
+    var ell = scope.querySelectorAll('div, span, p, td, a');
+    for (k0 = 0; k0 < ell.length; k0++) {
+      el0 = ell[k0];
+      if (el0.children.length > 4 || el0.closest('.rwd-x, #side')) continue;
+      cs0 = getComputedStyle(el0);
+      if (cs0.textOverflow !== 'ellipsis' || el0.scrollWidth <= el0.clientWidth + 4) continue;
+      if (/screen-reader|sr-only|blind/.test(el0.className)) continue;
+      remember(el0);
+      el0.style.setProperty('white-space', 'normal', 'important');
+      el0.style.setProperty('overflow', 'visible', 'important');
+    }
+    // e) 카드 안 글자 링크의 큰 좌우 안쪽 여백(padding:20px)은 첫 줄을 밀어내므로 없앤다
+    var ca = scope.querySelectorAll('table.rwd-cards td a, table.rwd-form td a');
+    for (k0 = 0; k0 < ca.length; k0++) {
+      cs0 = getComputedStyle(ca[k0]);
+      if (cs0.display !== 'inline') continue;
+      if ((parseFloat(cs0.paddingLeft) || 0) > 6 || (parseFloat(cs0.paddingRight) || 0) > 6) {
+        remember(ca[k0]);
+        ca[k0].style.setProperty('padding-left', '0', 'important');
+        ca[k0].style.setProperty('padding-right', '0', 'important');
+      }
+    }
+    // f) 누르기 작은 글자 링크(높이 28px 미만)는 위아래 여백을 줘서 손가락으로 누르기 쉽게 (줄의 주인공인 링크만)
+    var tl = scope.querySelectorAll('a[href], a[onclick], span[onclick], td[onclick] > a');
+    for (k0 = 0; k0 < tl.length; k0++) {
+      el0 = tl[k0];
+      if (el0.closest('#side, #header, .rwd-x, .rwd-nav-btn') || el0.querySelector('img, input, button')) continue;
+      cs0 = getComputedStyle(el0);
+      if (cs0.display !== 'inline' && cs0.display !== 'inline-block') continue;
+      r0 = el0.getBoundingClientRect();
+      if (!r0.height || r0.height >= 28) continue;
+      var par = el0.parentElement, ptxt = par ? cellText(par).length : 0, mine = cellText(el0).length;
+      if (!mine || ptxt > mine + 24) continue; // 문장 속 링크는 그대로
+      remember(el0);
+      var add = Math.ceil((32 - r0.height) / 2);
+      el0.style.setProperty('display', 'inline-block', 'important');
+      el0.style.setProperty('padding-top', add + 'px', 'important');
+      el0.style.setProperty('padding-bottom', add + 'px', 'important');
+    }
     // 0) 띄어쓰기 없는 긴 글자 때문에 화면 오른쪽 밖으로 나간 글자 요소는 글자 단위로 줄바꿈
     var vw = root.clientWidth, leaves = scope.querySelectorAll('span, a, b, strong, em, p, li, div, label');
     for (var z = 0; z < leaves.length; z++) {
@@ -696,7 +801,7 @@
     if (busy) return;
     busy = true;
     try {
-      if (!isMobile()) { unstackPanels(); restoreAll(); return; }
+      if (!isMobile()) { unstackPanels(); restoreAll(); fitDesktop(); return; }
       if (window.innerWidth > 768 && (panelTables.length || cardTables.length || formTables.length || flowTables.length)) unstackPanels();
       var scope = doc.body;
       if (!scope) return;
@@ -720,6 +825,22 @@
     }
   }
 
+  /* 데스크톱·노트북(> 1024px): 배치는 그대로 두고 화면보다 넓은 고정폭 상자·표만 맞춘다
+     (카드·세로 배치 같은 모바일 변환은 하지 않는다. 매번 원래대로 되돌린 뒤 다시 맞추므로
+      창을 넓히면 원래 폭으로 돌아간다) */
+  function fitDesktop() {
+    var scope = doc.body;
+    // 문서 전체는 안 넘쳐도 overflow:hidden 상자(iframe 본문 등) 안에서 잘리는 경우가 있어 항상 점검한다
+    // (각 함수는 자리보다 넓은 요소만 고친다)
+    if (!scope) return;
+    var hd = doc.getElementById('header');
+    if (hd && hd.offsetWidth > root.clientWidth + 1) { remember(hd); hd.style.setProperty('width', 'auto', 'important'); }
+    fitBlocks(scope);
+    fitTables(scope);
+    fitFlex(scope);
+    fitWide(scope);
+  }
+
   var timer = null;
   function schedule(ms) {
     clearTimeout(timer);
@@ -737,7 +858,7 @@
     // AJAX 로 내용이 바뀌는 화면(달력·목록)
     if (window.MutationObserver) {
       new MutationObserver(function (list) {
-        if (busy || !isMobile()) return;
+        if (busy) return;
         for (var i = 0; i < list.length; i++) {
           if (list[i].addedNodes.length) { schedule(200); return; }
         }
