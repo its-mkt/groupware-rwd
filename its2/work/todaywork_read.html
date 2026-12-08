@@ -1,0 +1,1417 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>그룹웨어</title>
+<!-- 1) Google Fonts 로딩 최적화 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- 2) 기본 CSS -->
+<link rel="stylesheet" href="../include/css/default.css" />
+
+<!-- 3) Google Fonts 통합 (Lato, Roboto, Noto Sans KR, Asap Condensed, Oswald, Lobster, Poppins) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Lato:wght@300;400;700
+        &family=Roboto:wght@300;400;500;700
+        &family=Noto+Sans+KR:wght@300;400;500;700;900
+        &family=Asap+Condensed:ital,wght@0,400;0,600;1,400
+        &family=Oswald:wght@300;500;700
+        &family=Lobster
+        &family=Poppins:ital,wght@0,300;1,200;1,300
+        &display=swap">
+
+<!-- 4) 나눔 계열 (earlyaccess → 최신 css2 방식으로 변경) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Nanum+Gothic:wght@400;700;800
+        &family=Nanum+Gothic+Coding:wght@400;700
+        &family=Nanum+Myeongjo:wght@400;700;800
+        &display=swap">
+
+<!-- 5) NanumSquare (jsDelivr 하나만 유지) -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
+
+<!-- Digital-7: 이 URL은 실제로는 폰트가 안 나올 가능성이 큼 (Google Fonts에 없음) -->
+<!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Digital-7&display=swap"> -->
+
+<script type="text/javascript" src="../include/js/lib/jquery.min.js"></script>
+<style>
+div.quick a.jisi {
+    color: #333 !important;
+}
+div.quick a.jisi:hover,
+div.quick a.jisi:active {
+    color: #0076BD !important;
+}
+.gw-mobile-banner {
+    display:inline-block;
+    width:500px;
+    height:60px;
+    border:1px solid #000;
+    background-color:#fdec31;
+    margin:0px 0px 10px 60px;
+    line-height:60px;       /* 글자 세로 가운데 정렬 */
+    font-family:'Noto Sans KR',sans-serif;
+    font-size:40px;
+    text-align:center;      /* 가로 가운데 정렬 */
+    vertical-align:middle;  /* 로고와 수직 정렬 맞추기 */
+    cursor:pointer;         /* 마우스 올리면 손가락 커서 */
+}
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<script type="text/javascript">
+function signCheckBOX(ref, event) {
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+    var options = 'width=550,height=400,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+    window.open(ref, "signCheckBoxWin", options);
+}
+function signCheckBOXB(ref, event) {
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+    var options = 'width=550,height=390,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+    window.open(ref, "signCheckBoxWin", options);
+}
+</script>
+<script type="text/javascript">
+<!--
+function calendarBox(ref) {
+	var ua = navigator.userAgent || '';
+	var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+	var w = null;
+	if (mobile) {
+		w = window.open(ref, '_blank');
+	} else {
+		if (typeof calendarWinCount === 'undefined') calendarWinCount = 0;
+		calendarWinCount++;
+		var window_left = (screen.width - 1150) / 2;
+		var window_top = (screen.height - 950) / 2;
+		if (!window_left || window_left < 0 || isNaN(window_left)) window_left = 0;
+		if (!window_top || window_top < 0 || isNaN(window_top)) window_top = 0;
+		w = window.open(ref, 'calendarWin_' + calendarWinCount, 'width=1150,height=950,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left);
+	}
+	if (!w) {
+		location.href = ref;
+	}
+	return false;
+}
+function calendarRede(today) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open("../../its/calendar_read.html?mydate="+today+"&param=$para1","calendarWin",'width=1150,height=900,scrollbars=yes,status=no,top=0,left=0,location=yes');
+}
+
+//-->
+</script>
+<div id="wrap"><!-- 현재 1820px : 2023.02.08 -->
+	<div id="header" style="width:1320px">
+		<div class="gw-santa" data-duration="10" data-size="170" style="position:absolute;left:200px;top:8px;width:672px;height:64px;z-index:5"></div>
+		<script type="text/javascript" src="../include/js/gw-santa.js?v=261207c" defer></script>
+		<div class="logo">
+                <a href="../../its/index.html"><img src="../img/common/img_logo.png" /></a>
+        </div>
+		<div class="quick">
+			<ul><li>
+					<a href="javascript:void(0);" class="jisi" onclick="signCheckBOX('../../its/epay/signCheck.html?tot_lamp=0', event);"><b>전자결재 미결재건 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u><span><a href="javascript:void(0);" class="jisi" onclick="signCheckBOXB('../../its/epay/signCheckn.html?tot_lamp=0', event);">|</a></span>
+				 <a href="https://www.itket.com/" target="_blank">ITKET 바로가기</a> <span>|</span> <a href="../../its/ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+			</li></ul>
+	</div>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function Box1000(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"Win1000",'width=1000,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+a.jej { color:#0786d3 !important; }
+a.jej:hover,active { color:#FF3300; }
+a.under_dev { color:#aaa !important; }
+</style>
+<style>
+ #side dl dt {
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    position: relative;
+    cursor: pointer;
+    padding-right: 25px;
+    font-weight:500;
+  }
+
+ #side .toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 2px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+ #side dl dd {
+    display: none;
+    padding-left: 10px;
+    border-top:1px solid #eee !important;
+    padding:7px 7px 8px 7px !important;
+    transition: background-color 0.3s ease;
+  }
+ #side dl dd:hover,active {
+    background-color:#EBEBEB !important;
+  }
+ #side dl dd:hover,active a {
+    color:#000 !important;
+  }
+
+ #side dl dd a  {
+        color:#555 !important;
+  }
+ #side dl dd a:hover,active  {
+        color:#000 !important;
+  }
+
+ #side dl.active dd {
+    display: block;
+  }
+
+#side dl#pic_dl dd {
+    display: block !important;
+}
+#side dl#pic_dl dd:hover,active a {
+    text-decoration:underline;
+    background-color:#FFF !important;
+    text-underline-offset: 4px; /* 기본값은 auto, px나 em 가능 */
+    text-decoration-thickness: 1px; /* 기본 auto */
+    text-decoration-color: #0076bd;
+}
+
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd id="name_id">
+			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
+				정두빈 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
+					</dd>
+				</dl>
+			</li>
+			<li style="padding-bottom:20px;">
+				<dl style="border:1px solid #d8dcdd;">
+					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+						
+					<dd style="border-right:none"><a href="../../its/todaywork_list.html">업무일지</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/mkt/index.html">디자인요청서</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/monthly/index.html">월례회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/sales/index.html">영업본부 주간회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/schedule.html">외부일정 및 휴가</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/huga_list.html">휴가신청</a></dd>
+						
+					<dd style="border-right:none"><a href="../quotation/quot_list2.html">ITKET 견적문의 통계</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+                                        <dd><a href="../../its/dissent_list.html" class="user019">소통합시다</a></dd>
+					<dd><a href="../../its/todaywork_list.html">업무일지</a></dd>
+					<dd><a href="../../its/newcrm/index.html">CRM</a></dd>
+					<dd><a href="../../its/purchase/index.html">물품구매요청</a></dd>
+					<dd><a href="../delivery/index.html">배송요청</a></dd>
+					<dd><a href="../../its/mkt/index.html">디자인요청서</a></dd>
+					<dd><a href="../../its/setting_list.html">셋팅일지(구)</a></dd>
+					<dd><a href="../../its/setask_list.html">셋팅요청서</a></dd>
+					<dd><a href="../../its/quot/index.html">영업실적보고서</a></dd>
+					<dd><a href="../../its/form/form_list.html">업무양식</a></dd>
+					<dd><a href="../../its/docu/index.html">서류발급신청</a></dd>
+					<dd><a href="../../its/epay/epay_listn.html">전자결재</a></dd>
+					<dd><a href="../../its/phonequot/phone_log.html">전화상담접수</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dd><a href="../../its/monthly/index.html">월례회의</a></dd>
+					<dd><a href="../../its/sales/index.html">영업본부 주간회의</a></dd>
+					<dd><a href="../../its/tech/index.html">기술지원본부  주간회의</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dd><a href="../../its/car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
+					<dd><a href="../car/cardrive_daily.html">차량운행일지</a></dd>
+					<dd><a href="../../its/schedule.html">외부일정 및 휴가</a></dd>
+					<!--<dd><a href="javascript:calendarBox('/its/car_longtime.php');">차량장기일괄등록</a></dd>-->
+					<dd><a href="leave.html">직원 휴가관리</a></dd>
+					<dd><a href="../../its/huga_list.html" class="user019">휴가신청</a></dd>
+					<dd><a href="../../its/salesman_sche_list.html">영업대표 외출통계</a></dd>
+					<dd><a href="../../its/engineer_schedule.html">엔지니어 외출일정</a></dd>
+					<dd><a href="../../its/engineer_sche_list.html">엔지니어 월간 외출통계</a></dd>
+					<dd><a href="../../its/schedule_list.html">주요일정 정보관리</a></dd>
+					<dd><a href="../mroom/mroom_list.html">회의실 예약</a></dd>
+				</dl>
+			</li>
+            <li>
+                <dl>
+                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+					<dd><a href="../../its/notice_list.html">사내공지</a></dd>
+					<dd><a href="../../its/free_list.html">칭찬합시다</a></dd>
+                    <dd><a href="../../its/jean_list.html">제안/아이디어</a></dd>
+					<dd><a href="../../its/board/vote_list.html">이벤트게시판</a> <img src="../../its/image/ico/n_icon22.gif" border="0" width="14px"></dd>
+                 </dl>
+            </li>
+			<li>
+				<dl>
+					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dd><a href="#">직원 비상 연락망</a></dd>
+					<dd><a href="../../its/PCinfo.html">직원 PC 사양</a></dd>
+					<dd><a href="sawoo_dues.html">사우회비관리</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dd><a href="../../its/ad-insight/index.html">광고인사이트</a></dd>
+					<dd><a href="../quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
+					<dd><a href="../../its/naver/index.html">키워드광고 분석</a></dd>
+                                        <dd><a href="../../its/crm/index.html">매출정보</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dd><a href="../../its/hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
+					<dd><a href="../../its/mbr/member_list.html">직원정보관리</a></dd>
+				</dl>
+			</li>
+		</ul>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+document.addEventListener('DOMContentLoaded', function () {
+  // ?? 이 줄을 추가하면 새로고침 시 모든 메뉴 열림 상태 초기화
+  Object.keys(localStorage).forEach(function(key) {
+    if (key.startsWith('menuOpen_')) {
+      localStorage.removeItem(key);
+    }
+  });
+
+  const dls = document.querySelectorAll('dl');
+
+  dls.forEach(function(dl, index) {
+    const dt = dl.querySelector('dt');
+    const btn = dt.querySelector('.toggle-btn');
+
+    // 예외 처리
+    if (dt.id === 'picdt' || dt.id === 'qmenu') {
+      if (dt.id === 'qmenu') dl.classList.add('active');
+      return;
+    }
+
+    // ?? 아래 복원 코드는 이제 필요 없음 (초기화되었으니까)
+    // const isOpen = localStorage.getItem('menuOpen_' + index);
+    // if (isOpen === 'true') {
+    //   dl.classList.add('active');
+    //   if (btn) btn.textContent = '-';
+    // }
+
+    dt.addEventListener('click', function () {
+      dl.classList.toggle('active');
+      const isNowOpen = dl.classList.contains('active');
+      if (btn) btn.textContent = isNowOpen ? '-' : '+';
+      localStorage.setItem('menuOpen_' + index, isNowOpen);
+    });
+  });
+});
+-->
+</script>
+	</div>
+
+
+
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function yuncha_MOD(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"YunchaWin",'width=850,height=500,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+
+var DW_ACT_ICON_PLUS = String.fromCharCode(8853);
+var DW_ACT_ICON_MINUS = String.fromCharCode(8854);
+
+function dailyworkFindActPlus(el) {
+  while (el && el !== document.body) {
+    if (el.className && String(el.className).indexOf('act-detail-plus') !== -1) return el;
+    el = el.parentNode;
+  }
+  return null;
+}
+
+function dailyworkFindActTogglePlus(el) {
+  if (!el) return null;
+  var node = el;
+  /* Click on open detail panel → resolve matching plus so toggle can close */
+  while (node && node !== document.body) {
+    if (node.className && String(node.className).indexOf('dw-act-detail-inline') !== -1) {
+      var pix = node.getAttribute('data-act-ixno');
+      if (!pix) return null;
+      var pspans = document.getElementsByTagName('span');
+      for (var pi = 0; pi < pspans.length; pi++) {
+        if (pspans[pi].className && String(pspans[pi].className).indexOf('act-detail-plus') !== -1
+            && pspans[pi].getAttribute('data-act-ixno') === String(pix)) {
+          return pspans[pi];
+        }
+      }
+      return null;
+    }
+    node = node.parentNode;
+  }
+  var plus = dailyworkFindActPlus(el);
+  if (plus) return plus;
+  node = el;
+  while (node && node !== document.body) {
+    if (node.className && String(node.className).indexOf('dw-act-line') !== -1) {
+      var kids = node.getElementsByTagName('span');
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i].className && String(kids[i].className).indexOf('act-detail-plus') !== -1 && kids[i].getAttribute('data-act-ixno')) {
+          return kids[i];
+        }
+      }
+      break;
+    }
+    node = node.parentNode;
+  }
+  return null;
+}
+
+function dailyworkFindInlinePanel(plusEl) {
+  if (!plusEl) return null;
+  var ixno = plusEl.getAttribute('data-act-ixno') || '';
+  var sib = plusEl.nextSibling;
+  while (sib) {
+    if (sib.nodeType === 3) {
+      if (String(sib.nodeValue || '').replace(/\s+/g, '') === '') { sib = sib.nextSibling; continue; }
+      break;
+    }
+    if (sib.nodeType === 1) {
+      var nm = String(sib.nodeName || '').toLowerCase();
+      if (nm === 'br') { sib = sib.nextSibling; continue; }
+      if (sib.className && String(sib.className).indexOf('dw-act-detail-inline') !== -1) {
+        if (!ixno || sib.getAttribute('data-act-ixno') === ixno) return sib;
+      }
+      break;
+    }
+    sib = sib.nextSibling;
+  }
+  var root = plusEl.parentNode;
+  while (root && root !== document.body) {
+    var tags = ['div', 'span'];
+    for (var ti = 0; ti < tags.length; ti++) {
+      var nodes = root.getElementsByTagName(tags[ti]);
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].className && String(nodes[i].className).indexOf('dw-act-detail-inline') !== -1) {
+          if (!ixno || nodes[i].getAttribute('data-act-ixno') === ixno) return nodes[i];
+        }
+      }
+    }
+    root = root.parentNode;
+  }
+  if (ixno) {
+    var tags2 = ['div', 'span'];
+    for (var tj = 0; tj < tags2.length; tj++) {
+      var all = document.getElementsByTagName(tags2[tj]);
+      for (var j = 0; j < all.length; j++) {
+        if (all[j].className && String(all[j].className).indexOf('dw-act-detail-inline') !== -1
+            && all[j].getAttribute('data-act-ixno') === String(ixno)) {
+          return all[j];
+        }
+      }
+    }
+  }
+  return null;
+}
+
+function dailyworkSetActIcon(plusEl, open) {
+  if (!plusEl) return;
+  plusEl.innerHTML = open ? DW_ACT_ICON_MINUS : DW_ACT_ICON_PLUS;
+  var cls = String(plusEl.className || '');
+  cls = cls.replace(/\bis-open\b/g, '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  if (open) cls = (cls ? cls + ' ' : '') + 'is-open';
+  plusEl.className = cls;
+  plusEl.setAttribute('data-dw-open', open ? '1' : '0');
+}
+
+function dailyworkCloseActInline(plusEl) {
+  if (!plusEl) return;
+  var panel = dailyworkFindInlinePanel(plusEl);
+  if (panel) {
+    var cls = String(panel.className || '').replace(/\bis-open\b/g, '').replace(/\bis-closed\b/g, '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    panel.className = (cls ? cls + ' ' : '') + 'is-closed';
+    panel.style.display = 'none';
+  }
+  dailyworkSetActIcon(plusEl, false);
+}
+
+function dailyworkOpenActInline(plusEl, ixno) {
+  if (!plusEl) return;
+  var panel = dailyworkFindInlinePanel(plusEl);
+  if (!panel) return;
+  var cls = String(panel.className || '').replace(/\bis-closed\b/g, '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  if (cls.indexOf('is-open') === -1) cls = (cls ? cls + ' ' : '') + 'is-open';
+  panel.className = cls;
+  panel.style.display = 'block';
+  dailyworkSetActIcon(plusEl, true);
+}
+
+function dailyworkInitActDetailsDefaultOpen() {
+  var spans = document.getElementsByTagName('span');
+  for (var i = 0; i < spans.length; i++) {
+    if (!spans[i].className || String(spans[i].className).indexOf('act-detail-plus') === -1) continue;
+    if (!spans[i].getAttribute('data-act-ixno')) continue;
+    var panel = dailyworkFindInlinePanel(spans[i]);
+    if (!panel) continue;
+    dailyworkOpenActInline(spans[i], spans[i].getAttribute('data-act-ixno'));
+  }
+  var all = document.getElementsByTagName('*');
+  for (var k = 0; k < all.length; k++) {
+    var cls = String(all[k].className || '');
+    if (cls.indexOf('dw-etc-detail') === -1) continue;
+    all[k].className = cls.replace(/\bis-closed\b/g, ' ').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+    all[k].style.display = 'block';
+  }
+}
+
+function dailyworkOpenActDetail(e, ixno) {
+  if (e) {
+    if (e.preventDefault) e.preventDefault();
+    if (e.stopPropagation) e.stopPropagation();
+  }
+  var plus = null;
+  if (ixno) {
+    var spans = document.getElementsByTagName('span');
+    for (var i = 0; i < spans.length; i++) {
+      if (spans[i].className && String(spans[i].className).indexOf('act-detail-plus') !== -1
+          && spans[i].getAttribute('data-act-ixno') === String(ixno)) {
+        plus = spans[i];
+        break;
+      }
+    }
+  }
+  if (!plus && e) {
+    var t = e.target || e.srcElement;
+    plus = dailyworkFindActTogglePlus(t);
+  }
+  if (!plus) return;
+  if (!ixno) ixno = plus.getAttribute('data-act-ixno');
+  if (!ixno) return;
+
+  var now = new Date().getTime();
+  if (window.__dwActDetailOpenAt && (now - window.__dwActDetailOpenAt) < 350) return;
+  window.__dwActDetailOpenAt = now;
+
+  if (plus.getAttribute('data-dw-open') === '1') {
+    dailyworkCloseActInline(plus);
+  } else {
+    dailyworkOpenActInline(plus, ixno);
+  }
+}
+
+function dailyworkLogBOX(url) {
+  var popW = 1100;
+  var popH = 900;
+  var window_left = (screen.width - popW) / 2;
+  if (window_left < 0) window_left = 0;
+  window.open(
+    url,
+    'dailyworkLogWin',
+    'width=' + popW + ',height=' + popH + ',scrollbars=yes,status=yes,top=60,left=' + window_left
+  );
+}
+//-->
+</script>
+<script type="text/javascript">
+(function() {
+  var tip = document.getElementById('actDetailTip');
+  if (!tip) {
+    tip = document.createElement('div');
+    tip.id = 'actDetailTip';
+    tip.setAttribute('role', 'tooltip');
+    document.body.appendChild(tip);
+  }
+
+  var canHoverTip = true;
+  try {
+    if (window.matchMedia && window.matchMedia('(hover: none)').matches) canHoverTip = false;
+  } catch (err) {}
+  try {
+    var ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod|Android|Mobile/i.test(ua)) canHoverTip = false;
+  } catch (err2) {}
+
+  function hideActDetailTip() {
+    tip.className = String(tip.className || '').replace(/\bis-visible\b/g, '').replace(/\bis-below\b/g, '').replace(/\s+/g, ' ');
+    tip.textContent = '';
+  }
+  function showActDetailTip(el) {
+    if (!canHoverTip) return;
+    var text = el.getAttribute('data-tip') || el.getAttribute('title') || '';
+    if (!text) { hideActDetailTip(); return; }
+    tip.textContent = text;
+    tip.className = String(tip.className || '').replace(/\bis-below\b/g, '');
+    if (String(tip.className).indexOf('is-visible') === -1) tip.className += ' is-visible';
+    tip.style.left = '-9999px';
+    tip.style.top = '0';
+    var rect = el.getBoundingClientRect();
+    var tipW = tip.offsetWidth, tipH = tip.offsetHeight, gap = 8;
+    var left = rect.left + (rect.width / 2) - (tipW / 2);
+    var topPos = rect.top - tipH - gap, below = false;
+    if (topPos < 8) { topPos = rect.bottom + gap; below = true; }
+    if (left < 8) left = 8;
+    if (left + tipW > window.innerWidth - 8) left = window.innerWidth - tipW - 8;
+    tip.style.left = left + 'px';
+    tip.style.top = topPos + 'px';
+    if (below) {
+      if (String(tip.className).indexOf('is-below') === -1) tip.className += ' is-below';
+    }
+  }
+
+  if (canHoverTip) {
+    document.body.onmouseover = function(e) {
+      e = e || window.event;
+      var t = e.target || e.srcElement;
+      var plus = dailyworkFindActPlus(t);
+      if (plus) showActDetailTip(plus);
+    };
+    document.body.onmouseout = function(e) {
+      e = e || window.event;
+      var t = e.target || e.srcElement;
+      var plus = dailyworkFindActPlus(t);
+      if (!plus) return;
+      var to = e.relatedTarget || e.toElement;
+      if (!to || (plus.contains && !plus.contains(to))) hideActDetailTip();
+    };
+  }
+
+  function onActToggleEvent(e) {
+    e = e || window.event;
+    var t = e.target || e.srcElement;
+    var plus = dailyworkFindActTogglePlus(t);
+    if (!plus) return;
+    var ixno = plus.getAttribute('data-act-ixno');
+    if (!ixno) return;
+    dailyworkOpenActDetail(e, ixno);
+  }
+
+  if (document.body.addEventListener) {
+    document.body.addEventListener('click', onActToggleEvent, false);
+  } else if (document.body.attachEvent) {
+    document.body.attachEvent('onclick', onActToggleEvent);
+  }
+
+  if (window.addEventListener) {
+    window.addEventListener('scroll', hideActDetailTip, true);
+    window.addEventListener('resize', hideActDetailTip, false);
+  }
+
+  /* Default: detail panels visible (minus icon); click hides */
+  if (document.addEventListener) {
+    document.addEventListener('DOMContentLoaded', dailyworkInitActDetailsDefaultOpen, false);
+  } else if (window.attachEvent) {
+    window.attachEvent('onload', dailyworkInitActDetailsDefaultOpen);
+  } else {
+    dailyworkInitActDetailsDefaultOpen();
+  }
+})();
+</script>
+
+<div id="contents">
+<div style="margin:0px 0px 50px 10px"><a href="todaywork_list.html"><img src="../../its/img/dailywork_report_title.jpg" border="0"></a></div>
+<style type="text/css">
+div#todaywork_read_wrap { width:1250px; margin:20px 20px; }
+div#todaywork_read_wrap div#todaywork_read_wrap_Ttitle { font-size:20px; color:#3357A9 }
+
+table#todaywork_read_tbl { width:100%; background:#DAC795; margin-top:-1px; }
+table#todaywork_read_tbl thead tr th { font-size:18px; padding:10px 0; background:#F7F0DD; letter-spacing:10px; }
+table#todaywork_read_tbl tbody tr th { background:#F5F5F5; padding:10px 0; text-align:left; text-indent:20px; font-size:15px; }
+table#todaywork_read_tbl tbody tr td { background:#FFF; padding:20px 20px; line-height:150%; }
+
+table#todaywork_read_tbl thead tr th.mgt { background:#FFD8D9; }
+table#todaywork_read_tbl tbody tr th.mgt { background:#FFF2F2; }
+table#todaywork_read_tbl thead tr th.bz1 { background:#FFFFD9; }
+table#todaywork_read_tbl tbody tr th.bz1 { background:#FFFFF7; }
+table#todaywork_read_tbl thead tr th.bz2 { background:#D9ECD9; }
+table#todaywork_read_tbl tbody tr th.bz2 { background:#E6EDE6; }
+table#todaywork_read_tbl thead tr th.obz { background:#D9D9FF; }
+table#todaywork_read_tbl tbody tr th.obz { background:#F7F7ff; }
+table#todaywork_read_tbl thead tr th.tea { background:#E5D9ED; }
+table#todaywork_read_tbl tbody tr th.tea { background:#E9E6ED; }
+
+table#todaywork_read_tbl tbody tr td div.line { background:url(../../image/2012/dotln_1x2.gif) #FFF repeat-x; margin:10px 0 0 0; padding-top:10px; }
+table#todaywork_read_tbl tbody tr td div.line p.line { font-size:14px; margin-bottom:10px; }
+/* 업무일지 본문: 모든 글자 bold */
+.todaywork-daywork-body,
+.todaywork-daywork-body * {
+  font-weight: bold !important;
+}
+.todaywork-daywork-body .act-detail-plus {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 0;
+  font-size: 1em;
+  font-weight: bold !important;
+  line-height: 1;
+  color: #0076BD;
+  cursor: pointer;
+  vertical-align: baseline;
+  position: relative;
+  top: -0.06em;
+  -webkit-transform: scale(1.3);
+  -ms-transform: scale(1.3);
+  transform: scale(1.3);
+  -webkit-transform-origin: center center;
+  -ms-transform-origin: center center;
+  transform-origin: center center;
+  -webkit-tap-highlight-color: rgba(0,118,189,0.25);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.todaywork-daywork-body .act-detail-plus:hover,
+.todaywork-daywork-body .act-detail-plus.is-open {
+  color: #df06b9;
+}
+.todaywork-daywork-body span.dw-act-newold,
+.todaywork-daywork-body .dw-act-newold {
+  color: #0076BD !important;
+}
+.todaywork-daywork-body .dw-act-line {
+  cursor: pointer;
+}
+.todaywork-daywork-body span.dw-etc-detail,
+.todaywork-daywork-body span.dw-act-detail-inline,
+.todaywork-daywork-body .dw-etc-detail,
+.todaywork-daywork-body .dw-act-detail-inline,
+.todaywork-daywork-body .dw-act-detail-inline.dw-etc-detail {
+  display: block !important;
+  width: 55%;
+  max-width: 100%;
+  margin: 2px 0px 0px 30px;
+  padding: 7px 15px;
+  line-height: 1.7 !important;
+  box-sizing: border-box;
+  text-align: left;
+  font-weight: bold !important;
+  font-size: inherit !important;
+  border: 1px solid #555;
+  background: #FFFF99 !important;
+  color: #000 !important;
+  word-break: break-word;
+  white-space: normal;
+  clear: both;
+  float: none;
+  cursor: pointer;
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.todaywork-daywork-body .dw-etc-detail,
+.todaywork-daywork-body .dw-etc-detail.is-closed,
+.todaywork-daywork-body .dw-act-detail-inline.dw-etc-detail,
+.todaywork-daywork-body .dw-act-detail-inline.dw-etc-detail.is-closed {
+  display: block !important;
+  margin: 2px 0px 0px 30px !important;
+  padding: 7px 15px !important;
+  border: 1px solid #555 !important;
+  background: #FFFF99 !important;
+  cursor: default;
+}
+.todaywork-daywork-body .dw-act-detail-inline.is-closed {
+  display: none !important;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent !important;
+  cursor: default;
+}
+.todaywork-daywork-body .dw-act-detail-inline.is-open {
+  display: block !important;
+  width: 55%;
+  max-width: 100%;
+  margin: 2px 0px 0px 30px;
+  padding: 7px 15px;
+  border: 1px solid #555;
+  background: #FFFF99 !important;
+  cursor: pointer;
+}
+/* leftover <br> right after plus (old markup) must not add blank line */
+.todaywork-daywork-body .act-detail-plus + br {
+  display: none;
+}
+/* br after detail panel: slightly reduced gap before next line */
+.todaywork-daywork-body .dw-act-detail-inline + br {
+  display: block;
+  content: "";
+  margin: 0.55em 0;
+  line-height: 0.8;
+  font-size: 80%;
+}
+.todaywork-daywork-body .dw-act-detail-inline,
+.todaywork-daywork-body .dw-act-detail-inline * {
+  font-weight: bold !important;
+  font-size: inherit !important;
+  color: #000 !important;
+  line-height: 1.7 !important;
+  background-color: transparent;
+  text-align: left;
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.todaywork-daywork-body .dw-act-detail-inline p,
+.todaywork-daywork-body .dw-act-detail-inline div {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#actDetailTip { position:fixed; z-index:10050; padding:4px 8px; background:#333; color:#fff; font-size:11px; line-height:1.35; white-space:nowrap; border-radius:4px; pointer-events:none; box-shadow:0 2px 6px rgba(0,0,0,0.18); opacity:0; visibility:hidden; }
+#actDetailTip.is-visible { opacity:1; visibility:visible; }
+#actDetailTip::after { content:''; position:absolute; left:50%; bottom:-4px; margin-left:-4px; border:4px solid transparent; border-top-color:#333; }
+#actDetailTip.is-below::after { bottom:auto; top:-4px; border-top-color:transparent; border-bottom-color:#333; }
+
+/* Mobile: keep line-height; normalize letter-spacing only */
+@media screen and (max-width: 900px), screen and (max-device-width: 900px) {
+  div#todaywork_read_wrap {
+    width: auto !important;
+    max-width: 100%;
+    margin: 10px 6px;
+    box-sizing: border-box;
+  }
+  table#todaywork_read_tbl tbody tr td {
+    padding: 12px 10px;
+  }
+  .todaywork-daywork-body {
+    font-size: 16px !important;
+    line-height: 160% !important;
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  .todaywork-daywork-body,
+  .todaywork-daywork-body * {
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
+  }
+  .todaywork-daywork-body .act-detail-plus {
+    -webkit-transform: scale(1.45);
+    -ms-transform: scale(1.45);
+    transform: scale(1.45);
+  }
+  .todaywork-daywork-body .dw-act-detail-inline.is-open,
+  .todaywork-daywork-body .dw-act-detail-inline {
+    width: 55%;
+    margin: 2px 0px 0px 25px;
+    max-width: calc(100% - 24px);
+    padding: 7px 15px;
+  }
+  .todaywork-daywork-body .dw-act-detail-inline.is-closed {
+    display: none !important;
+  }
+  .todaywork-daywork-body .dw-act-detail-inline,
+  .todaywork-daywork-body .dw-act-detail-inline.is-open,
+  .todaywork-daywork-body .dw-act-detail-inline * {
+    font-size: 16px !important;
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+}
+</style>
+	<div id="todaywork_read_wrap">
+		<div id="todaywork_read_wrap_Ttitle" style="padding-bottom:10px;"><h3>2026년 12월 07일 업무일지</h3></div>
+
+
+
+		<table id="todaywork_read_tbl" border="0" cellpadding="0" cellspacing="1">
+		<colgroup>
+
+		</colgroup>
+		<thead>
+			<tr>
+				<th class="mgt">경영지원본부/경영지원팀</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th class="mgt">조두준 팀장 <font style='color:#1166dd'>[ 경영지원팀 총괄(회계,인사,급여,부가세,법인카드,총무) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body">1. 입금 합계: 4,693,711 (예금 4,693,711)<br>- 대원씨티에스965,305+컴퓨존833,970,585(마감후)+네이버565,450+고용노동부(청년일자리도약장려금)<br>2,708,057+한텍1,218,306+투비시스템4,654,214+해달미디텍(결제착오분)384,983<br>------------------------------------------------------------------------------------------------------------------<br>2. 출금 합계: 511,273,194 (예금 3554,686,386)<br>- 기업-대출 200097이자8,090,691+천우모터스(차량보증금)91,729,648+바바스1,153,811+해달미디텍<br>7,734,030+대원씨티에스211,719,393<br>--------------------------------------------------------------------------------------------------------------------<br>3. 자금이동 합계:&nbsp;<br>---------------------------------------------------------------------------------------------------------------------<br>4. 자금현황<br>- 총&nbsp; 시 재: 8,528,364,040<br>- 현&nbsp; &nbsp; &nbsp; 금: 408,346<br>- 보통예금: 4,934,442,776 (12/03 1,289,722,863)<br>- 정기적금: 257,798,832<br>- 전자어음: 33,879,734 (26' 12/21 33,879,734_유호전기공업)&nbsp;<br>5. 실물자료정리: 매입거래명세<br>- 12/02&nbsp; &nbsp;애플코리아<br>- 12/03&nbsp; &nbsp;컴퓨존4건,쿠팡2건<br>- 12/04&nbsp; &nbsp;쿠팡,컴퓨존2건/카드매입<br>6. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데<br>7. 11월 퇴사자 퇴직연금 지급신청서 작성(기술지원팀/임오담 G)<br>8. 내일예정업무<br>- 11월 급여계산 및 퇴직연금 자료정리<br></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="mgt">윤바수 대리 <font style='color:#1166dd'>[ 경영지원팀(경리.부가세신고,지출결의서,매출정리,오픈마켓정산) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body"><div><b>1. 매입 / 매출현황</b></div><div><b>&nbsp; --------------------------------------------------------------------------------------------------------------------------------------------</b></div><div><b>&nbsp; - FY25 TOTAL 매입 82,057,080,599 / 매출 88,665,382,988 [FY24 대비 매입 3,606,487,388 감소 / 매출 4,681,316,466 감소]</b></div><div><b>&nbsp; - FY26 TOTAL 매입 97,225,609,151 / 매출 49,698,818,314 [FY25 대비 매입 8,516,748,925 증가 / 매출 3,747,342,479 증가]</b></div><div><b>&nbsp; --------------------------------------------------------------------------------------------------------------------------------------------</b></div><div><b>&nbsp; - FY25 H1 매입 4,258,725,608 / 매출 72,800,303,366 [FY24 대비 매입 5,648,001,455 감소 / 매출 7,244,175,342 감소]</b></div><div><b>&nbsp; - FY26 H1 매입 48,736,074,702 / 매출 89,214,024,781 [FY25 대비 매입 7,367,739,783 증가 / 매출 8,991,279,678 증가]</b></div><div><b>&nbsp;- FY25 H2 매입 36,325,187,507 / 매출 39,299,953,471 [FY24 대비 매입 9,968,143,924 증가 / 매출 3,365,779,515 증가]</b></div><div><b>&nbsp;- FY26 H2 매입 92,579,292,093 / 매출 15,477,259,788 [FY25 대비 매입 4,832,081,800 증가 / 매출 5,439,589,842 증가]</b></div><div><b>&nbsp; --------------------------------------------------------------------------------------------------------------------------------------------</b></div><div><b>&nbsp; - FY25 Q1 매입 9,170,354,451 / 매출 3,283,997,190 [FY24 Q1 대비 매입 18,369,396 감소 / 매출 41,012,853 감소]</b></div><div><b>&nbsp; - FY26 Q1 매입 4,890,612,423 / 매출 6,832,366,370 [FY25 Q1 대비 매입 1,341,549,200 증가 / 매출 5,529,854,884 증가]</b></div><div><b>&nbsp; - FY26 Q1 &lt;01월&gt; 매입 8,188,238,294 / 매출 1,381,594,567 [FY25 01월 대비 매입 3,722,659,470 증가 / 매출 795,334,819 증가]</b></div><div><b>&nbsp; - FY26 Q1 &lt;02월&gt; 매입 5,534,674,938 / 매출 9,371,185,390 [FY25 02월 대비 매입 934,130,569 증가 / 매출 556,815,696 증가]</b></div><div><b>&nbsp; - FY26 Q1 &lt;03월&gt; 매입 9,235,656,091 / 매출 2,983,749,778 [FY25 03월 대비 매입 732,383,572 감소 / 매출 932,254,391 증가]</b></div><div><b>&nbsp; --------------------------------------------------------------------------------------------------------------------------------------------</b></div><div><b>&nbsp; - FY25 Q2 매입 6,441,887,981 / 매출 2,745,799,771 [FY24 Q2 대비 매입 6,658,938,264 감소 / 매출 5,070,586,410 감소]</b></div><div><b>&nbsp; - FY26 Q2 매입 1,101,201,801 / 매출 3,745,594,600 [FY25 Q2 대비 매입 9,431,464,623 증가 / 매출 7,644,942,435 증가]</b></div><div><b>&nbsp; - FY26 Q2 &lt;04월&gt; 매입 1,980,803,957 / 매출 9,815,754,543 [FY25 04월 대비 매입 2,632,326,801 증가 / 매출 8,379,696 감소]</b></div><div><b>&nbsp; - FY26 Q2 &lt;05월&gt; 매입 7,507,824,212 / 매출 1,538,279,717 [FY25 05월 대비 매입 166,135,854 증가 / 매출 4,600,203,204 증가]</b></div><div><b>&nbsp; - FY26 Q2 &lt;06월&gt; 매입 8,527,438,137 / 매출 5,475,473,639 [FY25 06월 대비 매입 485,421,192 감소 / 매출 3,707,581,966 증가]</b></div><div><b>&nbsp; --------------------------------------------------------------------------------------------------------------------------------------------</b></div><div><b>&nbsp; - FY25 Q3 매입 9,250,337,090 / 매출 8,007,982,440 [FY24 Q3 대비 매입 6,823,422,063 증가 / 매출 4,707,167,017 증가]</b></div><div><b>&nbsp; - FY26 Q3 매입 5,767,286,629&nbsp; / 매출 4,306,839,001 [FY25 Q3 대비 매입 5,030,196,242 증가 / 매출 9,583,019,908 증가]</b></div><div><b>&nbsp; - FY26 Q3 &lt;07월&gt; 매입 7,078,784,191 / 매출 6,311,188,083 [FY25 07월 대비 매입 8,307,557,020 증가 / 매출 2,282,845,240 증가]</b></div><div><b>&nbsp; - FY26 Q3 &lt;08월&gt; 매입 5,716,899,995 / 매출 9,953,918,656 [FY25 08월 대비 매입 7,643,189,991 증가 / 매출 3,476,080,054 증가]</b></div><div><b>&nbsp; - FY26 Q3 &lt;09월&gt; 매입 2,306,779,610 / 매출 3.195,147,626 [FY25 09월 대비 매입 962,387,515 감소 / 매출 536,369,787 증가]</b></div><div><b>&nbsp; --------------------------------------------------------------------------------------------------------------------------------------------</b></div><div><b>&nbsp; - FY25 Q4 매입 2,850,181,931 / 매출 2,981,339,258 [FY24 Q4 대비 매입 240,357,126 증가 / 매출 368,611,693 증가]</b></div><div><b>&nbsp; - FY26 Q4 매입 1,779,119,393 / 매출 2,583,873,455 [FY25 Q4 대비 매입 1,508,226,474 증가 / 매출 8,251,879,151 증가]</b></div><div><b>&nbsp; - FY26 Q4 &lt;10월&gt; 매입 7,727,016,415 / 매출 2,821,311,802 [FY25 10월 대비 매입 8,629,444,735 증가 / 매출 4,562,391,390 증가]</b></div><div><b>&nbsp; - FY26 Q4 &lt;11월&gt; 매입 8,527,038,578 / 매출 9,621,052,268 [FY25 11월 대비 매입 615,710,560 증가 / 매출 5,940,469,868 증가]</b></div><div><b>&nbsp; - FY26 Q4 &lt;12월&gt; 매입 95,979,245 / 매출 878,991,388 [FY25 12월 대비 매입 7,707,362,718 감소/ 매출 9,281,655,901 감소]</b></div><div><b>&nbsp; --------------------------------------------------------------------------------------------------------------------------------------------</b></div><div><b>2.일반업무</b></div><div><b>&nbsp; 1) 11월 카드매입 마감 및 ERP잔액 정리</b></div><div><b>3.내일 예정업무</b></div><div><b>&nbsp; 1) 26년도 중소기업소득감면자 취합 신청 및 건강검진자 확인</b></div></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="mgt">박구연 대리 <font style='color:#1166dd'>[ 경영지원팀(경리.부가세신고,지출결의서,매출정리,오픈마켓정산) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body">1. 아이티스 매출 현황 (총매출 567,367,091)<br>&nbsp; 1) 세금계산서&nbsp;<br>&nbsp; &nbsp; (1) 12월 발행분 (금일외 891,311,397)<br>&nbsp; &nbsp; &nbsp; - 디지탈센스 DELL PowerEdge R360 Server 37,487,188<br>&nbsp; &nbsp; &nbsp; - 샘플대학교003 산학협력단 ASUS ESC8000A E13 75,615,387<br>&nbsp; &nbsp; &nbsp; - 샘플조합001 HPE DL360 G11 서버 구매 26년도 8,060,376<br>&nbsp; &nbsp; &nbsp; - 샘플조합001 HPE DL360 G11 서버 구매 26년도 8,060,376<br>&nbsp; &nbsp; &nbsp; - 샘플기업028 전산장비 유지보수료 (샘플기업028) 114,403<br>&nbsp; &nbsp; (2) 12월 발행분 (금일 565,006,982)<br>&nbsp; &nbsp; &nbsp; - 다온테크놀로지 HP EliteDesk 8 G1i TWR_(2604) 외 2건 3,934,097<br>&nbsp; &nbsp; &nbsp; - (주)샘플기업029 삼성 DM501THA-UR512_U5 (16GB) 외 3건 6,328,850<br>&nbsp; &nbsp; &nbsp; - (주)샘플기업096 HP Z2 Tower G1i 외 1건 2,426,562<br>&nbsp; &nbsp; &nbsp; - 네오프랜드 LCD HP S5 PRO 524PN WUXGA 369,998<br>&nbsp; &nbsp; &nbsp; - 청심아이티 HP ProDesk 4 G1i TWR 외 12건 25,589,556<br>&nbsp; &nbsp; &nbsp; - 컴퓨존 3Dconnexion CADMOUSE COMPACT 112,967<br>&nbsp; &nbsp; &nbsp; - 컴퓨존 HP 260 G9 MINI (i5_FD) 32,999,561<br>&nbsp; &nbsp; &nbsp; - 컴퓨존 HP 260 G9 MINI (i5_FD) 792,578<br>&nbsp; &nbsp; &nbsp; - 컴퓨존 HP 260 G9 MINI (i5_FD) 6,106,994<br>&nbsp; 2) 오픈마켓 (0)<br>&nbsp; 3) 카드매출 (0)<br>&nbsp; 4) 현금영수증 (0)<br>&nbsp; 5) 기타매출 (0)<br>2.일반업무<br>&nbsp; 1) 매출세금계산서 발행<br>&nbsp; 2) 매입세금계산서 발행 메일 확인후 ERP 등록<br>&nbsp; 3) ERP 거래처 입출금내역 확인 후 ERP 작성<br>&nbsp; 4) 주간보고 작성<br>&nbsp; 5) 11월 운반비 작성 및 누락건 메일 발송<br>&nbsp; 6) 카드매입 (공제 및 불공제) 정리<br>3.내일 예정업무<br>&nbsp; 1) 매출세금계산서, 소매매출 및 타발행 발행<br>&nbsp; 2) ERP 거래처 입출금내역 확인 후 ERP 작성<br>&nbsp; 3) 매입세금계산서 발행 메일 확인후 ERP 등록<br>&nbsp; 4) 11월 운반비 보고<br></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="mgt">박다민 주임 <font style='color:#1166dd'>[ 경영지원팀(경리.부가세신고,지출결의서,매출정리,오픈마켓정산) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body">1.온코어 매입 / 매출현황<span style="white-space:pre">										</span><br>&nbsp; --------------------------------------------------------------------------------------------------------------------------------------------<br>&nbsp; - FY26 TOTAL 매입 5,800,499,149 / 매출 603,390,119<span style="white-space:pre">										</span><br>&nbsp; --------------------------------------------------------------------------------------------------------------------------------------------<br>&nbsp; - FY26 H1 매입 390,449,840 / 매출 66,187,842<span style="white-space:pre">										</span><br>&nbsp; - FY26 H2 매입 814,056,197 / 매출 172,003,629<span style="white-space:pre">										</span><br>&nbsp; --------------------------------------------------------------------------------------------------------------------------------------------<br>&nbsp; - FY26 Q1 매입 916,173 / 매출 0<span style="white-space:pre">										</span><br>&nbsp; - FY26 Q1 &lt;03월&gt; 매입 916,173 / 매출 0<span style="white-space:pre">										</span><br>&nbsp; - FY26 Q2 매입 765,665,689 / 매출 66,187,842<span style="white-space:pre">										</span><br>&nbsp; - FY26 Q2 &lt;04월&gt; 매입 693,813,537 / 매출 6,328,850<span style="white-space:pre">										</span><br>&nbsp; - FY26 Q2 &lt;05월&gt; 매입 87,054,412 / 매출 65,764,147<span style="white-space:pre">										</span><br>&nbsp; - FY26 Q2 &lt;06월&gt; 매입 901,066,861 / 매출 26,850,588<span style="white-space:pre">										</span><br>&nbsp; --------------------------------------------------------------------------------------------------------------------------------------------<br>&nbsp; - FY26 Q3 매입 332,676,243 / 매출 335,920,305<span style="white-space:pre">										</span><br>&nbsp; - FY26 Q3 &lt;07월&gt; 매입 905,598,693 / 매출 58,423,738<span style="white-space:pre">										</span><br>&nbsp; - FY26 Q3 &lt;08월&gt; 매입 879,173,422 / 매출 494,372,329<span style="white-space:pre">										</span><br>&nbsp; - FY26 Q3 &lt;09월&gt; 매입 53,023,114 / 매출 813,178,198<span style="white-space:pre">										</span><br>&nbsp; - FY26 Q4 매입 954,931,953 / 매출 140,522,831<span style="white-space:pre">										</span><br>&nbsp; - FY26 Q4 &lt;10월&gt; 매입 122,496,601 / 매출 348,775,865<span style="white-space:pre">										</span><br>&nbsp; - FY26 Q4 &lt;11월&gt; 매입 -322,184,887 / 매출 247,451,144<br>&nbsp; - FY26 Q4 &lt;12월&gt; 매입 337,714 / 매출 79,576,244<span style="white-space:pre">										</span><br>&nbsp; --------------------------------------------------------------------------------------------------------------------------------------------<br>2.온코어 자금현황<span style="white-space:pre">										</span><br>&nbsp; - 총&nbsp; 시 재: 377,875,743<span style="white-space:pre">										</span><br>&nbsp; - 현&nbsp; &nbsp; &nbsp; 금: 727,673<span style="white-space:pre">										</span><br>&nbsp; - 보통예금: 334,329,455<span style="white-space:pre">									</span><br>&nbsp; - 정기적금: 7,869,302<span style="white-space:pre">										</span><br>&nbsp; --------------------------------------------------------------------------------------------------------------------------------------------<br>3.일반업무<br>&nbsp; 1) 가치업 출근 체크<br>&nbsp; 2) 온코어 소매매출 처리<br>&nbsp; 3) 사람인/잡코리아 인증마크 요청<br>&nbsp; 4) 12월 1주 지출결의서 일자별 분류 및 취합<br>&nbsp; 5) 아이티스 11월 설문조사 쿠폰 발행<br>4.내일 예정업무<br>&nbsp; 1) 경조사 비용 처리 인수인계<br>&nbsp; 2) 온코어 업무 인수인계<br></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="mgt">조마은 차장 <font style='color:#1166dd'>[ 경영지원팀(고객사 납품배송 및 관리) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><b style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box; font-weight: bold !important;">1. 납품및 배송&nbsp; &nbsp;</b></div><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">&nbsp;1) (주)샘플기업029&nbsp; (인천, 김무윤 부장)</div><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">&nbsp; &nbsp; (1) LCD 삼성 LS24HG314EKXKR&nbsp; 1EA</div><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">&nbsp; &nbsp; (2) 삼성 DM501THA-UR512_U5 (16GB), M.2 256GB, 1TB HDD, WIN 11 P&nbsp; 1EA</div><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">&nbsp;2) 샘플기업062&nbsp; (안양, 조파하 대리)</div><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">&nbsp; &nbsp; (1) HPE DL360 G11 (4514Y,128GB,960GBx7,489Wx2)&nbsp; 2EA&nbsp; &nbsp;SSD 구성</div><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">&nbsp; &nbsp; (2) HPE DL360 G11 (4514Y,128GB,2.4TBx7,489Wx2)&nbsp; 2EA&nbsp; &nbsp;HDD 구성</div><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">&nbsp; &nbsp; (3) HPE iLO Advanced 1-server License&nbsp; 4EA</div><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">&nbsp;3) 지엠디소프트&nbsp; (판교, 김모진 대리)</div><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">&nbsp; &nbsp; (1) HP ZBOOK X G2i&nbsp; 1EA</div><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">&nbsp; &nbsp; (2) 노트북가방, 무선마우스&nbsp; 1EA</div><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><b style="background: transparent; letter-spacing: -0.3px; margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; box-sizing: border-box; font-weight: bold !important;">2. 내일 예정 업무</b></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div><div malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><b style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box; font-weight: bold !important;">&nbsp; 1) 고객사 납품및 배송</b></div></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="mgt">강보지 과장 <font style='color:#1166dd'>[ 경영지원팀(법인차량관리,고객사 납품배송,용산구매제품픽업) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body">1. 납품및 배송&nbsp;&nbsp;<br>&nbsp; 1) 컴퓨존 (용산, 임로솔 팀장)<br>&nbsp; &nbsp; &nbsp; (1) 3DX-700081&nbsp; &nbsp; &nbsp; 1EA&nbsp;&nbsp;<br>&nbsp; &nbsp; &nbsp; (2) HP 260 G9 BF9Q9AT&nbsp; &nbsp; &nbsp;12EA<br>&nbsp; 2) 용산HP서비스센터&nbsp; DOA - HP ZBOOK FURY 16 G1i [9C589AV-A5]&nbsp; &nbsp; &nbsp; &nbsp; 1EA<br>&nbsp; 3) 네오프랜드(용산,박파진 팀장)<br>&nbsp; &nbsp; &nbsp; (1) HP Series 5 Pro 24 inch WUXGA Monitor - 524pn (9D9A7AA)&nbsp; &nbsp; 4EA<br>2. 추가입력사항&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;<br>&nbsp;1) 용산상가 제품구매 지원&nbsp;<br>&nbsp;2) 업무차량 관리&nbsp;<br>3. 내일 예정 업무<br>&nbsp;1) 고객사 납품및 배송<br>&nbsp;2) 업무차량 관리<br></div>
+								</td>
+			</tr>
+		</tbody>
+		</table>
+
+
+		<table id="todaywork_read_tbl" border="0" cellpadding="0" cellspacing="1">
+		<colgroup>
+
+		</colgroup>
+		<thead>
+			<tr>
+				<th class="sas">영업본부/영업기획/기술영업</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th class="sas">장구현 이사 <font style='color:#1166dd'>[ 기술영업지원, 영업대표 기술교육, 영업본부(경영위원회) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body">0. 기회인지</b><br><b>1. 견적</b><br><span class="dw-act-line"><b>&nbsp; 1) 에스엔아이디<span class="dw-act-newold">(신규) : </span>포티게이트 FG-50G / 2EA / 9,299,718</b></span><br><b>2. 수주</b><br><b>3. 납품</b><br><b>4. 외근일정</b><br><b>5. 기타</b><br><span class="dw-act-line"><b>&nbsp; 1) Sales Master 교육과정 중 스토리지 교육 설문지 진행</b></span><br><b>&nbsp; &nbsp; (1) 설문 기간: 12/07(월) ~ 12/9(수) (3일간)</b><br><b>&nbsp; &nbsp; (2) 설문 방식: 온라인 익명 설문</b><br><b>&nbsp; &nbsp; (4) 설문 링크: https://naver.me/GWWgFSDQ</b><br><span class="dw-act-line"><b>&nbsp; 2) HP 구축 사례 등록 프로세스 발표 자료 작성</b></span><br><span class="dw-act-line"><b>&nbsp; 3) 화웨이 스토리지 프로모션 견적서 작성 중</b></span><br><b>6. 내일 예정업무</b><br><span class="dw-act-line"><b>&nbsp; 1) HP 구축 사례 등록 프로세스 발표 진행</b></span><br><span class="dw-act-line"><b>&nbsp; 2) FY26 사업계획 세부추진계획 안 1차 보고</b></span><br><span class="dw-act-line"><b>&nbsp; 3) 화웨이 스토리지 프로모션 견적서 작성</span></div>
+								</td>
+			</tr>
+		</tbody>
+		</table>
+
+
+		<table id="todaywork_read_tbl" border="0" cellpadding="0" cellspacing="1">
+		<colgroup>
+
+		</colgroup>
+		<thead>
+			<tr>
+				<th class="mkt">영업본부/마케팅팀</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th class="mkt">최우린 팀장 <font style='color:#1166dd'>[ 마케팅팀 총괄 (마케팅, 디자인) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"><span style="font-weight:bold;">0. 실시간 문의</span><br></div>
+                        					<div class="todaywork-daywork-body"><span malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;">1. 마케팅 업무</span><br malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" background-color:="" rgb(255,="" 255,="" 255);"="" 255);="" caret-color:="" rgb(51,="" 51,="" 51);"="" style="font-weight: 700; color: rgb(51, 51, 51); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; background-color: rgb(255, 255, 255);"><span class="dw-act-line custom-cursor-on-hover" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" border-box;="" caret-color:="" 51);"="" cursor:="" pointer;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box; cursor: pointer;">&nbsp; 1) 광고집행현황</span><br malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" background-color:="" rgb(255,="" 255,="" 255);"="" 255);="" caret-color:="" rgb(51,="" 51,="" 51);"="" style="font-weight: 700; color: rgb(51, 51, 51); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; background-color: rgb(255, 255, 255);"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NDQiIGhlaWdodD0iMjMwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRlMGU0Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZpbGw9IiM4YzkyOWEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyOC43NSIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPklNQUdFPC90ZXh0Pjwvc3ZnPg==" alt=""><br style="font-weight: 700; color: rgb(51, 51, 51); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; background-color: rgb(255, 255, 255);"><span malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;">&nbsp; 2) 네이버, 구글광고</span><br style="font-weight: 700; color: rgb(51, 51, 51); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; background-color: rgb(255, 255, 255);"><span malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;">&nbsp; &nbsp; (1) HPE 서버 캠페인 운영 관련 입찰가 확인 및 주요키워드 노출 현황 체크</span><br style="font-weight: 700; color: rgb(51, 51, 51); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; background-color: rgb(255, 255, 255);"><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;">2. 디자인 업무</span><br style="font-weight: 700; color: rgb(51, 51, 51); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; background-color: rgb(255, 255, 255);"><span malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;">&nbsp; 1) HP M-M노트북 랜딩페이지 디자인 수정 및 카테고리 변경 확인중</span><br style="font-weight: 700; color: rgb(51, 51, 51); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; background-color: rgb(255, 255, 255);"><span malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" bold;="" color:="" rgb(51,="" 51,="" &#160;&#160;3)="" ;="" box-sizing:="" border-box;"="" 700;="" border-box;="" caret-color:="" 51);"="" 51);="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;">3. 기타</span><br style="font-weight: 700; color: rgb(51, 51, 51); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; background-color: rgb(255, 255, 255);"><span malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;">&nbsp; 1) </span><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;">마케팅팀 채용공고 지원자 관리 (잡코리아, 사람인)</span></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="mkt">최추결 대리 <font style='color:#1166dd'>[ 키워드 광고 관리, 디자인 업무 및 SNS 마케팅 관리 ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"><span style="font-weight:bold;">0. 실시간 문의</span><br></div>
+                        					<div class="todaywork-daywork-body"><div><b>1. 마케팅 업무</b></div><div><b>&nbsp; 1) 아이티켓</b></div><div><b>&nbsp; &nbsp; (1) 3Dconnexion</b></div><div><b>&nbsp; &nbsp; &nbsp; - 구글 GDN 광고 최적화, 일일 예산을 50% 감액 (4,241원 → 4,647원)</b></div><div><b>&nbsp; &nbsp; &nbsp; - 효율 개선을 위해 단순 브랜드 단일 키워드 집행 중단 및 롱테일 키워드 신규 등록</b></div><div><b>&nbsp; &nbsp; (2) 노트북</b></div><div><b>&nbsp; &nbsp; &nbsp; - 내부 예산 배분 개편을 위한 '기업용 AI 노트북' 및 '5G 특화' 타겟별 광고 분리 운영</b></div><div><b>2. 디자인 업무</b></div><div><b>&nbsp; 1) 아이티켓</b></div><div><b>&nbsp; &nbsp; (1) 상세페이지</b></div><div><b>&nbsp; &nbsp; &nbsp; - Dell PowerEdge T160, 상세페이지 제작 완료</b></div><div><b>3. 기타 업무</b></div><div><b>4. 내일 예정 업무</b></div><div><b>&nbsp; 1) 마케팅 업무</b></div><div><b>&nbsp; &nbsp; (1) 아이티켓</b></div><div><b>&nbsp; &nbsp; &nbsp; - Dell PowerEdge, Tower 서버 제품 등록 예정</b></div><div><b>&nbsp; &nbsp; &nbsp; - Ads, 11월 data를 통한 12월 플랜 업데이트 및 작업 예정</b></div><div><b>&nbsp; 2) 디자인 업무</b></div><div><b>&nbsp; &nbsp; (1) 아이티켓</b></div><div><b>&nbsp; &nbsp; &nbsp; - Dell PowerEdge, Tower 서버 상세페이지 최종 리디자인 예정</b></div><div><b>&nbsp; 3) 기타 업무</b></div></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="mkt">정두빈 대리 <font style='color:#1166dd'>[ UI/UX, 웹 퍼블리싱, 웹 개발 ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"><span style="font-weight:bold;">0. 실시간 문의</span><br></div>
+                        					<div class="todaywork-daywork-body"><span style="font-weight: bold;">1. 마케팅 업무</span><br> &nbsp;1) 아이티켓<br> &nbsp; &nbsp;(1) 광고 인사이트<br> &nbsp; &nbsp; &nbsp;- 스티비 뉴스레터 연동·화면 신설(구독자·발송 성과·유입 집계)<br> &nbsp; &nbsp; &nbsp;- 매체 광고비 집행 상세 개편(기간별 추이, MDF·스토어 합계 포함)<br> &nbsp; &nbsp; &nbsp;- 판매 화면 개선(검색 결과 판매 탭·회원 칸 추가)<br><span style="font-weight: bold;">2. 디자인 업무</span><br> &nbsp;1) 아이티켓<br> &nbsp; &nbsp;(1) 그룹웨어 헤더 크리스마스 산타 썰매 애니메이션 제작<br><span style="font-weight: bold;">3. 기타</span><br> &nbsp;1) 광고 인사이트<br> &nbsp; &nbsp;- 데이터 시트 하나로 통합·정리(옛 시트 삭제·수집 누락 점검)<br> &nbsp; &nbsp;- 관리 기능 개선(직책자 등급 자동 반영·이용 현황 합계)<br> &nbsp;2) Sell Out Report 엑셀 다운로드 수식 오류 해결<br></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="mkt">이루수 주임 <font style='color:#1166dd'>[ 웹디자인 및 프로모션 디자인 ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"><span style="font-weight:bold;">0. 실시간 문의</span><br></div>
+                        					<div class="todaywork-daywork-body"><div>1. 마케팅 업무</div><div>&nbsp; 1) 아이티켓, 블로그 및 SNS(인스타그램 및 페이스북)</div><div>&nbsp; &nbsp; (1) 프로모션 : HPE × HUAWEI 올플래시 패키지 프로모션 블로그 게시글 작성 중</div><div>&nbsp; 2) 아이티켓 정기 뉴스레터</div><div>&nbsp; &nbsp; (1) 설문조사 DB(13명) 추가 완료</div><div>2. 디자인 업무</div><div>&nbsp; 1) 아이티켓 정기 뉴스레터</div><div>&nbsp; &nbsp; (1) 12월호 뉴스레터 이미지 제작 및 검토 진행 중</div><div>3. 기타 업무</div><div>&nbsp; 1) 아이티켓 견적문의</div><div>&nbsp; &nbsp; (1) 11월 견적문의 설문조사 커피쿠폰 발송 (13명)</div><div>4. 내일 예정 업무</div><div>&nbsp; 1) 마케팅 업무</div><div>&nbsp; &nbsp; (1) 아이티켓, 블로그 및 SNS(인스타그램 및 페이스북)</div><div>&nbsp; &nbsp; &nbsp; - 프로모션 : HPE × HUAWEI 올플래시 패키지 프로모션 포스팅 예정</div><div><div>&nbsp; &nbsp; (2) 아이티켓 정기 뉴스레터</div><div>&nbsp; &nbsp; &nbsp; - 12월호 뉴스레터 발송 예정</div></div><div>&nbsp; 2) 디자인 업무</div><div>&nbsp; &nbsp;(1) 아이티켓, 블로그 및 SNS(인스타그램 및 페이스북)</div><div>&nbsp; &nbsp; &nbsp; - 프로모션 : HPE × HUAWEI 올플래시 패키지 프로모션 블로그 썸네일 제작 예정</div><div>&nbsp; &nbsp;(2) 사내 업무</div><div>&nbsp; &nbsp; &nbsp; - 12월 전자칠판 우수사원 이미지 제작 및 교체 예정</div><div>&nbsp; 3) 기타 업무</div></div>
+								</td>
+			</tr>
+		</tbody>
+		</table>
+
+
+		<table id="todaywork_read_tbl" border="0" cellpadding="0" cellspacing="1">
+		<colgroup>
+
+		</colgroup>
+		<thead>
+			<tr>
+				<th class="bst">영업본부/영업지원팀</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th class="bst">이보온 팀장 <font style='color:#1166dd'>[ 구매및발주(총판및시장매입)총괄/Vendor사(계약,자료보고)총괄/HP-PPFR총괄 ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"><span style="font-weight:bold;">0. 실시간 문의</span><br></div>
+                        					<div class="todaywork-daywork-body"><b>1. Deal 금액요청 및 오더&nbsp;</b><br><b>2. 발주(금일 총 발주금액:&nbsp; 별도)&nbsp;</b><br><b>3. 시장 물품 구매&nbsp;</b><br><b>4. 기타&nbsp;</b><br><span class="dw-act-line"><b>&nbsp; 1) HP AMPLIFY 작성 후 전송&nbsp;</b></span><br><span class="dw-act-line"><b>&nbsp; 2) 장기재고장 정리 (영업회의용)&nbsp; &nbsp;&nbsp;</b></span><br><span class="dw-act-line"><b>&nbsp; 3) 온코어 ASUS Inventory Template 작성 후 회신 (매주 셀아웃 보고) )_ 매주 월요일 보고</b></span><br><span class="dw-act-line"><b>&nbsp; 4) 온코어 매입,매출 기타 등등 업무&nbsp;&nbsp;</b></span><br><span class="dw-act-line"><b>&nbsp; 5) 유호전기 익일 납품 준비 완료 (PO262057,PO261956,PO262120)</b></span><br><span class="dw-act-line"><b>&nbsp; 6) HP Mid-market account 리스트 ITS 업체 정리 (최우린T AI 배움)</b></span><br><b>5. 내일 예정업무&nbsp;</b><br><span class="dw-act-line"><b>&nbsp; 1) 매입 등록 및 발주 지원 업무&nbsp;</b></span><br><b>6. 내일 예정업무</b></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="bst">장도린 대리 <font style='color:#1166dd'>[ 구매지원(매입등록,물품입고,창고이동,재고장) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"><span style="font-weight:bold;">0. 실시간 문의</span><br></div>
+                        					<div class="todaywork-daywork-body"><div><b>1. 재고리스트 작성</b></div><div><b>2. 발주(금일 총 발주금액: 35,381,336원 별도)</b></div><div><b>&nbsp; 1) 오우션테크놀러지 MS Surface Pro 12 16EA, MS 시그니처 타입커버+슬림펜2 16EA 38,699,238 / 포스텍 건</b></div><div><b>&nbsp; 2) 인텍앤컴퍼니 3D 마우스 [3DX-700119] 5EA, [3DX-700115] 30EA, [3DX-700059] 20EA 67,013,943 / 재고</b></div><div><b>&nbsp; 3) 교보디티에스 AirPods5 7EA, Apple iPad Air 5EA 1,308,931 / 이보온T 건</b></div><div><b>&nbsp; 4) 케이에이치프라자 로지텍 M185 무선광마우스 2EA 87,665 / 티엠에스 건</b></div><div><b>&nbsp; 5) 에스씨지솔루션즈 QNAP DAS TR-002 8EA, SEAGATE 8TB ST8000VN002 하드 16EA 88,353,202 / 한국선급 건</b></div><div><b>3. ERP입력</b></div><div><b>&nbsp; 1) 매입입력</b></div><div><b>&nbsp; &nbsp; (1) 에스씨지솔루션즈 1건</b></div><div><b>&nbsp; &nbsp; (2) 쿠팡 7건</b></div><div><b>&nbsp; &nbsp; (3) 애플마트 1건</b></div><div><b>&nbsp; &nbsp; (4) 오우션테크놀러지 1건</b></div><div><b>&nbsp; &nbsp; (5) 올인포케이 1건</b></div><div><b>&nbsp; &nbsp; (6) 컴퓨존 3건</b></div><div><b>&nbsp; &nbsp; (7) 인텍앤컴퍼니 1건</b></div><div><b>&nbsp; &nbsp; (8) 대원씨티에스 1건</b></div><div><b>&nbsp; &nbsp; (9) 교보디티에스 1건</b></div><div><b>&nbsp; &nbsp; (10) 케이에이치프라자 1건</b></div><div><b>&nbsp; &nbsp; (11) 에스씨지솔루션즈 1건</b></div><div><b>&nbsp; 2) 자가사용입력</b></div><div><b>&nbsp; &nbsp; (1) SANDISK Z48 16GB USB 5EA, 3M 슈퍼그립 200 장갑 10EA / 기술지원팀 작업 시 사용</b></div><div><b>4. 입고 제품(용산 픽업 제품 외 나머지 제품)</b></div><div><b>&nbsp; 1) 에스씨지솔루션즈 1건</b></div><div><b>&nbsp; 2) 에이블스토어 1건</b></div><div><b>&nbsp; 3) 로지비스창고 1건</b></div><div><b>&nbsp; 4) 블루포트 1건</b></div><div><b>&nbsp; 5) 대원씨티에스 1건</b></div><div><b>&nbsp; 6) 인텍앤컴퍼니 1건</b></div><div><b>5. 기타</b></div><div><b>&nbsp; 1) 그룹웨어 매출정보 업로드</b></div><div><b>&nbsp; 2) HP Curiocity</b></div><div><b>&nbsp; &nbsp; (1) 10월 거래명세서 및 세금계산서 정리</b></div><div><b>&nbsp; 3) 아이티스 메모리/SSD/HDD 재고,시세 정리 및 메일 공유</b></div><div><b>6. 내일 예정업무</b></div><div><b>&nbsp; 1) 매입 등록 및 발주 지원 업무</b></div><div><b>&nbsp; 2) 그룹웨어 매출정보 업로드</b></div></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="bst">이라린 주임 <font style='color:#1166dd'>[ 구매지원(매입등록,물품입고,창고이동,재고장) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"><span style="font-weight:bold;">0. 실시간 문의</span><br></div>
+                        					<div class="todaywork-daywork-body"><div><b>1. 재고리스트 작성</b></div><div><b>&nbsp; 1) 재고장 전송</b></div><div><b>&nbsp; &nbsp; (1) 전일 금액 7,699,787,668원 / 금일 금액 8,660,184,372원 (-50,500,911원)</b></div><div><b>2. 발주(금일 총 발주금액: 43,738,137원 별도)</b></div><div><b>&nbsp; 1) 에티버스이비티</b></div><div><b>&nbsp; &nbsp; (1) HP 토너 CF287XC 4EA 외 1건 5,457,369 / 샘플병원003 건</b></div><div><b>&nbsp; 2) 바바스</b></div><div><b>&nbsp; &nbsp; (1) INTEL-NIC I226-T1 [9P1U8AA-01] 42EA 4,092,787 / 지에스테크 건</b></div><div><b>&nbsp; 3) 에이블스토어</b></div><div><b>&nbsp; &nbsp; (1) SEAGATE 16TB EXOS X24 ST16000NM007H 1EA 7,624,130 / 하나씨엔에스 건</b></div><div><b>&nbsp; &nbsp; (2) SYNOLOGY DS1825+ 1EA 외 1건 9,526,676 / 한화에너지 건</b></div><div><b>3. ERP 입력</b></div><div><b>&nbsp; 1) 매입 입력</b></div><div><b>&nbsp; &nbsp; (1) 에티버스이비티 1건</b></div><div><b>&nbsp; &nbsp; (2) 바바스 1건</b></div><div><b>&nbsp; &nbsp; (3) 에이블스토어 2건</b></div><div><b>4. 입고제품</b></div><div><b>&nbsp; 1) 에스씨지솔루션즈 1건</b></div><div><b>&nbsp; 2) 쿠팡 1건</b></div><div><b>&nbsp; 3) 컴퓨존 2건</b></div><div><b>&nbsp; 4) 대원씨티에스 2건</b></div><div><b>&nbsp; 5) 블푸포트 1건</b></div><div><b>&nbsp; 6) 인텍앤컴퍼니 1건</b></div><div><b>5. 기타</b></div><div><b>&nbsp; 1) 그룹웨어 물품 체크 및 ERP 입고 확인</b></div><div><b>&nbsp; 2) DEMO 리스트 업로드</b></div><div><b>6. 내일 예정 업무</b></div><div><b>&nbsp; 1) 창고 및 ERP 입출고 확인</b></div><div><b>&nbsp; 2) 발주지원 업무</b></div><div><b>&nbsp; 3) 아이티스, 온코어 및 총판 재고 리스트 발송</b></div></div>
+								</td>
+			</tr>
+		</tbody>
+		</table>
+
+
+		<table id="todaywork_read_tbl" border="0" cellpadding="0" cellspacing="1">
+		<colgroup>
+
+		</colgroup>
+		<thead>
+			<tr>
+				<th class="obz">영업본부/온라인사업팀</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th class="obz">임로솔 팀장 <font style='color:#1166dd'>[ 온라인사업팀 총괄(오픈마켓,온라인마켓,HP BASE제품),Poly,Lenovo 노트북 ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"></div>
+                        					<div class="todaywork-daywork-body"><b>0. 기회인지</b><br><b>1. 견적</b><br><b>2. 수주<br><span class="dw-act-line"></b>&nbsp; 1) 컴퓨존<span class="dw-act-newold">(기존) : </span>[BPC] 260 G9 (BF9Q9AT) 17EA / 39,082,809&nbsp;</span><br><b>3. 납품</b><br><b>4. 외근일정</b><br><b>5. 기타<br><span class="dw-act-line"></b>&nbsp; 1) 컴퓨존 상품진행관련 유선 미팅 (김사린 매니저)</span><br>&nbsp;&nbsp;&nbsp;&nbsp;(1) 260 G9 (9D3T0PT) 재고 체크 / 컴퓨존 11대 재고 보유중<br>&nbsp;&nbsp;&nbsp;&nbsp;(2) 추가 수량 매입 100대 제안 / 내부 검토후 진행 예정<br>&nbsp;&nbsp;&nbsp;&nbsp;(3) i5-1334U 가격인상 후 매출 이상 없음 / 현재고 210대 공유 / 추가 단가 인상 예정 공유<br>&nbsp;&nbsp;&nbsp;&nbsp;(4) i5 제품도 수량 매입 내부 검토중<br>&nbsp;&nbsp;<span class="dw-act-line">2) 쿠팡 장기재고 체크 및 판매내역 체크</span><br>&nbsp;&nbsp;<span class="dw-act-line">3) ASUS BPC 최종 FCST 내용 체크&nbsp; / 총 510EA</span><br><b>6. 내일 예정업무<br><span class="dw-act-line"></b>&nbsp; 1) 아이티켓 BPC 업데이트</span></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="obz">윤우인 차장 <font style='color:#1166dd'>[ 온라인마켓 관리, BNB, BPC, 3DConnexion, surface ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"></div>
+                        					<div class="todaywork-daywork-body">0. 기회인지</b><br><b>1. 견적</b><br><b>2. 수주</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) (주)샘플기업075<span class="dw-act-newold" data-dw-act-ixno="10161"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>MS SURFACE PRO12 EP2-54677 / 16 EA / 90,578,865</span><br><b>3. 납품</b><br><b>4. 외근일정</b><br><b>5. 기타<br><span class="dw-act-line"></b>&nbsp; 1) 쿠팡</span><br>&nbsp;&nbsp;&nbsp;&nbsp;(1) BPC EliteBoard 3EA 발주 : 8,658,238<span style="white-space:pre">	</span><br>&nbsp;&nbsp;&nbsp;&nbsp;(2) 세금계산서 승인 : 89,101,682<br>&nbsp;&nbsp;<span class="dw-act-line">2) 3Dconnxion 품절 SKU 입고되어 오픈마켓 전체 판매중으로 상태 변경</span><br>&nbsp;&nbsp;<span class="dw-act-line">3) FY27 사업계획 준비</span><br>&nbsp;&nbsp;<span class="dw-act-line">4) 용산몰 재고 등 문의건 대응</span><br><b>6. 내일 예정업무</div>
+								</td>
+			</tr>
+			<tr>
+				<th class="obz">박마솔 대리 <font style='color:#1166dd'>[ 온라인마켓 관리, BNB, BPC, 3DConnexion, 모니터 ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"><span style="font-weight:bold;">0. 실시간 문의</span><br></div>
+                        					<div class="todaywork-daywork-body"><div><b>1. 견적</b></div><div><b>&nbsp; 1) 에스앤씨그리드솔루션 : Lenovo ThinkStation P5 TWR Gen2 _2EA / 68,652,297_1EA, 10,517,363_1EA</b></div><div><b>세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면</b></div><div><b>&nbsp; &nbsp; (1) Lenovo ThinkStation P2 / P5 SKU별 표기</b></div><div><b>2. 수주</b></div><div><b>3. 납품</b></div><div><b>4. 기타</b></div><div><b>&nbsp; 1) 네이버스마트스토어</b></div><div><b>&nbsp; &nbsp; (1) DWS, Z1 TWR G1i 제품 추가 등록</b></div><div><b>&nbsp; &nbsp; &nbsp; - C2BF1PT : U9 285 / 16GB / 512GB / W11P</b></div><div><b>5. 온코어업무</b></div><div><b>&nbsp; 1) 11월 12일(목) Intel AI Summit Seoul 2026행사 설문조사 응대 리스트 체크</b></div><div><b>&nbsp; &nbsp; (1) 제3자 동의 동의한 고객사 리스트 체크</b></div><div><b>6. 내일 예정업무</b></div><div><b>&nbsp; 1) 네이버스마트스토어</b></div><div><b>&nbsp; &nbsp; (1) 아이티스 재고장 체크</b></div><div><b>&nbsp; &nbsp; &nbsp; - 제품 많은수량 확인 후 제품노출 확대 전향 (CPC광고 입찰가 체크)</b></div><div><b>&nbsp; 2) 온코어</b></div><div><b>&nbsp; &nbsp; (1) 쿠팡 Lenovo ThinkCentre M75s 라벨컷 작업</b></div><div><b>세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니</b></div></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="obz">김마서 대리 <font style='color:#1166dd'>[ 온라인 마켓관리 및 온라인팀 지원 ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"><span style="font-weight:bold;">0. 실시간 문의</span><br></div>
+                        					<div class="todaywork-daywork-body"><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">1. 견적</span></div><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div class="todaywork-daywork-body" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div class="todaywork-daywork-body" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div class="todaywork-daywork-body" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div class="todaywork-daywork-body" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div class="todaywork-daywork-body" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div class="todaywork-daywork-body" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div class="todaywork-daywork-body" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div class="todaywork-daywork-body" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div class="todaywork-daywork-body" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" margin:="" 0px;="" padding:="" border:="" outline:="" list-style:="" none;="" background:="" transparent;="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><font color="#333333" face="malgun Gothic, sans-serif"><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">2. 수주</span></font></div><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" margin:="" 0px;="" padding:="" border:="" outline:="" list-style:="" none;="" background:="" transparent;="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><font color="#333333" face="malgun Gothic, sans-serif"><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">3. 납품</span></font></div><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" margin:="" 0px;="" padding:="" border:="" outline:="" list-style:="" none;="" background:="" transparent;="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><font color="#333333" face="malgun Gothic, sans-serif"><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">4. 기타</span></font></div><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" margin:="" 0px;="" padding:="" border:="" outline:="" list-style:="" none;="" background:="" transparent;="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><font color="#333333" face="malgun Gothic, sans-serif"><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">5. 온코어 업무</span></font></div><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" margin:="" 0px;="" padding:="" border:="" outline:="" list-style:="" none;="" background:="" transparent;="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><font color="#333333" face="malgun Gothic, sans-serif" style="background-color: transparent; letter-spacing: -0.3px;"><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">&nbsp; 1) 오우션 정기미팅일정 변경(오우션 사옥 이전)</span></font></div><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" margin:="" 0px;="" padding:="" border:="" outline:="" list-style:="" none;="" background:="" transparent;="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><font color="#333333" face="malgun Gothic, sans-serif" style="letter-spacing: -0.3px; background-color: transparent;"><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">&nbsp; 2) </span></font><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">대원 ASUS BNB 리스트 검토중</span></div><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" margin:="" 0px;="" padding:="" border:="" outline:="" list-style:="" none;="" background:="" transparent;="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">&nbsp; 3)&nbsp;</span><span style="letter-spacing: -0.3px; background-color: transparent;">ASUS B2B BPC FCST 작성 회신</span></div><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" margin:="" 0px;="" padding:="" border:="" outline:="" list-style:="" none;="" background:="" transparent;="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><span style="letter-spacing: -0.3px; background-color: transparent;">&nbsp; 4) 온라인사업팀 사업게획서 작성 고도화_1차마감</span></div><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" margin:="" 0px;="" padding:="" border:="" outline:="" list-style:="" none;="" background:="" transparent;="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><span style="letter-spacing: -0.3px; background-color: transparent;">&nbsp; 5) 네이버 썸네일 디자인 변경: ASUS, LENOVO 이벤트 내용 삽입</span></div></div><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" margin:="" 0px;="" padding:="" border:="" outline:="" list-style:="" none;="" background:="" transparent;="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><font color="#333333" face="malgun Gothic, sans-serif"><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">6. 내일 예정 업무</span></font></div><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" margin:="" 0px;="" padding:="" border:="" outline:="" list-style:="" none;="" background:="" transparent;="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><font color="#333333" face="malgun Gothic, sans-serif"><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">&nbsp; 1) 온코어</span></font></div><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" margin:="" 0px;="" padding:="" border:="" outline:="" list-style:="" none;="" background:="" transparent;="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">&nbsp; &nbsp; (1) 대원 ASUS BNB 리스트 검토</span></div><div class="todaywork-daywork-body" malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" font-weight:="" 700;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" margin:="" 0px;="" padding:="" border:="" outline:="" list-style:="" none;="" background:="" transparent;="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;">&nbsp; &nbsp; (2) LENOVO SPIF 내용 내부 전체 직원 메일링</span></div></div></div></div></div></div></div></div></div></div></div></div></div></div>
+								</td>
+			</tr>
+		</tbody>
+		</table>
+
+
+		<table id="todaywork_read_tbl" border="0" cellpadding="0" cellspacing="1">
+		<colgroup>
+
+		</colgroup>
+		<thead>
+			<tr>
+				<th class="isr">영업본부/ISR팀</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th class="isr">박파진 팀장 <font style='color:#1166dd'>[ 기존거래처 및 고객사 등급 분류관리 / 데스크탑, 모바일 워크스테이션 영업 및 키워드담당 ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"></div>
+                        					<div class="todaywork-daywork-body">0. 기회인지</b><br><b>1. 견적</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) (주)샘플기업076<span class="dw-act-newold" data-dw-act-ixno="10160"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>HP IDS DSC RTX PRO 3000 12GB Ultra 9 386H X 16 inch G2i Base NB PC / 8 EA / 23,345,357</span><br><b>2. 수주</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) (주)샘플기업069<span class="dw-act-newold" data-dw-act-ixno="10170"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>LCD HP S5 PRO 524PN WUXGA / 4 EA / 369,998</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10170" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">11월달 납품 제품에 대한 추가 수주건</span><br><b>3. 납품</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) (주)샘플기업069<span class="dw-act-newold" data-dw-act-ixno="10230"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>LCD HP S5 PRO 524PN WUXGA / 4 EA / 369,998</span><br><b>4. 외근일정</b><br><b>5. 기타</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) <span data-dw-act-ixno="10165">(주)샘플기업006</span> / ZBook X G2i 납품건에 대한 노트북 가방 발송요청건 / 이메일</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10165" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">진행시 고객사에 미리 안내를 드렸으나, 제품 수취후 추가 요청한 내용으로 노트북 가방 1개 발송</span><br>&nbsp;&nbsp;<span class="dw-act-line">2) <span data-dw-act-ixno="10167">(주)샘플기업126</span> / 11월 납품건 관련해서 내부 계산서 승인여부 확인요청 / 전화</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10167" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">내일까지 발행여부 회신해 주기로함</span><br>&nbsp;&nbsp;<span class="dw-act-line">3) 계산서발행 : <span data-dw-act-ixno="10231">(주)샘플기업069</span> / LCD HP S5 PRO 524PN WUXGA / 4 / 369,998</span><br><b>6. 내일 예정업무</div>
+								</td>
+			</tr>
+			<tr>
+				<th class="isr">윤차설 차장 <font style='color:#1166dd'>[ HPE 서버, GPU서버, AI서버 (Advantech) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"></div>
+                        					<div class="todaywork-daywork-body">0. 기회인지</b><br><b>1. 견적</b><br><b>2. 수주</b><br><b>3. 납품</b><br><b>4. 외근일정</b><br><b>5. 기타<br><span class="dw-act-line"></b>&nbsp; 1) 샘플기업089(기존)</span><br>&nbsp;&nbsp;&nbsp;&nbsp;(1)&nbsp;원익그룹 × 비즈마켓 PC·IT 장비 렌탈 사업 협력 미팅<br>세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 목적 : 원익그룹 계열사 대상 IT장비 렌탈 사업 협력 논의<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- 방향 : 원익그룹 계열사 대상 신규 렌탈 사업 확대 및 거래 구조 구축<br><b>6. 내일 예정업무<br>&nbsp;&nbsp;<span class="dw-act-line">1) 아세아건설(신규)</span><br>&nbsp;&nbsp;&nbsp;&nbsp;(1) HPE DL20 Gen11 외 노후 서버 교체 건 견적<br>&nbsp;&nbsp;<span class="dw-act-line">2) 스마티(기존)</span><br>&nbsp;&nbsp;&nbsp;&nbsp;(1) 강동구청 드론관제시스템 구축 건 서버 외 견적&nbsp;</div>
+								</td>
+			</tr>
+			<tr>
+				<th class="isr">임부은 과장 <font style='color:#1166dd'>[ 기존 A고객사 영업및관리 / HPE,Lenovo 서버,GPU서버 관심 키워드 담당 (집중교육) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"></div>
+                        					<div class="todaywork-daywork-body"><b>0. 기회인지</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) (주)샘플기업031<span class="dw-act-newold" data-dw-act-ixno="10149"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>[주봉정보시스템] 엘리트북 6</span><br>&nbsp;&nbsp;<span class="dw-act-line">2) (주)샘플연구소001<span class="dw-act-newold" data-dw-act-ixno="10196"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>[용산] 레노버 워크스테이션 견적건</span><br>&nbsp;&nbsp;<span class="dw-act-line">3) (주)샘플기업049<span class="dw-act-newold" data-dw-act-ixno="10215"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>[디알에스앤티] SSD 512GB 견적건</span><br><b>1. 견적</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) (주)샘플기업031<span class="dw-act-newold" data-dw-act-ixno="10150"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>HP EliteBook 6 G1i 16 / 1 EA / 9,643,848</span><br>&nbsp;&nbsp;<span class="dw-act-line">2) (주)샘플연구소001<span class="dw-act-newold" data-dw-act-ixno="10197"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>ThinkStation P3 Tower Gen 2 / 1 EA / 3,660,729</span><br>&nbsp;&nbsp;<span class="dw-act-line">3) (주)샘플기업049<span class="dw-act-newold" data-dw-act-ixno="10216"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>HP-HDD SSD 512GB M.2 NVME / 28 EA / 5,289,048</span><br><b>2. 수주</b><br><b>3. 납품</b><br><b>4. 외근일정<br><span class="dw-act-line"></b>&nbsp; 1) 지에스테크 Z4 G5 TWR 불량건 회수 : 임부은G</span><br><b>5. 기타<br><span class="dw-act-line"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;">&nbsp; 1) Acquisition 등급 재고장 메일 발송</b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></span><br>&nbsp;&nbsp;&nbsp;&nbsp;(1) 발송 대상 고객사 34개사에 발송 완료</b><br><b>6. 내일 예정업무<br><span class="dw-act-line"></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;">&nbsp; 1) Acquisition 재고장 메일 발송<b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box;"></b></b><b malgun="" gothic",="" sans-serif;="" letter-spacing:="" -0.3px;="" color:="" rgb(51,="" 51,="" 51);="" box-sizing:="" border-box;"="" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; font-size: 12px; background: rgb(255, 255, 255); font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"></span><br>&nbsp;&nbsp;<span class="dw-act-line" style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background: transparent; letter-spacing: -0.3px; box-sizing: border-box; cursor: pointer;">2) 아이티켓,온코어 온라인 및 전화 문의에 대한 견적 요청 대응<br>&nbsp;&nbsp;<span class="dw-act-line">3) </span></b>지에스테크 Z4 G5 TWR 불량건 납품 : 임부은G</span></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="isr">조파하 대리 <font style='color:#1166dd'>[ 기존 A고객사 영업및관리 / GstarCAD 영업 및 관리 / HPE, Dell 서버 관심 키워드 담당 (집중교육) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"></div>
+                        					<div class="todaywork-daywork-body"><b>0. 기회인지</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) 샘플기업128<span class="dw-act-newold" data-dw-act-ixno="10154"><span class="dw-act-newold"><span class="dw-act-newold">(신규) : </span></span></span>[샘플기업128] FortiGate FG-120G 7EA 신한은행 건</span><br>&nbsp;&nbsp;<span class="dw-act-line">2) (주)샘플기업050<span class="dw-act-newold" data-dw-act-ixno="10156"><span class="dw-act-newold"><span class="dw-act-newold">(신규) : </span></span></span>[오멘정보통신] HP EliteBook 6 G1i 1EA 문의 건</span><br>&nbsp;&nbsp;<span class="dw-act-line">3) (주)샘플기업108<span class="dw-act-newold" data-dw-act-ixno="10171"><span class="dw-act-newold"><span class="dw-act-newold">(신규) : </span></span></span>[모빌러그] (베이넥스 소개) HP ZGX Nano 1EA 제안 건</span><br>&nbsp;&nbsp;<span class="dw-act-line">4) 샘플기업148<span class="dw-act-newold" data-dw-act-ixno="10248"><span class="dw-act-newold"><span class="dw-act-newold">(신규) : </span></span></span>[샘플기업148] HP Poly Studio V12 1EA 문의 건</span><br><b>1. 견적</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) (주)샘플기업016<span class="dw-act-newold" data-dw-act-ixno="10151"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>ASUS ExpertCenter SFF D700SF-005225209X / 15 EA / 136,131,181</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10151" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">관리PC 15대 추가 재견적</span><br>&nbsp;&nbsp;<span class="dw-act-line">2) 샘플기업128<span class="dw-act-newold" data-dw-act-ixno="10155"><span class="dw-act-newold"><span class="dw-act-newold">(신규) : </span></span></span>18 x GE RJ45 ports (including 1 x MGMT port, 1 X HA port, 16 x switch ports), 8 x GE SFP slots, 4 x 10GE SFP+ slots, SP5 hardware accelerated, dual AC power supplies / 7 EA / 84,054,875</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10155" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">27년 4월 이후 진행 건으로 진행 시점 재문의 요청</span><br>&nbsp;&nbsp;<span class="dw-act-line">3) (주)샘플기업050<span class="dw-act-newold" data-dw-act-ixno="10158"><span class="dw-act-newold"><span class="dw-act-newold">(신규) : </span></span></span>HP EliteBook 6 G1i 16 / 1 EA / 9,483,674</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10158" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">16GB 추가하여 재견적</span><br>&nbsp;&nbsp;<span class="dw-act-line">4) (주)샘플기업108<span class="dw-act-newold" data-dw-act-ixno="10172"><span class="dw-act-newold"><span class="dw-act-newold">(신규) : </span></span></span>ASUS Ascent GX10 NVIDIA DGX SPARK / 1 EA / 75,795,877</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10172" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">HP,ASUS 제안 하였으며, ASUS 재고 소량 있어 ASUS 진행 가능성 있음</span><br>&nbsp;&nbsp;<span class="dw-act-line">5) 샘플기업148<span class="dw-act-newold" data-dw-act-ixno="10249"><span class="dw-act-newold"><span class="dw-act-newold">(신규) : </span></span></span>HP Poly Studio V12 USB Video Bar No Power Supply No localization (Power Adapter 미포함) / 1 EA / 2,186,544</span><br><b>2. 수주</b><br><b>3. 납품</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) (주)샘플기업062<span class="dw-act-newold" data-dw-act-ixno="10162"><span class="dw-act-newold"><span class="dw-act-newold">(신규) : </span></span></span>HPE ProLiant DL360 Gen11 4514Y 2.0GHz 16c 1P 2x32GB-R 8SFF MR408i-o No HDD 2x800W PS AP Server / 2 EA / 68,985,369</span><br><b>4. 외근일정</b><br><b>5. 기타<br><span class="dw-act-line"></b>&nbsp; 1) 계산서발행 : <span data-dw-act-ixno="10166">(주)샘플기업027</span> / HP EliteDesk 8 Tower G1i Desktop AI PC / 1 / 3,934,097</span><br>&nbsp;&nbsp;<span class="dw-act-line">2) 아이티켓/전화 견적 문의</span><br>&nbsp;&nbsp;<span class="dw-act-line">3) Acquisition 고객사 관리</span><br>&nbsp;&nbsp;&nbsp;&nbsp;(1) 재고장 전송<br><b>6. 내일 예정업무</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) 아이티켓/전화 견적 문의 지원</span><br>&nbsp;&nbsp;<span class="dw-act-line">2) Acquisition 고객사 관리&nbsp;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;(1) Acquisition 재고장 메일 전송</div>
+								</td>
+			</tr>
+			<tr>
+				<th class="isr">김모진 대리 <font style='color:#1166dd'>[ 고객사 영업및관리 / 데스크탑, 모바일워크스테이션(부), 내부서포트 ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"></div>
+                        					<div class="todaywork-daywork-body">0. 기회인지</b><br><b>1. 견적</b><br><b>2. 수주</b><br><b>3. 납품</b><br><b>4. 외근일정<br><span class="dw-act-line"></b>&nbsp; 1) 인텔렉투스 서버랙 설치&nbsp;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;(1) 창원 한국철강 본사<br><b>5. 기타</b><br><b>6. 내일 예정업무</div>
+								</td>
+			</tr>
+			<tr>
+				<th class="isr">정마인 주임 <font style='color:#1166dd'>[ 내부 서포트 ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                                                        <div class="todaywork-daywork-body"></div>
+                        					<div class="todaywork-daywork-body"><b>0. 기회인지</b><br><b>1. 견적</b><br><b>2. 수주</b><br><b>3. 납품</b><br><b>4. 외근일정</b><br><b>5. 기타<br><span class="dw-act-line"></b>&nbsp; 1) GstarCAD 관련 업무</span><br>&nbsp;&nbsp;&nbsp;&nbsp;(1) GstarCAD 고객사 업데이트 총 263개(기존 등록 업체 249개 / 신규 등록 0개 / 폐업 및 휴업 0개 / 타사 등록 0개 / 재등록 14개)<br>&nbsp;&nbsp;<span class="dw-act-line">2) 재고장 금일 재고로 수량 업데이트</span><br>&nbsp;&nbsp;<span class="dw-act-line">3) 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스</span><br><b>6. 내일 예정업무</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) 재고장 재고 수량 업데이트</span></div>
+								</td>
+			</tr>
+		</tbody>
+		</table>
+
+
+		<table id="todaywork_read_tbl" border="0" cellpadding="0" cellspacing="1">
+		<colgroup>
+
+		</colgroup>
+		<thead>
+			<tr>
+				<th class="dsc">영업본부/DataScience팀</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th class="dsc">최로윤 팀장 <font style='color:#1166dd'>[ GPU서버, AI서버 (HPE, ASUS, Gigabyte) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body"><b>0. 기회인지</b><br><b>1. 견적</b><br><b>2. 수주</b><br><b>3. 납품</b><br><b>4. 외근일정</b><br><b>5. 기타<br><span class="dw-act-line"></b>화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용</span><br>&nbsp;&nbsp;<span class="dw-act-line">2) 단암시스템즈 : 조도하 주임으로 이관 후 Support&nbsp; 예정</span><br>&nbsp;&nbsp;<span class="dw-act-line">3) 티에이케이정보시스템 : 서버 관련 추가 사양 변경 접수 , 총판에 견적 요청</span><br><b>6. 내일 예정업무<br><span class="dw-act-line"></b>&nbsp; 1) HP 장영부장 : Mid-Market 미팅</span></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="dsc">김무윤 부장 <font style='color:#1166dd'>[ 기존거래업체관리 / NAS(Synology,QNAP,Seagate Storage) 키워드담당 ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body">0. 기회인지</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) (주)샘플기업051<span class="dw-act-newold" data-dw-act-ixno="10255"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>Z2 Tower G1i Ultra7, 32GB, M.2 1TB, WIN 11 P 2대 외</span><br><b>1. 견적</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) (주)샘플기업052<span class="dw-act-newold" data-dw-act-ixno="10217"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>[AMD] 라이젠7 그래니트 9800X3D (8코어/16스레드/4.7GHz/쿨러미포함) / 1 EA / 5,878,457</span><br>&nbsp;&nbsp;<span class="dw-act-line">2) (주)샘플기업051<span class="dw-act-newold" data-dw-act-ixno="10256"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>HPE ProLiant Compute DL380 Gen12 SFF NC Configure-to-order Server / 1 EA / 45,968,612</span><br>&nbsp;&nbsp;<span class="dw-act-line">3) 샘플기업130<span class="dw-act-newold" data-dw-act-ixno="10258"><span class="dw-act-newold"><span class="dw-act-newold">(신규) : </span></span></span>DELL PowerEdge T560 / 3 EA / 66,590,491</span><br><b>2. 수주</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) (주)샘플기업029<span class="dw-act-newold" data-dw-act-ixno="10173"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>삼성 DM501THA-UR512_Ultra5 [U5-225, 16GB(2X8GB), 256GB, W11P] / 1 EA / 6,328,850</span><br>&nbsp;&nbsp;<span class="dw-act-line">2) (주)샘플기업077컨버전스사업부<span class="dw-act-newold" data-dw-act-ixno="10260"><span class="dw-act-newold"><span class="dw-act-newold">(신규) : </span></span></span>Synology DiskStation DS1825+ / 1 EA / 2,243,280</span><br><b>3. 납품</b><br><b>4. 외근일정</b><br><b>5. 기타</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) <span data-dw-act-ixno="10174">베가시스템</span> / 12월 진행에 있어 재고 확인에 있습니다. / 전화</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10174" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">12월 중순에서 말에 진행에 있습니다.</span><br>&nbsp;&nbsp;<span class="dw-act-line">2) <span data-dw-act-ixno="10186">큐브스페이스 주식회사</span> / 납품일자를 확인에 있습니다. / 전화</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10186" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">수주 및 준비해서 납품 일자를 기다리고 있습니다.</span><br>&nbsp;&nbsp;<span class="dw-act-line">3) <span data-dw-act-ixno="10219">(주)샘플기업052</span> / 진행상황 재 문의입니다. / 전화</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10219" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">RTX5070Ti 최종 견적하고 고객사와 협의하고 있습니다.</span><br>&nbsp;&nbsp;<span class="dw-act-line">4) <span data-dw-act-ixno="10220">샘플대학교007</span> / 세금계산서 발행으로 문의입니다. / 전화</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10220" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">납품하고 담당선생님 결재에 사인을 기다리고 있습니다.</span><br>&nbsp;&nbsp;<span class="dw-act-line">5) <span data-dw-act-ixno="10242">임추수</span> / 진행상황 재 확인입니다. / 전화</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10242" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">예산확보로 내년에 진행에 있습니다.</span><br>&nbsp;&nbsp;<span class="dw-act-line">6) <span data-dw-act-ixno="10243">텔레픽스 (김사서상무)</span> / 구매팀에 진행상황을 문입니다. / 전화</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10243" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">구매팀에서 현업부서에서 사양체크에 있어 확인후 진행에 있습니다.</span><br>&nbsp;&nbsp;<span class="dw-act-line">7) <span data-dw-act-ixno="10244">(주)샘플기업043</span> / 진행상황을 확인입니다. / 전화</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10244" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">예산확보로 견적을 받고 내년에 견적을 재 요청으로 답변 받았습니다.</span><br>&nbsp;&nbsp;<span class="dw-act-line">8) <span data-dw-act-ixno="10245">글로우서울</span> / 진행상황을 문의입니다. / 전화</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10245" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">전화통화를 할 수 없다고 해서 문자로 전달하고 재 통화예정입니다.</span><br>&nbsp;&nbsp;<span class="dw-act-line">9) <span data-dw-act-ixno="10247">(주)샘플기업043</span> / 진행상황을 재 확인입니다. / 전화</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10247" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">예산금액 확보로 견적금액을 확인했으며 내년에 다시 제안에 있습니다.</span><br>&nbsp;&nbsp;<span class="dw-act-line">10) <span data-dw-act-ixno="10259">(주)샘플기업077컨버전스사업부</span> / (주)샘플기업077컨버전스사업부 견적서발송 / 이메일</span><br><b>6. 내일 예정업무</div>
+								</td>
+			</tr>
+			<tr>
+				<th class="dsc">박카진 부장 <font style='color:#1166dd'>[ Dell, 이중화솔루션, UPS, 전자칠판, 사이니지, HP POLY (화상회의) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body">0. 기회인지</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) (주)샘플기업053<span class="dw-act-newold" data-dw-act-ixno="10267"><span class="dw-act-newold"><span class="dw-act-newold">(신규) : </span></span></span>HP ZBook X G1i 16 1대</span><br>&nbsp;&nbsp;<span class="dw-act-line">2) (주)샘플기업078(BRILS Corp.)<span class="dw-act-newold" data-dw-act-ixno="10269"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>HP Z2 Tower G1i_U7 265K, RTX5070Ti</span><br>&nbsp;&nbsp;<span class="dw-act-line">3) (주)샘플기업017<span class="dw-act-newold" data-dw-act-ixno="10272"><span class="dw-act-newold"><span class="dw-act-newold">(신규) : </span></span></span>HPE DL360G12 3대</span><br><b>1. 견적</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) (주)샘플기업053<span class="dw-act-newold" data-dw-act-ixno="10268"><span class="dw-act-newold"><span class="dw-act-newold">(신규) : </span></span></span>HP ZBook X G1i&nbsp; / 1 EA / 4,023,414</span><br>&nbsp;&nbsp;<span class="dw-act-line">2) (주)샘플기업078(BRILS Corp.)<span class="dw-act-newold" data-dw-act-ixno="10270"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>HP Z2 Tower G1i / 2 EA / 94,626,049</span><br>&nbsp;&nbsp;<span class="dw-act-line">3) (주)샘플기업017<span class="dw-act-newold" data-dw-act-ixno="10273"><span class="dw-act-newold"><span class="dw-act-newold">(신규) : </span></span></span>HPE DL360 Gen12 / 3 EA / 82,047,096</span><br><b>2. 수주</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) (주)샘플기업079<span class="dw-act-newold" data-dw-act-ixno="10271"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>HPE DL20G11 / 2 EA / 7,137,649</span><br><b>3. 납품</b><br><b>4. 외근일정</b><br><b>5. 기타</b><br><b>6. 내일 예정업무</div>
+								</td>
+			</tr>
+			<tr>
+				<th class="dsc">임나수 차장 <font style='color:#1166dd'>[ GPU서버, AI서버 (SuperMicro, Mitac(구. TYAN)) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body">0. 기회인지</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) (주)샘플기업080<span class="dw-act-newold" data-dw-act-ixno="10263"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>지경솔루텍 모바일워크스테이션 견적 요청 건</span><br><b>1. 견적</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) (주)샘플기업080<span class="dw-act-newold" data-dw-act-ixno="10264"><span class="dw-act-newold"><span class="dw-act-newold">(기존) : </span></span></span>HP ZBook X G2i 16 inch Mobile Workstation PC / 1 EA / 9,551,883</span><br>&nbsp;&nbsp;<span class="dw-act-line">2) 샘플대학교005 농업생명과학대학<span class="dw-act-newold" data-dw-act-ixno="10266"><span class="dw-act-newold"><span class="dw-act-newold">(신규) : </span></span></span>G294-Z21-AAP2 (2U 4GPU) / 1 EA / 89,260,702</span><br><b>2. 수주</b><br><b>3. 납품</b><br><b>4. 외근일정</b><br><b>5. 기타</b><br>&nbsp;&nbsp;<span class="dw-act-line">1) 계산서발행 : <span data-dw-act-ixno="10261">샘플대학교003</span> / ASUS ESC8000A-E13 / 1 / 76,679,908</span><br>&nbsp;&nbsp;<span class="dw-act-line">2) <span data-dw-act-ixno="10265">(주)샘플기업109</span> / 이솔 워크스테이션 가격 요청 건 / 이메일</span><span class="dw-act-detail-inline dw-etc-detail" data-act-ixno="10265" style="display:block;margin:1px 0 2px 25px;padding:5px 15px;border:1px solid #555;background:#FFFF99;font-weight:bold;clear:both;">기존 산업용 PC 사용 제품 랙타입 워크스테이션으로 변경 관련<br>Z4 G5, Z4 Rack G5 제안 관련 가격 요청 진행 중</span><br><b>6. 내일 예정업무</div>
+								</td>
+			</tr>
+		</tbody>
+		</table>
+
+
+		<table id="todaywork_read_tbl" border="0" cellpadding="0" cellspacing="1">
+		<colgroup>
+
+		</colgroup>
+		<thead>
+			<tr>
+				<th class="tea">기술지원본부/기술지원팀</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th class="tea">정주준 팀장 <font style='color:#1166dd'>[ 기술지원팀 총괄 (서버,네트워크,유지보수) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body">1. 세팅 정보 <br>2. 내근 업무<br>3. 외근업무<br>&nbsp;&nbsp;1) [샘플기업146] SAN스위치 및 SAN스토리지 설치<br>&nbsp; &nbsp;(1) LUN 구성 및 WWN 포트 조닝 구성<br>4. 내일 예정 업무<br>&nbsp;1)&nbsp;&nbsp;[샘플기업146] DR존 SAN스토리지 구성<br>&nbsp;2) [샘플기업145] 담당자 인사 및 정기 점검(분기)<br></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="tea">장조현 과장 <font style='color:#1166dd'>[ GPU 서버(정) 및 기술지원+유지보수(서버,워크스테이션,PC,노트북외) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body"><span style="font-weight:bold;">1. 세팅 정보 </span><br><b>2. 내근업무</b>&#8203;<br><b>3. 외근업무</b>&#8203;<br>&nbsp; 1) [샘플기업146] huawei storage 세팅 OJT(정주준 T 동행)<br><b>4. 내일 예정 업무</b>&#8203;<br>&nbsp; 1) [샘플센터001] 12월 PC 정기점검<br>&nbsp; 2) [샘플병원002] OMNIDESK mini AI PC 1EA 납품&nbsp;<br></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="tea">조무준 대리 <font style='color:#1166dd'>[ UPS(정),유지보수 및 기술지원(서버,워크스테이션,PC,노트북외) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body"><span style="font-weight:bold;">1. 세팅 정보 </span><br><span style="font-weight:bold;">2. 내근 업무</span><br><span style="font-weight:bold;"></span>&nbsp; 1) [유호전기] 보안세팅 마무리 완료<br><span style="font-weight:bold;">3. 외근업무</span><br><span style="font-weight:bold;">4. 내일 예정 업무</span><br><span style="font-weight:bold;">&nbsp; 1) 세팅업무지원</span><br></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="tea">장무온 대리 <font style='color:#1166dd'>[ 기술지원+유지보수(서버,워크스테이션,PC,노트북외) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body"><span style="font-weight:bold;">1. 세팅 정보 </span><br><span style="font-weight:bold;">2. 내근 업무<br></span>&nbsp; 1) 한국석유공업 파견 업무<br>&nbsp; 2) 인프라 담당자 인수인계 진행 중<br>&nbsp; 3) 경인물류 복합기 고정 IP 변경으로 영업지원팀 경인물류 복합기 드라이버 수정 완료<br><span style="font-weight:bold;">3. 외근업무</span><br><span style="font-weight:bold;">4. 내일 예정 업무</span><br></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="tea">임라설 주임 <font style='color:#1166dd'>[ 기술지원+유지보수(서버,워크스테이션,PC,노트북외) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body"><span style="font-weight:bold;">1. 세팅 정보 </span><br> &nbsp;1)투비시스템 : 서버 2 대<br> &nbsp;【셋팅요청정보】<br> <div style="padding-left: 40px;"><span style="font-family: " noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="">(1)OS(운영체제)</span><br style="font-family: " noto="" sans="" kr";"=""><span style="font-family: " noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"=""> 1) MS WIN SVR 2025 STD X64 KOR DSP </span><br style="font-family: " noto="" sans="" kr";"=""><span style="font-family: " noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="">(2)메모리(추가/교체)</span><br style="font-family: " noto="" sans="" kr";"=""><span style="font-family: " noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="">(3)HDD/SSD(추가/교체)</span><br style="font-family: " noto="" sans="" kr";"=""> <span style="font-size: 10pt; font-family: 돋움, dotum;">1) </span><font face="Malgun Gothic, Arial, Apple SD Gothic Neo, Gulim"><span style="font-size: 10pt; font-family: 돋움, dotum;">2.5" Multi Vendor 480GB SSD 4개 장착 1대 </span></font><br style="font-family: " noto="" sans="" kr";"=""><font face="돋움, dotum"><span style="font-size: 13.3333px;"> 2) </span></font><span style="font-family: 돋움, dotum; font-size: 13.3333px;">2.5" Multi Vendor 480GB SSD 2개 장착 1대</span><br>
+<span style="font-family: " noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="">(4)RAID</span><br style="font-family: " noto="" sans="" kr";"=""><span style="font-family: " noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"=""> 1) RAID5</span><br style="font-family: " noto="" sans="" kr";"=""><span style="font-family: " noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="">(5)기타</span><br style="font-family: " noto="" sans="" kr";"=""> <span style="font-family: 돋움, dotum;">1) </span><span "noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="" style="font-family: 돋움, dotum;">C : </span><span "noto="" sans="" kr";"="" style="font-family: 돋움, dotum;"> <span "noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="">480GB X4개 </span><span "noto="" sans="" kr";"="">RAID 5 </span></span><span style="font-family: " noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="">1대 / OS / SQL 설치 </span><br style="font-family: " noto="" sans="" kr";"=""><span "noto="" sans="" kr";"="" style="font-family: 돋움, dotum;"> 2) </span><span "noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="" style="font-family: 돋움, dotum;">C : </span><span "noto="" sans="" kr";"="" style="font-family: 돋움, dotum;"> <span "noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="">480GB, D : 480GB</span> </span><span style="font-family: " noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="">1대 / OS 설치 RAID (X) </span><br style="font-family: " noto="" sans="" kr";"=""> <span style="font-family: 돋움, dotum;">3) 12/ 8일 화요일 납품입니다. </span></div> &nbsp;【엔지니어 메모】<br> <div style="padding-left: 40px;">1) Lenovo SR650v4 2U Server / X6515P, 32GB, 480GB X 4개, 800W X 2개 1대 / OS(MS WIN SVR 2025 STD X64 KOR DSP) / SQL(SQL Server 2025 STD) 설치, 480GB X4개 RAID 5 구성<br>
+2) Lenovo SR650v4 2U Server / X6515P, 32GB, 480GB X 2개, 800W X 2개 1대 / OS 설치(MS WIN SVR 2025 STD X64 KOR DSP), C :  480GB, D : 480GB 1대/RAID (X)<br>
+드라이버 및 업데이트 완료<br>
+S/N : <br>
+SJ903AH9L<br>
+SJ903AH9K</div> &nbsp;2)다온테크놀로지 : 데스크탑 PC 1 대<br> &nbsp;【셋팅요청정보】<br> <div style="padding-left: 40px;">(1)OS(운영체제)<br>
+ - 윈도우 업데이트<br>
+(2)메모리(추가/교체)<br>
+ - 16GB 메모리 추가 / Total 32GB 구성<br>
+(3)HDD/SSD(추가/교체)<br>
+ - 1TB HDD 추가 (C : 1TB / D : 1TB)<br>
+(4)RAID<br>
+(5)기타</div> &nbsp;【엔지니어 메모】<br> <div style="padding-left: 40px;">16GB 메모리 추가(Total 32GB), 1TB HDD 추가 (C : 1TB / D : 1TB) 구성 및 윈도우 업데이트 완료<br>
+S/N : <br>
+4CE611CWK9</div> &nbsp;3)씨에이시스템 : 데스크탑 PC 1 대<br> &nbsp;【셋팅요청정보】<br> <div style="padding-left: 40px;"><span noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="" style="font-family: " kr";"="">(1)OS(운영체제)</span><br noto="" sans="" kr";"="" style="font-family: "><span noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="" style="font-family: " kr";"="">  - WINDOWS 11 PRO FPP 설치 / 24H 2 버전 설치 요청</span><br noto="" sans="" kr";"="" style="font-family: "><span noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="" style="font-family: " kr";"="">(2)메모리(추가/교체)</span><br noto="" sans="" kr";"="" style="font-family: "><span noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="" style="font-family: " kr";"="">  - DDR5 16GB 장착 </span><br noto="" sans="" kr";"="" style="font-family: "><span noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="" style="font-family: " kr";"="">(3)HDD/SSD(추가/교체)</span><br noto="" sans="" kr";"="" style="font-family: "><span noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="" style="font-family: " kr";"="">  - 512B NVME 장착</span><br noto="" sans="" kr";"="" style="font-family: "><span noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="" style="font-family: " kr";"="">(4)RAID</span><br noto="" sans="" kr";"="" style="font-family: "><span noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="" style="font-family: " kr";"="">(5)기타</span></div> &nbsp;【엔지니어 메모】<br> <div style="padding-left: 40px;">512B NVME, DDR5 16GB 장착<br>
+WINDOWS 11 PRO FPP 설치 / 24H 2 버전 설치, 드라이버 설치 완료 및 업데이트 BLOCK</div> &nbsp;4)주연테크 : 데스크탑 워크스테이션 1 대<br> &nbsp;【셋팅요청정보】<br> <div style="padding-left: 40px;">(1)OS(운영체제)<br>
+<span style="background-color: rgb(255, 167, 0); color: rgb(255, 255, 255);">  - 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되</span><br>
+(2)메모리(추가/교체)<br>
+(3)HDD/SSD(추가/교체)<br>
+ <span style="background-color: rgb(255, 167, 0);"> - 2TB 1EA추가</span> <br>
+(4)RAID<br>
+(5)기타<br>
+<span style="background-color: rgb(255, 167, 0);">  - RTX 4000 1EA 추가</span></div> &nbsp;【엔지니어 메모】<br> <div style="padding-left: 40px;">- 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니<br>
+- 2TB 1EA추가 및 RTX 4000 1EA 추가 장착 완료<br>
+업데이트 및 사양 확인 완료<br>
+S/N : <br>
+4CE629C568</div><span style="font-weight:bold;">2. 내근 업무</span><br>&nbsp; 1) 세팅 업무 수행<br><span style="font-weight:bold;">3. 외근업무</span><br><span style="font-weight:bold;">4. 내일 예정 업무</span><br></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="tea">윤타지 주임 <font style='color:#1166dd'>[ GPU 서버 및 기술지원+유지보수(서버,워크스테이션,PC,노트북외) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body"><span style="font-weight:bold;">1. 세팅 정보 </span><br><span style="font-weight:bold;">2. 내근 업무</span><br><span style="font-weight:bold;">3. 외근업무</span><br><span style="font-weight:bold;"></span>&nbsp; 1) [베이넥스] HPE 서버 교육<br><span style="font-weight:bold;">4. 내일 예정 업무</span><br></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="tea">김소진 프로 <font style='color:#1166dd'>[ 기술지원+유지보수(서버,워크스테이션,PC,노트북외) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body"><span style="font-family: 돋움, dotum; color: rgb(0, 0, 0);">1. 세팅 정보 </span><br><span style="font-family: 돋움, dotum; color: rgb(0, 0, 0);">2. 내근 업무</span><br><span style="font-family: 돋움, dotum; color: rgb(0, 0, 0);">3. 외근업무</span><br><span style="font-family: 돋움, dotum; color: rgb(0, 0, 0);">&nbsp; 1) [베이넥스] HPE 서버 교육 (윤타지 J)</span><br><span style="font-family: 돋움, dotum; color: rgb(0, 0, 0);">4. 내일 예정 업무</span><br><span style="font-family: 돋움, dotum; color: rgb(0, 0, 0);">&nbsp; 1) 세팅 업무 수행</span><br><span style="font-family: 돋움, dotum; color: rgb(0, 0, 0);">&nbsp; 2) [샘플기업127]&nbsp;</span><span style="color: rgb(55, 111, 174); font-family: Pretendard, sans-serif;"><span style="font-family: 돋움, dotum; color: rgb(0, 0, 0);">HPE DL20 G11 1EA 랙 마운트 및 사양 확링 /&nbsp;</span></span><span style="color: rgb(55, 111, 174); font-family: Pretendard, sans-serif;"><span style="font-family: 돋움, dotum; color: rgb(0, 0, 0);">HP Z2 TWR G1i 1EA 설치 및 사양 확인 (조파하 D)</span></span><br></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="tea">정주솔 프로 <font style='color:#1166dd'>[ 기술지원+유지보수(서버,워크스테이션,PC,노트북외) ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body"><span style="font-weight:bold;">1. 세팅 정보 </span><br> &nbsp;1)포씨게이트 : 데스크탑 PC 1 대<br> &nbsp;【셋팅요청정보】<br> <div style="padding-left: 40px;"><span style="font-family: " noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="">(1)OS(운영체제)</span><br style="font-family: " noto="" sans="" kr";"=""><span style="font-family: " noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="">  - 한글 WIN 11 PRO DSP 설치 및 업데이트 / C: 512GB</span><br style="font-family: " noto="" sans="" kr";"=""><span style="font-family: " noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="">(2)메모리(추가/교체)</span><br style="font-family: " noto="" sans="" kr";"=""><span style="font-family: " noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="">(3)HDD/SSD(추가/교체)</span><br style="font-family: " noto="" sans="" kr";"=""><span style="font-family: " noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="">(4)RAID</span><br style="font-family: " noto="" sans="" kr";"=""><span style="font-family: " noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="">(5)기타</span><br style="font-family: " noto="" sans="" kr";"=""><span style="font-family: " noto="" sans="" kr";="" background-color:="" rgb(255,="" 255,="" 255);"="">  - WIN 11 PRO DSP 스티커를 본체에 부착 / 설치 DVD, 미니PC 스탠드는 버려주세요</span></div> &nbsp;【엔지니어 메모】<br> <div style="padding-left: 40px;"><span style="background-color: rgb(255, 255, 255); color: rgb(0, 118, 189); font-family: " noto="" sans="" kr";="" font-size:="" 13px;"="">1. 한글 WIN 11 PRO DSP 설치 및 업데이트 완료</span><br>
+<span style="background-color: rgb(255, 255, 255); color: rgb(0, 118, 189); font-family: " noto="" sans="" kr";="" font-size:="" 13px;"="">2. </span><span style="background-color: rgb(255, 255, 255); color: rgb(0, 118, 189); font-family: " noto="" sans="" kr";="" font-size:="" 13px;"="">WIN 11 PRO DSP 스티커 본체 부착 및 </span><span style="background-color: rgb(255, 255, 255); color: rgb(0, 118, 189); font-family: " noto="" sans="" kr";="" font-size:="" 13px;"="">설치 DVD, 미니PC 스탠드 제거 완료</span><br>
+S/N: 8CC6272K02</div> &nbsp;2)이브레인테크-박윤수 : 노트북 워크스테이션 1 대<br> &nbsp;【셋팅요청정보】<br> <div style="padding-left: 40px;">(1)OS(운영체제)<br>
+(2)메모리(추가/교체)<br>
+ - 삼성 16GB DDR5 44800 2.5인치 노트북_(2611) 1EA 추가 총 32GB<br>
+(3)HDD/SSD(추가/교체)<br>
+(4)RAID<br>
+(5)기타</div> &nbsp;【엔지니어 메모】<br> <div style="padding-left: 40px;"><span style="color: rgb(0, 118, 189); font-family: " noto="" sans="" kr";="" font-size:="" 13px;="" background-color:="" rgb(255,="" 255,="" 255);"="">1. 삼성 16GB DDR5 44800 2.5인치 노트북_(2611) 1EA 추가 장착 완료 (</span><span style="background-color: rgb(255, 255, 255); color: rgb(0, 118, 189); font-family: " noto="" sans="" kr";="" font-size:="" 13px;"="">총 32GB 확인</span><span style="background-color: rgb(255, 255, 255); color: rgb(0, 118, 189); font-family: " noto="" sans="" kr";="" font-size:="" 13px;"="">)</span><br>
+S/N: 5CD63769T3</div> &nbsp;3)컴퓨존 : 데스크탑 PC 2 대<br> &nbsp;【셋팅요청정보】<br> <div style="padding-left: 40px;">(1)OS(운영체제)<br>
+  - WINDOWS 11 HOME FPP 설치 (서버 이미지 설치)<br>
+(2)메모리(추가/교체)<br>
+  - DDR4 8GB 추가 / 총 16GB 메모리 구성<br>
+(3)HDD/SSD(추가/교체)<br>
+(4)RAID<br>
+(5)기타</div> &nbsp;【엔지니어 메모】<br> <div style="padding-left: 40px;"><span style="" \"color:""="" rgb(0,="" ""="" 118,="" 189);="" font-family:="" "noto="" sans="" kr";="" font-size:="" 13px;="" background-color:="" rgb(255,="" 255,="" 255);\"="">1. WINDOWS 11 HOME FPP 2EA 설치 및 동봉 (서버 이미지 설치)</span><br>
+<span style="" \"color:""="" rgb(0,="" ""="" 118,="" 189);="" font-family:="" "noto="" sans="" kr";="" font-size:="" 13px;="" background-color:="" rgb(255,="" 255,="" 255);\"="">2. 타무즈 8GB DDR4 PC4-25600 2EA 추가 장착 완료 (총 16GB 확인)</span><br>
+S/N: 8CC6272JYH<br>
+8CC6272JZW</div><span style="font-weight:bold;">2. 내근 업무</span><br><span style="font-weight:bold;">&nbsp; 1) 세팅 업무 수행</span><br><span style="font-weight:bold;">3. 외근업무</span><br><span style="font-weight:bold;">4. 내일 예정 업무</span><br></div>
+								</td>
+			</tr>
+			<tr>
+				<th class="tea">김파현 주임 <font style='color:#1166dd'>[ 아이마켓코리아 파견근무(OA부분) _정 ]</font></th>
+			</tr>
+			<tr>
+				<td>
+                        					<div class="todaywork-daywork-body"><span style="font-weight:bold;">1. 금일 수행 업무</span><br><span style="font-weight:bold;">&nbsp; 1) 노후 장비 폐기진행(75EA)</span><br><span style="font-weight:bold;">&nbsp; 2) 스팸메일 관련 보안테스트 지원</span><br><span style="font-weight:bold;">&nbsp; 3) 신규입사자 장비 지급</span><br><span style="font-weight:bold;">&nbsp; 4) 레지스트리 이슈 노트북 2대 데이터 백업 및 포맷진행</span><br><span style="font-weight:bold;">&nbsp; 5) 노트북 사용자 데스크탑 교체진행</span><br><span style="font-weight:bold;">2. 특이 사항</span><br><span style="font-weight:bold;">3. 내일 예정 업무</span><br><span style="font-weight:bold;">&nbsp; 1) 아이마켓코리아 OA업무</span><br></div>
+								</td>
+			</tr>
+		</tbody>
+		</table>
+	</div>
+
+
+<style>
+table#jisi_tbl { width:1250px; margin:0px 0px 30px 20px; border:3px solid #C69238; }
+table#jisi_tbl tr th { text-align:left; font-size:17px; padding:12px 0px 15px 20px; background-color:#fef2de; border-bottom:1px solid #BEBEBE;  }
+table#jisi_tbl tr td { text-align:left; font-size:14px; padding:12px; color:#333; }
+</style>
+			<tr><td height="20"></td></tr>
+			<tr><td style="width:100%">
+				<table id="jisi_tbl" width="100%" border="0" cellpadding="0" cellspacing="0">
+					<tr><th>지시사항
+ 
+					</th></tr>
+					<tr><td style="padding:20px;color:#4B4B4B;line-height:2.0;font-size:12px;">없음<p style="color:#4B4B4B;font-size:12px;font-weight:normal;padding:10px 0px 20px 0px"></p> </td></tr>
+				</table>
+				</td></tr>
+			<tr><td height="20"></td></tr>
+			<tr><td width="100%" height="20" style="text-align:center !important">&nbsp;&nbsp;&nbsp;&nbsp;
+
+                	<a href="todaywork_list.html"><img src="../../its/image/btn/btn_worklist.gif" border="0"></a>&nbsp;&nbsp;
+			</form>
+		    </table>
+		</td></tr>
+        </table>
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../../its/image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../../its/image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../../its/image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../../its/image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="../../its/image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../../its/image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../../its/image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../../its/image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

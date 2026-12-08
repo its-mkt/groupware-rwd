@@ -1,0 +1,986 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>그룹웨어</title>
+<!-- 1) Google Fonts 로딩 최적화 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- 2) 기본 CSS -->
+<link rel="stylesheet" href="../its2/include/css/default.css" />
+
+<!-- 3) Google Fonts 통합 (Lato, Roboto, Noto Sans KR, Asap Condensed, Oswald, Lobster, Poppins) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Lato:wght@300;400;700
+        &family=Roboto:wght@300;400;500;700
+        &family=Noto+Sans+KR:wght@300;400;500;700;900
+        &family=Asap+Condensed:ital,wght@0,400;0,600;1,400
+        &family=Oswald:wght@300;500;700
+        &family=Lobster
+        &family=Poppins:ital,wght@0,300;1,200;1,300
+        &display=swap">
+
+<!-- 4) 나눔 계열 (earlyaccess → 최신 css2 방식으로 변경) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Nanum+Gothic:wght@400;700;800
+        &family=Nanum+Gothic+Coding:wght@400;700
+        &family=Nanum+Myeongjo:wght@400;700;800
+        &display=swap">
+
+<!-- 5) NanumSquare (jsDelivr 하나만 유지) -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
+
+<!-- Digital-7: 이 URL은 실제로는 폰트가 안 나올 가능성이 큼 (Google Fonts에 없음) -->
+<!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Digital-7&display=swap"> -->
+
+<script type="text/javascript" src="../its2/include/js/lib/jquery.min.js"></script>
+<style>
+div.quick a.jisi {
+    color: #333 !important;
+}
+div.quick a.jisi:hover,
+div.quick a.jisi:active {
+    color: #0076BD !important;
+}
+.gw-mobile-banner {
+    display:inline-block;
+    width:500px;
+    height:60px;
+    border:1px solid #000;
+    background-color:#fdec31;
+    margin:0px 0px 10px 60px;
+    line-height:60px;       /* 글자 세로 가운데 정렬 */
+    font-family:'Noto Sans KR',sans-serif;
+    font-size:40px;
+    text-align:center;      /* 가로 가운데 정렬 */
+    vertical-align:middle;  /* 로고와 수직 정렬 맞추기 */
+    cursor:pointer;         /* 마우스 올리면 손가락 커서 */
+}
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<script type="text/javascript">
+function signCheckBOX(ref, event) {
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+    var options = 'width=550,height=400,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+    window.open(ref, "signCheckBoxWin", options);
+}
+function signCheckBOXB(ref, event) {
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+    var options = 'width=550,height=390,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+    window.open(ref, "signCheckBoxWin", options);
+}
+</script>
+<script type="text/javascript">
+<!--
+function calendarBox(ref) {
+	var ua = navigator.userAgent || '';
+	var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+	var w = null;
+	if (mobile) {
+		w = window.open(ref, '_blank');
+	} else {
+		if (typeof calendarWinCount === 'undefined') calendarWinCount = 0;
+		calendarWinCount++;
+		var window_left = (screen.width - 1150) / 2;
+		var window_top = (screen.height - 950) / 2;
+		if (!window_left || window_left < 0 || isNaN(window_left)) window_left = 0;
+		if (!window_top || window_top < 0 || isNaN(window_top)) window_top = 0;
+		w = window.open(ref, 'calendarWin_' + calendarWinCount, 'width=1150,height=950,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left);
+	}
+	if (!w) {
+		location.href = ref;
+	}
+	return false;
+}
+function calendarRede(today) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open("calendar_read.html?mydate="+today+"&param=$para1","calendarWin",'width=1150,height=900,scrollbars=yes,status=no,top=0,left=0,location=yes');
+}
+
+//-->
+</script>
+<div id="wrap"><!-- 현재 1820px : 2023.02.08 -->
+	<div id="header" style="width:1320px">
+		<div class="gw-santa" data-duration="10" data-size="170" style="position:absolute;left:200px;top:8px;width:672px;height:64px;z-index:5"></div>
+		<script type="text/javascript" src="../its2/include/js/gw-santa.js?v=261207c" defer></script>
+		<div class="logo">
+                <a href="index.html"><img src="../its2/img/common/img_logo.png" /></a>
+        </div>
+		<div class="quick">
+			<ul><li>
+					<a href="javascript:void(0);" class="jisi" onclick="signCheckBOX('epay/signCheck.html?tot_lamp=0', event);"><b>전자결재 미결재건 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u><span><a href="javascript:void(0);" class="jisi" onclick="signCheckBOXB('epay/signCheckn.html?tot_lamp=0', event);">|</a></span>
+				 <a href="https://www.itket.com/" target="_blank">ITKET 바로가기</a> <span>|</span> <a href="ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+			</li></ul>
+	</div>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function Box1000(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"Win1000",'width=1000,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+a.jej { color:#0786d3 !important; }
+a.jej:hover,active { color:#FF3300; }
+a.under_dev { color:#aaa !important; }
+</style>
+<style>
+ #side dl dt {
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    position: relative;
+    cursor: pointer;
+    padding-right: 25px;
+    font-weight:500;
+  }
+
+ #side .toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 2px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+ #side dl dd {
+    display: none;
+    padding-left: 10px;
+    border-top:1px solid #eee !important;
+    padding:7px 7px 8px 7px !important;
+    transition: background-color 0.3s ease;
+  }
+ #side dl dd:hover,active {
+    background-color:#EBEBEB !important;
+  }
+ #side dl dd:hover,active a {
+    color:#000 !important;
+  }
+
+ #side dl dd a  {
+        color:#555 !important;
+  }
+ #side dl dd a:hover,active  {
+        color:#000 !important;
+  }
+
+ #side dl.active dd {
+    display: block;
+  }
+
+#side dl#pic_dl dd {
+    display: block !important;
+}
+#side dl#pic_dl dd:hover,active a {
+    text-decoration:underline;
+    background-color:#FFF !important;
+    text-underline-offset: 4px; /* 기본값은 auto, px나 em 가능 */
+    text-decoration-thickness: 1px; /* 기본 auto */
+    text-decoration-color: #0076bd;
+}
+
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd id="name_id">
+			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
+				정두빈 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
+					</dd>
+				</dl>
+			</li>
+			<li style="padding-bottom:20px;">
+				<dl style="border:1px solid #d8dcdd;">
+					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+						
+					<dd style="border-right:none"><a href="todaywork_list.html">업무일지</a></dd>
+						
+					<dd style="border-right:none"><a href="mkt/index.html">디자인요청서</a></dd>
+						
+					<dd style="border-right:none"><a href="monthly/index.html">월례회의</a></dd>
+						
+					<dd style="border-right:none"><a href="sales/index.html">영업본부 주간회의</a></dd>
+						
+					<dd style="border-right:none"><a href="schedule.html">외부일정 및 휴가</a></dd>
+						
+					<dd style="border-right:none"><a href="huga_list.html">휴가신청</a></dd>
+						
+					<dd style="border-right:none"><a href="../its2/quotation/quot_list2.html">ITKET 견적문의 통계</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+                                        <dd><a href="dissent_list.html" class="user019">소통합시다</a></dd>
+					<dd><a href="todaywork_list.html">업무일지</a></dd>
+					<dd><a href="newcrm/index.html">CRM</a></dd>
+					<dd><a href="purchase/index.html">물품구매요청</a></dd>
+					<dd><a href="../its2/delivery/index.html">배송요청</a></dd>
+					<dd><a href="mkt/index.html">디자인요청서</a></dd>
+					<dd><a href="setting_list.html">셋팅일지(구)</a></dd>
+					<dd><a href="setask_list.html">셋팅요청서</a></dd>
+					<dd><a href="quot/index.html">영업실적보고서</a></dd>
+					<dd><a href="form/form_list.html">업무양식</a></dd>
+					<dd><a href="docu/index.html">서류발급신청</a></dd>
+					<dd><a href="epay/epay_listn.html">전자결재</a></dd>
+					<dd><a href="phonequot/phone_log.html">전화상담접수</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dd><a href="monthly/index.html">월례회의</a></dd>
+					<dd><a href="sales/index.html">영업본부 주간회의</a></dd>
+					<dd><a href="tech/index.html">기술지원본부  주간회의</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dd><a href="car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
+					<dd><a href="../its2/car/cardrive_daily.html">차량운행일지</a></dd>
+					<dd><a href="schedule.html">외부일정 및 휴가</a></dd>
+					<!--<dd><a href="javascript:calendarBox('/its/car_longtime.php');">차량장기일괄등록</a></dd>-->
+					<dd><a href="../its2/work/leave.html">직원 휴가관리</a></dd>
+					<dd><a href="huga_list.html" class="user019">휴가신청</a></dd>
+					<dd><a href="salesman_sche_list.html">영업대표 외출통계</a></dd>
+					<dd><a href="engineer_schedule.html">엔지니어 외출일정</a></dd>
+					<dd><a href="engineer_sche_list.html">엔지니어 월간 외출통계</a></dd>
+					<dd><a href="schedule_list.html">주요일정 정보관리</a></dd>
+					<dd><a href="../its2/mroom/mroom_list.html">회의실 예약</a></dd>
+				</dl>
+			</li>
+            <li>
+                <dl>
+                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+					<dd><a href="notice_list.html">사내공지</a></dd>
+					<dd><a href="free_list.html">칭찬합시다</a></dd>
+                    <dd><a href="jean_list.html">제안/아이디어</a></dd>
+					<dd><a href="board/vote_list.html">이벤트게시판</a> <img src="image/ico/n_icon22.gif" border="0" width="14px"></dd>
+                 </dl>
+            </li>
+			<li>
+				<dl>
+					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dd><a href="#">직원 비상 연락망</a></dd>
+					<dd><a href="PCinfo.html">직원 PC 사양</a></dd>
+					<dd><a href="../its2/work/sawoo_dues.html">사우회비관리</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dd><a href="ad-insight/index.html">광고인사이트</a></dd>
+					<dd><a href="../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
+					<dd><a href="naver/index.html">키워드광고 분석</a></dd>
+                                        <dd><a href="crm/index.html">매출정보</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dd><a href="hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
+					<dd><a href="mbr/member_list.html">직원정보관리</a></dd>
+				</dl>
+			</li>
+		</ul>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+document.addEventListener('DOMContentLoaded', function () {
+  // ?? 이 줄을 추가하면 새로고침 시 모든 메뉴 열림 상태 초기화
+  Object.keys(localStorage).forEach(function(key) {
+    if (key.startsWith('menuOpen_')) {
+      localStorage.removeItem(key);
+    }
+  });
+
+  const dls = document.querySelectorAll('dl');
+
+  dls.forEach(function(dl, index) {
+    const dt = dl.querySelector('dt');
+    const btn = dt.querySelector('.toggle-btn');
+
+    // 예외 처리
+    if (dt.id === 'picdt' || dt.id === 'qmenu') {
+      if (dt.id === 'qmenu') dl.classList.add('active');
+      return;
+    }
+
+    // ?? 아래 복원 코드는 이제 필요 없음 (초기화되었으니까)
+    // const isOpen = localStorage.getItem('menuOpen_' + index);
+    // if (isOpen === 'true') {
+    //   dl.classList.add('active');
+    //   if (btn) btn.textContent = '-';
+    // }
+
+    dt.addEventListener('click', function () {
+      dl.classList.toggle('active');
+      const isNowOpen = dl.classList.contains('active');
+      if (btn) btn.textContent = isNowOpen ? '-' : '+';
+      localStorage.setItem('menuOpen_' + index, isNowOpen);
+    });
+  });
+});
+-->
+</script>
+	</div>
+
+
+
+
+<style type="text/css">
+button.fw_btn {
+	margin-right:13px;
+	padding:7px 25px 9px 25px;
+	font-size:13px;
+	background-color:#FFFFFF;
+	border:1px solid #CACACA;
+	color:#333;
+	font-weight:600;
+	
+}
+button.fw_btn:hover,active {
+	background-color:#9A454F;
+	border:1px solid #843942;
+	color:#FFF;
+	
+}
+#tbl_list thead tr th {
+	border-top:2px solid #0076BD;
+	border-bottom:1px solid #bbb;
+	height:45px;
+	font-size:14px;
+	color:#444;
+	background-color:#EBEBEB;
+}
+#tbl_list tbody tr td {
+	height:35px;
+	font-size:13px;
+	border-bottom:1px solid #ddd;
+	color:#555;
+	text-align:center;
+}
+#tbl_list tbody tr td a {
+	color:#222;
+	font-size:13px;
+}
+#tbl_list tbody tr td a:hover,active {
+	color:#FF4E00;
+}
+</style>
+<div id="contents" style="background:#FFF;width:1170px;margin-left:20px">
+	<table width="1150px" border="0" cellpadding="0" cellspacing="0">
+           <tr><td height="50px"></td></tr>
+           <tr><td style="font-size:36px; font-family:'lato', 'NanumSquare',sans-serif; font-weight:500;text-align:center;">2026년 12월 &nbsp; 엔지니어 월간 외출정보</td></tr>
+           <tr><td height="50"></td></tr>
+	   <form name="bbsForm" method="post" action="engineer_sche_list.html">
+           <tr><td style="padding:0px 10px 0px 30px; height:30px; text-align:right">
+			<select name="Month" style="height:25px;" onChange="this.form.submit();">
+				<option value="2026-12">2026-12</option>
+	<option value='2026-12'>2026-12</option><option value='2026-11'>2026-11</option><option value='2026-10'>2026-10</option><option value='2026-09'>2026-09</option><option value='2026-08'>2026-08</option><option value='2026-07'>2026-07</option><option value='2026-06'>2026-06</option><option value='2026-05'>2026-05</option><option value='2026-04'>2026-04</option><option value='2026-03'>2026-03</option><option value='2026-02'>2026-02</option><option value='2026-01'>2026-01</option><option value='2025-12'>2025-12</option><option value='2025-11'>2025-11</option><option value='2025-10'>2025-10</option><option value='2025-09'>2025-09</option><option value='2025-08'>2025-08</option><option value='2025-07'>2025-07</option><option value='2025-06'>2025-06</option><option value='2025-05'>2025-05</option><option value='2025-04'>2025-04</option><option value='2025-03'>2025-03</option><option value='2025-02'>2025-02</option><option value='2025-01'>2025-01</option><option value='2024-12'>2024-12</option><option value='2024-11'>2024-11</option><option value='2024-10'>2024-10</option><option value='2024-09'>2024-09</option><option value='2024-08'>2024-08</option><option value='2024-07'>2024-07</option><option value='2024-06'>2024-06</option><option value='2024-05'>2024-05</option><option value='2024-04'>2024-04</option><option value='2024-03'>2024-03</option><option value='2024-02'>2024-02</option><option value='2024-01'>2024-01</option><option value='2023-12'>2023-12</option><option value='2023-11'>2023-11</option><option value='2023-10'>2023-10</option><option value='2023-09'>2023-09</option><option value='2023-08'>2023-08</option><option value='2023-07'>2023-07</option><option value='2023-06'>2023-06</option><option value='2023-05'>2023-05</option><option value='2023-04'>2023-04</option><option value='2023-03'>2023-03</option><option value='2023-02'>2023-02</option><option value='2023-01'>2023-01</option><option value='2022-12'>2022-12</option><option value='2022-11'>2022-11</option><option value='2022-10'>2022-10</option><option value='2022-09'>2022-09</option><option value='2022-08'>2022-08</option><option value='2022-07'>2022-07</option><option value='2022-06'>2022-06</option><option value='2022-05'>2022-05</option><option value='2022-04'>2022-04</option><option value='2022-03'>2022-03</option><option value='2022-02'>2022-02</option><option value='2022-01'>2022-01</option><option value='2021-12'>2021-12</option><option value='2021-11'>2021-11</option><option value='2021-10'>2021-10</option><option value='2021-09'>2021-09</option><option value='2021-08'>2021-08</option><option value='2021-07'>2021-07</option><option value='2021-06'>2021-06</option><option value='2021-05'>2021-05</option><option value='2021-04'>2021-04</option><option value='2021-03'>2021-03</option><option value='2021-02'>2021-02</option><option value='2021-01'>2021-01</option><option value='2020-12'>2020-12</option><option value='2020-11'>2020-11</option><option value='2020-10'>2020-10</option><option value='2020-09'>2020-09</option><option value='2020-08'>2020-08</option><option value='2020-07'>2020-07</option><option value='2020-06'>2020-06</option><option value='2020-05'>2020-05</option><option value='2020-04'>2020-04</option><option value='2020-03'>2020-03</option><option value='2020-02'>2020-02</option><option value='2020-01'>2020-01</option><option value='2019-12'>2019-12</option><option value='2019-11'>2019-11</option><option value='2019-10'>2019-10</option><option value='2019-09'>2019-09</option><option value='2019-08'>2019-08</option><option value='2019-07'>2019-07</option><option value='2019-06'>2019-06</option><option value='2019-05'>2019-05</option><option value='2019-04'>2019-04</option><option value='2019-03'>2019-03</option><option value='2019-02'>2019-02</option><option value='2019-01'>2019-01</option><option value='2018-12'>2018-12</option><option value='2018-11'>2018-11</option><option value='2018-10'>2018-10</option><option value='2018-09'>2018-09</option><option value='2018-08'>2018-08</option><option value='2018-07'>2018-07</option><option value='2018-06'>2018-06</option><option value='2018-05'>2018-05</option><option value='2018-04'>2018-04</option><option value='2018-03'>2018-03</option><option value='2018-02'>2018-02</option><option value='2018-01'>2018-01</option><option value='2017-12'>2017-12</option><option value='2017-11'>2017-11</option><option value='2017-10'>2017-10</option><option value='2017-09'>2017-09</option><option value='2017-08'>2017-08</option><option value='2017-07'>2017-07</option><option value='2017-06'>2017-06</option><option value='2017-05'>2017-05</option><option value='2017-04'>2017-04</option><option value='2017-03'>2017-03</option><option value='2017-02'>2017-02</option><option value='2017-01'>2017-01</option><option value='2016-12'>2016-12</option><option value='2016-11'>2016-11</option><option value='2016-10'>2016-10</option><option value='2016-09'>2016-09</option><option value='2016-08'>2016-08</option><option value='2016-07'>2016-07</option><option value='2016-06'>2016-06</option><option value='2016-05'>2016-05</option><option value='2016-04'>2016-04</option><option value='2016-03'>2016-03</option><option value='2016-02'>2016-02</option><option value='2016-01'>2016-01</option><option value='2015-12'>2015-12</option><option value='2015-11'>2015-11</option><option value='2015-10'>2015-10</option><option value='2015-09'>2015-09</option><option value='2015-08'>2015-08</option><option value='2015-07'>2015-07</option><option value='2015-06'>2015-06</option><option value='2015-05'>2015-05</option><option value='2015-04'>2015-04</option><option value='2015-03'>2015-03</option><option value='2015-02'>2015-02</option><option value='2015-01'>2015-01</option><option value='2014-12'>2014-12</option><option value='2014-11'>2014-11</option><option value='2014-10'>2014-10</option><option value='2014-09'>2014-09</option><option value='2014-08'>2014-08</option><option value='2014-07'>2014-07</option><option value='2014-06'>2014-06</option><option value='2014-05'>2014-05</option><option value='2014-04'>2014-04</option><option value='2014-03'>2014-03</option><option value='2014-02'>2014-02</option><option value='2014-01'>2014-01</option><option value='2013-12'>2013-12</option><option value='2013-11'>2013-11</option><option value='2013-10'>2013-10</option><option value='2013-09'>2013-09</option><option value='2013-08'>2013-08</option><option value='2013-07'>2013-07</option><option value='2013-06'>2013-06</option><option value='2013-05'>2013-05</option><option value='2013-04'>2013-04</option><option value='2013-03'>2013-03</option><option value='2013-02'>2013-02</option><option value='2013-01'>2013-01</option><option value='2012-12'>2012-12</option><option value='2012-11'>2012-11</option><option value='2012-10'>2012-10</option><option value='2012-09'>2012-09</option><option value='2012-08'>2012-08</option><option value='2012-07'>2012-07</option><option value='2012-06'>2012-06</option><option value='2012-05'>2012-05</option><option value='2012-04'>2012-04</option><option value='2012-03'>2012-03</option><option value='2012-02'>2012-02</option><option value='2012-01'>2012-01</option>			</select>
+		</td></tr>
+		</form>
+           <tr><td height="2"></td></tr>
+           <tr><td align="right">
+                        <table id="tbl_list" width="1150px" border="0" cellspacing="0" cellpadding="0">
+				<colgroup>
+					<col width="130px"></col>
+					<col width="100px"></col>
+					<col width="200px"></col>
+					<col width="180px"></col>
+					<col width="150px"></col>
+					<col width="150px"></col>
+					<col></col>
+					<col width="100px"></col>
+				</colgroup>
+				<thead>
+                            <tr align="center">
+                                <th>날짜</th>
+                                <th>이름</th>
+                                <th>고객사</th>
+                                <th>외출시간</th>
+                                <th>목적</th>
+                                <th>위치</th>
+                                <th>상태</th>
+                                <th>비고</th>
+                            </tr>
+				</thead>
+				<tbody>
+           			<tr><td colspan="8" style="height:35px; border-top:1px solid #bbb;font-size:15px; text-align:left;padding-left:30px;background-color:#DFFBFE">정주준 팀장</td></tr>		
+                        <tr style="background-color:#FFFF00">
+                           <td>2026-12-09</td>
+                           <td>정주준</td>
+                           <td style="text-align:left; padding-left:30px">샘플기업147</td>
+                           <td>09:00~13:00</td>
+                           <td style="text-align:left; padding-left:30px">외부회의</td>
+                           <td>서울특별시 샘플구 샘플로 630</td>
+                           <td>예정</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFF00">
+                           <td>2026-12-08</td>
+                           <td>정주준</td>
+                           <td style="text-align:left; padding-left:30px">샘플기업145</td>
+                           <td>09:00~13:00</td>
+                           <td style="text-align:left; padding-left:30px">정기유지보수</td>
+                           <td>서울특별시 샘플구 샘플로 765</td>
+                           <td>예정</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-07</td>
+                           <td>정주준</td>
+                           <td style="text-align:left; padding-left:30px">샘플기업146</td>
+                           <td>09:00~18:00</td>
+                           <td style="text-align:left; padding-left:30px">외부회의</td>
+                           <td>샘플기업146</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-01</td>
+                           <td>정주준</td>
+                           <td style="text-align:left; padding-left:30px">샘플기업146기술</td>
+                           <td>08:40~16:27</td>
+                           <td style="text-align:left; padding-left:30px">외부회의</td>
+                           <td>과천</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFF2B8">
+                           <td style="border-bottom:1px solid #c4ab37;">합계</td>
+                           <td style="border-bottom:1px solid #c4ab37;">정주준</td>
+                           <td style="border-bottom:1px solid #c4ab37;">4회</td>
+                           <td style="border-bottom:1px solid #c4ab37;">24시간 47분</td>
+                           <td style="border-bottom:1px solid #c4ab37;">3일 0시간</td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                          </tr>
+			<tr><td colspan="8" height="2" bgcolor="#999"></td></tr>
+			<tr><td colspan="8" style="height:35px; border-top:1px solid #bbb;font-size:15px; text-align:left;padding-left:30px;background-color:#DFFBFE">장조현 과장</td></tr>		
+                        <tr style="background-color:#FFFF00">
+                           <td>2026-12-17</td>
+                           <td>장조현</td>
+                           <td style="text-align:left; padding-left:30px">샘플의원001</td>
+                           <td>15:00~18:00</td>
+                           <td style="text-align:left; padding-left:30px">정기유지보수</td>
+                           <td>강남</td>
+                           <td>예정</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFF00">
+                           <td>2026-12-16</td>
+                           <td>장조현</td>
+                           <td style="text-align:left; padding-left:30px">테크밸리</td>
+                           <td>09:00~18:00</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>성남</td>
+                           <td>예정</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFF00">
+                           <td>2026-12-08</td>
+                           <td>장조현</td>
+                           <td style="text-align:left; padding-left:30px">샘플센터001</td>
+                           <td>09:00~10:08</td>
+                           <td style="text-align:left; padding-left:30px">정기유지보수</td>
+                           <td>양천구</td>
+                           <td>예정</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-07</td>
+                           <td>장조현</td>
+                           <td style="text-align:left; padding-left:30px">샘플기업146</td>
+                           <td>09:00~18:00</td>
+                           <td style="text-align:left; padding-left:30px">외부회의</td>
+                           <td>샘플기업146</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-04</td>
+                           <td>장조현</td>
+                           <td style="text-align:left; padding-left:30px">웹와치</td>
+                           <td>09:00~11:16</td>
+                           <td style="text-align:left; padding-left:30px">A/S</td>
+                           <td>당산</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-03</td>
+                           <td>장조현</td>
+                           <td style="text-align:left; padding-left:30px">웹와치</td>
+                           <td>15:00~18:00</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>영등포</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-01</td>
+                           <td>장조현</td>
+                           <td style="text-align:left; padding-left:30px">이지스택</td>
+                           <td>09:00~17:08</td>
+                           <td style="text-align:left; padding-left:30px">A/S</td>
+                           <td>가산</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFF2B8">
+                           <td style="border-bottom:1px solid #c4ab37;">합계</td>
+                           <td style="border-bottom:1px solid #c4ab37;">장조현</td>
+                           <td style="border-bottom:1px solid #c4ab37;">7회</td>
+                           <td style="border-bottom:1px solid #c4ab37;">35시간 32분</td>
+                           <td style="border-bottom:1px solid #c4ab37;">4일 3시간</td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                          </tr>
+			<tr><td colspan="8" height="2" bgcolor="#999"></td></tr>
+			<tr><td colspan="8" style="height:35px; border-top:1px solid #bbb;font-size:15px; text-align:left;padding-left:30px;background-color:#DFFBFE">조무준 대리</td></tr>		
+                        <tr style="background-color:#FFFF00">
+                           <td>2026-12-15</td>
+                           <td>조무준</td>
+                           <td style="text-align:left; padding-left:30px">브이엠</td>
+                           <td>10:00~17:00</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>이천</td>
+                           <td>예정</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFF00">
+                           <td>2026-12-10</td>
+                           <td>조무준</td>
+                           <td style="text-align:left; padding-left:30px">샘플대학교009</td>
+                           <td>10:00~17:00</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>필동</td>
+                           <td>예정</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFF00">
+                           <td>2026-12-09</td>
+                           <td>조무준</td>
+                           <td style="text-align:left; padding-left:30px">한국미쓰비시전기오토메이션</td>
+                           <td>13:10~17:00</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>가양동</td>
+                           <td>예정</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-04</td>
+                           <td>조무준</td>
+                           <td style="text-align:left; padding-left:30px">원하이텍</td>
+                           <td>14:00~15:17</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>가산동</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-03</td>
+                           <td>조무준</td>
+                           <td style="text-align:left; padding-left:30px">세원화성</td>
+                           <td>09:00~18:00</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>대전</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-01</td>
+                           <td>조무준</td>
+                           <td style="text-align:left; padding-left:30px">대양화재특송</td>
+                           <td>10:00~11:30</td>
+                           <td style="text-align:left; padding-left:30px">A/S</td>
+                           <td>마포</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFF2B8">
+                           <td style="border-bottom:1px solid #c4ab37;">합계</td>
+                           <td style="border-bottom:1px solid #c4ab37;">조무준</td>
+                           <td style="border-bottom:1px solid #c4ab37;">6회</td>
+                           <td style="border-bottom:1px solid #c4ab37;">29시간 37분</td>
+                           <td style="border-bottom:1px solid #c4ab37;">3일 5시간</td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                          </tr>
+			<tr><td colspan="8" height="2" bgcolor="#999"></td></tr>
+			<tr><td colspan="8" style="height:35px; border-top:1px solid #bbb;font-size:15px; text-align:left;padding-left:30px;background-color:#DFFBFE">장무온 대리</td></tr>		
+                        <tr style="background-color:#FFF2B8">
+                           <td style="border-bottom:1px solid #c4ab37;">합계</td>
+                           <td style="border-bottom:1px solid #c4ab37;">장무온</td>
+                           <td style="border-bottom:1px solid #c4ab37;">0회</td>
+                           <td style="border-bottom:1px solid #c4ab37;">0시간 0분</td>
+                           <td style="border-bottom:1px solid #c4ab37;">0일 0시간</td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                          </tr>
+			<tr><td colspan="8" height="2" bgcolor="#999"></td></tr>
+			<tr><td colspan="8" style="height:35px; border-top:1px solid #bbb;font-size:15px; text-align:left;padding-left:30px;background-color:#DFFBFE">임라설 주임</td></tr>		
+                        <tr style="background-color:#FFFF00">
+                           <td>2026-12-16</td>
+                           <td>임라설</td>
+                           <td style="text-align:left; padding-left:30px">테크밸리</td>
+                           <td>09:00~18:00</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>성남</td>
+                           <td>예정</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-03</td>
+                           <td>임라설</td>
+                           <td style="text-align:left; padding-left:30px">세원화성</td>
+                           <td>09:00~18:00</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>대전</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-02</td>
+                           <td>임라설</td>
+                           <td style="text-align:left; padding-left:30px">위플랫,샘플협회005</td>
+                           <td>09:00~17:23</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>수원, 대전</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFF2B8">
+                           <td style="border-bottom:1px solid #c4ab37;">합계</td>
+                           <td style="border-bottom:1px solid #c4ab37;">임라설</td>
+                           <td style="border-bottom:1px solid #c4ab37;">3회</td>
+                           <td style="border-bottom:1px solid #c4ab37;">26시간 23분</td>
+                           <td style="border-bottom:1px solid #c4ab37;">3일 2시간</td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                          </tr>
+			<tr><td colspan="8" height="2" bgcolor="#999"></td></tr>
+			<tr><td colspan="8" style="height:35px; border-top:1px solid #bbb;font-size:15px; text-align:left;padding-left:30px;background-color:#DFFBFE">이보은 대리</td></tr>		
+                        <tr style="background-color:#FFFF00">
+                           <td>2026-12-09</td>
+                           <td>이보은</td>
+                           <td style="text-align:left; padding-left:30px">티투엘</td>
+                           <td>11:00~17:00</td>
+                           <td style="text-align:left; padding-left:30px">A/S</td>
+                           <td>일산</td>
+                           <td>예정</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-03</td>
+                           <td>이보은</td>
+                           <td style="text-align:left; padding-left:30px">샘플대학교008</td>
+                           <td>09:00~18:00</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>부산</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-02</td>
+                           <td>이보은</td>
+                           <td style="text-align:left; padding-left:30px">샘플대학교008</td>
+                           <td>11:00~18:00</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>부산</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-01</td>
+                           <td>이보은</td>
+                           <td style="text-align:left; padding-left:30px">신인천빛드림본부</td>
+                           <td>09:00~16:00</td>
+                           <td style="text-align:left; padding-left:30px">A/S</td>
+                           <td>인천</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFF2B8">
+                           <td style="border-bottom:1px solid #c4ab37;">합계</td>
+                           <td style="border-bottom:1px solid #c4ab37;">이보은</td>
+                           <td style="border-bottom:1px solid #c4ab37;">4회</td>
+                           <td style="border-bottom:1px solid #c4ab37;">29시간 0분</td>
+                           <td style="border-bottom:1px solid #c4ab37;">3일 5시간</td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                          </tr>
+			<tr><td colspan="8" height="2" bgcolor="#999"></td></tr>
+			<tr><td colspan="8" style="height:35px; border-top:1px solid #bbb;font-size:15px; text-align:left;padding-left:30px;background-color:#DFFBFE">윤타지 주임</td></tr>		
+                        <tr style="background-color:#FFFF00">
+                           <td>2026-12-10</td>
+                           <td>윤타지</td>
+                           <td style="text-align:left; padding-left:30px">샘플조합002</td>
+                           <td>13:00~16:00</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>서울특별시 샘플구 샘플로 779</td>
+                           <td>예정</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-07</td>
+                           <td>윤타지</td>
+                           <td style="text-align:left; padding-left:30px">베이넥스</td>
+                           <td>09:00~18:00</td>
+                           <td style="text-align:left; padding-left:30px">교육/행사</td>
+                           <td>당산</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-04</td>
+                           <td>윤타지</td>
+                           <td style="text-align:left; padding-left:30px">베이넥스</td>
+                           <td>09:00~16:00</td>
+                           <td style="text-align:left; padding-left:30px">교육/행사</td>
+                           <td>당산</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-01</td>
+                           <td>윤타지</td>
+                           <td style="text-align:left; padding-left:30px">이지스택</td>
+                           <td>09:00~17:08</td>
+                           <td style="text-align:left; padding-left:30px">A/S</td>
+                           <td>가산</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFF2B8">
+                           <td style="border-bottom:1px solid #c4ab37;">합계</td>
+                           <td style="border-bottom:1px solid #c4ab37;">윤타지</td>
+                           <td style="border-bottom:1px solid #c4ab37;">4회</td>
+                           <td style="border-bottom:1px solid #c4ab37;">27시간 8분</td>
+                           <td style="border-bottom:1px solid #c4ab37;">3일 3시간</td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                          </tr>
+			<tr><td colspan="8" height="2" bgcolor="#999"></td></tr>
+			<tr><td colspan="8" style="height:35px; border-top:1px solid #bbb;font-size:15px; text-align:left;padding-left:30px;background-color:#DFFBFE">김소진 프로</td></tr>		
+                        <tr style="background-color:#FFFF00">
+                           <td>2026-12-08</td>
+                           <td>김소진</td>
+                           <td style="text-align:left; padding-left:30px">샘플기업127</td>
+                           <td>10:30~12:00</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>서울특별시 샘플구 샘플로 765</td>
+                           <td>예정</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-07</td>
+                           <td>김소진</td>
+                           <td style="text-align:left; padding-left:30px">베이넥스</td>
+                           <td>09:00~18:00</td>
+                           <td style="text-align:left; padding-left:30px">교육/행사</td>
+                           <td>당산</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-04</td>
+                           <td>김소진</td>
+                           <td style="text-align:left; padding-left:30px">베이넥스</td>
+                           <td>09:00~16:00</td>
+                           <td style="text-align:left; padding-left:30px">교육/행사</td>
+                           <td>당산</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-03</td>
+                           <td>김소진</td>
+                           <td style="text-align:left; padding-left:30px">웹와치</td>
+                           <td>15:00~18:00</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>영등포</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFF2B8">
+                           <td style="border-bottom:1px solid #c4ab37;">합계</td>
+                           <td style="border-bottom:1px solid #c4ab37;">김소진</td>
+                           <td style="border-bottom:1px solid #c4ab37;">4회</td>
+                           <td style="border-bottom:1px solid #c4ab37;">20시간 30분</td>
+                           <td style="border-bottom:1px solid #c4ab37;">2일 4시간</td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                          </tr>
+			<tr><td colspan="8" height="2" bgcolor="#999"></td></tr>
+			<tr><td colspan="8" style="height:35px; border-top:1px solid #bbb;font-size:15px; text-align:left;padding-left:30px;background-color:#DFFBFE">정주솔 프로</td></tr>		
+                        <tr style="background-color:#FFFF00">
+                           <td>2026-12-09</td>
+                           <td>정주솔</td>
+                           <td style="text-align:left; padding-left:30px">한국미쓰비시전기오토메이션</td>
+                           <td>13:10~17:00</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>가양동</td>
+                           <td>예정</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFFFFF">
+                           <td>2026-12-04</td>
+                           <td>정주솔</td>
+                           <td style="text-align:left; padding-left:30px">샘플기업146기술</td>
+                           <td>09:00~18:00</td>
+                           <td style="text-align:left; padding-left:30px">납품</td>
+                           <td>과천</td>
+                           <td>종료</td>
+                           <td></td>
+                          </tr>
+
+                         <tr style="background-color:#FFF2B8">
+                           <td style="border-bottom:1px solid #c4ab37;">합계</td>
+                           <td style="border-bottom:1px solid #c4ab37;">정주솔</td>
+                           <td style="border-bottom:1px solid #c4ab37;">2회</td>
+                           <td style="border-bottom:1px solid #c4ab37;">12시간 50분</td>
+                           <td style="border-bottom:1px solid #c4ab37;">1일 4시간</td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                           <td style="border-bottom:1px solid #c4ab37;"></td>
+                          </tr>
+			<tr><td colspan="8" height="2" bgcolor="#999"></td></tr>
+
+			</tbody>
+                       </table>
+                     </td>
+                   </tr>
+                </table>
+
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

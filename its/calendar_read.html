@@ -1,0 +1,270 @@
+<html>
+<head><title>휴가/일정정보</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../css/style.css" type="text/css">
+<link rel="stylesheet" href="../css/wisenut.css" type="text/css">
+<style type="text/css">
+<!--
+a  {text-decoration:none; color:#000080; font-size: 9pt;}
+a:link {color:#202020;text-decoration:none;}
+a:visited {color:#202020; text-decoration:none;}
+a:hover {color:#CE0202; text-decoration:underline;}
+.data1 {padding:7 0 5 10;font-family:dotum;font-size:12px;color: #5E5E5E}
+.data2 {padding:7 0 5 0;font-family:dotum;font-size:12px;color:#FF5500;font-weight:bold}
+.subm {padding:10 0 8 10;font-family:dotum;font-size:12px;color:#888888;font-weight:bold;background-color:#F2F4F7}
+.subm1 {padding:10 0 8 7;font-family:dotum;font-size:11px;color:#333333;font-weight:bold;background-color:#F2F4F7}
+.subd {padding:8 0 8 10;font-family:dotum;font-size:11px;color:#333333;background-color:#FFFFFF}
+
+#wrap td.title {
+    font-family:'Pretendard','Noto Sans KR','Lato',sans-serif;
+    font-size:26px;
+    font-weight:500;
+    color:#0076BD;
+}
+
+td { 
+    font-family:'Pretendard','Noto Sans KR','Lato',sans-serif;
+    font-size:12px;
+    font-weight:500;
+    color:#444;
+}
+Body {scrollbar-face-color: #FFFFFF; scrollbar-shadow-color: #999999;
+scrollbar-highlight-color: #FFFFFF; scrollbar-3dlight-color: #BBBBBB;
+scrollbar-darkshadow-color: #DDDDDD; scrollbar-track-color: #E3F3FF;
+font-weight:500;
+scrollbar-arrow-color: #333333;}
+
+td.subt {
+    font-family:'Pretendard','Noto Sans KR','Lato',sans-serif;
+    font-size:16px;
+    font-weight:500;
+    color:#444;
+
+}
+#sched thead th { height:35px; background-color:#EBEBEB; color:#444; font-size:13px; font-weight:700;}
+
+/* 공통 스타일 */
+.btn-write{
+    width:24px;
+    transition:opacity .15s;
+}
+
+/* 등록 버튼(아직 운행일지 없음) → 진하게 */
+.btn-write.reg{
+    opacity:0.7;
+}
+.btn-write.reg:hover{
+    opacity:1;
+}
+
+/* 읽기 버튼(이미 운행일지 있음) → 아주 연하게 */
+.btn-write.read{
+    opacity:0.2;
+}
+.btn-write.read:hover{
+    opacity:1.0;
+}
+.mroom-attend {
+    text-align:left;
+    padding:8px 10px;
+    line-height:1.6;
+    white-space:pre-wrap;
+    word-break:break-all;
+}
+-->
+</style>
+<script type="text/javascript">
+function openCalendarWin(url) {
+    // 현재 창 크기
+    var w = window.innerWidth  || document.documentElement.clientWidth  || screen.width;
+    var h = window.innerHeight || document.documentElement.clientHeight || screen.height;
+
+    // 현재 창 위치
+    var left = window.screenX || window.screenLeft || 10;
+    var top  = window.screenY || window.screenTop  || 10;
+
+    // 새 창 오픈 (같은 크기, 비슷한 위치, 스크롤/리사이즈 허용)
+    window.open(
+        url,
+        '_blank',
+        'width=' + w +
+        ',height=' + h +
+        ',left=' + left +
+        ',top=' + top +
+        ',resizable=yes,scrollbars=yes'
+    );
+
+    return false;
+}
+</script>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function modWin(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"modWin",'width=920,height=920,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+
+function newWin(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"newWin1",'width=1000,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+
+function smallWin(ref) {
+   var popupWidth = 900;
+   var window_left = window.screen.availWidth - popupWidth;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"smallWin",'width=900,height=900,scrollbars=yes,resizable=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+
+
+
+function checkForm() {
+        var f=document.FormDayWork;
+        if ( !f.ID.value.length ) {
+                alert( '회원ID를 입력하세요.(로그인상태가 아님)' );
+                f.ID.focus();
+                return false;
+        }
+        if ( !f.wyy.value.length || !f.wmm.value.length || !f.wdd.value.length ) {
+                alert( '업무일지날자를 선택하세요.' );
+                f.ID.focus();
+                return false;
+        }
+        if ( !f.daywork.value.length ) {
+                alert( '업무내용을 입력하세요.' );
+                f.daywork.focus();
+                return false;
+        }
+
+
+   f.submit();
+}
+//-->
+</script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body  marginwidth="0" marginheight="0" leftmargin="0" topmargin="0" parentReload();>
+<center>
+<table id="wrap" width="1060px" border="0" cellpadding="0" cellspacing="0">
+    <tr><td height="10"></td></tr>
+    <tr><td height="20" align="center" class="title"> 년 월 일&nbsp;  <span>회의실 예약, 휴가 및 외출정보</span></td></tr>
+    <tr><td height="10"></td></tr>
+    <tr><td class="subt">회의실 예약현황</td></tr>
+    <tr><td height="7"></td></tr>
+    <tr><td width="100%" valign="top" align="center">
+	    <table width="100%" border="0" cellpadding="0" cellspacing="1" bgcolor="#CCCCCC">
+		<tr height="35" bgcolor="#EBEBEB">
+			<td width="120" align="center"><b>회의실</b></td>
+			<td width="120" align="center"><b>예약시간</b></td>
+			<td width="320" align="center"><b>회의제목</b></td>
+			<td align="center"><b>참석자</b></td>
+			<td width="100" align="center"><b>등록자</b></td>
+		</tr>
+<tr><td colspan='5' height='50' align='center' bgcolor='#FFFFFF'><b> 년  월  일&nbsp; 회의실 예약 없음</b></td></tr>		</table>
+	</td></tr>
+    <tr><td height="20"></td></tr>
+    <tr><td class="subt">휴가</td></tr>
+    <tr><td height="7"></td></tr>
+    <tr><td width="100%" valign="top" align="center">
+	    <table width="100%" border="0" cellpadding="0" cellspacing="1" bgcolor="#CCCCCC">
+		<tr height="35" bgcolor="#FFFFFF">
+			<td width="120" align="center" bgcolor="#FFF1E0">정두서 상무 </td>
+			<td bgcolor="#FFFFFF"> &nbsp; <a href="huga_read.html?num=&mydate=&param=1">연차휴가</a></td>
+		</tr>
+		<tr height="35" bgcolor="#FFFFFF">
+			<td width="120" align="center" bgcolor="#FFF1E0">임로솔 팀장 </td>
+			<td bgcolor="#FFFFFF"> &nbsp; <a href="huga_read.html?num=&mydate=&param=1">연차휴가</a></td>
+		</tr>
+		<tr height="35" bgcolor="#FFFFFF">
+			<td width="120" align="center" bgcolor="#FFF1E0">최우린 주임 </td>
+			<td bgcolor="#FFFFFF"> &nbsp; <a href="huga_read.html?num=&mydate=&param=1">반차(오후)</a></td>
+		</tr>
+		<tr height="35" bgcolor="#FFFFFF">
+			<td width="120" align="center" bgcolor="#FFF1E0">최우린 주임 </td>
+			<td bgcolor="#FFFFFF"> &nbsp; <a href="huga_read.html?num=&mydate=&param=1">여름휴가</a></td>
+		</tr>
+		<tr height="35" bgcolor="#FFFFFF">
+			<td width="120" align="center" bgcolor="#FFF1E0">최우린 주임 </td>
+			<td bgcolor="#FFFFFF"> &nbsp; <a href="huga_read.html?num=&mydate=&param=1">여름휴가</a></td>
+		</tr>
+		<tr height="35" bgcolor="#FFFFFF">
+			<td width="120" align="center" bgcolor="#FFF1E0">최우린 주임 </td>
+			<td bgcolor="#FFFFFF"> &nbsp; <a href="huga_read.html?num=&mydate=&param=1">연차휴가</a></td>
+		</tr>
+		<tr>
+			<td colspan="2" style="height:35px; background:#f0f0f0; padding-left:30px; font-size:12px; font-weight:bold; ">총 휴가자 : &nbsp;  6명</td>
+		</tr>
+		</table>
+	</td></tr>
+    <tr><td height="20"></td></tr>
+    <tr><td class="subt">외출정보</td></tr>
+    <tr><td height="7"></td></tr>
+    <tr><td width="100%" valign="top" align="center">
+	<div id="LAY_1" style="width:100%;overflow-y:scroll;" align="left">
+	    <table id="sched" width="1040px" border="0" cellpadding="0" cellspacing="1" bgcolor="#BBB">
+            <colgroup>
+                <col width="120px" />
+                <col />
+                <col width="100px" />
+                <col width="170px" />
+                <col width="130px" />
+                <col width="50px" />
+                <col width="60px" />
+            </colgroup>
+            <thead>
+                <tr height="32" bgcolor="#649ED9">
+                    <th>이름</td>
+                    <th>업무</td>
+                    <th>시간</td>
+                    <th>업체명</td>
+                    <th>이용차량</td>
+                    <th style="font-size:11px">운행<br>일지</td>
+                    <th>리더기</td>
+                </tr>
+            </thead>
+
+        <tr height="32" bgcolor="#FFFFFF">
+            <td align="left"> &nbsp; &nbsp; 조사은 차장   외</td>
+            <td style="padding-left:10px;color:#444; font-weight:700">
+                <a href="calendar_view.html?num=9401&mydate=&param=2">KB생명 지점 SSD 교체작업</a>
+            </td>
+            <td align="center">18:00 ~ 22:00</td>
+            <td align="left"> &nbsp; </td>
+            <td align="center">자가</td>
+            <td align="center"></td>
+            <td align="center"></td>
+        </tr>
+        <tr height="32" bgcolor="#FFFFFF">
+            <td align="left"> &nbsp; &nbsp; 임로솔 팀장  </td>
+            <td style="padding-left:10px;color:#444; font-weight:700">
+                <a href="calendar_view.html?num=11641&mydate=&param=2">연차휴가</a>
+            </td>
+            <td align="center">00:00~00:00</td>
+            <td align="left"> &nbsp; </td>
+            <td align="center"></td>
+            <td align="center"></td>
+            <td align="center"></td>
+        </tr>
+	    </table>
+	</div>
+	</td></tr>
+    <tr><td height="30"></td></tr>
+	<tr><td height="20" align="center">
+               	<a href="javascript:window.close();"><img src="image/btn/btn_schedclose.gif" border="0"></a>&nbsp;&nbsp;
+               	<a href="calendar_write.html?mydate="><img src="image/btn/btn_schedwrite.gif" border="0"></a>&nbsp;&nbsp;
+               	<a href="../its2/mroom/mroom_reserve.html"><img src="image/btn/btn_mroom_reserv.gif" border="0"></a>&nbsp;&nbsp;
+               	<a href="huga_regist.html?mydate="><img src="image/btn/btn_hugaregist.gif" border="0"></a>
+		&nbsp; &nbsp;
+               	<!--<a href="javascript:newWin('huga_registn.php?mydate=');">T</a>-->
+	</td></tr>
+	<tr><td height="20"></td></tr>
+</table>
+</center>
+</body>
+</html>

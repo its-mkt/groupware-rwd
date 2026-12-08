@@ -1,0 +1,67 @@
+<html>
+<head><!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+
+<title>물품구매일괄수정</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../../css/style.css" type="text/css">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function InputCheck()
+{
+        var form=document.editor_form;
+
+        if(!form.status1.value){
+                alert("변경하고자 하는 상태를 선택하세요.");
+                form.status1.focus();
+                return;
+        }
+
+ form.submit();
+}
+//-->
+</script>
+<style type="text/css">
+table td { font-size:12px; }
+</style>
+<body>
+  <center>
+   <table width="95%" border="0" cellpadding="0" cellspacing="0">
+     <tr><td height="25"></td></tr>
+     <form method="post" name="editor_form" action="#"  enctype="multipart/form-data">
+	<input type="hidden" name="str" value="">
+     <tr><td><b>물품구매 상태 일괄수정</b></td></tr>
+     <tr><td height="10"></td></tr>
+     <tr><td style="padding-top:10px">
+		<table width="100%" border="0" cellpadding="0" cellspacing="1" bgcolor="#DBDBDB">
+		<tr height="35" bgcolor="#FFFFFF">
+			<td width="40%" align="center">변경후 상태</td>
+			<td width="60%">&nbsp;&nbsp;
+				<select name="status1" style="width:120px;font-size:12px; font-weight:bold">
+					<option value="">선택</option>
+					<option value="1">구매요청</option>
+					<option value="2">발주완료</option>
+					<option value="3">구매보류</option>
+					<option value="4">납품요청</option>
+					<option value="5">처리완료</option>
+					<option value="6">A/S</option>
+					<option value="7">입고예정</option>
+				</select>
+			</td>
+		</tr>
+		</table>
+	</td></tr>
+     <tr><td height="25"></td></tr>
+     <tr><td align="center">
+	<a href="javascript:window.close();"><img src="../img/btn_kbas_cancel.gif" border="0" align="absmiddle"></a>
+	&nbsp;&nbsp;&nbsp;
+<a href="javascript:InputCheck()"><img src="../img/btn_yunchamod.gif" border="0" align="absmiddle"></a>
+	</td></tr>
+    <tr><td height="10"></td></tr>
+   </table>
+  </center>
+</body>
+</html>

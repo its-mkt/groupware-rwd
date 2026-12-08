@@ -1,0 +1,1219 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>그룹웨어</title>
+<!-- 1) Google Fonts 로딩 최적화 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- 2) 기본 CSS -->
+<link rel="stylesheet" href="../../its2/include/css/default.css" />
+
+<!-- 3) Google Fonts 통합 (Lato, Roboto, Noto Sans KR, Asap Condensed, Oswald, Lobster, Poppins) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Lato:wght@300;400;700
+        &family=Roboto:wght@300;400;500;700
+        &family=Noto+Sans+KR:wght@300;400;500;700;900
+        &family=Asap+Condensed:ital,wght@0,400;0,600;1,400
+        &family=Oswald:wght@300;500;700
+        &family=Lobster
+        &family=Poppins:ital,wght@0,300;1,200;1,300
+        &display=swap">
+
+<!-- 4) 나눔 계열 (earlyaccess → 최신 css2 방식으로 변경) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Nanum+Gothic:wght@400;700;800
+        &family=Nanum+Gothic+Coding:wght@400;700
+        &family=Nanum+Myeongjo:wght@400;700;800
+        &display=swap">
+
+<!-- 5) NanumSquare (jsDelivr 하나만 유지) -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
+
+<!-- Digital-7: 이 URL은 실제로는 폰트가 안 나올 가능성이 큼 (Google Fonts에 없음) -->
+<!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Digital-7&display=swap"> -->
+
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style>
+div.quick a.jisi {
+    color: #333 !important;
+}
+div.quick a.jisi:hover,
+div.quick a.jisi:active {
+    color: #0076BD !important;
+}
+.gw-mobile-banner {
+    display:inline-block;
+    width:500px;
+    height:60px;
+    border:1px solid #000;
+    background-color:#fdec31;
+    margin:0px 0px 10px 60px;
+    line-height:60px;       /* 글자 세로 가운데 정렬 */
+    font-family:'Noto Sans KR',sans-serif;
+    font-size:40px;
+    text-align:center;      /* 가로 가운데 정렬 */
+    vertical-align:middle;  /* 로고와 수직 정렬 맞추기 */
+    cursor:pointer;         /* 마우스 올리면 손가락 커서 */
+}
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<script type="text/javascript">
+function signCheckBOX(ref, event) {
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+    var options = 'width=550,height=400,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+    window.open(ref, "signCheckBoxWin", options);
+}
+function signCheckBOXB(ref, event) {
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+    var options = 'width=550,height=390,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+    window.open(ref, "signCheckBoxWin", options);
+}
+</script>
+<script type="text/javascript">
+<!--
+function calendarBox(ref) {
+	var ua = navigator.userAgent || '';
+	var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+	var w = null;
+	if (mobile) {
+		w = window.open(ref, '_blank');
+	} else {
+		if (typeof calendarWinCount === 'undefined') calendarWinCount = 0;
+		calendarWinCount++;
+		var window_left = (screen.width - 1150) / 2;
+		var window_top = (screen.height - 950) / 2;
+		if (!window_left || window_left < 0 || isNaN(window_left)) window_left = 0;
+		if (!window_top || window_top < 0 || isNaN(window_top)) window_top = 0;
+		w = window.open(ref, 'calendarWin_' + calendarWinCount, 'width=1150,height=950,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left);
+	}
+	if (!w) {
+		location.href = ref;
+	}
+	return false;
+}
+function calendarRede(today) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open("../calendar_read.html?mydate="+today+"&param=$para1","calendarWin",'width=1150,height=900,scrollbars=yes,status=no,top=0,left=0,location=yes');
+}
+
+//-->
+</script>
+<div id="wrap"><!-- 현재 1820px : 2023.02.08 -->
+	<div id="header" style="width:1320px">
+		<div class="gw-santa" data-duration="10" data-size="170" style="position:absolute;left:200px;top:8px;width:672px;height:64px;z-index:5"></div>
+		<script type="text/javascript" src="../../its2/include/js/gw-santa.js?v=261207c" defer></script>
+		<div class="logo">
+                <a href="../index.html"><img src="../../its2/img/common/img_logo.png" /></a>
+        </div>
+		<div class="quick">
+			<ul><li>
+					<a href="javascript:void(0);" class="jisi" onclick="signCheckBOX('../epay/signCheck.html?tot_lamp=0', event);"><b>전자결재 미결재건 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u><span><a href="javascript:void(0);" class="jisi" onclick="signCheckBOXB('../epay/signCheckn.html?tot_lamp=0', event);">|</a></span>
+				 <a href="https://www.itket.com/" target="_blank">ITKET 바로가기</a> <span>|</span> <a href="../ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+			</li></ul>
+	</div>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function Box1000(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"Win1000",'width=1000,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+a.jej { color:#0786d3 !important; }
+a.jej:hover,active { color:#FF3300; }
+a.under_dev { color:#aaa !important; }
+</style>
+<style>
+ #side dl dt {
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    position: relative;
+    cursor: pointer;
+    padding-right: 25px;
+    font-weight:500;
+  }
+
+ #side .toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 2px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+ #side dl dd {
+    display: none;
+    padding-left: 10px;
+    border-top:1px solid #eee !important;
+    padding:7px 7px 8px 7px !important;
+    transition: background-color 0.3s ease;
+  }
+ #side dl dd:hover,active {
+    background-color:#EBEBEB !important;
+  }
+ #side dl dd:hover,active a {
+    color:#000 !important;
+  }
+
+ #side dl dd a  {
+        color:#555 !important;
+  }
+ #side dl dd a:hover,active  {
+        color:#000 !important;
+  }
+
+ #side dl.active dd {
+    display: block;
+  }
+
+#side dl#pic_dl dd {
+    display: block !important;
+}
+#side dl#pic_dl dd:hover,active a {
+    text-decoration:underline;
+    background-color:#FFF !important;
+    text-underline-offset: 4px; /* 기본값은 auto, px나 em 가능 */
+    text-decoration-thickness: 1px; /* 기본 auto */
+    text-decoration-color: #0076bd;
+}
+
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd id="name_id">
+			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
+				정두빈 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
+					</dd>
+				</dl>
+			</li>
+			<li style="padding-bottom:20px;">
+				<dl style="border:1px solid #d8dcdd;">
+					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+						
+					<dd style="border-right:none"><a href="../todaywork_list.html">업무일지</a></dd>
+						
+					<dd style="border-right:none"><a href="../mkt/index.html">디자인요청서</a></dd>
+						
+					<dd style="border-right:none"><a href="../monthly/index.html">월례회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../sales/index.html">영업본부 주간회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../schedule.html">외부일정 및 휴가</a></dd>
+						
+					<dd style="border-right:none"><a href="../huga_list.html">휴가신청</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its2/quotation/quot_list2.html">ITKET 견적문의 통계</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+                                        <dd><a href="../dissent_list.html" class="user019">소통합시다</a></dd>
+					<dd><a href="../todaywork_list.html">업무일지</a></dd>
+					<dd><a href="../newcrm/index.html">CRM</a></dd>
+					<dd><a href="index.html">물품구매요청</a></dd>
+					<dd><a href="../../its2/delivery/index.html">배송요청</a></dd>
+					<dd><a href="../mkt/index.html">디자인요청서</a></dd>
+					<dd><a href="../setting_list.html">셋팅일지(구)</a></dd>
+					<dd><a href="../setask_list.html">셋팅요청서</a></dd>
+					<dd><a href="../quot/index.html">영업실적보고서</a></dd>
+					<dd><a href="../form/form_list.html">업무양식</a></dd>
+					<dd><a href="../docu/index.html">서류발급신청</a></dd>
+					<dd><a href="../epay/epay_listn.html">전자결재</a></dd>
+					<dd><a href="../phonequot/phone_log.html">전화상담접수</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dd><a href="../monthly/index.html">월례회의</a></dd>
+					<dd><a href="../sales/index.html">영업본부 주간회의</a></dd>
+					<dd><a href="../tech/index.html">기술지원본부  주간회의</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dd><a href="../car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
+					<dd><a href="../../its2/car/cardrive_daily.html">차량운행일지</a></dd>
+					<dd><a href="../schedule.html">외부일정 및 휴가</a></dd>
+					<!--<dd><a href="javascript:calendarBox('/its/car_longtime.php');">차량장기일괄등록</a></dd>-->
+					<dd><a href="../../its2/work/leave.html">직원 휴가관리</a></dd>
+					<dd><a href="../huga_list.html" class="user019">휴가신청</a></dd>
+					<dd><a href="../salesman_sche_list.html">영업대표 외출통계</a></dd>
+					<dd><a href="../engineer_schedule.html">엔지니어 외출일정</a></dd>
+					<dd><a href="../engineer_sche_list.html">엔지니어 월간 외출통계</a></dd>
+					<dd><a href="../schedule_list.html">주요일정 정보관리</a></dd>
+					<dd><a href="../../its2/mroom/mroom_list.html">회의실 예약</a></dd>
+				</dl>
+			</li>
+            <li>
+                <dl>
+                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+					<dd><a href="../notice_list.html">사내공지</a></dd>
+					<dd><a href="../free_list.html">칭찬합시다</a></dd>
+                    <dd><a href="../jean_list.html">제안/아이디어</a></dd>
+					<dd><a href="../board/vote_list.html">이벤트게시판</a> <img src="../image/ico/n_icon22.gif" border="0" width="14px"></dd>
+                 </dl>
+            </li>
+			<li>
+				<dl>
+					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dd><a href="#">직원 비상 연락망</a></dd>
+					<dd><a href="../PCinfo.html">직원 PC 사양</a></dd>
+					<dd><a href="../../its2/work/sawoo_dues.html">사우회비관리</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dd><a href="../ad-insight/index.html">광고인사이트</a></dd>
+					<dd><a href="../../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
+					<dd><a href="../naver/index.html">키워드광고 분석</a></dd>
+                                        <dd><a href="../crm/index.html">매출정보</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dd><a href="../hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
+					<dd><a href="../mbr/member_list.html">직원정보관리</a></dd>
+				</dl>
+			</li>
+		</ul>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+document.addEventListener('DOMContentLoaded', function () {
+  // ?? 이 줄을 추가하면 새로고침 시 모든 메뉴 열림 상태 초기화
+  Object.keys(localStorage).forEach(function(key) {
+    if (key.startsWith('menuOpen_')) {
+      localStorage.removeItem(key);
+    }
+  });
+
+  const dls = document.querySelectorAll('dl');
+
+  dls.forEach(function(dl, index) {
+    const dt = dl.querySelector('dt');
+    const btn = dt.querySelector('.toggle-btn');
+
+    // 예외 처리
+    if (dt.id === 'picdt' || dt.id === 'qmenu') {
+      if (dt.id === 'qmenu') dl.classList.add('active');
+      return;
+    }
+
+    // ?? 아래 복원 코드는 이제 필요 없음 (초기화되었으니까)
+    // const isOpen = localStorage.getItem('menuOpen_' + index);
+    // if (isOpen === 'true') {
+    //   dl.classList.add('active');
+    //   if (btn) btn.textContent = '-';
+    // }
+
+    dt.addEventListener('click', function () {
+      dl.classList.toggle('active');
+      const isNowOpen = dl.classList.contains('active');
+      if (btn) btn.textContent = isNowOpen ? '-' : '+';
+      localStorage.setItem('menuOpen_' + index, isNowOpen);
+    });
+  });
+});
+-->
+</script>
+	</div>
+
+
+
+
+<link rel="stylesheet" href="http://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" media="all" />
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="http://code.jquery.com/ui/1.8.18/jquery-ui.min.js" type="text/javascript"></script>
+<script>
+<!--
+$(function() {
+	$( "#datepicker1, #datepicker2" ).datepicker({
+		dateFormat: 'yy-mm-dd',
+		prevText: '이전 달',
+		nextText: '다음 달',
+		monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+		monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+		dayNames: ['일','월','화','수','목','금','토'],
+		dayNamesShort: ['일','월','화','수','목','금','토'],
+		dayNamesMin: ['일','월','화','수','목','금','토'],
+		showMonthAfterYear: true,
+		yearSuffix: '년'
+	});
+});
+
+//개별선택
+function idxno_click(f)
+{
+        if(f.idxno.checked)
+        {
+                var str= document.viewForm.select_str.value;
+                str = f.idxno.value + "/" + str;
+                document.viewForm.select_str.value = str;
+        }
+        else // 체크해제시 해당 내용 제거 ( '/' 문자열 체크)
+        {
+                var str="";
+                var formno="";
+                var transnum_str="";
+                for (var i=0; i<document.forms.length; i++) // 본 다큐먼트의 모든 form의 길이를 의미함
+                {
+                        var formname = document.forms[i].name;
+                        var formname_str = formname.substring(0,13);
+                        if (formname_str == "buylist_form")
+                        {
+                                for (var j=0;j<document.forms[i].elements.length -1 ;j++)
+                                {
+                                        if (document.forms[i].elements[j].name == "idxno")
+                                        {
+                                                if (document.forms[i].elements["idxno"].checked == true)
+                                                {
+                                                        str = document.forms[i].elements["idxno"].value + "/" + str; // 현재 체크된 form만 다시 리스트 만듬
+                                                }
+                                        }
+                                }
+                        }
+                }
+                document.viewForm.select_str.value = str;
+        }
+}
+
+//선택한 상품을 삭제
+function selectAll_mod()
+{
+     var window_left = (screen.width-640)/2;
+     var window_top = (screen.height-480)/2;
+
+        if(document.viewForm.select_str.value=="") {
+                alert("상태를 수정할 건을 선택하세요.");
+        } else {
+		window.open('../../its2/purchase/buylist_mod.html?str=' + document.viewForm.select_str.value + ' ','Plan','top='+window_top+',left='+window_left+',width=300, height=200');
+        }
+}
+
+function openPurchaseRead(num, signId) {
+	var winName = 'read_' + num;
+	var winW = 960;
+	var winH = 1000;
+	var winLeft = (screen.width - winW) / 2;
+	var winTop = (screen.height - winH) / 2;
+	var url = '../../its2/purchase/read.html?num=' + num;
+	if (signId) {
+		url += '&sign_id=' + encodeURIComponent(signId);
+	}
+	window.open(url, winName, 'width=' + winW + ',height=' + winH + ',left=' + winLeft + ',top=' + winTop + ',scrollbars=yes,resizable=yes');
+	return false;
+}
+
+//-->
+</script>
+
+<style type="text/css">
+
+div#pasing { width:100%; text-align:center; margin-top:20px; }
+div#pasing a { border:1px solid #999; padding:5px 9px; color:#333; }
+div#pasing a.on { background:#999; color:#FFF; border:1px solid #333; }
+</style>
+<div id="contents" style="width:1370px !important; border:0px solid red">
+
+<style type="text/css">
+table#purchase_list_tbl { width:1360px; background:#CCC;margin-left:10px; }
+table#purchase_list_tbl thead tr th { font-size:12px; background:#F7F7F7; padding:15px 0; }
+table#purchase_list_tbl tbody tr td { background:#FFF; padding:10px 0; text-align:center; }
+table#purchase_list_tbl tbody tr td.ask_slash {
+	padding:0;
+	height:40px;
+	background:#EBEBEB;
+}
+table#purchase_list_tbl tbody tr td.ask_y,
+table#purchase_list_tbl tbody tr td.ask_n,
+table#purchase_list_tbl tbody tr td.ask_diagonal {
+	padding:0;
+	height:40px;
+	vertical-align:middle;
+}
+table#purchase_list_tbl tbody tr td.ask_y .ask_circle {
+	display:inline-block;
+	width:18px;
+	height:18px;
+	border:3px solid #698de0;
+	border-radius:50%;
+	background:transparent;
+	box-sizing:border-box;
+}
+table#purchase_list_tbl tbody tr td .ask_index_cell {
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	height:40px;
+}
+table#purchase_list_tbl tbody tr td .ask_index_pending {
+	font-size:11px;
+	color:#AAA;
+	line-height:1.2;
+}
+table#purchase_list_tbl tbody tr td.ask_diagonal {
+	position:relative;
+	overflow:hidden;
+}
+table#purchase_list_tbl tbody tr td.ask_diagonal::after {
+	content:"";
+	position:absolute;
+	left:0;
+	top:0;
+	width:100%;
+	height:100%;
+	background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 100 100'%3E%3Cline x1='0' y1='100' x2='100' y2='0' stroke='%23888' stroke-width='1'/%3E%3C/svg%3E");
+	background-size:100% 100%;
+	background-repeat:no-repeat;
+	pointer-events:none;
+}
+table#purchase_list_tbl tbody tr td.ask_link {
+	cursor:pointer;
+}
+table#purchase_list_tbl tbody tr td.ask_my_pending,
+table#purchase_list_tbl tbody tr td.ask_mgt_pending {
+	background:#FFFF99 !important;
+}
+table#purchase_list_tbl tbody tr td.ask_link a.ask_read_link {
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	width:100%;
+	height:40px;
+	text-decoration:none;
+	color:inherit;
+}
+table#purchase_list_tbl tbody tr td.title { text-align:left; text-indent:10px; }
+div#purchase_btn { margin-bottom:30px; padding:30px 20px 0 10px; }
+div#purchase_btn2 { position:absolute; top:90px; left:1000px; }
+div#statics_btn { position:absolute; top:130px; left:1000px; }
+div#statics_btn a { padding:7px 40px; background:#F7F7F7; border:1px solid #333333; font-weight:bold; color:#000; font-size:15px}
+div#statics_btn a:hover,active { color:#FF3300;}
+div#purchase_btn a ,
+div#purchase_btn2 a { padding:7px 19px; background:#F7F7F7; border:1px solid #333333; font-weight:bold; color:#000; font-size:15px}
+div#purchase_btn select { padding:8px 0 6px 5px; }
+div#purchase_btn input.inp_txt { padding:8px 0 6px 5px; }
+div#purchase_btn input.inp200 { width:260px; }
+div#purchase_btn input.inp80 { width:80px; }
+div#purchase_btn input.inp_button { padding:8px 10px 6px 10px; cursor:pointer; }
+button#allbtn { border:1px solid #AAA;font-size:12px;padding:6px 10px; }
+button#allbtn:hover,active { border:1px solid #0076BD;background-color:#0078D7;color:#FFF; }
+</style>
+<div style="margin-left:10px"><img src="../../its2/purchase/img/purchase_request_title.jpg" border="0" width="1150px"></div>
+<div id="purchase_btn">
+	<a href="../../its2/purchase/add.html">구매요청서 작성</a>
+</div>
+<div id="purchase_btn2">
+	<a href="../../its2/purchase/list.html">픽업 리스트</a>
+</div>
+<div id="statics_btn">
+	<a href="../../its2/purchase/report1.html">통 계</a>
+</div>
+<div id="purchase_btn">
+<form name="frm" id="frm" enctype="multipart/form-data" method="get">
+<input type="hidden" name="mode" value="sch" />
+
+<input type='radio' name='sch_type' value='name' id='Tname' checked /> <label for='Tname'>품목 </label>
+<input type='radio' name='sch_type' value='buy_client' id='Tbuy'  /> <label for='Tbuy'> 구매처 </label>
+<input type='radio' name='sch_type' value='sale_client' id='Tsale'  /> <label for='Tsale'>고객사 </label>
+<input type="text" id="datepicker1" name="sdate" class="inp80 inp_txt" value="2026-01-01" /> ~ <input type="text" name="edate" class="inp80 inp_txt" id="datepicker2" value="2026-12-08" />
+<input type="text" name="sch_name" class="inp200 inp_txt" value="" placeholder="품목을 입력하세요" />
+
+<select name="mem_no">
+	<option value="">전체</option>
+	<option value="140" >조도하</option>
+	<option value="15" >이보온</option>
+	<option value="151" >정두빈</option>
+	<option value="126" >임부은</option>
+	<option value="153" >박다민</option>
+	<option value="99" >장모결</option>
+	<option value="136" >정주준</option>
+	<option value="130" >윤바수</option>
+	<option value="84" >조무준</option>
+	<option value="21" >임나수</option>
+	<option value="107" >장구현</option>
+	<option value="143" >김소진</option>
+	<option value="123" >이라린</option>
+	<option value="105" >최추결</option>
+	<option value="125" >조파하</option>
+	<option value="86" >윤우인</option>
+	<option value="148" >김마서</option>
+	<option value="115" >장도린</option>
+	<option value="81" >조두준</option>
+	<option value="79" >장조현</option>
+	<option value="106" >윤차설</option>
+	<option value="108" >김모진</option>
+	<option value="10" >박파진</option>
+	<option value="44" >강오지</option>
+	<option value="85" >장무온</option>
+	<option value="61" >최우린</option>
+	<option value="33" >조마은</option>
+	<option value="118" >오픈마켓</option>
+	<option value="142" >윤부진</option>
+	<option value="35" >최로윤</option>
+	<option value="80" >박마솔</option>
+	<option value="135" >강타연</option>
+	<option value="149" >장소준</option>
+	<option value="138" >이루수</option>
+	<option value="150" >임라설</option>
+	<option value="4" >박카진</option>
+	<option value="134" >강보지</option>
+	<option value="146" >윤오결</option>
+	<option value="6" >김무윤</option>
+	<option value="52" >임로솔</option>
+	<option value="147" >박구연</option>
+	<option value="145" >정소설</option>
+	<option value="103" >이보은</option>
+	<option value="1" >정두서</option>
+	<option value="154" >정주솔</option>
+	<option value="119" >김파현</option>
+	<option value="152" >정마인</option>
+	<option value="139" >윤타지</option>
+</select>
+<select name="l_status">
+	<option value="">전체</option>
+	<option value="1" >구매요청</option>
+	<option value="2" >발주완료</option>
+	<option value="3" >구매보류</option>
+	<option value="6" >A/S</option>
+	<option value="4" >납품요청</option>
+	<option value="5" >처리완료</option>
+	<option value="7" >입고예정</option>
+	<option value="8" >택거완료</option>
+	<option value="" disabled>----------------------------</option>
+	<option value="m" >경영지원팀</option>
+	<option value="h" >본부장</option>
+	<option value="v" >부사장</option>
+</select>
+<input type="submit" class="inp_button" value="조 회" />
+<input type="button" class="inp_button" value="초기화" onclick="location.href='index.html'" />
+</form>
+</div>
+<table>
+     <tr><td style="padding:0px 0px 5px 8px">
+		<button id="allbtn" disabled>선택한구매건 상태 일괄변경</button>
+	</td></tr>
+     <form name="viewForm" method="post">
+            <input type="hidden" name="select_str" value="">
+     </form>
+</table>
+
+<table id="purchase_list_tbl" border="0" cellpadding="0" cellspacing="1">
+<colgroup>
+	<col width="50px" />
+	<col width="80px" />
+	<col width="70px" />
+	<col />
+	<col width="50px" />
+	<col width="150px" />
+	<col width="160px" />
+	<col width="80px" />
+	<col width="60px" />
+	<col width="60px" />
+	<col width="60px" />
+	<col width="60px" />
+	<col width="60px" />
+</colgroup>
+<thead>
+	<tr>
+		<th>선택</th>
+		<th>요청일</th>
+		<th>요청자</th>
+		<th>품목</th>
+		<th>수량</th>
+		<th>구매처</th>
+		<th>고객사</th>
+		<th>상태</th>
+		<th>구매담당</th>
+		<th>팀장</th>
+		<th>본부장</th>
+		<th>부사장</th>
+		<th>경지팀</th>
+	</tr>
+</thead>
+<tbody>
+           <form name="buylist_form51791" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51791" disabled></td>
+		<td>2026.12.08</td>
+		<td>김마서</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51791" title="[삼성전자] 공식인증 990 Series M.2 2280 NVMe 1TB MZ-V9V1T0BW" alt="[삼성전자] 공식인증 990 Series M.2 2280 NVMe 1TB MZ-V9V1T0BW" >[삼성전자] 공식인증 990 Series M.2 2280 NVMe ..</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51791"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>2</td>
+		<td>대원CTS</td>
+		<td>온코어(컴퓨존)</td>
+		<td>
+		<img src='img/btn_order.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51787" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51787" disabled></td>
+		<td>2026.12.08</td>
+		<td>최로윤</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51787" title="[샘플기업132] 서버탭 알루미늄 고용량 2구 멀티탭 [2구/누전차단] [제품선택]" alt="[샘플기업132] 서버탭 알루미늄 고용량 2구 멀티탭 [2구/누전차단] [제품선택]" >더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51787"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>8</td>
+		<td>대원CTS</td>
+		<td>테크밸리</td>
+		<td>
+		<img src='img/btn_order.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51790" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51790" disabled></td>
+		<td>2026.12.07</td>
+		<td>임로솔</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51790" title="[로지텍] 무선 광마우스, M185 [로지텍코리아정품] [그레이]" alt="[로지텍] 무선 광마우스, M185 [로지텍코리아정품] [그레이]" >[로지텍] 무선 광마우스, M185 [로지텍코리아정품] [그레이]</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51790"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>2</td>
+		<td>케이에이치프라자</td>
+		<td>티엠에스</td>
+		<td>
+		<img src='img/btn_order.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51789" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51789" disabled></td>
+		<td>2026.12.07</td>
+		<td>임로솔</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51789" title="[샘플기업141] 노트북 서류가방, TG-NB [39.6cm] ▶ [15.6형]" alt="[샘플기업141] 노트북 서류가방, TG-NB [39.6cm] ▶ [15.6형]" >[샘플기업141] 노트북 서류가방, TG-NB [39.6cm] ▶ [1..</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51789"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>2</td>
+		<td>컴퓨존</td>
+		<td>티엠에스</td>
+		<td>
+		<img src='img/btn_order.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51788" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51788" disabled></td>
+		<td>2026.12.07</td>
+		<td>임로솔</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51788" title="오후 4시 준비 예정 / 갤럭시북4 NT750XGR-A38AS 실버 (8GB/256GB/FD) [기본 제품]" alt="오후 4시 준비 예정 / 갤럭시북4 NT750XGR-A38AS 실버 (8GB/256GB/FD) [기본 제품]" >오후 4시 준비 예정 / 갤럭시북4 NT750XGR-A38AS 실버..</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51788"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>2</td>
+		<td>대원CTS</td>
+		<td>티엠에스</td>
+		<td>
+		<img src='img/btn_order.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51786" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51786" disabled></td>
+		<td>2026.12.07</td>
+		<td>최로윤</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51786" title="[CableMate] 케이블메이트 DisplayPort 2.1 케이블 2M / CM3263 / CM-DP16K002" alt="[CableMate] 케이블메이트 DisplayPort 2.1 케이블 2M / CM3263 / CM-DP16K002" >[CableMate] 케이블메이트 DisplayPort 2.1 케이..</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51786"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>2</td>
+		<td>컴퓨존</td>
+		<td>주연테크</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51785" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51785" disabled></td>
+		<td>2026.12.07</td>
+		<td>윤우인</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51785" title="서피스 프로 12 케이스 범퍼 하이브리드 아머 블랙, 프로 12" alt="서피스 프로 12 케이스 범퍼 하이브리드 아머 블랙, 프로 12" >서피스 프로 12 케이스 범퍼 하이브리드 아머 블랙, 프로 12</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51785"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>16</td>
+		<td>네이버(스냅케이스_애플마트)</td>
+		<td>포스텍</td>
+		<td>
+		<img src='img/btn_ipgoye.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51784" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51784" disabled></td>
+		<td>2026.12.07</td>
+		<td>박파진</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51784" title="DOA - HP ZBOOK FURY 16 G11 [9C589AV-A5]" alt="DOA - HP ZBOOK FURY 16 G11 [9C589AV-A5]" >DOA - HP ZBOOK FURY 16 G11 [9C589AV-A..</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51784"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>1</td>
+		<td>HP샘플센터005</td>
+		<td>HP샘플센터005</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51783" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51783" disabled></td>
+		<td>2026.12.07</td>
+		<td>임로솔</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51783" title="260 G9 BF9Q9AT" alt="260 G9 BF9Q9AT" >260 G9 BF9Q9AT</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51783"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>12</td>
+		<td>납품</td>
+		<td>컴퓨존</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51782" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51782" disabled></td>
+		<td>2026.12.07</td>
+		<td>임로솔</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51782" title="WINDOWS 11 HOME KOR 32/64 USB (2606)" alt="WINDOWS 11 HOME KOR 32/64 USB (2606)" >WINDOWS 11 HOME KOR 32/64 USB (2606)</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51782"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>2</td>
+		<td>재고</td>
+		<td>컴퓨존</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51781" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51781" disabled></td>
+		<td>2026.12.07</td>
+		<td>임로솔</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51781" title="타무즈 8GB DDR4 PC4-25600 CL22 노트북" alt="타무즈 8GB DDR4 PC4-25600 CL22 노트북" >타무즈 8GB DDR4 PC4-25600 CL22 노트북</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51781"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>2</td>
+		<td>재고</td>
+		<td>컴퓨존</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51780" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51780" disabled></td>
+		<td>2026.12.07</td>
+		<td>임로솔</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51780" title="Apple 아이폰 17 Pro 자급제 (256GB)" alt="Apple 아이폰 17 Pro 자급제 (256GB)" >Apple 아이폰 17 Pro 자급제 (256GB)</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51780"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>1</td>
+		<td>쿠팡</td>
+		<td>티엠에스</td>
+		<td>
+		<img src='img/btn_ipgoye.gif'>		</td>
+        <td class="ask_y"><div class="ask_index_cell"><span class="ask_circle"></span></div></td><td class="ask_diagonal"></td><td class="ask_y"><div class="ask_index_cell"><span class="ask_circle"></span></div></td><td class="ask_diagonal"></td><td class="ask_diagonal"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51779" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51779" disabled></td>
+		<td>2026.12.07</td>
+		<td>이보온</td>
+		<td class="title"><font style='color:#dd3300;font-size:11px'>[택거]</font>  <a href="../../its2/purchase/viewer.html?num=51779" title="[타거스] 노트북 백팩, TBB65002GL 아빌라 에코스마트 [미드나이트 블루] ▶ 15~16형 ◀" alt="[타거스] 노트북 백팩, TBB65002GL 아빌라 에코스마트 [미드나이트 블루] ▶ 15~16형 ◀" >[타거스] 노트북 백팩, TBB65002GL 아빌라 에코스마트 [미..</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51779"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>3</td>
+		<td>컴퓨존</td>
+		<td>이보온</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51778" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51778" disabled></td>
+		<td>2026.12.07</td>
+		<td>임로솔</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51778" title="[ABKO] SSD 외장케이스, SS-PRO [M.2 NVMe/USB3.1] [SSD미포함]" alt="[ABKO] SSD 외장케이스, SS-PRO [M.2 NVMe/USB3.1] [SSD미포함]" >[ABKO] SSD 외장케이스, SS-PRO [M.2 NVMe/US..</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51778"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>2</td>
+		<td>컴퓨존</td>
+		<td>청심아이티</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51777" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51777" disabled></td>
+		<td>2026.12.07</td>
+		<td>임로솔</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51777" title="삼성 갤럭시 워치9 보이스캐디 패키지 그라파이트, 44mm, LTE" alt="삼성 갤럭시 워치9 보이스캐디 패키지 그라파이트, 44mm, LTE" >삼성 갤럭시 워치9 보이스캐디 패키지 그라파이트, 44mm, LTE</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51777"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>1</td>
+		<td>네이버(올인포케이)</td>
+		<td>청심아이티</td>
+		<td>
+		<img src='img/btn_ipgoye.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51776" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51776" disabled></td>
+		<td>2026.12.07</td>
+		<td>임로솔</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51776" title="삼성 갤럭시 워치 울트라2 스마트워치 47mm, LTE" alt="삼성 갤럭시 워치 울트라2 스마트워치 47mm, LTE" >삼성 갤럭시 워치 울트라2 스마트워치 47mm, LTE</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51776"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>1</td>
+		<td>쿠팡</td>
+		<td>청심아이티</td>
+		<td>
+		<img src='img/btn_ipgoye.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51775" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51775" disabled></td>
+		<td>2026.12.07</td>
+		<td>임로솔</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51775" title="삼성전자 갤럭시 S26 FE 256GB [자급제]" alt="삼성전자 갤럭시 S26 FE 256GB [자급제]" >삼성전자 갤럭시 S26 FE 256GB [자급제]</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51775"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>1</td>
+		<td>쿠팡</td>
+		<td>청심아이티</td>
+		<td>
+		<img src='img/btn_ipgoye.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51774" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51774" disabled></td>
+		<td>2026.12.07</td>
+		<td>임부은</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51774" title="Intel I226-T1 Single Port 2.5GbE PCIe NIC " alt="Intel I226-T1 Single Port 2.5GbE PCIe NIC " >Intel I226-T1 Single Port 2.5GbE PCIe..</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51774"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>42</td>
+		<td>바바스</td>
+		<td>지에스테크</td>
+		<td>
+		<img src='img/btn_ipgoye.gif'>		</td>
+        <td class="ask_y"><div class="ask_index_cell"><span class="ask_circle"></span></div></td><td class="ask_y"><div class="ask_index_cell"><span class="ask_circle"></span></div></td><td class="ask_y"><div class="ask_index_cell"><span class="ask_circle"></span></div></td><td class="ask_diagonal"></td><td class="ask_y"><span class="ask_circle"></span></td>	     </tr>
+	   </form>
+           <form name="buylist_form51773" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51773" disabled></td>
+		<td>2026.12.07</td>
+		<td>임로솔</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51773" title="Apple 아이폰 18 Pro Max 자급제 (256GB)" alt="Apple 아이폰 18 Pro Max 자급제 (256GB)" >Apple 아이폰 18 Pro Max 자급제 (256GB)</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51773"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>2</td>
+		<td>쿠팡</td>
+		<td>청심아이티</td>
+		<td>
+		<img src='img/btn_ipgoye.gif'>		</td>
+        <td class="ask_y"><div class="ask_index_cell"><span class="ask_circle"></span></div></td><td class="ask_diagonal"></td><td class="ask_y"><div class="ask_index_cell"><span class="ask_circle"></span></div></td><td class="ask_diagonal"></td><td class="ask_diagonal"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51772" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51772" disabled></td>
+		<td>2026.12.07</td>
+		<td>임로솔</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51772" title="3DX-700081" alt="3DX-700081" >3DX-700081</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51772"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>1</td>
+		<td>납품</td>
+		<td>컴퓨존</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51771" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51771" disabled></td>
+		<td>2026.12.05</td>
+		<td>강오지</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51771" title="[CableMate] HDMI 2.0 케이블, HQ 골드 CM2137 [10m]" alt="[CableMate] HDMI 2.0 케이블, HQ 골드 CM2137 [10m]" >[CableMate] HDMI 2.0 케이블, HQ 골드 CM213..</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51771"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>1</td>
+		<td>컴퓨존</td>
+		<td>자체소모</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51770" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51770" disabled></td>
+		<td>2026.12.04</td>
+		<td>임로솔</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51770" title="3DX-700080" alt="3DX-700080" >3DX-700080</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51770"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>1</td>
+		<td>납품</td>
+		<td>컴퓨존</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51769" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51769" disabled></td>
+		<td>2026.12.04</td>
+		<td>임로솔</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51769" title="3DX-700116" alt="3DX-700116" >3DX-700116</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51769"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>1</td>
+		<td>납품</td>
+		<td>컴퓨존</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51768" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51768" disabled></td>
+		<td>2026.12.04</td>
+		<td>윤우인</td>
+		<td class="title"><font style='color:#dd3300;font-size:11px'>[택거]</font>  <a href="../../its2/purchase/viewer.html?num=51768" title="[COX] 유,무선,블루투스기계식 키보드, COX C108 [화이트 퍼플/용과축]" alt="[COX] 유,무선,블루투스기계식 키보드, COX C108 [화이트 퍼플/용과축]" >[COX] 유,무선,블루투스기계식 키보드, COX C108 [화이트..</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51768"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>1</td>
+		<td>컴퓨존</td>
+		<td>네이버</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51767" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51767" disabled></td>
+		<td>2026.12.04</td>
+		<td>조무준</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51767" title="[3M] 슈퍼그립 코팅장갑 200 (사이즈 L)" alt="[3M] 슈퍼그립 코팅장갑 200 (사이즈 L)" >[3M] 슈퍼그립 코팅장갑 200 (사이즈 L)</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51767"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>10</td>
+		<td>쿠팡</td>
+		<td>자체소모</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_y"><div class="ask_index_cell"><span class="ask_circle"></span></div></td><td class="ask_y"><div class="ask_index_cell"><span class="ask_circle"></span></div></td><td class="ask_y"><div class="ask_index_cell"><span class="ask_circle"></span></div></td><td class="ask_diagonal"></td><td class="ask_diagonal"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51766" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51766" disabled></td>
+		<td>2026.12.04</td>
+		<td>조무준</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51766" title="[SanDisk] USB, 울트라 (Ultra), Z48 [16GB/블랙] [CZ48-016G-U46]" alt="[SanDisk] USB, 울트라 (Ultra), Z48 [16GB/블랙] [CZ48-016G-U46]" >[SanDisk] USB, 울트라 (Ultra), Z48 [16GB..</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51766"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>5</td>
+		<td>컴퓨존</td>
+		<td>자체소모</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_y"><div class="ask_index_cell"><span class="ask_circle"></span></div></td><td class="ask_y"><div class="ask_index_cell"><span class="ask_circle"></span></div></td><td class="ask_y"><div class="ask_index_cell"><span class="ask_circle"></span></div></td><td class="ask_diagonal"></td><td class="ask_diagonal"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51765" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51765" disabled></td>
+		<td>2026.12.04</td>
+		<td>윤차설</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51765" title="[Biwin] Black Opal X570 M.2 NVMe 2280 [2TB]" alt="[Biwin] Black Opal X570 M.2 NVMe 2280 [2TB]" >[Biwin] Black Opal X570 M.2 NVMe 2280..</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51765"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>1</td>
+		<td>이선디지탈</td>
+		<td>샘플기업089</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51764" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51764" disabled></td>
+		<td>2026.12.04</td>
+		<td>윤차설</td>
+		<td class="title"> <a href="../../its2/purchase/viewer.html?num=51764" title="[Western Digital] WD BLUE HDD 1TB WD10EARZ (5400rpm/ 64MB/ CMR)" alt="[Western Digital] WD BLUE HDD 1TB WD10EARZ (5400rpm/ 64MB/ CMR)" >[Western Digital] WD BLUE HDD 1TB WD1..</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51764"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>2</td>
+		<td>이선디지탈</td>
+		<td>샘플기업089</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+           <form name="buylist_form51675" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51675" disabled></td>
+		<td>2026.12.04</td>
+		<td>박카진</td>
+		<td class="title"><font style='color:#dd3300;font-size:11px'>[택거]</font>  <a href="../../its2/purchase/viewer.html?num=51675" title="Advantech IPC-610MB 산업용 PC" alt="Advantech IPC-610MB 산업용 PC" >Advantech IPC-610MB 산업용 PC</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51675"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>1</td>
+		<td>해달미디텍</td>
+		<td>제이씨기전</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_y"><div class="ask_index_cell"><span class="ask_circle"></span></div></td><td class="ask_y"><div class="ask_index_cell"><span class="ask_circle"></span></div></td><td class="ask_y"><div class="ask_index_cell"><span class="ask_circle"></span></div></td><td class="ask_diagonal"></td><td class="ask_y"><span class="ask_circle"></span></td>	     </tr>
+	   </form>
+           <form name="buylist_form51763" method="post" action="">
+
+	     <tr>
+		<td><input type="checkbox" name="idxno" value="51763" disabled></td>
+		<td>2026.12.03</td>
+		<td>박카진</td>
+		<td class="title"><font style='color:#dd3300;font-size:11px'>[택거]</font>  <a href="../../its2/purchase/viewer.html?num=51763" title="CF248A 토너" alt="CF248A 토너" >CF248A 토너</a>
+			&nbsp;<a href="../../its2/purchase/add100.html?no=51763"><img src="../image/ico/ico_cr.png" border="0" title="같은제품 구매요청서 작성하기"></a>
+		</td>
+		<td>2</td>
+		<td>에티버스 이비티</td>
+		<td>샘플병원003</td>
+		<td>
+		<img src='img/btn_com.gif'>		</td>
+        <td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td><td class="ask_slash"></td>	     </tr>
+	   </form>
+</tbody>
+</table>
+		<div id="pasing" style="padding-bottom:30px;">
+ <a href='#' class='on'>1</a> <a href="#">2</a> <a href="#">3</a> <a href="#">4</a> <a href="#">5</a> <a href="#">6</a> <a href="#">7</a> <a href="#">8</a> <a href="#">9</a> <a href="#">10</a> <a href="#">다음 ></a>		</div>
+
+
+	</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>
+</div>

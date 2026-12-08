@@ -1,0 +1,440 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>New CRM</title>
+<link type="text/css" rel="stylesheet" href="css/inner_style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" />
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<script>
+<!--
+$(function() {
+    $("#datepicker1, #datepicker2, #datepicker3").datepicker({
+        dateFormat: "yyyy-mm-dd",
+        dayNamesMin: ["일", "월", "화", "수", "목", "금", "토"], // 한글 한 글자 요일 설정
+        monthNames: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"], // 월 이름
+        showMonthAfterYear: true, // "2024년 3월" 형태로 표시
+        yearSuffix: "년", // 년도 뒤에 "년" 붙이기
+        beforeShow: function(input, inst) {
+            setTimeout(function() {
+                inst.dpDiv.css({
+                    "font-size": "11px",
+                    "width": "180px",
+                    "left": (inst.dpDiv.offset().left - 10) + "px"
+                });
+            }, 0);
+        },
+        onSelect: function() {
+            var daysOfWeek = ["일", "월", "화", "수", "목", "금", "토"];
+            var date = $(this).datepicker("getDate");
+
+            var year = date.getFullYear(); // '2025' 형식
+            var month = (date.getMonth() + 1).toString().padStart(2, '0');
+            var day = date.getDate().toString().padStart(2, '0');
+            var dayName = daysOfWeek[date.getDay()]; // 한글 한 글자 요일
+
+            var formattedDate = year + "-" + month + "-" + day;
+            $(this).val(formattedDate);
+        }
+    });
+});
+
+-->
+</script>
+<style>
+/* 전체 달력 크기 조절 */
+.ui-datepicker {
+    width: 260px; /* 달력 전체 크기 조절 */
+    font-size: 11px; /* 폰트 크기 조절 */
+}
+
+.ui-datepicker table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* 각 테두리에서 겹치는 부분을 제거 */
+.ui-datepicker td:first-child {
+    border-left: none !important;
+}
+
+.ui-datepicker td:last-child {
+    border-right: none !important;
+}
+
+.ui-datepicker tr:first-child td {
+    border-top: none !important;
+}
+
+.ui-datepicker tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* 날짜 칸 크기 조절 */
+.ui-datepicker table tbody tr td {
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 15px !important;
+    padding: 1 !important;
+}
+
+/* 헤더(이전/다음 버튼 영역) 크기 조절 */
+.ui-datepicker-header {
+    font-size: 11px;
+    padding: 2px 0;
+}
+/* 날짜 폰트 크기 */
+.ui-datepicker {
+    font-size: 11px;
+}
+
+/* 네비게이션(월/연도 선택) 폰트 크기 */
+.ui-datepicker-title {
+    font-size: 12px;
+}
+
+/* 요일(일~토) 폰트 크기 */
+.ui-datepicker th {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 날짜 숫자 크기 */
+.ui-datepicker td span,
+.ui-datepicker td a {
+    font-size: 11px;
+    padding: 2px;
+}
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', '맑은 고딕', Dotum, '돋움', sans-serif;
+}
+
+#side-menu { transform: translateX(-100%); transition: transform .25s; }
+#side-menu.is-open { transform: translateX(0); }
+
+#content { margin-left: 0; transition: margin-left .25s; }
+#content.is-shifted { margin-left: 200px; }
+
+
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+
+
+
+<script language="JavaScript" type="text/JavaScript">
+function edit_move(str){ document.location = str; }
+
+function addCategory(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = 10;
+   var popupHeight = screen.height - 150;   // 핵심
+   window.open(ref,"SrchSupWin",'width=1200,height='+ popupHeight +',scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+
+function price_MOD(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"SrchSupWin",'width=600,height=400,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+
+function parentSendit()
+{
+    var form = document.forms['parentForm'];
+    var codeInput = form['code'].value.replace(/^\s+|\s+$/g,'');
+    var nameInput = form['name'].value.replace(/^\s+|\s+$/g,'');
+
+    if (nameInput === "") {
+        alert("카테고리 이름을 입력하세요.");
+        form['name'].focus();
+        return false;
+    }
+
+    // name: 한글/영문/숫자/공백만
+    var namePattern = /^[가-�Ra-zA-Z0-9\s]+$/;
+    if (!namePattern.test(nameInput)) {
+        alert("카테고리 이름에는 특수문자를 사용할 수 없습니다.");
+        form['name'].focus();
+        return false;
+    }
+
+    // code: 모두 영문 소문자 + 숫자만 허용, 총 3자리
+    var codePattern = /^[a-z][a-z0-9]{2}$/;
+    if (!codePattern.test(codeInput)) {
+        alert("코드는 3자리여야 하며, 영문 소문자와 숫자만 사용할 수 있습니다.");
+        form['code'].focus();
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+<Style type="text/css">
+#list_wrap {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    overflow-x: auto;
+    clear: both;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+table.s1, 
+table#inner_table, 
+table#catelist, 
+table#cate_list, 
+table#cate_tbl {
+    border-collapse: collapse;
+    font-family:'Noto Sans KR',sans-serif;
+    font-size: 12px;
+    word-break: break-word;
+}
+
+table.s1 thead th {
+    height: 33px;
+    border-bottom: 1px solid #AAA;
+    border-right: 1px solid #AAA;
+    background-color: #F3DCC6;
+}
+
+table.s1 tbody td {
+    height: 33px;
+    border-bottom: 1px solid #CCC;
+    border-right: 1px solid #CCC;
+    font-weight: normal;
+}
+
+table.inner_table input,
+table.inner_table select {
+    border:1px solid #bbb; height:30px;
+}
+
+#LAY_1 {
+    height: auto;
+    max-height: 800px;
+    overflow-x: auto;
+    overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+    table.s1 thead, table.s1 tbody, table.s1 th, table.s1 td, table#inner_table, table#catelist {
+        font-size: 11px;
+    }
+
+    input[type="text"], select {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    #LAY_1 { max-height: 400px; }
+}
+
+table#cate_list { width:100% !important; }
+table#cate_tbl a,
+table#cate_list a { color:#555; text-decoration:none; cursor:pointer; }
+table#salesTable th, td { border:none; padding:1px; }
+table#cate_list thead tr th { padding:10px 0px 12px !important; border-bottom:1px solid #DDD; background-color:#F0F0F0; font-size:13px; font-weight:500; }
+table#cate_list tbody tr th,
+table#cate_list tr td { padding:0px !important; font-family:'Lato','Pretendard',sans-serif; color:#444; font-weight:700; }
+
+img.cat-action {
+    opacity: 0.7;
+    filter: alpha(opacity=70); /* IE 구버전 대비(필요없으면 제거 가능) */
+    transition: opacity 0.15s ease-in-out;
+}
+
+a:hover img.cat-action,
+img.cat-action:hover {
+    opacity: 1;
+    filter: alpha(opacity=100);
+}
+
+.btn-esti {
+    display:inline-block;
+    padding:3px 10px;
+    border:1px solid #CCC;
+    border-radius:0px;
+    background:#f5f5f5;
+    color:#444;
+    font-size:12px;
+    font-weight:500;
+    text-decoration:none;
+    cursor:pointer;
+}
+.btn-esti:hover {
+    background:#009CCC;
+    color:#fff !important;
+    border-color:#0197C5;
+}
+</style>
+
+<div id="list_wrap" style="margin-left:20px;overflow:hidden;clear:both">
+ <table border="0" cellpadding="0" cellspacing="0" style="width:96%; box-sizing: border-box;">
+        <tr><td style="font-size:25px;">견적폼 및 품목관리</td></tr>
+        <tr><td height="20"></td></tr>
+
+        <tr><td height="20" style="color:#666;font-size:16px;font-weight:bold">&nbsp;<b>대분류(1단계) 추가</b></td></tr>
+        <tr><td style="border:1px solid #bbb;">
+                <table id="inner_table" border="0" cellpadding="0" cellspacing="0">
+                   <form name="parentForm" method="post" action="#" enctype="multipart/form-data" onSubmit="return parentSendit();">
+                   <tr><td style="padding:6px 10px !important;color:#666;">
+                        대분류 이름 <input type="text" name="name" size="20" style="border:1px solid #bbb;height:26px;">&nbsp;&nbsp;
+                        코드 <input type="text" name="code" size="3" maxlength="3" style="border:1px solid #bbb;height:26px;">
+                        <input type="submit" value="생성하기" style="font-size:12px; border:1px solid #999; width:70px; height:26px;">
+                        &nbsp;
+                        ( 영문 3자리 &nbsp; 예: SVR&nbsp;(서버)
+                        <select name="code1" style="font-size:12px;border:1px solid #bbb; width:80px; height:26px;text-align:center;background-color:#eee;">
+                            <option value="">중복확인</option>
+<option value='svr'> svr ( 서버 ) </option><option value='epc'> epc ( PC ) </option><option value='gpu'> gpu ( GPU서버 ) </option>                        </select> )
+                    </td></tr>
+                </form>
+                </table>
+        </td></tr>
+
+        <tr><td height="10"></td></tr>
+        <tr><td style="font-size:20px;font-weight:bold;color:#88a2e4">대분류(1단계)</td></tr>
+
+        <tr><td style="width:100%; box-sizing: border-box;padding:6px 10px !important;text-align:left;border:1px solid #bbb">
+            <table id="cate_tbl" border="0" cellpadding="0" cellspacing="0">
+                <tr><td style="padding:7px 0px 6px 10px;color:#888" align="left">
+                    <a href="esti_manage.html?menushow=menu3&THEME=estiCategory#catetop">전체보기</a>&nbsp;
+|&nbsp;<a href="esti_manage.html?menushow=menu3&THEME=estiCategory&code=svr#catetop" class='catmenu'> 서버 </a>&nbsp;|&nbsp;<a href="esti_manage.html?menushow=menu3&THEME=estiCategory&code=epc#catetop" class='catmenu'> PC </a>&nbsp;|&nbsp;<a href="esti_manage.html?menushow=menu3&THEME=estiCategory&code=gpu#catetop" class='catmenu'> GPU서버 </a>&nbsp;                </td></tr>
+            </table>
+        </td></tr>
+
+        <tr><td colspan="5" height="7"></td></tr>
+
+        <tr><td style="width:100%; box-sizing: border-box;text-align:center;border:3px solid #CCC;padding:0px 0px 20px 0px !important">
+            <div id="LAY_1" style="width:100%; max-width:100%; height:100%; margin:0 auto; overflow-y:scroll; overflow-x:hidden;">
+                <table id="cate_list" border="0" cellpadding="0" cellspacing="0">
+                    <colgroup>
+                        <col width="600px" />
+                        <col width="200px" />
+                        <col />
+                        <col width="80px" />
+                        <col width="250px" />
+                        <col width="120px" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th>카테고리</th>
+                        <th style="text-align:left">카테고리관리</th>
+                        <th>견적제품 사양요약</th>
+                        <th>견적폼 여부</th>
+                        <th>견적폼 파일명</th>
+                        <th>견적폼관리</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td colspan="5" height="10px"></td>
+                      </tr>
+<tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;서버</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=svr');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=1');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td></td><td></td><td></td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;HPE</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=svr001');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=12');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'>Ⅹ</td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'></td><td style='text-align:center; font-weight:500;color:#444;font-size:12px;'>
+                    <a class='btn-esti' href="javascript:addCategory('./quot_template.php?qcode=');">등록/수정</a>
+                  </td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;DELL</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=svr002');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=13');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'>Ⅹ</td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'></td><td style='text-align:center; font-weight:500;color:#444;font-size:12px;'>
+                    <a class='btn-esti' href="javascript:addCategory('./quot_template.php?qcode=');">등록/수정</a>
+                  </td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;LENOVO</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=svr003');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=14');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'>Ⅹ</td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'></td><td style='text-align:center; font-weight:500;color:#444;font-size:12px;'>
+                    <a class='btn-esti' href="javascript:addCategory('./quot_template.php?qcode=');">등록/수정</a>
+                  </td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;PC</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=epc');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=2');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td></td><td></td><td></td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;데스크탑</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=epc001');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=3');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td></td><td></td><td></td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;HP</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=epc001001');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=6');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td></td><td></td><td></td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;ProDesk</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=epc001001001');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=10');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'>Ⅹ</td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'></td><td style='text-align:center; font-weight:500;color:#444;font-size:12px;'>
+                    <a class='btn-esti' href="javascript:addCategory('./quot_template.php?qcode=');">등록/수정</a>
+                  </td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;EliteDesk</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=epc001001002');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=11');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td></td><td></td><td></td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;800G9</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=epc001001002001');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=15');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td></td><td></td><td></td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;800G9(i7-14700)-A6RE5PT</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=epc001001002001001');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=16');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'>HP Elite Tower 800 G9 Desktop / Intel� Core™ i7-14700 / 16GB DDR5-4800 RAM</td><td style='font-weight:700;color:#444;font-size:14px;text-align:center;'>○</td><td style='font-weight:500;color:#444;font-size:14px;text-align:left;'>800G9(i7-14700)-A6RE5PT</td><td style='text-align:center; font-weight:500;color:#444;font-size:12px;'>
+                    <a class='btn-esti' href="javascript:addCategory('./quot_template.php?qcode=800G9%28i7-14700%29-A6RE5PT');">등록/수정</a>
+                  </td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;800G9(i7-13700)-9D6K9PT</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=epc001001002001002');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=17');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td style='font-weight:700;color:#444;font-size:14px;text-align:center;'>○</td><td style='font-weight:500;color:#444;font-size:14px;text-align:left;'>800G9(i7-13700)-9D6K9PT</td><td style='text-align:center; font-weight:500;color:#444;font-size:12px;'>
+                    <a class='btn-esti' href="javascript:addCategory('./quot_template.php?qcode=800G9%28i7-13700%29-9D6K9PT');">등록/수정</a>
+                  </td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;800G9(i9-13900)-7E5Q2AV</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=epc001001002001003');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=18');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td style='font-weight:700;color:#444;font-size:14px;text-align:center;'>○</td><td style='font-weight:500;color:#444;font-size:14px;text-align:left;'>800G9(i9-13900)-7E5Q2AV</td><td style='text-align:center; font-weight:500;color:#444;font-size:12px;'>
+                    <a class='btn-esti' href="javascript:addCategory('./quot_template.php?qcode=800G9%28i9-13900%29-7E5Q2AV');">등록/수정</a>
+                  </td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;DELL</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=epc001002');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=7');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'>Ⅹ</td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'></td><td style='text-align:center; font-weight:500;color:#444;font-size:12px;'>
+                    <a class='btn-esti' href="javascript:addCategory('./quot_template.php?qcode=');">등록/수정</a>
+                  </td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;삼성</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=epc001003');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=8');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'>Ⅹ</td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'></td><td style='text-align:center; font-weight:500;color:#444;font-size:12px;'>
+                    <a class='btn-esti' href="javascript:addCategory('./quot_template.php?qcode=');">등록/수정</a>
+                  </td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;LG</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=epc001004');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=9');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'>Ⅹ</td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'></td><td style='text-align:center; font-weight:500;color:#444;font-size:12px;'>
+                    <a class='btn-esti' href="javascript:addCategory('./quot_template.php?qcode=');">등록/수정</a>
+                  </td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;노트북</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=epc002');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=4');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'>Ⅹ</td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'></td><td style='text-align:center; font-weight:500;color:#444;font-size:12px;'>
+                    <a class='btn-esti' href="javascript:addCategory('./quot_template.php?qcode=');">등록/수정</a>
+                  </td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;PC모니터</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=epc003');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=5');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'>Ⅹ</td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'></td><td style='text-align:center; font-weight:500;color:#444;font-size:12px;'>
+                    <a class='btn-esti' href="javascript:addCategory('./quot_template.php?qcode=');">등록/수정</a>
+                  </td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;GPU서버</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=gpu');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=19');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td></td><td></td><td></td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;GPU 갯수별</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=gpu001');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=20');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'>Ⅹ</td><td style='font-weight:500;color:#888;font-size:14px;text-align:center;'></td><td style='text-align:center; font-weight:500;color:#444;font-size:12px;'>
+                    <a class='btn-esti' href="javascript:addCategory('./quot_template.php?qcode=');">등록/수정</a>
+                  </td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;브랜드 GPU서버</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=gpu002');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=21');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td></td><td></td><td></td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;ASUS</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=gpu002001');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=22');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td></td><td></td><td></td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;ESC4000-E11(4GPU)</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=gpu002001001');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=23');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'>2CPU /  Up to 4TB RAM / Up to 6 HDD Bays / 2 x 1Gb/s LAN ports / 2U / Upto 4GPU</td><td style='font-weight:700;color:#444;font-size:14px;text-align:center;'>○</td><td style='font-weight:500;color:#444;font-size:14px;text-align:left;'>ESC4000-E11(4GPU)</td><td style='text-align:center; font-weight:500;color:#444;font-size:12px;'>
+                    <a class='btn-esti' href="javascript:addCategory('./quot_template.php?qcode=ESC4000-E11%284GPU%29');">등록/수정</a>
+                  </td></tr><tr style="background:#FFFFFF;"
+              onmouseover="this.style.background='#FFE7C9'; this.style.cursor='pointer'"
+              onmouseout="this.style.background='#FFFFFF'; this.style.cursor='default'"><td height='30' style='padding-left:20px !important;' align='left'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_v30.png' border='0' height='30' align='absmiddle'><img src='image/ico/cate_h30.png' border='0' height='30' align='absmiddle'><img src='image/ico/ico_cate.png' border='0' align='absmiddle' alt=''> &nbsp;ESC8000-E11(8GPU)</td><td align='right'><a href="javascript:addCategory('./listestiCategory.php?code=gpu002001002');"><img class='cat-action' src='image/ico/ico_catadd.gif' border='0' align='absmiddle' alt='이 카테고리의 하위 카테고리를 만들수 있습니다.'></a> &nbsp; &nbsp;<a href='#' onClick="return confirm('삭제를 하시게 되면 복원되지 않습니다. 삭제하시겠습니까?')";> <img class='cat-action' src='image/ico/ico_catdel.gif' border='0' align='absmiddle' alt='이 카테고리를 삭제 합니다'></a> &nbsp; &nbsp;<a href="javascript:addCategory('./estiCategory_modify.php?UID=24');"><img class='cat-action' src='image/ico/ico_catmod.gif' border='0' align='absmiddle' alt='이 카테고리 내용을 수정합니다.'></a></td><td style='font-weight:500;color:#444;font-size:12px'></td><td style='font-weight:700;color:#444;font-size:14px;text-align:center;'>○</td><td style='font-weight:500;color:#444;font-size:14px;text-align:left;'>ESC8000-E11(8GPU)</td><td style='text-align:center; font-weight:500;color:#444;font-size:12px;'>
+                    <a class='btn-esti' href="javascript:addCategory('./quot_template.php?qcode=ESC8000-E11%288GPU%29');">등록/수정</a>
+                  </td></tr>                    <tr><td colspan="5" height="10"></td></tr>
+                  </tbody>
+                </table>
+            </div>
+        </td></tr>
+ </table>
+</div>
+
+</body>
+</html>
+

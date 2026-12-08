@@ -1,0 +1,1226 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="img/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>키워드광고 보고서</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function commonWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"TopWinBox",'width=1100,height=1000,scrollbars=yes,status=no,top=50,left=' + window_left + '');
+}
+function commonWindow1(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"TopWinBox1",'width=1200,height=1000,scrollbars=yes,status=no,top=50,left=' + window_left + '');
+}
+function commonWindow2(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"TopWinBox2",'width=1100,height=1000,scrollbars=yes,status=no,top=50,left=' + window_left + '');
+}
+//-->
+</script>
+
+<style>
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
+#topwrap { }
+#topwrap #topmenu { }
+#wrap { }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function keyWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"NewWin",'width=1200,height=900,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+function keyWindow1(ref,ix) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,'NewWin1' + ix ,'width=1200,height=900,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+function detailBox(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"DetailWin",'width=1200,height=900,scrollbars=yes,status=no,top=30,left=' + window_left + '');
+}
+function checkBox(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"checkBoxWin",'width=1300,height=800,scrollbars=yes,status=no,top=30,left=' + window_left + '');
+}
+function smallBox(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"smallBoxWin",'width=500,height=500,scrollbars=yes,status=no,top=30,left=' + window_left + '');
+}
+//-->
+</script>
+
+<style>
+
+#notice_tbl thead th { text-align:center; font-family:'malgun Gothic',sans-serif; font-weight:700; color:#333; border-top:2px solid #0076bd; border-bottom:1px solid #bbb; border-left:1px solid #ccc; background:#F4F4F4; }
+#notice_tbl thead th:last-child { border-right:1px solid #ccc; }
+#notice_tbl thead th a { text-decoration:underline; color:#333333; text-underline-position: under; }
+#notice_tbl thead th a:hover { text-decoration:underline; color:#0076BD; }
+#notice_tbl thead th.side { border-right:2px solid #0076bd; }
+#notice_tbl tbody tr { height:35px;}
+#notice_tbl tbody td { font-family:'Malgun Gothic',sans-serif; text-align:center; font-weight:600; color:#777; border-bottom:1px solid #ddd; border-left:1px solid #ddd;  }
+#notice_tbl tbody td.side { border-right:2px solid #0076bd; }
+#notice_tbl tbody td.left { font-family:'Malgun Gothic',sans-serif; text-align:left; font-weight:600; text-align:left;padding-left:10px; color:#555;}
+#notice_tbl tbody td.right { font-family:'Malgun Gothic',sans-serif; text-align:right; font-weight:600; padding-right:5px; color:#555;}
+#notice_tbl tbody td.num { font-family:'Lato',sans-serif; font-weight:700; color:#555; font-size:10pt;}
+#notice_tbl tbody td a.black { color:#000;}
+#notice_tbl tbody td a.black:hover,active { text-decoration: underline; text-decoration-position:under; }
+#notice_tbl tfoot td { border-bottom:1px solid #ccc; border-left:1px solid #ccc; height:50px; background:#b4fffe; font-size:14px; font-family:'Lato',sans-serif; text-align:center;}
+#notice_tbl tfoot td:last-child { border-right:1px solid #ccc;  }
+#notice_tbl tfoot td.left { text-align:left;padding-left:10px;}
+#notice_tbl tfoot td.right { text-align:right; padding-right:5px;}
+
+#keyword_table select.sel { padding:5px 3px; border:1px solid #bbb; }
+#keyword_table input.selbtn { padding:5px 20px; border-radius:0px; background:#333333;border:1px solid #222; color:#eee;font-weight:bold;}
+#keyword_table input.selbtn:hover { background:#0076bd;color:#fff; border:1px solid #0f5985;}
+#keyword_table  a.seemanager { color:#0076bd; }
+#keyword_table  a.seemanager:hover { color:#000000; text-decoration:underline; text-underline-position: under; }
+#keyword_table  a.update { color:#666666; text-decoration:underline; text-underline-position:under; }
+#keyword_table  a.update:hover { color:#0076bd; }
+#keyword_table  a.rank { color:#666666; }
+#keyword_table  a.rank:hover { color:#0076bd; }
+#keyword_table  input#searchbox { height:27px; border:1px solid #bbb; padding-left:5px; }
+#keyword_table  input#searchbox:active,focus { border:1px solid #0076bd; color:#000; }
+a.round { color:#26A8E3; font-size:18px; }
+a.round:visited { color:#0076BD; }
+a.round:hover,active { color:#FF0000; font-weight:bold; }
+#keyword_table  a.ranking { display: inline-block; width:26px;height:22px;padding-top:4px; border:1px solid #0076bd; color:#fff; background:#26a8e3; border-radius:14px;  }
+
+</style>
+
+<body>
+<center>
+<div id="body_wrap" style="width:2010px; text-align:center !important">
+<p style="width:100%; padding:5px; text-align:left"><a href="index.html">광고 홈</a></p>
+		    <table id="keyword_table" width="2010px" border="0" cellpadding="0" cellspacing="0">
+			<colgroup>
+				<col width="50%" />
+				<col />
+			</colgroup>
+                        <tr><td colspan="2" style="padding:30px 0px 40px 0px; text-align:center;font-size:32px">구글 키워드광고 주간 TOP 30 &nbsp; &nbsp; &nbsp;<span style="font-size:12px; text-decoration:underline"><a href="naver_week10.html">네이버 TOP20</a></span></td></tr>
+			<form name="frm" id="frm" enctype="multipart/form-data" method="get">
+			<tr><td>
+				</td>
+				<td style="text-align:right;padding:5px 0px 10px">
+					지난주 <a href="google_week10.html?sdate=2026.11.23"><img src="../image/month_pre.gif" border="0" align="absmiddle"></a>&nbsp; &nbsp; &nbsp;<a href="google_week10.html?sdate=2026.12.07"><img src="../image/month_next.gif" border="0" align="absmiddle"></a> 다음주 &nbsp;
+			</td></tr>
+			</form>
+			<tr><td valign="top" colspan="2">
+				<table id="notice_tbl" style="width:2020px !important;border-left:2px solid #0076bd; border-bottom:2px solid #0076bd;" border="0" cellpadding="0" cellspacing="0">
+				<colgroup>
+					<col width="30px" />
+					<col width="120px" />
+					<col width="60px" />
+					<col width="40px" />
+					<col width="40px" />
+					<col width="30px" />
+
+					<col width="30px" />
+					<col width="120px" />
+					<col width="60px" />
+					<col width="40px" />
+					<col width="40px" />
+					<col width="30px" />
+
+					<col width="30px" />
+					<col width="120px" />
+					<col width="60px" />
+					<col width="40px" />
+					<col width="40px" />
+					<col width="30px" />
+
+					<col width="30px" />
+					<col width="120px" />
+					<col width="60px" />
+					<col width="40px" />
+					<col width="40px" />
+					<col width="30px" />
+
+					<col width="30px" />
+					<col width="120px" />
+					<col width="60px" />
+					<col width="40px" />
+					<col width="40px" />
+					<col width="30px" />
+
+				</colgroup>
+				<thead>
+                                   <tr height="45">
+					<th colspan="6" style="background:#d5f3ff; border-right:2px solid #0076bd;font-size:15px;">2026년 11월 30일</th>
+					<th colspan="6" style="background:#d5f3ff; border-right:2px solid #0076bd;font-size:15px;">2026년 12월 01일</th>
+					<th colspan="6" style="background:#d5f3ff; border-right:2px solid #0076bd;font-size:15px;">2026년 12월 02일</th>
+					<th colspan="6" style="background:#d5f3ff; border-right:2px solid #0076bd;font-size:15px;">2026년 12월 03일</th>
+					<th colspan="6" style="background:#d5f3ff; border-right:2px solid #0076bd;font-size:15px;">2026년 12월 04일</th>
+                                   </tr>
+                                   <tr height="45">
+                                        <th class="lside">번호</th>
+                                        <th style="background:#ffff00">키워드</th>
+                                        <th>소요비용</th>
+                                        <th>노출수</th>
+                                        <th>클릭수</th>
+                                        <th class="side">삭제</th>
+                                        <th>번호</th>
+                                        <th style="background:#ffff00">키워드</th>
+                                        <th>소요비용</th>
+                                        <th>노출수</th>
+                                        <th>클릭수</th>
+                                        <th class="side">삭제</th>
+                                        <th>번호</th>
+                                        <th style="background:#ffff00">키워드</th>
+                                        <th>소요비용</th>
+                                        <th>노출수</th>
+                                        <th>클릭수</th>
+                                        <th class="side">삭제</th>
+                                        <th>번호</th>
+                                        <th style="background:#ffff00">키워드</th>
+                                        <th>소요비용</th>
+                                        <th>노출수</th>
+                                        <th>클릭수</th>
+                                        <th class="side">삭제</th>
+                                        <th>번호</th>
+                                        <th style="background:#ffff00">키워드</th>
+                                        <th>소요비용</th>
+                                        <th>노출수</th>
+                                        <th >클릭수</th>
+                                        <th class="side">삭제</th>
+                                   </tr>
+				</thead>
+				<tbody>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=HPE서버&sdate=2026.11.30');">1</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=HPE서버&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">HPE서버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">16,323</td>
+                                   		<td title="노출수" class="right num">94</td>
+                                   		<td title="클릭수" class="num">11</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=AI인공지능&sdate=2026.12.01');">1</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=AI인공지능&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">AI인공지능</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">6,634</td>
+                                   		<td title="노출수" class="right num">8,409</td>
+                                   		<td title="클릭수" class="num">12</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=AI인공지능&sdate=2026.12.02');">1</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=AI인공지능&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">AI인공지능</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">22,920</td>
+                                   		<td title="노출수" class="right num">935</td>
+                                   		<td title="클릭수" class="num">16</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=AI인공지능&sdate=2026.12.03');">1</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=AI인공지능&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">AI인공지능</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">60,259</td>
+                                   		<td title="노출수" class="right num">7,697</td>
+                                   		<td title="클릭수" class="num">17</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=AI인공지능&sdate=2026.12.04');">1</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=AI인공지능&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">AI인공지능</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,787</td>
+                                   		<td title="노출수" class="right num">682</td>
+                                   		<td title="클릭수" class="num">12</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=AI인공지능&sdate=2026.11.30');">2</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=AI인공지능&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">AI인공지능</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">62,175</td>
+                                   		<td title="노출수" class="right num">5,915</td>
+                                   		<td title="클릭수" class="num">16</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=ML110&sdate=2026.12.01');">2</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=ML110&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">ML110</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">6,161</td>
+                                   		<td title="노출수" class="right num">22</td>
+                                   		<td title="클릭수" class="num">6</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=4K모니터&sdate=2026.12.02');">2</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=4K모니터&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">4K모니터</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">8,985</td>
+                                   		<td title="노출수" class="right num">534</td>
+                                   		<td title="클릭수" class="num">8</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=DGX&sdate=2026.12.03');">2</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=DGX&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">DGX</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,398</td>
+                                   		<td title="노출수" class="right num">185</td>
+                                   		<td title="클릭수" class="num">11</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=DGX&sdate=2026.12.04');">2</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=DGX&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">DGX</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">3,181</td>
+                                   		<td title="노출수" class="right num">203</td>
+                                   		<td title="클릭수" class="num">8</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=HPSERVER&sdate=2026.11.30');">3</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=HPSERVER&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">HPSERVER</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">12,144</td>
+                                   		<td title="노출수" class="right num">134</td>
+                                   		<td title="클릭수" class="num">7</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=SAN STORAGE&sdate=2026.12.01');">3</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=SAN STORAGE&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">SAN STORAGE</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,680</td>
+                                   		<td title="노출수" class="right num">101</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=NetApp&sdate=2026.12.02');">3</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=NetApp&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">NetApp</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,785</td>
+                                   		<td title="노출수" class="right num">57</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=GSTARCAD2026&sdate=2026.12.03');">3</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=GSTARCAD2026&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">GSTARCAD2026</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,866</td>
+                                   		<td title="노출수" class="right num">845</td>
+                                   		<td title="클릭수" class="num">8</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=3DCONNEXION&sdate=2026.12.04');">3</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=3DCONNEXION&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">3DCONNEXION</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,021</td>
+                                   		<td title="노출수" class="right num">30</td>
+                                   		<td title="클릭수" class="num">7</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=SAN STORAGE&sdate=2026.11.30');">4</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=SAN STORAGE&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">SAN STORAGE</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,098</td>
+                                   		<td title="노출수" class="right num">79</td>
+                                   		<td title="클릭수" class="num">5</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=GSTARCAD&sdate=2026.12.01');">4</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=GSTARCAD&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">GSTARCAD</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">3,194</td>
+                                   		<td title="노출수" class="right num">153</td>
+                                   		<td title="클릭수" class="num">7</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=DGX&sdate=2026.12.02');">4</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=DGX&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">DGX</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">5,848</td>
+                                   		<td title="노출수" class="right num">164</td>
+                                   		<td title="클릭수" class="num">8</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=SAN STORAGE&sdate=2026.12.03');">4</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=SAN STORAGE&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">SAN STORAGE</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,659</td>
+                                   		<td title="노출수" class="right num">55</td>
+                                   		<td title="클릭수" class="num">5</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=HPE서버&sdate=2026.12.04');">4</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=HPE서버&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">HPE서버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,843</td>
+                                   		<td title="노출수" class="right num">129</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=DL380&sdate=2026.11.30');">5</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=DL380&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">DL380</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,207</td>
+                                   		<td title="노출수" class="right num">51</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=SYNOLOGY NAS&sdate=2026.12.01');">5</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=SYNOLOGY NAS&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">SYNOLOGY NAS</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,645</td>
+                                   		<td title="노출수" class="right num">193</td>
+                                   		<td title="클릭수" class="num">7</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=ProLiant ML&sdate=2026.12.02');">5</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=ProLiant ML&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">ProLiant ML</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,102</td>
+                                   		<td title="노출수" class="right num">24</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=4K모니터&sdate=2026.12.03');">5</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=4K모니터&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">4K모니터</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,757</td>
+                                   		<td title="노출수" class="right num">544</td>
+                                   		<td title="클릭수" class="num">7</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=FORTINET&sdate=2026.12.04');">5</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=FORTINET&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">FORTINET</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">3,403</td>
+                                   		<td title="노출수" class="right num">82</td>
+                                   		<td title="클릭수" class="num">6</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=생성형AI&sdate=2026.11.30');">6</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=생성형AI&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">생성형AI</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,007</td>
+                                   		<td title="노출수" class="right num">254</td>
+                                   		<td title="클릭수" class="num">8</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=엔비디아제품&sdate=2026.12.01');">6</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=엔비디아제품&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">엔비디아제품</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,492</td>
+                                   		<td title="노출수" class="right num">76</td>
+                                   		<td title="클릭수" class="num">6</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=3DCONNEXION&sdate=2026.12.02');">6</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=3DCONNEXION&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">3DCONNEXION</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">8,530</td>
+                                   		<td title="노출수" class="right num">31</td>
+                                   		<td title="클릭수" class="num">5</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=DL20&sdate=2026.12.03');">6</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=DL20&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">DL20</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,471</td>
+                                   		<td title="노출수" class="right num">51</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=MICROSERVER&sdate=2026.12.04');">6</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=MICROSERVER&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">MICROSERVER</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,171</td>
+                                   		<td title="노출수" class="right num">63</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=엔비디아제품&sdate=2026.11.30');">7</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=엔비디아제품&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">엔비디아제품</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">3,040</td>
+                                   		<td title="노출수" class="right num">117</td>
+                                   		<td title="클릭수" class="num">6</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=FORTINET&sdate=2026.12.01');">7</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=FORTINET&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">FORTINET</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,638</td>
+                                   		<td title="노출수" class="right num">136</td>
+                                   		<td title="클릭수" class="num">5</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=고성능노트북&sdate=2026.12.02');">7</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=고성능노트북&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">고성능노트북</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">5,640</td>
+                                   		<td title="노출수" class="right num">241</td>
+                                   		<td title="클릭수" class="num">5</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=SERVER&sdate=2026.12.03');">7</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=SERVER&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">SERVER</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">3,616</td>
+                                   		<td title="노출수" class="right num">270</td>
+                                   		<td title="클릭수" class="num">5</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=고성능노트북&sdate=2026.12.04');">7</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=고성능노트북&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">고성능노트북</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">6,649</td>
+                                   		<td title="노출수" class="right num">164</td>
+                                   		<td title="클릭수" class="num">5</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=NetApp&sdate=2026.11.30');">8</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=NetApp&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">NetApp</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">3,040</td>
+                                   		<td title="노출수" class="right num">81</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=고성능노트북&sdate=2026.12.01');">8</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=고성능노트북&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">고성능노트북</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,636</td>
+                                   		<td title="노출수" class="right num">326</td>
+                                   		<td title="클릭수" class="num">5</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=FORTINET&sdate=2026.12.02');">8</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=FORTINET&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">FORTINET</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,556</td>
+                                   		<td title="노출수" class="right num">146</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=HPE서버&sdate=2026.12.03');">8</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=HPE서버&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">HPE서버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,258</td>
+                                   		<td title="노출수" class="right num">98</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=4K모니터&sdate=2026.12.04');">8</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=4K모니터&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">4K모니터</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,171</td>
+                                   		<td title="노출수" class="right num">184</td>
+                                   		<td title="클릭수" class="num">7</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=DGX&sdate=2026.11.30');">9</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=DGX&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">DGX</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,545</td>
+                                   		<td title="노출수" class="right num">205</td>
+                                   		<td title="클릭수" class="num">6</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=SERVER&sdate=2026.12.01');">9</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=SERVER&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">SERVER</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,266</td>
+                                   		<td title="노출수" class="right num">439</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=GPU워크스테이션&sdate=2026.12.02');">9</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=GPU워크스테이션&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">GPU워크스테이션</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">8,414</td>
+                                   		<td title="노출수" class="right num">197</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=MSA STORAGE&sdate=2026.12.03');">9</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=MSA STORAGE&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">MSA STORAGE</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,859</td>
+                                   		<td title="노출수" class="right num">12</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=SERVER&sdate=2026.12.04');">9</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=SERVER&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">SERVER</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">3,111</td>
+                                   		<td title="노출수" class="right num">122</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=GPU워크스테이션&sdate=2026.11.30');">10</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=GPU워크스테이션&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">GPU워크스테이션</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,226</td>
+                                   		<td title="노출수" class="right num">179</td>
+                                   		<td title="클릭수" class="num">5</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=4K모니터&sdate=2026.12.01');">10</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=4K모니터&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">4K모니터</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">5,065</td>
+                                   		<td title="노출수" class="right num">419</td>
+                                   		<td title="클릭수" class="num">5</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=HPE STORAGE&sdate=2026.12.02');">10</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=HPE STORAGE&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">HPE STORAGE</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">5,035</td>
+                                   		<td title="노출수" class="right num">63</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=레노버&sdate=2026.12.03');">10</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=레노버&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">레노버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">3,084</td>
+                                   		<td title="노출수" class="right num">238</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=전자칠판&sdate=2026.12.04');">10</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=전자칠판&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">전자칠판</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,446</td>
+                                   		<td title="노출수" class="right num">81</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=DELLEMC&sdate=2026.11.30');">11</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=DELLEMC&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">DELLEMC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,171</td>
+                                   		<td title="노출수" class="right num">38</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=ProLiant ML&sdate=2026.12.01');">11</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=ProLiant ML&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">ProLiant ML</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">5,867</td>
+                                   		<td title="노출수" class="right num">34</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=WORKSTATION&sdate=2026.12.02');">11</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=WORKSTATION&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">WORKSTATION</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,962</td>
+                                   		<td title="노출수" class="right num">56</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=고성능노트북&sdate=2026.12.03');">11</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=고성능노트북&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">고성능노트북</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">6,161</td>
+                                   		<td title="노출수" class="right num">242</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=베어본PC&sdate=2026.12.04');">11</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=베어본PC&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">베어본PC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">3,493</td>
+                                   		<td title="노출수" class="right num">244</td>
+                                   		<td title="클릭수" class="num">5</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=POLY&sdate=2026.11.30');">12</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=POLY&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">POLY</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,603</td>
+                                   		<td title="노출수" class="right num">58</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=SR630&sdate=2026.12.01');">12</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=SR630&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">SR630</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,489</td>
+                                   		<td title="노출수" class="right num">47</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=베어본PC&sdate=2026.12.02');">12</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=베어본PC&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">베어본PC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">8,808</td>
+                                   		<td title="노출수" class="right num">286</td>
+                                   		<td title="클릭수" class="num">6</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=IT인프라&sdate=2026.12.03');">12</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=IT인프라&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">IT인프라</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,992</td>
+                                   		<td title="노출수" class="right num">67</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=NAS&sdate=2026.12.04');">12</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=NAS&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">NAS</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,577</td>
+                                   		<td title="노출수" class="right num">181</td>
+                                   		<td title="클릭수" class="num">7</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=4K모니터&sdate=2026.11.30');">13</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=4K모니터&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">4K모니터</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">5,437</td>
+                                   		<td title="노출수" class="right num">475</td>
+                                   		<td title="클릭수" class="num">6</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=HPPROBOOK&sdate=2026.12.01');">13</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=HPPROBOOK&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">HPPROBOOK</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">8,876</td>
+                                   		<td title="노출수" class="right num">203</td>
+                                   		<td title="클릭수" class="num">5</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=SERVER&sdate=2026.12.02');">13</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=SERVER&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">SERVER</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,685</td>
+                                   		<td title="노출수" class="right num">103</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=IT유지보수&sdate=2026.12.03');">13</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=IT유지보수&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">IT유지보수</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">6,538</td>
+                                   		<td title="노출수" class="right num">34</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=POLY&sdate=2026.12.04');">13</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=POLY&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">POLY</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,107</td>
+                                   		<td title="노출수" class="right num">141</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=3DCONNEXION&sdate=2026.11.30');">14</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=3DCONNEXION&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">3DCONNEXION</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">3,365</td>
+                                   		<td title="노출수" class="right num">28</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=DGX&sdate=2026.12.01');">14</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=DGX&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">DGX</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,520</td>
+                                   		<td title="노출수" class="right num">172</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=SAN STORAGE&sdate=2026.12.02');">14</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=SAN STORAGE&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">SAN STORAGE</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,879</td>
+                                   		<td title="노출수" class="right num">57</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=FORTINET&sdate=2026.12.03');">14</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=FORTINET&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">FORTINET</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,446</td>
+                                   		<td title="노출수" class="right num">70</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=GSTARCAD2026&sdate=2026.12.04');">14</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=GSTARCAD2026&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">GSTARCAD2026</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,277</td>
+                                   		<td title="노출수" class="right num">731</td>
+                                   		<td title="클릭수" class="num">5</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=GSTARCAD2026&sdate=2026.11.30');">15</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=GSTARCAD2026&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">GSTARCAD2026</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">3,728</td>
+                                   		<td title="노출수" class="right num">386</td>
+                                   		<td title="클릭수" class="num">5</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=GPU워크스테이션&sdate=2026.12.01');">15</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=GPU워크스테이션&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">GPU워크스테이션</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,139</td>
+                                   		<td title="노출수" class="right num">74</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=HPE서버&sdate=2026.12.02');">15</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=HPE서버&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">HPE서버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,845</td>
+                                   		<td title="노출수" class="right num">89</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=DELLR250&sdate=2026.12.03');">15</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=DELLR250&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">DELLR250</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,939</td>
+                                   		<td title="노출수" class="right num">16</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=HPSERVER&sdate=2026.12.04');">15</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=HPSERVER&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">HPSERVER</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,277</td>
+                                   		<td title="노출수" class="right num">65</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=SPACEMOUSE&sdate=2026.11.30');">16</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=SPACEMOUSE&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">SPACEMOUSE</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,973</td>
+                                   		<td title="노출수" class="right num">18</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=3DCONNEXION&sdate=2026.12.01');">16</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=3DCONNEXION&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">3DCONNEXION</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,074</td>
+                                   		<td title="노출수" class="right num">30</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=POLY&sdate=2026.12.02');">16</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=POLY&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">POLY</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">5,416</td>
+                                   		<td title="노출수" class="right num">42</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=ML110&sdate=2026.12.03');">16</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=ML110&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">ML110</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,774</td>
+                                   		<td title="노출수" class="right num">25</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=레노버&sdate=2026.12.04');">16</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=레노버&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">레노버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">8,966</td>
+                                   		<td title="노출수" class="right num">166</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=레노버&sdate=2026.11.30');">17</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=레노버&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">레노버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,772</td>
+                                   		<td title="노출수" class="right num">83</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=POLY&sdate=2026.12.01');">17</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=POLY&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">POLY</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,524</td>
+                                   		<td title="노출수" class="right num">56</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=SYNOLOGY NAS&sdate=2026.12.02');">17</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=SYNOLOGY NAS&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">SYNOLOGY NAS</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,274</td>
+                                   		<td title="노출수" class="right num">125</td>
+                                   		<td title="클릭수" class="num">5</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=MICROSERVER&sdate=2026.12.03');">17</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=MICROSERVER&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">MICROSERVER</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">5,240</td>
+                                   		<td title="노출수" class="right num">37</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=IT유지보수&sdate=2026.12.04');">17</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=IT유지보수&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">IT유지보수</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,864</td>
+                                   		<td title="노출수" class="right num">32</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=베어본PC&sdate=2026.11.30');">18</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=베어본PC&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">베어본PC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,744</td>
+                                   		<td title="노출수" class="right num">424</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=서버유지보수&sdate=2026.12.01');">18</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=서버유지보수&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">서버유지보수</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">6,902</td>
+                                   		<td title="노출수" class="right num">24</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=HPEML30&sdate=2026.12.02');">18</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=HPEML30&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">HPEML30</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,748</td>
+                                   		<td title="노출수" class="right num">5</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=HP Z1&sdate=2026.12.03');">18</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=HP Z1&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">HP Z1</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">6,510</td>
+                                   		<td title="노출수" class="right num">5</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=A100&sdate=2026.12.04');">18</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=A100&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">A100</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,861</td>
+                                   		<td title="노출수" class="right num">70</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=HPE STORAGE&sdate=2026.11.30');">19</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=HPE STORAGE&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">HPE STORAGE</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">8,963</td>
+                                   		<td title="노출수" class="right num">71</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=BACKUPEXEC&sdate=2026.12.01');">19</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=BACKUPEXEC&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">BACKUPEXEC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">6,961</td>
+                                   		<td title="노출수" class="right num">55</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=엔비디아제품&sdate=2026.12.02');">19</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=엔비디아제품&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">엔비디아제품</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,571</td>
+                                   		<td title="노출수" class="right num">90</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=SYNOLOGY NAS&sdate=2026.12.03');">19</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=SYNOLOGY NAS&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">SYNOLOGY NAS</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">5,818</td>
+                                   		<td title="노출수" class="right num">201</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=SAN STORAGE&sdate=2026.12.04');">19</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=SAN STORAGE&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">SAN STORAGE</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">3,633</td>
+                                   		<td title="노출수" class="right num">103</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=3D캐드마우스&sdate=2026.11.30');">20</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=3D캐드마우스&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">3D캐드마우스</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,901</td>
+                                   		<td title="노출수" class="right num">8</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=MSA 2060&sdate=2026.12.01');">20</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=MSA 2060&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">MSA 2060</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,788</td>
+                                   		<td title="노출수" class="right num">30</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=ML110&sdate=2026.12.02');">20</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=ML110&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">ML110</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,820</td>
+                                   		<td title="노출수" class="right num">22</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=SR630&sdate=2026.12.03');">20</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=SR630&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">SR630</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,594</td>
+                                   		<td title="노출수" class="right num">61</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=워크스테이션 컴퓨터&sdate=2026.12.04');">20</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=워크스테이션 컴퓨터&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">워크스테이션 컴퓨터</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,685</td>
+                                   		<td title="노출수" class="right num">107</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=전산장비유지보수&sdate=2026.11.30');">21</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=전산장비유지보수&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">전산장비유지보수</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,206</td>
+                                   		<td title="노출수" class="right num">15</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=HPE STORAGE&sdate=2026.12.01');">21</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=HPE STORAGE&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">HPE STORAGE</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,789</td>
+                                   		<td title="노출수" class="right num">107</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=HPWORKSTATION&sdate=2026.12.02');">21</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=HPWORKSTATION&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">HPWORKSTATION</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">3,870</td>
+                                   		<td title="노출수" class="right num">26</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=3DCONNEXION&sdate=2026.12.03');">21</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=3DCONNEXION&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">3DCONNEXION</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,068</td>
+                                   		<td title="노출수" class="right num">35</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=GSTARCAD&sdate=2026.12.04');">21</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=GSTARCAD&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">GSTARCAD</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">5,512</td>
+                                   		<td title="노출수" class="right num">118</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=고성능노트북&sdate=2026.11.30');">22</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=고성능노트북&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">고성능노트북</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,735</td>
+                                   		<td title="노출수" class="right num">179</td>
+                                   		<td title="클릭수" class="num">5</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=DL20&sdate=2026.12.01');">22</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=DL20&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">DL20</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,385</td>
+                                   		<td title="노출수" class="right num">40</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=미니데스크탑&sdate=2026.12.02');">22</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=미니데스크탑&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">미니데스크탑</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,526</td>
+                                   		<td title="노출수" class="right num">68</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=고성능미니PC&sdate=2026.12.03');">22</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=고성능미니PC&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">고성능미니PC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,734</td>
+                                   		<td title="노출수" class="right num">119</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=DELLR750&sdate=2026.12.04');">22</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=DELLR750&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">DELLR750</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,188</td>
+                                   		<td title="노출수" class="right num">37</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=GSTARCAD&sdate=2026.11.30');">23</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=GSTARCAD&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">GSTARCAD</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,617</td>
+                                   		<td title="노출수" class="right num">109</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=생성형AI&sdate=2026.12.01');">23</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=생성형AI&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">생성형AI</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,427</td>
+                                   		<td title="노출수" class="right num">205</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=MICROSERVER&sdate=2026.12.02');">23</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=MICROSERVER&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">MICROSERVER</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,384</td>
+                                   		<td title="노출수" class="right num">54</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=생성형AI&sdate=2026.12.03');">23</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=생성형AI&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">생성형AI</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">8,779</td>
+                                   		<td title="노출수" class="right num">207</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=엔비디아제품&sdate=2026.12.04');">23</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=엔비디아제품&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">엔비디아제품</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">8,615</td>
+                                   		<td title="노출수" class="right num">78</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=SYNOLOGY NAS&sdate=2026.11.30');">24</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=SYNOLOGY NAS&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">SYNOLOGY NAS</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,571</td>
+                                   		<td title="노출수" class="right num">293</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=베어본PC&sdate=2026.12.01');">24</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=베어본PC&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">베어본PC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,622</td>
+                                   		<td title="노출수" class="right num">427</td>
+                                   		<td title="클릭수" class="num">4</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=LENOVO THINKSERVER&sdate=2026.12.02');">24</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=LENOVO THINKSERVER&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">LENOVO THINKSERVER</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,564</td>
+                                   		<td title="노출수" class="right num">10</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=HP Z2&sdate=2026.12.03');">24</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=HP Z2&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">HP Z2</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,653</td>
+                                   		<td title="노출수" class="right num">23</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=H100&sdate=2026.12.04');">24</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=H100&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">H100</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,927</td>
+                                   		<td title="노출수" class="right num">111</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=전자칠판&sdate=2026.11.30');">25</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=전자칠판&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">전자칠판</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,627</td>
+                                   		<td title="노출수" class="right num">241</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=HPE서버&sdate=2026.12.01');">25</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=HPE서버&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">HPE서버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">8,087</td>
+                                   		<td title="노출수" class="right num">36</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=생성형AI&sdate=2026.12.02');">25</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=생성형AI&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">생성형AI</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">5,508</td>
+                                   		<td title="노출수" class="right num">166</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=비즈니스 노트북 추천&sdate=2026.12.03');">25</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=비즈니스 노트북 추천&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">비즈니스 노트북 추천</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,077</td>
+                                   		<td title="노출수" class="right num">54</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=생성형AI&sdate=2026.12.04');">25</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=생성형AI&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">생성형AI</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">5,754</td>
+                                   		<td title="노출수" class="right num">274</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=서버구매&sdate=2026.11.30');">26</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=서버구매&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">서버구매</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">5,731</td>
+                                   		<td title="노출수" class="right num">7</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=전문가용모니터&sdate=2026.12.01');">26</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=전문가용모니터&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">전문가용모니터</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,762</td>
+                                   		<td title="노출수" class="right num">22</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=AI서버&sdate=2026.12.02');">26</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=AI서버&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">AI서버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,167</td>
+                                   		<td title="노출수" class="right num">16</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=WORKSTATION&sdate=2026.12.03');">26</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=WORKSTATION&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">WORKSTATION</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,959</td>
+                                   		<td title="노출수" class="right num">32</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=캐드용노트북&sdate=2026.12.04');">26</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=캐드용노트북&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">캐드용노트북</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">3,262</td>
+                                   		<td title="노출수" class="right num">8</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=레노버서버&sdate=2026.11.30');">27</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=레노버서버&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">레노버서버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">6,671</td>
+                                   		<td title="노출수" class="right num">3</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=A6000 ADA&sdate=2026.12.01');">27</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=A6000 ADA&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">A6000 ADA</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,230</td>
+                                   		<td title="노출수" class="right num">15</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=전자칠판&sdate=2026.12.02');">27</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=전자칠판&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">전자칠판</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,551</td>
+                                   		<td title="노출수" class="right num">238</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=포티게이트방화벽&sdate=2026.12.03');">27</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=포티게이트방화벽&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">포티게이트방화벽</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">8,828</td>
+                                   		<td title="노출수" class="right num">11</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=ZBook X&sdate=2026.12.04');">27</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=ZBook X&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">ZBook X</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">9,213</td>
+                                   		<td title="노출수" class="right num">21</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=포티넷&sdate=2026.11.30');">28</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=포티넷&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">포티넷</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,173</td>
+                                   		<td title="노출수" class="right num">21</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=전자칠판&sdate=2026.12.01');">28</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=전자칠판&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">전자칠판</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">5,186</td>
+                                   		<td title="노출수" class="right num">160</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=FORTIGATE&sdate=2026.12.02');">28</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=FORTIGATE&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">FORTIGATE</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,066</td>
+                                   		<td title="노출수" class="right num">94</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=비지니스노트북&sdate=2026.12.03');">28</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=비지니스노트북&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">비지니스노트북</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,563</td>
+                                   		<td title="노출수" class="right num">12</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=엔비디아PC&sdate=2026.12.04');">28</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=엔비디아PC&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">엔비디아PC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">5,424</td>
+                                   		<td title="노출수" class="right num">11</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=FORTIGATE&sdate=2026.11.30');">29</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=FORTIGATE&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">FORTIGATE</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,670</td>
+                                   		<td title="노출수" class="right num">131</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=GPU&sdate=2026.12.01');">29</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=GPU&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">GPU</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">2,758</td>
+                                   		<td title="노출수" class="right num">79</td>
+                                   		<td title="클릭수" class="num">3</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=레노버&sdate=2026.12.02');">29</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=레노버&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">레노버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,860</td>
+                                   		<td title="노출수" class="right num">85</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=GPU워크스테이션&sdate=2026.12.03');">29</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=GPU워크스테이션&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">GPU워크스테이션</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">3,845</td>
+                                   		<td title="노출수" class="right num">66</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=DELLSERVER&sdate=2026.12.04');">29</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=DELLSERVER&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">DELLSERVER</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">4,974</td>
+                                   		<td title="노출수" class="right num">91</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=서버가격&sdate=2026.11.30');">30</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=서버가격&s_date=2026.11.30&e_date=2026.11.30','0');" class="black">서버가격</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,319</td>
+                                   		<td title="노출수" class="right num">6</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=DELL파워엣지&sdate=2026.12.01');">30</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=DELL파워엣지&s_date=2026.12.01&e_date=2026.12.01','1');" class="black">DELL파워엣지</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">7,242</td>
+                                   		<td title="노출수" class="right num">19</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=서버구매&sdate=2026.12.02');">30</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=서버구매&s_date=2026.12.02&e_date=2026.12.02','2');" class="black">서버구매</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">1,043</td>
+                                   		<td title="노출수" class="right num">5</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=전자칠판&sdate=2026.12.03');">30</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=전자칠판&s_date=2026.12.03&e_date=2026.12.03','3');" class="black">전자칠판</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">6,538</td>
+                                   		<td title="노출수" class="right num">329</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                   		<td><a href="javascript:smallBox('./kdel_update.php?portal=google&keyword=HPPROBOOK&sdate=2026.12.04');">30</a></td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"><a href="javascript:keyWindow1('./google_key_detail.php?keyword=HPPROBOOK&s_date=2026.12.04&e_date=2026.12.04','4');" class="black">HPPROBOOK</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px">5,395</td>
+                                   		<td title="노출수" class="right num">100</td>
+                                   		<td title="클릭수" class="num">2</td>
+						<td class="side" style="color:#FF0000;font-size:15px"></td>
+                                    	</tr>
+				</tbody>
+				<tfoot>
+					<tr>
+
+						<td colspan="2" style="border-top:1px solid #0076bd">일 합계</td>
+						<td style="border-top:1px solid #0076bd">891,550</td>
+						<td style="border-top:1px solid #0076bd">5,832</td>
+						<td style="border-top:1px solid #0076bd;">204</td>
+						<td style="border-top:1px solid #0076bd; border-right:2px solid #0076bd"></td>
+
+						<td colspan="2" style="border-top:1px solid #0076bd">일 합계</td>
+						<td style="border-top:1px solid #0076bd">830,784</td>
+						<td style="border-top:1px solid #0076bd">9,664</td>
+						<td style="border-top:1px solid #0076bd;">203</td>
+						<td style="border-top:1px solid #0076bd; border-right:2px solid #0076bd"></td>
+
+						<td colspan="2" style="border-top:1px solid #0076bd">일 합계</td>
+						<td style="border-top:1px solid #0076bd">349,327</td>
+						<td style="border-top:1px solid #0076bd">7,845</td>
+						<td style="border-top:1px solid #0076bd;">213</td>
+						<td style="border-top:1px solid #0076bd; border-right:2px solid #0076bd"></td>
+
+						<td colspan="2" style="border-top:1px solid #0076bd">일 합계</td>
+						<td style="border-top:1px solid #0076bd">862,761</td>
+						<td style="border-top:1px solid #0076bd">7,541</td>
+						<td style="border-top:1px solid #0076bd;">200</td>
+						<td style="border-top:1px solid #0076bd; border-right:2px solid #0076bd"></td>
+
+						<td colspan="2" style="border-top:1px solid #0076bd">일 합계</td>
+						<td style="border-top:1px solid #0076bd">806,270</td>
+						<td style="border-top:1px solid #0076bd">7,241</td>
+						<td style="border-top:1px solid #0076bd;">191</td>
+						<td style="border-top:1px solid #0076bd; border-right:2px solid #0076bd"></td>
+					</tr>
+				</tfoot>
+                                </table>
+                            </td></tr>
+		</table>
+</div>
+</center>
+<br><br><br><br><br>
+</body>
+</html>

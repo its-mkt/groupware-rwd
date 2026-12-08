@@ -1,0 +1,53 @@
+<html>
+<head><!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+<title>유지보수정보 수정</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../css/style.css" type="text/css">
+<link rel="stylesheet" href="../css/wisenut.css" type="text/css">
+<style type="text/css">
+<!--
+table#as_tbl { border:1px solid #aaa; font-size:12px; }
+table#as_tbl th { border-bottom:1px solid #aaa; border-right:1px solid #BBB; padding:10px; }
+table#as_tbl td { border-bottom:1px solid #aaa; border-right:1px solid #BBB; padding:10px;}
+table#as_tbl td input.text1 { height:30px; border:1px solid #BEBEBE; padding-left:10px; }
+-->
+</style>
+<script language="JavaScript">
+<!--
+// 전송 단추 클릭 시 호출
+function send_post(){
+ var form = document.bbsForm;
+
+ if(!form.as_date.value) {
+     alert("유지보수 일자를 입력하세요!");
+     form.as_date.focus();
+     return ;
+  }
+
+ if(!form.as_time1.value) {
+     alert("유지보수 시간을 입력하세요!");
+     form.as_time1.focus();
+     return ;
+  }
+ if(!form.as_engineer.value) {
+     alert("유지보수 담당자를 입력하세요!");
+     form.as_engineer.focus();
+     return ;
+  }
+ if(!form.as_method.value) {
+     alert("유지보수 내용을 입력하세요!");
+     form.as_method.focus();
+     return ;
+  }
+
+ form.submit();
+}
+-->
+</script>
+<script>window.alert('등록권한이 없습니다. 팀장이상만 등록가능합니다.');
+                      window.close();
+                      </script>

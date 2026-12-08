@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<link type="text/css" rel="stylesheet" href="css/style.css" />
+<link type="text/css" rel="stylesheet" href="css/inner_style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/pretendard.css">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@300..800&family=Bebas+Neue&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Noto+Sans+KR:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/earlyaccess/nanumgothic.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+<!-- jQuery UI Timepicker Addon 추가 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.js"></script>
+<script>
+$(function() {
+    $("#datepicker1, #datepicker2").datepicker({
+        dateFormat: 'yy-mm-dd',
+        controlType: 'select', // 드롭다운으로 시간 선택
+        oneLine: true, // 한 줄로 표시
+        prevText: '이전 달',
+        nextText: '다음 달',
+        monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        dayNames: ['일','월','화','수','목','금','토'],
+        dayNamesShort: ['일','월','화','수','목','금','토'],
+        dayNamesMin: ['일','월','화','수','목','금','토'],
+        showMonthAfterYear: true,
+        yearSuffix: '년'
+    });
+});
+</script>
+<style>
+/* 전체 달력 크기 조절 */
+.ui-datepicker {
+    width: 180px; /* 달력 전체 크기 조절 */
+    font-size: 11px; /* 폰트 크기 조절 */
+}
+
+.ui-datepicker table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* 각 테두리에서 겹치는 부분을 제거 */
+.ui-datepicker td:first-child {
+    border-left: none !important;
+}
+
+.ui-datepicker td:last-child {
+    border-right: none !important;
+}
+
+.ui-datepicker tr:first-child td {
+    border-top: none !important;
+}
+
+.ui-datepicker tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* 날짜 칸 크기 조절 */
+.ui-datepicker table tbody tr td {
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 15px !important;
+    padding: 1 !important;
+}
+
+/* 헤더(이전/다음 버튼 영역) 크기 조절 */
+.ui-datepicker-header {
+    font-size: 11px;
+    padding: 2px 0;
+}
+/* 날짜 폰트 크기 */
+.ui-datepicker {
+    font-size: 11px;
+}
+
+/* 네비게이션(월/연도 선택) 폰트 크기 */
+.ui-datepicker-title {
+    font-size: 12px;
+}
+
+/* 요일(일~토) 폰트 크기 */
+.ui-datepicker th {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 날짜 숫자 크기 */
+.ui-datepicker td span,
+.ui-datepicker td a {
+    font-size: 11px;
+    padding: 2px;
+}
+
+</style>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+}
+</style>
+<body>
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>품목 등록</title>
+  <style>
+    body { font-family:'Pretendard','Noto Sans KR', Arial, sans-serif; font-size: 14px; }
+    form { width: 92%; margin: 10px auto; padding: 0px; }
+    p.title { font-family:'Pretendard','Noto Sans KR',sans-serif; text-align:center; color:#222; margin: 30px auto 20px; font-size:22px; font-weight:500; }
+    table#itemregist { width: 90%; margin:0px auto; border-collapse: collapse; border:1px solid #bbb; }
+    td { padding: 10px; }
+    td.label { text-align: right; font-size:14px; font-weight: 500; color:#666; padding-right:20px; }
+    input[type="text"] { width: 90%; padding: 5px; border: 1px solid #ddd; font-size: 14px; background-color:#F0F8FC; color:#000; font-weight:500; }
+    input[type="text"]:focus { border: 1px solid #0076bd; color:#000; background-color:#FFF; outline:none;}
+    input[type="submit"] { width:100px; height:34px; background-color: #2992eb; border: none; color: #fff; font-size: 14px; cursor: pointer; }
+    input[type="submit"]:hover { background-color: #126EBC; }
+    #itemregist td input.left { text-align:left; padding-left:10px; font-size:14px; }
+    #itemregist td input.right { text-align:right; padding-right:30px; font-size:14px; color:#0076bd; }
+    /* 공통 버튼 스타일 */
+    .btn-submit {width:700px;  margin:20px auto; text-align:center; }
+
+    .btn {
+      padding: 6px 18px;
+      font-size: 14px;
+      border-radius: 3px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* 창닫기 버튼 (cancel) 스타일 */
+    .btn.cancel {
+      background-color: #F4F4F4;
+      color: #666;
+      border: 1px solid #BBB;
+    }
+
+    .btn.cancel:hover {
+      background-color: #222;
+      color: #FFF;
+      border: 1px solid #000;
+    }
+
+    /* 등록 버튼 (submit) 스타일 */
+    .btn.submit {
+      background-color: #2197E3;
+      color: #fff;
+      border: 1px solid #22A1F2;
+    }
+
+    .btn.submit:hover {
+      background-color: #1B6EA3;
+      color:#FFF;
+    
+      border: 1px solid #1B6797;
+    }
+    select.sel {
+        width:200px;
+        height:30px;
+        border:1px solid #bbb;
+        font-size:14px;
+        padding:0px 10px;
+    }
+    span.cat_desc { font-size:12px; color:#bbb; margin-left:20px; }
+  </style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+  <form name="item_regist_form" method="post" action="#" novalidate onsubmit="return validateForm();">
+	<input type="hidden" name="index" value="">
+	<input type="hidden" name="from" value="직접입력">
+    <p class="title">품 목 등 록 &nbsp; &nbsp; <span style="font-size:13px;color:#888">( ERP에는 등록되지 않습니다. )</span></p>
+    <table id="itemregist">
+	<colgroup>
+		<col width="150px" />
+		<col  />
+	</colgroup>
+      <tr>
+        <td class="label">품목명</td>
+        <td><input type="text" name="itemname" id="itemname" class="left" required value=""></td>
+      </tr>
+      <tr>
+        <td class="label">SPEC</td>
+        <td><input type="text" name="spec" id="spec" class="left"></td>
+      </tr>
+      <tr>
+        <td class="label">품목그룹#1</td>
+        <td>
+            <select name="cate1" class="sel">
+                <option value="">품목그룹#1 선택</option>
+<option value='3Dconnexion'>3Dconnexion</option><option value='ADAP'>ADAP</option><option value='APPLE'>APPLE</option><option value='ATTENUATOR'>ATTENUATOR</option><option value='CONTROLLER'>CONTROLLER</option><option value='GPU서버'>GPU서버</option><option value='KVM'>KVM</option><option value='NETWORK'>NETWORK</option><option value='PC'>PC</option><option value='RACK'>RACK</option><option value='UPS'>UPS</option><option value='VGA'>VGA</option><option value='VR'>VR</option><option value='X86서버'>X86서버</option><option value='X86서버_중고'>X86서버_중고</option><option value='가전제품'>가전제품</option><option value='공유'>공유</option><option value='광고선전비'>광고선전비</option><option value='기술지원'>기술지원</option><option value='노트북'>노트북</option><option value='렌탈/리스'>렌탈/리스</option><option value='모니터'>모니터</option><option value='방화벽'>방화벽</option><option value='배송비'>배송비</option><option value='배터리'>배터리</option><option value='산업용PC'>산업용PC</option><option value='설치비'>설치비</option><option value='소모'>소모</option><option value='소프트웨어'>소프트웨어</option><option value='수리비'>수리비</option><option value='스토리지'>스토리지</option><option value='워크스테이션'>워크스테이션</option><option value='워크스테이션(모바일)'>워크스테이션(모바일)</option><option value='유지보수'>유지보수</option><option value='전자칠판/사이니지'>전자칠판/사이니지</option><option value='조립PC'>조립PC</option><option value='주변기기'>주변기기</option><option value='지원'>지원</option><option value='카메라'>카메라</option><option value='케어팩'>케어팩</option><option value='케이블'>케이블</option><option value='프로젝터'>프로젝터</option><option value='프린터'>프린터</option>            </select> <span class="cat_desc">없으면 영업지원팀에 등록요청하세요</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">품목그룹#2</td>
+        <td>
+            <select name="cate2" class="sel">
+                <option value="">품목그룹#2 선택</option>
+<option value='2MONS'>2MONS</option><option value='ACROBAT'>ACROBAT</option><option value='ACRONIS'>ACRONIS</option><option value='ADDON'>ADDON</option><option value='ADOBE'>ADOBE</option><option value='AERO'>AERO</option><option value='AFOX'>AFOX</option><option value='ALZIP'>ALZIP</option><option value='AMAQUEST'>AMAQUEST</option><option value='AMD'>AMD</option><option value='ANYPORT'>ANYPORT</option><option value='APC'>APC</option><option value='APPLE'>APPLE</option><option value='ASROCK'>ASROCK</option><option value='ASUS'>ASUS</option><option value='ASUS 모니터'>ASUS 모니터</option><option value='ATEN'>ATEN</option><option value='ATI'>ATI</option><option value='AUTOCAD'>AUTOCAD</option><option value='Avision'>Avision</option><option value='AXLE'>AXLE</option><option value='BENQ'>BENQ</option><option value='BENQ 모니터'>BENQ 모니터</option><option value='CABLEMATE'>CABLEMATE</option><option value='CANON'>CANON</option><option value='CASIO'>CASIO</option><option value='CDR'>CDR</option><option value='CISCO'>CISCO</option><option value='COLORFUL'>COLORFUL</option><option value='COMS'>COMS</option><option value='CPU'>CPU</option><option value='DAS'>DAS</option><option value='DAT'>DAT</option><option value='DELL'>DELL</option><option value='DELL 모니터'>DELL 모니터</option><option value='EATON'>EATON</option><option value='EPSON'>EPSON</option><option value='EZNET'>EZNET</option><option value='FDD'>FDD</option><option value='FDF'>FDF</option><option value='FORTINET'>FORTINET</option><option value='GAINWARD'>GAINWARD</option><option value='GALAXY'>GALAXY</option><option value='GIGABYTE'>GIGABYTE</option><option value='GOODSYNC'>GOODSYNC</option><option value='GSTARCAD'>GSTARCAD</option><option value='GT'>GT</option><option value='GV'>GV</option><option value='HDD'>HDD</option><option value='HP'>HP</option><option value='HP 모니터'>HP 모니터</option><option value='HUAWEI'>HUAWEI</option><option value='IBM'>IBM</option><option value='INNO3D'>INNO3D</option><option value='INTEL'>INTEL</option><option value='IPTIME'>IPTIME</option><option value='KYOCERA'>KYOCERA</option><option value='LANStar'>LANStar</option><option value='LEADTEK'>LEADTEK</option><option value='LEGRAND'>LEGRAND</option><option value='LENOVO'>LENOVO</option><option value='LEXMARK'>LEXMARK</option><option value='LG'>LG</option><option value='LG 모니터'>LG 모니터</option><option value='MBF'>MBF</option><option value='MICRON'>MICRON</option><option value='MOTV 모니터'>MOTV 모니터</option><option value='MS'>MS</option><option value='MSI'>MSI</option><option value='N-SAN'>N-SAN</option><option value='NAS'>NAS</option><option value='NETMATE'>NETMATE</option><option value='NEXI'>NEXI</option><option value='NVIDIA'>NVIDIA</option><option value='ODD'>ODD</option><option value='ORACLE'>ORACLE</option><option value='ORCAD'>ORCAD</option><option value='PALIT'>PALIT</option><option value='POW'>POW</option><option value='QNAP'>QNAP</option><option value='RAM'>RAM</option><option value='RED HAT'>RED HAT</option><option value='RMS'>RMS</option><option value='SEAGATE'>SEAGATE</option><option value='SK Hynix'>SK Hynix</option><option value='SONY'>SONY</option><option value='SUPERMICRO'>SUPERMICRO</option><option value='SYMANTEC'>SYMANTEC</option><option value='SYNOLOGY'>SYNOLOGY</option><option value='TRANSCEND'>TRANSCEND</option><option value='TYAN'>TYAN</option><option value='UDEA 모니터'>UDEA 모니터</option><option value='USB'>USB</option><option value='V3'>V3</option><option value='VERITAS'>VERITAS</option><option value='VMWARE'>VMWARE</option><option value='W/D'>W/D</option><option value='ZEBRA'>ZEBRA</option><option value='ZOTAC'>ZOTAC</option><option value='갤럭시'>갤럭시</option><option value='기타'>기타</option><option value='기타 LCD'>기타 LCD</option><option value='냉장고'>냉장고</option><option value='노트북 가방'>노트북 가방</option><option value='노트북 주변기기'>노트북 주변기기</option><option value='도시바'>도시바</option><option value='도킹'>도킹</option><option value='디포그'>디포그</option><option value='라벨프린터'>라벨프린터</option><option value='로지텍'>로지텍</option><option value='리코'>리코</option><option value='리코토너'>리코토너</option><option value='마우스패드'>마우스패드</option><option value='마하링크'>마하링크</option><option value='멀티탭'>멀티탭</option><option value='메인보드'>메인보드</option><option value='모토로라'>모토로라</option><option value='미놀타'>미놀타</option><option value='미쓰비시'>미쓰비시</option><option value='백신'>백신</option><option value='브라더'>브라더</option><option value='비비텍'>비비텍</option><option value='산업용PC'>산업용PC</option><option value='삼성'>삼성</option><option value='삼성 모니터'>삼성 모니터</option><option value='샤오미'>샤오미</option><option value='세탁기'>세탁기</option><option value='소니'>소니</option><option value='스피커'>스피커</option><option value='신도'>신도</option><option value='신도리코'>신도리코</option><option value='알로'>알로</option><option value='알파스캔 모니터'>알파스캔 모니터</option><option value='에머슨'>에머슨</option><option value='에어컨'>에어컨</option><option value='에이메카 모니터'>에이메카 모니터</option><option value='에이서'>에이서</option><option value='예성엔지니어링'>예성엔지니어링</option><option value='옵토마'>옵토마</option><option value='와사비망고 모니터'>와사비망고 모니터</option><option value='웨이코스'>웨이코스</option><option value='웹캠'>웹캠</option><option value='윤씨네'>윤씨네</option><option value='이메이션'>이메이션</option><option value='이엠텍'>이엠텍</option><option value='자이컴'>자이컴</option><option value='전산소모품'>전산소모품</option><option value='제록스'>제록스</option><option value='조립'>조립</option><option value='주연테크'>주연테크</option><option value='주연테크 모니터'>주연테크 모니터</option><option value='지포스'>지포스</option><option value='캐논'>캐논</option><option value='케이스'>케이스</option><option value='코니카마놀타'>코니카마놀타</option><option value='크로스오버'>크로스오버</option><option value='클로닉스'>클로닉스</option><option value='키보드마우스'>키보드마우스</option><option value='테블릿'>테블릿</option><option value='티테크놀로지'>티테크놀로지</option><option value='티피링크'>티피링크</option><option value='포스벽진'>포스벽진</option><option value='한글과컴퓨터'>한글과컴퓨터</option><option value='한성'>한성</option><option value='할인'>할인</option><option value='후지쯔'>후지쯔</option><option value='히다찌'>히다찌</option>            </select> <span class="cat_desc">없으면 영업지원팀에 등록요청하세요</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">품목그룹#3</td>
+        <td>
+            <select name="cate3" class="sel">
+                <option value="">품목그룹#3 선택</option>
+<option value='2000'>2000</option><option value='240'>240</option><option value='250'>250</option><option value='2560'>2560</option><option value='2570'>2570</option><option value='2740'>2740</option><option value='280'>280</option><option value='285'>285</option><option value='3330'>3330</option><option value='3340'>3340</option><option value='340'>340</option><option value='3630T'>3630T</option><option value='3660'>3660</option><option value='400'>400</option><option value='4000'>4000</option><option value='4230'>4230</option><option value='430'>430</option><option value='440'>440</option><option value='4430'>4430</option><option value='4431'>4431</option><option value='4441'>4441</option><option value='450'>450</option><option value='4530'>4530</option><option value='4540'>4540</option><option value='455'>455</option><option value='460'>460</option><option value='470'>470</option><option value='4740'>4740</option><option value='600'>600</option><option value='6200'>6200</option><option value='6300'>6300</option><option value='640'>640</option><option value='6460'>6460</option><option value='6470'>6470</option><option value='650'>650</option><option value='6560'>6560</option><option value='6570'>6570</option><option value='705'>705</option><option value='735'>735</option><option value='745'>745</option><option value='7920'>7920</option><option value='800'>800</option><option value='8000'>8000</option><option value='820'>820</option><option value='8200'>8200</option><option value='830'>830</option><option value='8300'>8300</option><option value='840'>840</option><option value='8440'>8440</option><option value='8460'>8460</option><option value='8470'>8470</option><option value='850'>850</option><option value='8560'>8560</option><option value='8570'>8570</option><option value='8730'>8730</option><option value='8760'>8760</option><option value='8770'>8770</option><option value='AIO'>AIO</option><option value='ALIENWARE'>ALIENWARE</option><option value='AMD'>AMD</option><option value='APPLE'>APPLE</option><option value='APPLE 중고'>APPLE 중고</option><option value='COEM'>COEM</option><option value='CONSUMER'>CONSUMER</option><option value='DELL CPU'>DELL CPU</option><option value='DELL HDD'>DELL HDD</option><option value='DELL RAM'>DELL RAM</option><option value='DELL 옵션'>DELL 옵션</option><option value='DL120'>DL120</option><option value='DL160'>DL160</option><option value='DL180'>DL180</option><option value='DL20'>DL20</option><option value='DL320'>DL320</option><option value='DL360'>DL360</option><option value='DL380'>DL380</option><option value='DL580'>DL580</option><option value='DL585'>DL585</option><option value='DL60'>DL60</option><option value='DL80'>DL80</option><option value='ELITE 1012'>ELITE 1012</option><option value='ELITE 1013'>ELITE 1013</option><option value='ELITE 1030'>ELITE 1030</option><option value='ELITE 1040'>ELITE 1040</option><option value='ELITE X2'>ELITE X2</option><option value='ELITE X360'>ELITE X360</option><option value='EPSON 잉크'>EPSON 잉크</option><option value='EPSON 토너'>EPSON 토너</option><option value='ESD'>ESD</option><option value='FPP'>FPP</option><option value='HDD'>HDD</option><option value='HP'>HP</option><option value='HP CPU'>HP CPU</option><option value='HP RACK'>HP RACK</option><option value='HP ROK'>HP ROK</option><option value='HP SER CPU'>HP SER CPU</option><option value='HP SER HDD'>HP SER HDD</option><option value='HP SER RAM'>HP SER RAM</option><option value='HP 옵션'>HP 옵션</option><option value='HP 잉크'>HP 잉크</option><option value='HP 토너'>HP 토너</option><option value='IBM ROK'>IBM ROK</option><option value='INSPIRON'>INSPIRON</option><option value='INTEL옵션'>INTEL옵션</option><option value='IPTIME'>IPTIME</option><option value='KYOCERA 토너'>KYOCERA 토너</option><option value='LENOVO'>LENOVO</option><option value='LENOVO ROK'>LENOVO ROK</option><option value='LEXMARK 토너'>LEXMARK 토너</option><option value='LG'>LG</option><option value='LG 중고'>LG 중고</option><option value='MICRO'>MICRO</option><option value='mini'>mini</option><option value='ML10'>ML10</option><option value='ML110'>ML110</option><option value='ML150'>ML150</option><option value='ML30'>ML30</option><option value='ML310'>ML310</option><option value='ML330'>ML330</option><option value='ML350'>ML350</option><option value='MS'>MS</option><option value='MSA'>MSA</option><option value='NAS'>NAS</option><option value='NETGEAR'>NETGEAR</option><option value='POLIO'>POLIO</option><option value='PRI 중고'>PRI 중고</option><option value='Q-NAP'>Q-NAP</option><option value='R250 DELL'>R250 DELL</option><option value='R340'>R340</option><option value='R440'>R440</option><option value='R450'>R450</option><option value='R540'>R540</option><option value='R550'>R550</option><option value='R640'>R640</option><option value='R740'>R740</option><option value='R750'>R750</option><option value='RAM'>RAM</option><option value='SLATE'>SLATE</option><option value='SPECTRE 13'>SPECTRE 13</option><option value='SPECTRE X360'>SPECTRE X360</option><option value='STOREEASY'>STOREEASY</option><option value='SYNOLOGY'>SYNOLOGY</option><option value='T140'>T140</option><option value='T590'>T590</option><option value='THIN'>THIN</option><option value='TRANSCEND'>TRANSCEND</option><option value='V3'>V3</option><option value='WACOM'>WACOM</option><option value='XPS'>XPS</option><option value='Z1'>Z1</option><option value='Z1 G6'>Z1 G6</option><option value='Z1 G8'>Z1 G8</option><option value='Z2 G4'>Z2 G4</option><option value='Z2 MINI'>Z2 MINI</option><option value='Z2 SFF'>Z2 SFF</option><option value='Z240'>Z240</option><option value='Z240 SFF'>Z240 SFF</option><option value='Z4'>Z4</option><option value='Z400'>Z400</option><option value='Z420'>Z420</option><option value='Z440'>Z440</option><option value='Z6'>Z6</option><option value='Z600'>Z600</option><option value='Z620'>Z620</option><option value='Z640'>Z640</option><option value='Z8'>Z8</option><option value='ZBOOK 14'>ZBOOK 14</option><option value='ZBOOK 15'>ZBOOK 15</option><option value='ZBOOK 15U'>ZBOOK 15U</option><option value='ZBOOK 15V'>ZBOOK 15V</option><option value='ZBOOK 17'>ZBOOK 17</option><option value='ZBOOK STUDIO'>ZBOOK STUDIO</option><option value='ZBOOK X'>ZBOOK X</option><option value='ZBOOK X2'>ZBOOK X2</option><option value='ZBOOK X360'>ZBOOK X360</option><option value='Z시리즈'>Z시리즈</option><option value='갤럭시'>갤럭시</option><option value='거치대'>거치대</option><option value='냉장고'>냉장고</option><option value='노트북 자판'>노트북 자판</option><option value='도시바 중고'>도시바 중고</option><option value='도킹'>도킹</option><option value='라이서스'>라이서스</option><option value='라이선스'>라이선스</option><option value='랙마운트 (케이스)'>랙마운트 (케이스)</option><option value='리코토너 토너'>리코토너 토너</option><option value='멀티탭'>멀티탭</option><option value='무한잉크'>무한잉크</option><option value='보안필름'>보안필름</option><option value='브리츠'>브리츠</option><option value='산돌'>산돌</option><option value='삼성'>삼성</option><option value='삼성 잉크'>삼성 잉크</option><option value='삼성 중고'>삼성 중고</option><option value='삼성 토너'>삼성 토너</option><option value='스마트폰'>스마트폰</option><option value='스탠드'>스탠드</option><option value='스피커/헤드셋'>스피커/헤드셋</option><option value='신도 토너'>신도 토너</option><option value='알약'>알약</option><option value='워치'>워치</option><option value='이어폰'>이어폰</option><option value='임베디드'>임베디드</option><option value='자이컴 토너'>자이컴 토너</option><option value='제록스 잉크'>제록스 잉크</option><option value='제록스 토너'>제록스 토너</option><option value='중고'>중고</option><option value='카메라'>카메라</option><option value='카스퍼스키'>카스퍼스키</option><option value='캐논 잉크'>캐논 잉크</option><option value='캐논 토너'>캐논 토너</option><option value='키보드마우스'>키보드마우스</option><option value='킹스톤'>킹스톤</option><option value='테블릿'>테블릿</option><option value='프로젝터'>프로젝터</option><option value='하이닉스'>하이닉스</option>            </select> <span class="cat_desc">없으면 영업지원팀에 등록요청하세요</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">단가</td>
+        <td><input type="text" name="out_unitprice" id="out_unitprice" style="width:200px" class="right" pattern="\d*" placeholder="숫자만 입력하세요."></td>
+      </tr>
+    </table>
+    <div class="btn-submit">
+        <button class="btn cancel" onClick="javascript:window.close(); return false;">창닫기</button> &nbsp; &nbsp; &nbsp;
+        <button type="submit" class="btn submit">등록하기</button>
+    </div>
+  </form>
+
+<script>
+function formatPriceWithComma(value) {
+  // 숫자만 남기기
+  value = value.replace(/[^0-9]/g, '');
+  // 천단위 콤마 추가
+  return value.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+document.getElementById("out_unitprice").addEventListener("input", function (e) {
+  const cursorPosition = e.target.selectionStart;
+  const originalLength = e.target.value.length;
+
+  e.target.value = formatPriceWithComma(e.target.value);
+
+  // 커서 위치 유지 (콤마 추가로 인한 위치 이동 보정)
+  const newLength = e.target.value.length;
+  e.target.selectionStart = e.target.selectionEnd = cursorPosition + (newLength - originalLength);
+});
+
+// 기존 validateForm에서 단가 검사 시 콤마 제거 후 검사
+function validateForm() {
+  const itemname = document.getElementById("itemname").value.trim();
+  const spec = document.getElementById("spec").value.trim();
+  let price = document.getElementById("out_unitprice").value.trim();
+
+  const invalidCharRegex = /[!"'@#$%^&*~?]/;
+
+  if (!itemname || invalidCharRegex.test(itemname)) {
+    alert("※ 품목명은 반드시 입력해야 하며, 특수문자( \" ' ! @ # $ % ^ & * ~ ? )는 사용할 수 없습니다.\n하이픈(-), 언더바(_), 공백은 허용됩니다.");
+    document.getElementById("itemname").focus();
+    return false;
+  }
+
+  if (spec && invalidCharRegex.test(spec)) {
+    alert("※ SPEC에 특수문자( \" ' ! @ # $ % ^ & * ~ ? )는 사용할 수 없습니다.\n하이픈(-), 언더바(_), 공백은 허용됩니다.");
+    document.getElementById("spec").focus();
+    return false;
+  }
+
+  // 콤마 제거 후 검사
+  price = price.replace(/,/g, '');
+  if (price && !/^(0|[1-9]\d*)$/.test(price)) {
+    alert("※ 단가는 0 이상의 자연수만 입력 가능합니다.");
+    document.getElementById("out_unitprice").focus();
+    return false;
+  }
+
+  return true;
+}
+</script>
+
+
+</body>
+</html>

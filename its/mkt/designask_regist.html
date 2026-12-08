@@ -1,0 +1,169 @@
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!-- jQuery 및 jQuery UI 로드 -->
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+<!-- jQuery UI Timepicker Addon 추가 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.js"></script>
+<script>
+$(function() {
+    $("#datepicker1, #datepicker2").datepicker({
+        dateFormat: 'yy-mm-dd',
+        controlType: 'select', // 드롭다운으로 시간 선택
+        oneLine: true, // 한 줄로 표시
+        prevText: '이전 달',
+        nextText: '다음 달',
+        monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        dayNames: ['일','월','화','수','목','금','토'],
+        dayNamesShort: ['일','월','화','수','목','금','토'],
+        dayNamesMin: ['일','월','화','수','목','금','토'],
+        showMonthAfterYear: true,
+        yearSuffix: '년'
+    });
+});
+</script>
+
+<script language="JavaScript">
+<!--
+// 전송 단추 클릭 시 호출
+function send_post(){
+ var form = document.bbsForm;
+
+ oEditors.getById["detail_desc"].exec("UPDATE_CONTENTS_FIELD", []);     // 에디터의 내용이 textarea에 적용됩니다.;
+
+
+ if(!form.title.value) {
+     alert("제목을 입력하세요!");
+     form.title.focus();
+     return ;
+  }
+ if(!form.limit_date.value) {
+     alert("완료요청일을 입력하세요!");
+     form.limit_date.focus();
+     return ;
+  }
+ if(!form.detail_desc.value) {
+     alert("상세내용을 입력하세요!");
+     form.detail_desc.focus();
+     return ;
+  }
+
+ form.submit();
+}
+
+-->
+</script>
+<style>
+#tbl { width:95%;  }
+#wform_tbl { width:100%; border:1px solid #888;}
+#wform_tbl th { height:50px; text-align:center; color:#666; border-right:1px solid #bbb; border-bottom:1px solid #bbb; font-size:13px; }
+#wform_tbl td { padding-left: 10px; background-color:#FFF; color:#666; border-bottom:1px solid #777; font-size:13px;}
+#wform_tbl tbody td input { padding-left: 10px; height:28px; border:1px solid #bbb; background-color:#F5F5F5; font-size:13px; font-weight:bold; color:#000 !important; }
+#wform_tbl td input.inp_100 { width:100px; }
+#wform_tbl td input.inp_500 { width:680px; }
+#wform_tbl tbody td #detail_desc { border:1px solid #bbb; width:100%; height:200px; color:#000; font-size:12px; font-weight:bold;box-sizing: border-box;  }
+#wform_tbl tbody td #file1 { border:none;  }
+textarea { border:1px solid #888; padding:10px; color:#000; font-size:12px; font-family:'malgun gothic','dotum'; }
+
+.ui-datepicker { width:250px; font-size:12px; }
+</style>
+<script type="text/javascript" src="js/HuskyEZCreator.js" charset="utf-8"></script>
+            	      <table id="tbl" border="0" cellpadding="0" cellspacing="0" style="margin-left:10px">
+         		    <tr><td height="20"></td></tr>
+         		    <tr><td style="font-family:'Noto Sans KR',sans-serif; font-size:18px;font-weight:bold">디자인요청서 작성</td></tr>
+         		    <tr><td height="20"></td></tr>
+      			    <form method='post' name='bbsForm' action='#' enctype='multipart/form-data'>
+         		    <tr><td width="100%">
+           			<table id="wform_tbl" border="0" cellspacing="0" cellpadding="0">
+				    <colgroup>
+					<col width="110px"></col>
+					<col width="330px"></col>
+					<col width="110px"></col>
+					<col ></col>
+				    </colgroup>
+					<tr>
+						<th>디자인요청자</th>
+						<td colspan="3"><input type="text" name="wname" class="inp_100" value="정두빈"></td>
+					</tr>
+					<tr>
+						<th>요청일</th>
+						<td><input type="text" id="datepicker1" name="wdate" class="inp_100" value="2026-12-08"></td>
+						<th style="border-left:1px solid #bbb;">완료요청일</th>
+						<td><input type="text" id="datepicker2" name="limit_date" class="inp_100" value="" autocomplete="off"> ( ※ 여유기간을 두세요 )</td>
+					</tr>
+					<tr>
+						<th>제목</th>
+						<td colspan="3"><input type="text" name="title" class="inp_500"></td>
+					</tr>
+					<tr>
+						<th>요청내용</th>
+						<td colspan="3" style="padding:10px"><textarea name="detail_desc" id="detail_desc"></textarea></td>
+					</tr>
+					<tr height="40">
+						<th> 첨부파일#1</th>
+						<td colspan="3" style="padding:10px"><input type="file" class="file1" name="file1"></td>
+              			    	</tr>
+					<tr height="40">
+						<th> 첨부파일#2</th>
+						<td colspan="3" style="padding:10px"><input type="file" class="file1" name="file2"></td>
+              			    	</tr>
+					<tr height="40">
+						<th> 첨부파일#3</th>
+						<td colspan="3" style="padding:10px"><input type="file" class="file1" name="file3"></td>
+              			    	</tr>
+				    </tbody>
+           			</table>
+          			</td>
+        		   </tr>
+        		   <tr>
+          			<td height="60" valign="bottom" align="center">
+                			<a href="javascript:window.close()"><img border="0" src="../image/btn/btn_winclose.gif"></a>
+					&nbsp; &nbsp; &nbsp; &nbsp;
+             				<a href="javascript:send_post()"><img border="0" src="../image/btn/btn_save.gif"></a>
+          			</td>
+        		   </tr>
+       			   </form>
+         		    <tr><td height="30"></td></tr>
+                         </table>
+</body>
+<script type="text/javascript">
+var oEditors = [];
+
+// 추가 글꼴 목록
+//var aAdditionalFontSet = [["MS UI Gothic", "MS UI Gothic"], ["Comic Sans MS", "Comic Sans MS"],["TEST","TEST"]];
+
+nhn.husky.EZCreator.createInIFrame({
+        oAppRef: oEditors,
+        elPlaceHolder: "detail_desc",
+        sSkinURI: "./SmartEditor2Skin.html",
+        fCreator: "createSEditor2",
+	    htParams: {
+	        fOnAppLoad: function () {
+                // 에디터 로드 후 포커스를 주고 스타일 설정
+                oEditors.getById["detail_desc"].exec("FOCUS"); 
+                oEditors.getById["detail_desc"].exec("SET_STYLE", [{ 
+                fontFamily: "돋움", 
+                fontSize: "12px", 
+                fontWeight: "bold" 
+            }]);
+        }
+    }
+});
+
+</script>
+
+</html>

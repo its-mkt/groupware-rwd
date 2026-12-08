@@ -1,0 +1,261 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>매출목표 업데이트</title>
+<link type="text/css" rel="stylesheet" href="../../its2/include/css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style type="text/css">
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+
+div#wrap { width:90%; margin:20px 20px; font-family:'Noto Sans KR',sans-serif;}
+div#wrap p  {font-family:'Noto Sans KR',sans-serif; font-size:13px; font-weight:500; margin:10px; color:#666;}
+div#wrap p span {font-family:'Noto Sans KR',sans-serif; font-size:13px; font-weight:500; color:#0076bd;}
+
+#tbl2 { width:98%; margin:10px auto; border:1px solid #ccc; }
+#tbl2 thead th { border-bottom:1px solid #ccc; height:40px;}
+#tbl2 thead td { border-bottom:1px solid #ccc; height:40px;}
+#tbl2 tbody th { background:#fff; color:#666; text-align:center; border-bottom:1px solid #bbb; height:35px; }
+#tbl2 tbody td { background:#fff; color:#666; text-align:center; border-bottom:1px solid #bbb; height:35px; border-left:1px solid #CCC; }
+#tbl2 tfoot th { background:#fff; color:#666; text-align:center; height:55px; }
+#tbl3 { width:98%; margin:10px auto; border:1px solid #ccc; }
+#tbl3 thead th { border-bottom:1px solid #ccc; height:40px;}
+#tbl3 thead td { border-bottom:1px solid #ccc; height:40px;}
+#tbl3 tbody th { background:#fff; color:#666; text-align:center; border-bottom:1px solid #bbb; height:35px; }
+#tbl3 tbody td { background:#fff; color:#666; text-align:center; border-bottom:1px solid #bbb; height:35px;  border-left:1px solid #CCC;}
+#tbl3 tfoot th { background:#fff; color:#666; text-align:center; height:55px; }
+select.sbox { height:30px; border:1px solid #ddd; }
+input.txt { border:1px solid #ddd; height:25px; }
+input.num { text-align:right;padding-right:5px; }
+button.btn { border:1px solid #bbb;padding:3px 10px 5px; font-size:12px;  }
+select.yselect { margin-left:15px; height:30px; border:1px solid #ddd; }
+</style>
+<script language=javascript>
+<!--
+// 전송 단추 클릭 시 호출
+
+function send_post(){
+ var form = document.form2;
+
+ if(!form.name.value) {
+     alert("이름을 입력하세요!");
+     form.name.focus();
+     return ;
+  }
+ if(!form.yyyy.value) {
+     alert("연도를 입력하세요!");
+     form.yyyy.focus();
+     return ;
+  }
+ if(!form.yyyy_target.value) {
+     alert("연도목표를 입력하세요!");
+     form.yyyy_target.focus();
+     return ;
+  }
+ if(!form.mm.value) {
+     alert("월을 입력하세요!");
+     form.mm.focus();
+     return ;
+  }
+ if(!form.mm_target.value) {
+     alert("월 목표액r을 입력하세요!");
+     form.mm_target.focus();
+     return ;
+  }
+
+ form.submit();
+}
+
+//-->
+</script>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap">
+		<p style="text-align:center;margin-bottom:30px;font-size:20px;color:#333; font-weight:600;">영업대표 연도별/월별 매출목표</p>
+	<form name="form3" class="yselect" action="" method="post">
+		<select name="yyyy" class="yselect" onChange="this.form.submit();">
+<option value='2026'>2026 년</option>			<option value="">연도선택</option>
+<option value='2026'> 2026 년</option><option value='2025'> 2025 년</option><option value='2024'> 2024 년</option><option value='2023'> 2023 년</option>
+		</select> &nbsp; &nbsp;
+		<select name="Name" class="yselect" onChange="this.form.submit();">
+<option value=''>이름선택</option><option value='조도하'> 조도하 주임</option><option value='이보온'> 이보온 차장</option><option value='정두빈'> 정두빈 대리</option><option value='임부은'> 임부은 과장</option><option value='임나수'> 임나수 차장</option><option value='장구현'> 장구현 이사</option><option value='조파하'> 조파하 대리</option><option value='윤우인'> 윤우인 차장</option><option value='윤차설'> 윤차설 차장</option><option value='김모진'> 김모진 대리</option><option value='박파진'> 박파진 차장</option><option value='강오지'> 강오지 상무</option><option value='오픈마켓'> 오픈마켓 </option><option value='최로윤'> 최로윤 부장</option><option value='장소준'> 장소준 프로</option><option value='박카진'> 박카진 부장</option><option value='윤오결'> 윤오결 상무</option><option value='김무윤'> 김무윤 부장</option><option value='임로솔'> 임로솔 부장</option><option value='정주솔'> 정주솔 프로</option><option value='정마인'> 정마인 주임</option><option value='김소온'> 김소온 과장</option>		</select>
+	</form>
+<p style="width:96%; text-align:right;"><a href="#"><button type="button" class="btn">매출목표등록</button></a></p>
+<table id="tbl2" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="20%" />
+		<col width="20%" />
+		<col width="20%" />
+		<col width="20%" />
+		<col width="20%" />
+	</colgroup>
+	<thead>
+		<tr style="background:#F0F0F0">
+			<th>이름</th>
+			<td>연도</td>
+			<td>연도 목표</td>
+			<td>월</td>
+			<td>월 목표</td>
+		</tr>
+	</thead>
+	<tbody>
+	</tbody>
+	<tfoot>
+		<tr>
+			<th colspan="3"></th>
+			<th style="text-align:left;border-right:0px solid red;border-left:0px solid blue">계</th>
+			<th style="text-align:center">0</th>
+		</tr>
+	</tfoot>
+</table>
+<p style="width:96%; text-align:center;">2026년 매출목표</p>
+<table id="tbl3" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="30%" />
+		<col width="30%" />
+		<col width="30%" />
+	</colgroup>
+	<thead>
+		<tr style="background:#F0F0F0">
+			<th>이름</th>
+			<td>연도</td>
+			<td>연도 목표</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<th>조도하</th>
+			<td></th>
+			<td>0</th>
+		</tr>
+		<tr>
+			<th>이보온</th>
+			<td>2026</th>
+			<td>384,850,895</th>
+		</tr>
+		<tr>
+			<th>정두빈</th>
+			<td></th>
+			<td>0</th>
+		</tr>
+		<tr>
+			<th>임부은</th>
+			<td>2026</th>
+			<td>3,475,771,649</th>
+		</tr>
+		<tr>
+			<th>임나수</th>
+			<td>2026</th>
+			<td>7,905,757,392</th>
+		</tr>
+		<tr>
+			<th>장구현</th>
+			<td>2026</th>
+			<td>807,997,755</th>
+		</tr>
+		<tr>
+			<th>조파하</th>
+			<td>2026</th>
+			<td>3,475,771,649</th>
+		</tr>
+		<tr>
+			<th>윤우인</th>
+			<td>2026</th>
+			<td>745,266,669</th>
+		</tr>
+		<tr>
+			<th>윤차설</th>
+			<td>2026</th>
+			<td>7,905,757,392</th>
+		</tr>
+		<tr>
+			<th>김모진</th>
+			<td>2026</th>
+			<td>3,475,771,649</th>
+		</tr>
+		<tr>
+			<th>박파진</th>
+			<td>2026</th>
+			<td>7,905,757,392</th>
+		</tr>
+		<tr>
+			<th>강오지</th>
+			<td>2026</th>
+			<td>384,850,895</th>
+		</tr>
+		<tr>
+			<th>오픈마켓</th>
+			<td>2026</th>
+			<td>3,437,081,872</th>
+		</tr>
+		<tr>
+			<th>최로윤</th>
+			<td>2026</th>
+			<td>7,905,757,392</th>
+		</tr>
+		<tr>
+			<th>장소준</th>
+			<td></th>
+			<td>0</th>
+		</tr>
+		<tr>
+			<th>박카진</th>
+			<td>2026</th>
+			<td>7,905,757,392</th>
+		</tr>
+		<tr>
+			<th>윤오결</th>
+			<td></th>
+			<td>0</th>
+		</tr>
+		<tr>
+			<th>김무윤</th>
+			<td>2026</th>
+			<td>7,905,757,392</th>
+		</tr>
+		<tr>
+			<th>임로솔</th>
+			<td>2026</th>
+			<td>3,901,354,826</th>
+		</tr>
+		<tr>
+			<th>정주솔</th>
+			<td></th>
+			<td>0</th>
+		</tr>
+		<tr>
+			<th>정마인</th>
+			<td></th>
+			<td>0</th>
+		</tr>
+	</tbody>
+	<tfoot>
+		<tr>
+			<th></th>
+			<th style="text-align:left;border-right:0px solid red;border-left:0px solid blue">계</th>
+			<th style="text-align:center">25,261,457,620</th>
+		</tr>
+	</tfoot>
+</table>
+</div>
+</body>
+</html>

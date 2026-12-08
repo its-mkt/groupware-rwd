@@ -1,0 +1,1072 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>그룹웨어</title>
+<link type="text/css" rel="stylesheet" href="../../its2/include/css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<!-- 1) Google Fonts 로딩 최적화 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- 2) 기본 CSS -->
+<link rel="stylesheet" href="../../its2/include/css/default.css" />
+
+<!-- 3) Google Fonts 통합 (Lato, Roboto, Noto Sans KR, Asap Condensed, Oswald, Lobster, Poppins) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Lato:wght@300;400;700
+        &family=Roboto:wght@300;400;500;700
+        &family=Noto+Sans+KR:wght@300;400;500;700;900
+        &family=Asap+Condensed:ital,wght@0,400;0,600;1,400
+        &family=Oswald:wght@300;500;700
+        &family=Lobster
+        &family=Poppins:ital,wght@0,300;1,200;1,300
+        &display=swap">
+
+<!-- 4) 나눔 계열 (earlyaccess → 최신 css2 방식으로 변경) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Nanum+Gothic:wght@400;700;800
+        &family=Nanum+Gothic+Coding:wght@400;700
+        &family=Nanum+Myeongjo:wght@400;700;800
+        &display=swap">
+
+<!-- 5) NanumSquare (jsDelivr 하나만 유지) -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
+
+
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style>
+div.quick a.jisi { color:#333 !important;}
+div.quick a.jisi:hover,active { color:#0076BD !important;}
+// 2025.01.14 정두서 추가
+        .se2_textarea {
+            tab-size: 2;
+            -moz-tab-size: 2;
+            -o-tab-size: 2;
+        }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+<script type="text/javascript">
+<!--
+/***
+function calendarBox(ref) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open(ref,"calendarWin",'width=1080,height=850,scrollbars=yes,status=yes,top=0,left=0');
+}
+***/
+
+var calendarWinCount1 = 0;
+
+function calendarBox(ref) {
+	var ua = navigator.userAgent || '';
+	var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+	var w = null;
+	if (mobile) {
+		w = window.open(ref, '_blank');
+	} else {
+		if (typeof calendarWinCount === 'undefined') calendarWinCount = 0;
+		calendarWinCount++;
+		var window_left = (screen.width - 1150) / 2;
+		var window_top = (screen.height - 950) / 2;
+		if (!window_left || window_left < 0 || isNaN(window_left)) window_left = 0;
+		if (!window_top || window_top < 0 || isNaN(window_top)) window_top = 0;
+		w = window.open(ref, 'calendarBWin_' + calendarWinCount, 'width=1150,height=950,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left);
+	}
+	if (!w) {
+		location.href = ref;
+	}
+	return false;
+}
+
+var calendarWinCount = 0;
+
+function calendarRede(today) {
+    calendarWinCount++;
+
+    var window_left = (screen.width  - 1150) / 2;
+    var window_top  = (screen.height - 900)  / 2;
+
+    var features = "width=1150,height=900,scrollbars=yes,status=no" +
+                   ",left=" + window_left +
+                   ",top=" + window_top +
+                   ",location=yes";
+
+    var url = "../calendar_read.html?mydate=" + today + "&param=$para1";
+
+    window.open(url, "calendarWin_" + calendarWinCount, features);
+}
+
+
+//-->
+</script>
+<div id="wrap"><!-- 현재 2100px : 2023.02.16 -->
+	<div id="header">
+		<div class="logo"><a href="../index.html"><img src="../../its2/img/common/img_logo.png" /></a></div>
+		<div class="quick">
+			<ul>
+			<li style="width:1220px;">
+							<a href="../huga_list.html" class="jisi"><b>휴가결재요청 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u> &nbsp; &nbsp; | &nbsp; &nbsp;
+					<a href="../../its2/work/jisi_list.html?itsid=user043" class="jisi">업무일지 지시사항 (<font style="color:#FF0000;font-weight:bold"><blink>0</blink></font>)</a>
+		 <span>|</span> <a href="https://www.itket.com/" target="_blank">쇼핑몰 바로가기</a> <span>|</span> <a href="../ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+			</li>
+			</ul>
+	</div>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function Box1000(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"Win1000",'width=1000,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+a.jej { color:#0786d3 !important; }
+a.jej:hover,active { color:#FF3300; }
+a.under_dev { color:#aaa !important; }
+</style>
+<style>
+ #side dl dt {
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    position: relative;
+    cursor: pointer;
+    padding-right: 25px;
+    font-weight:500;
+  }
+
+ #side .toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 2px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+ #side dl dd {
+    display: none;
+    padding-left: 10px;
+    border-top:1px solid #eee !important;
+    padding:7px 7px 8px 7px !important;
+    transition: background-color 0.3s ease;
+  }
+ #side dl dd:hover,active {
+    background-color:#EBEBEB !important;
+  }
+ #side dl dd:hover,active a {
+    color:#000 !important;
+  }
+
+ #side dl dd a  {
+        color:#555 !important;
+  }
+ #side dl dd a:hover,active  {
+        color:#000 !important;
+  }
+
+ #side dl.active dd {
+    display: block;
+  }
+
+#side dl#pic_dl dd {
+    display: block !important;
+}
+#side dl#pic_dl dd:hover,active a {
+    text-decoration:underline;
+    background-color:#FFF !important;
+    text-underline-offset: 4px; /* 기본값은 auto, px나 em 가능 */
+    text-decoration-thickness: 1px; /* 기본 auto */
+    text-decoration-color: #0076bd;
+}
+
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd id="name_id">
+			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
+				정두빈 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
+					</dd>
+				</dl>
+			</li>
+			<li style="padding-bottom:20px;">
+				<dl style="border:1px solid #d8dcdd;">
+					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+						
+					<dd style="border-right:none"><a href="../todaywork_list.html">업무일지</a></dd>
+						
+					<dd style="border-right:none"><a href="../mkt/index.html">디자인요청서</a></dd>
+						
+					<dd style="border-right:none"><a href="../monthly/index.html">월례회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../sales/index.html">영업본부 주간회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../schedule.html">외부일정 및 휴가</a></dd>
+						
+					<dd style="border-right:none"><a href="../huga_list.html">휴가신청</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its2/quotation/quot_list2.html">ITKET 견적문의 통계</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+                                        <dd><a href="../dissent_list.html" class="user019">소통합시다</a></dd>
+					<dd><a href="../todaywork_list.html">업무일지</a></dd>
+					<dd><a href="../newcrm/index.html">CRM</a></dd>
+					<dd><a href="../purchase/index.html">물품구매요청</a></dd>
+					<dd><a href="../../its2/delivery/index.html">배송요청</a></dd>
+					<dd><a href="../mkt/index.html">디자인요청서</a></dd>
+					<dd><a href="../setting_list.html">셋팅일지(구)</a></dd>
+					<dd><a href="../setask_list.html">셋팅요청서</a></dd>
+					<dd><a href="../quot/index.html">영업실적보고서</a></dd>
+					<dd><a href="../form/form_list.html">업무양식</a></dd>
+					<dd><a href="../docu/index.html">서류발급신청</a></dd>
+					<dd><a href="../epay/epay_listn.html">전자결재</a></dd>
+					<dd><a href="../phonequot/phone_log.html">전화상담접수</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dd><a href="../monthly/index.html">월례회의</a></dd>
+					<dd><a href="../sales/index.html">영업본부 주간회의</a></dd>
+					<dd><a href="../tech/index.html">기술지원본부  주간회의</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dd><a href="../car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
+					<dd><a href="../../its2/car/cardrive_daily.html">차량운행일지</a></dd>
+					<dd><a href="../schedule.html">외부일정 및 휴가</a></dd>
+					<!--<dd><a href="javascript:calendarBox('/its/car_longtime.php');">차량장기일괄등록</a></dd>-->
+					<dd><a href="../../its2/work/leave.html">직원 휴가관리</a></dd>
+					<dd><a href="../huga_list.html" class="user019">휴가신청</a></dd>
+					<dd><a href="../salesman_sche_list.html">영업대표 외출통계</a></dd>
+					<dd><a href="../engineer_schedule.html">엔지니어 외출일정</a></dd>
+					<dd><a href="../engineer_sche_list.html">엔지니어 월간 외출통계</a></dd>
+					<dd><a href="../schedule_list.html">주요일정 정보관리</a></dd>
+					<dd><a href="../../its2/mroom/mroom_list.html">회의실 예약</a></dd>
+				</dl>
+			</li>
+            <li>
+                <dl>
+                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+					<dd><a href="../notice_list.html">사내공지</a></dd>
+					<dd><a href="../free_list.html">칭찬합시다</a></dd>
+                    <dd><a href="../jean_list.html">제안/아이디어</a></dd>
+					<dd><a href="../board/vote_list.html">이벤트게시판</a> <img src="../image/ico/n_icon22.gif" border="0" width="14px"></dd>
+                 </dl>
+            </li>
+			<li>
+				<dl>
+					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dd><a href="#">직원 비상 연락망</a></dd>
+					<dd><a href="../PCinfo.html">직원 PC 사양</a></dd>
+					<dd><a href="../../its2/work/sawoo_dues.html">사우회비관리</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dd><a href="../ad-insight/index.html">광고인사이트</a></dd>
+					<dd><a href="../../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
+					<dd><a href="../naver/index.html">키워드광고 분석</a></dd>
+                                        <dd><a href="../crm/index.html">매출정보</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dd><a href="bizCategory.html">샘플병원003 프린터관리</a></dd>
+					<dd><a href="../mbr/member_list.html">직원정보관리</a></dd>
+				</dl>
+			</li>
+		</ul>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+document.addEventListener('DOMContentLoaded', function () {
+  // ?? 이 줄을 추가하면 새로고침 시 모든 메뉴 열림 상태 초기화
+  Object.keys(localStorage).forEach(function(key) {
+    if (key.startsWith('menuOpen_')) {
+      localStorage.removeItem(key);
+    }
+  });
+
+  const dls = document.querySelectorAll('dl');
+
+  dls.forEach(function(dl, index) {
+    const dt = dl.querySelector('dt');
+    const btn = dt.querySelector('.toggle-btn');
+
+    // 예외 처리
+    if (dt.id === 'picdt' || dt.id === 'qmenu') {
+      if (dt.id === 'qmenu') dl.classList.add('active');
+      return;
+    }
+
+    // ?? 아래 복원 코드는 이제 필요 없음 (초기화되었으니까)
+    // const isOpen = localStorage.getItem('menuOpen_' + index);
+    // if (isOpen === 'true') {
+    //   dl.classList.add('active');
+    //   if (btn) btn.textContent = '-';
+    // }
+
+    dt.addEventListener('click', function () {
+      dl.classList.toggle('active');
+      const isNowOpen = dl.classList.contains('active');
+      if (btn) btn.textContent = isNowOpen ? '-' : '+';
+      localStorage.setItem('menuOpen_' + index, isNowOpen);
+    });
+  });
+});
+-->
+</script>
+	</div>
+
+
+
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function edit_move(str)
+{
+  var str;
+  document.location = str;
+}
+
+function addCategory(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"SrchSupWin",'width=660,height=600,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+
+function price_MOD(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"SrchSupWin",'width=550,height=400,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function parentSendit()
+{
+        var form=document.parentForm;
+
+        if(form.name.value ==""){
+                alert("카테고리명을 입력해 주십시오.");
+                form.name.focus();
+                return false;
+        }else{
+                return true;
+        }
+        if(form.code.value ==""){
+                alert("카테고리코드를 입력해 주십시오.");
+                form.code.focus();
+                return false;
+        }else{
+                return true;
+        }
+}
+//-->
+</script>
+<Style type="text/css"> 
+Body {scrollbar-face-color: #FFFFFF; scrollbar-shadow-color: #A0A0A0; 
+scrollbar-highlight-color: #FFFFFF; scrollbar-3dlight-color: #A0A0A0; 
+scrollbar-darkshadow-color: #F6F6F6; scrollbar-track-color: #F6F6F6; 
+scrollbar-arrow-color: #A0A0A0;} 
+#plist thead th { height:40px;border-bottom:1px solid #bbb; border-right:1px solid #bbb;border-top:1px solid #bbb; background-color:#f4f4f4; font-size:13px; }
+#plist tbody th { font-family:'Lato',sans-serif; height:40px;border-bottom:1px solid #CCC; border-right:1px solid #CCC;font-weight:normal; text-align:center; }
+#plist tbody td { font-family:'Lato',sans-serif; height:40px;border-bottom:1px solid #CCC; border-right:1px solid #CCC;font-weight:normal; text-align:center; }
+#plist tbody td.left { text-align:left; padding-left:10px; }
+#plist tbody td.right { text-align:right; padding-right:10px; }
+a.his { font-size:12px; }
+</Style>
+<div id="contents1" style="width:1150px;float:left;margin-left:20px;background-color:#FFF;padding:0 20px">
+ <table width="1100px" border="0" cellpadding="0" cellspacing="0">
+	<tr><td height="30"></td></tr>
+	<tr><td style="font-size:32px; text-align:center;color:#666;">샘플병원003 납품품목 가격리스트</td></tr>
+	<tr><td height="40px" style="text-align:right"><a href="#" class="his">가격변경이력</a></td></tr>
+	<tr><td>
+		<table width="100%" id="plist" border="0" cellpadding="0" cellspacing="0">
+			<colgroup>
+				<col width="60px" />
+				<col width="150px" />
+				<col  />
+				<col width="150px" />
+				<col width="180px" />
+			</colgroup>
+			<thead>
+			   <tr>
+				<th>번호</th>
+				<th>코드</th>
+				<th>품명</th>
+				<th>단가</th>
+				<th>최종 수정일</th>
+			   </tr>
+			</thead>
+			<tbody>
+			<tr>
+				<th>171</th>
+				<td></td>
+				<td class="left">M12a</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=171');">0</a></td>
+				<td>2024-05-28 17:21:55</td>
+			</tr>
+			<tr>
+				<th>177</th>
+				<td>crm</td>
+				<td class="left">CRM</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=177');">0</a></td>
+				<td>2025-05-08 09:02:22</td>
+			</tr>
+			<tr>
+				<th>17</th>
+				<td>hih001001001</td>
+				<td class="left">CE285A(3,732매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=17');">356,024</a></td>
+				<td>2025-03-04 15:06:08</td>
+			</tr>
+			<tr>
+				<th>18</th>
+				<td>hih001002001</td>
+				<td class="left">CE255XC(68,319매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=18');">439,527</a></td>
+				<td>2012-09-12 16:45:15</td>
+			</tr>
+			<tr>
+				<th>24</th>
+				<td>hih001005001</td>
+				<td class="left">CN045AA_검정(7,429매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=24');">36,776</a></td>
+				<td>2012-09-12 16:51:36</td>
+			</tr>
+			<tr>
+				<th>25</th>
+				<td>hih001005002</td>
+				<td class="left">CN046AA_파랑(1,757매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=25');">85,610</a></td>
+				<td>2012-09-12 16:52:03</td>
+			</tr>
+			<tr>
+				<th>26</th>
+				<td>hih001005003</td>
+				<td class="left">CN047AA_빨강(1,757매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=26');">85,610</a></td>
+				<td>2012-09-12 16:52:27</td>
+			</tr>
+			<tr>
+				<th>27</th>
+				<td>hih001005004</td>
+				<td class="left">CN048AA_노랑(1,757매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=27');">85,610</a></td>
+				<td>2012-09-12 16:52:48</td>
+			</tr>
+			<tr>
+				<th>36</th>
+				<td>hih001008001</td>
+				<td class="left">CE505A(9,285매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=36');">519,766</a></td>
+				<td>2012-09-12 17:49:09</td>
+			</tr>
+			<tr>
+				<th>37</th>
+				<td>hih001009001</td>
+				<td class="left">CE320A_검정(5,832매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=37');">748,333</a></td>
+				<td>2012-09-12 17:49:41</td>
+			</tr>
+			<tr>
+				<th>38</th>
+				<td>hih001009002</td>
+				<td class="left">CE321A_파랑(7,836매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=38');">780,413</a></td>
+				<td>2012-09-12 17:50:03</td>
+			</tr>
+			<tr>
+				<th>39</th>
+				<td>hih001009003</td>
+				<td class="left">CE322A_노랑(7,836매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=39');">780,413</a></td>
+				<td>2012-09-12 17:50:29</td>
+			</tr>
+			<tr>
+				<th>40</th>
+				<td>hih001009004</td>
+				<td class="left">CE323A_빨강(7,836매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=40');">780,413</a></td>
+				<td>2012-09-12 17:50:50</td>
+			</tr>
+			<tr>
+				<th>41</th>
+				<td>hih001010001</td>
+				<td class="left">CB540A_검정(2,076매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=41');">15,591</a></td>
+				<td>2012-09-12 17:51:23</td>
+			</tr>
+			<tr>
+				<th>42</th>
+				<td>hih001010002</td>
+				<td class="left">CB541A_파랑(4,131매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=42');">12,947</a></td>
+				<td>2012-09-12 17:51:41</td>
+			</tr>
+			<tr>
+				<th>43</th>
+				<td>hih001010003</td>
+				<td class="left">CB542A_노랑(4,131매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=43');">12,947</a></td>
+				<td>2012-09-12 17:51:59</td>
+			</tr>
+			<tr>
+				<th>44</th>
+				<td>hih001010004</td>
+				<td class="left">CB543A_빨강(4,131매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=44');">12,947</a></td>
+				<td>2012-09-12 17:52:19</td>
+			</tr>
+			<tr>
+				<th>48</th>
+				<td>hih001013001</td>
+				<td class="left">ML-1710D3(1,925매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=48');">96,372</a></td>
+				<td>2013-01-03 17:51:37</td>
+			</tr>
+			<tr>
+				<th>52</th>
+				<td>hih001014001</td>
+				<td class="left">ML-3470A(5,037매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=52');">62,501</a></td>
+				<td>2013-12-31 11:56:50</td>
+			</tr>
+			<tr>
+				<th>53</th>
+				<td>hih001015001</td>
+				<td class="left">ML-2010D3(5,832매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=53');">93,139</a></td>
+				<td>2013-12-31 11:57:45</td>
+			</tr>
+			<tr>
+				<th>67</th>
+				<td>hih001016001</td>
+				<td class="left">CD887A_검정(600매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=67');">79,862</a></td>
+				<td>2015-03-17 14:01:10</td>
+			</tr>
+			<tr>
+				<th>69</th>
+				<td>hih001016002</td>
+				<td class="left">CD888A_3색 컬러(250매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=69');">79,862</a></td>
+				<td>2015-03-17 14:01:43</td>
+			</tr>
+			<tr>
+				<th>75</th>
+				<td>hih001017001</td>
+				<td class="left">C2P23AA_검정(1,351매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=75');">56,452</a></td>
+				<td>2015-06-29 09:59:26</td>
+			</tr>
+			<tr>
+				<th>77</th>
+				<td>hih001017002</td>
+				<td class="left">C2P24AA_파랑(825매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=77');">48,711</a></td>
+				<td>2015-06-29 10:01:41</td>
+			</tr>
+			<tr>
+				<th>73</th>
+				<td>hih001017003</td>
+				<td class="left">C2P25AA_빨강(825매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=73');">48,711</a></td>
+				<td>2015-06-29 09:59:36</td>
+			</tr>
+			<tr>
+				<th>74</th>
+				<td>hih001017004</td>
+				<td class="left">C2P26AA_노랑(825매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=74');">48,711</a></td>
+				<td>2015-06-29 09:59:36</td>
+			</tr>
+			<tr>
+				<th>84</th>
+				<td>hih001018001</td>
+				<td class="left">CN053AA_검정(1,351매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=84');">84,537</a></td>
+				<td>2015-07-23 18:15:16</td>
+			</tr>
+			<tr>
+				<th>85</th>
+				<td>hih001018002</td>
+				<td class="left">CN054A_파랑(825매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=85');">46,987</a></td>
+				<td>2015-07-23 18:17:38</td>
+			</tr>
+			<tr>
+				<th>86</th>
+				<td>hih001018003</td>
+				<td class="left">CN055A_빨강(825매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=86');">46,987</a></td>
+				<td>2015-07-23 18:30:33</td>
+			</tr>
+			<tr>
+				<th>87</th>
+				<td>hih001018004</td>
+				<td class="left">CN056A_노랑(825매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=87');">46,987</a></td>
+				<td>2015-07-23 18:30:50</td>
+			</tr>
+			<tr>
+				<th>94</th>
+				<td>hih001019001</td>
+				<td class="left">F6U74AA_검정(3,120매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=94');">519,766</a></td>
+				<td>2015-08-24 16:53:26</td>
+			</tr>
+			<tr>
+				<th>95</th>
+				<td>hih001019002</td>
+				<td class="left">F6U71AA_파랑(5,649매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=95');">519,766</a></td>
+				<td>2015-08-24 17:52:04</td>
+			</tr>
+			<tr>
+				<th>96</th>
+				<td>hih001019003</td>
+				<td class="left">F6U72AA_빨강(5,649매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=96');">519,766</a></td>
+				<td>2015-08-24 17:52:43</td>
+			</tr>
+			<tr>
+				<th>97</th>
+				<td>hih001019004</td>
+				<td class="left">F6U73AA_노랑(5,649매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=97');">519,766</a></td>
+				<td>2015-08-24 17:53:25</td>
+			</tr>
+			<tr>
+				<th>101</th>
+				<td>hih001020001</td>
+				<td class="left">CF279A(1,351매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=101');">246,830</a></td>
+				<td>2025-03-05 18:05:52</td>
+			</tr>
+			<tr>
+				<th>103</th>
+				<td>hih001021001</td>
+				<td class="left">INK-K310(검정색)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=103');">52,804</a></td>
+				<td>2025-03-05 18:06:43</td>
+			</tr>
+			<tr>
+				<th>104</th>
+				<td>hih001021002</td>
+				<td class="left">INK-M310(빨강색)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=104');">45,910</a></td>
+				<td>2025-03-05 18:07:02</td>
+			</tr>
+			<tr>
+				<th>105</th>
+				<td>hih001021003</td>
+				<td class="left">INK-Y310(노랑색)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=105');">45,910</a></td>
+				<td>2025-03-05 18:07:34</td>
+			</tr>
+			<tr>
+				<th>106</th>
+				<td>hih001021004</td>
+				<td class="left">INK-C310(파란색)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=106');">45,910</a></td>
+				<td>2025-03-05 18:07:45</td>
+			</tr>
+			<tr>
+				<th>116</th>
+				<td>hih001022001</td>
+				<td class="left">CF287XC(92,375매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=116');">245,663</a></td>
+				<td>2025-03-05 18:09:26</td>
+			</tr>
+			<tr>
+				<th>117</th>
+				<td>hih001022002</td>
+				<td class="left">CF287A-기본(5,335매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=117');">514,779</a></td>
+				<td>2018-10-31 09:21:53</td>
+			</tr>
+			<tr>
+				<th>119</th>
+				<td>hih001023001</td>
+				<td class="left">TN-3290</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=119');">90,537</a></td>
+				<td>2018-11-26 16:03:08</td>
+			</tr>
+			<tr>
+				<th>121</th>
+				<td>hih001024001</td>
+				<td class="left">CF217A(3,732매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=121');">124,581</a></td>
+				<td>2025-03-05 18:10:14</td>
+			</tr>
+			<tr>
+				<th>124</th>
+				<td>hih001025001</td>
+				<td class="left">PGI-750PGBK XL_검정 안료(1,351매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=124');">90,537</a></td>
+				<td>2019-08-27 18:03:22</td>
+			</tr>
+			<tr>
+				<th>125</th>
+				<td>hih001025002</td>
+				<td class="left">CLI-751BK XL_검정 염료(8,785매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=125');">36,776</a></td>
+				<td>2019-08-27 18:03:22</td>
+			</tr>
+			<tr>
+				<th>126</th>
+				<td>hih001025003</td>
+				<td class="left">CLI-751C XL_파랑 염료(700매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=126');">90,537</a></td>
+				<td>2019-08-27 18:04:26</td>
+			</tr>
+			<tr>
+				<th>127</th>
+				<td>hih001025004</td>
+				<td class="left">CLI-751M XL_빨강 염료(670매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=127');">90,537</a></td>
+				<td>2019-08-27 18:06:01</td>
+			</tr>
+			<tr>
+				<th>128</th>
+				<td>hih001025005</td>
+				<td class="left">CLI-751Y XL_노랑 염료(700매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=128');">90,537</a></td>
+				<td>2019-08-27 18:06:47</td>
+			</tr>
+			<tr>
+				<th>131</th>
+				<td>hih001026001</td>
+				<td class="left">CF248A(1,351매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=131');">519,766</a></td>
+				<td>2025-03-05 18:10:44</td>
+			</tr>
+			<tr>
+				<th>133</th>
+				<td>hih001027001</td>
+				<td class="left">W2110X_검정(7,584매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=133');">920,613</a></td>
+				<td>2025-03-05 18:11:18</td>
+			</tr>
+			<tr>
+				<th>134</th>
+				<td>hih001027002</td>
+				<td class="left">W2111X_파랑(1,711매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=134');">827,620</a></td>
+				<td>2025-03-05 18:13:53</td>
+			</tr>
+			<tr>
+				<th>135</th>
+				<td>hih001027003</td>
+				<td class="left">W2112X_노랑(1,711매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=135');">827,620</a></td>
+				<td>2025-03-05 18:14:03</td>
+			</tr>
+			<tr>
+				<th>136</th>
+				<td>hih001027004</td>
+				<td class="left">W2113X_빨강(1,711매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=136');">827,620</a></td>
+				<td>2025-03-05 18:14:14</td>
+			</tr>
+			<tr>
+				<th>138</th>
+				<td>hih001028001</td>
+				<td class="left">T03Y100 검정 (3,103매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=138');">36,776</a></td>
+				<td>2025-03-05 18:15:04</td>
+			</tr>
+			<tr>
+				<th>139</th>
+				<td>hih001028002</td>
+				<td class="left">T03Y200 파랑 (2,650매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=139');">60,403</a></td>
+				<td>2025-03-05 18:15:20</td>
+			</tr>
+			<tr>
+				<th>140</th>
+				<td>hih001028003</td>
+				<td class="left">T03Y300 빨강 (2,650매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=140');">60,403</a></td>
+				<td>2025-03-05 18:15:27</td>
+			</tr>
+			<tr>
+				<th>141</th>
+				<td>hih001028004</td>
+				<td class="left">T03Y400 노랑 (2,650매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=141');">60,403</a></td>
+				<td>2025-03-05 18:15:36</td>
+			</tr>
+			<tr>
+				<th>143</th>
+				<td>hih001029001</td>
+				<td class="left">CLT-K404S_검정(1,757매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=143');">40,951</a></td>
+				<td>2020-12-14 12:37:41</td>
+			</tr>
+			<tr>
+				<th>144</th>
+				<td>hih001029002</td>
+				<td class="left">CLT-C404S_파랑(1,351매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=144');">98,435</a></td>
+				<td>2020-12-14 12:42:52</td>
+			</tr>
+			<tr>
+				<th>145</th>
+				<td>hih001029003</td>
+				<td class="left">CLT-M404S_빨강(1,351매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=145');">98,435</a></td>
+				<td>2020-12-14 12:42:52</td>
+			</tr>
+			<tr>
+				<th>146</th>
+				<td>hih001029004</td>
+				<td class="left">CLT-Y404S_노랑(1,351매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=146');">98,435</a></td>
+				<td>2020-12-14 12:42:52</td>
+			</tr>
+			<tr>
+				<th>159</th>
+				<td>hih001031001</td>
+				<td class="left">INK-K610 검정 (2,650매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=159');">36,776</a></td>
+				<td>2024-10-25 17:43:22</td>
+			</tr>
+			<tr>
+				<th>160</th>
+				<td>hih001031002</td>
+				<td class="left">INK-C610 파랑 (8,825매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=160');">60,403</a></td>
+				<td>2024-10-25 17:43:22</td>
+			</tr>
+			<tr>
+				<th>161</th>
+				<td>hih001031003</td>
+				<td class="left">INK-M610 빨강 (8,825매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=161');">60,403</a></td>
+				<td>2024-10-25 17:43:22</td>
+			</tr>
+			<tr>
+				<th>162</th>
+				<td>hih001031004</td>
+				<td class="left">INK-Y610 노랑 (8,825매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=162');">60,403</a></td>
+				<td>2024-10-25 17:43:22</td>
+			</tr>
+			<tr>
+				<th>174</th>
+				<td>hih001031005</td>
+				<td class="left">MLT-K200L 검정(47,735매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=174');">0</a></td>
+				<td>2024-10-25 17:43:22</td>
+			</tr>
+			<tr>
+				<th>164</th>
+				<td>hih001032001</td>
+				<td class="left">CE390A</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=164');">439,527</a></td>
+				<td>2022-09-26 17:57:37</td>
+			</tr>
+			<tr>
+				<th>166</th>
+				<td>hih001033001</td>
+				<td class="left">Brother TN-2380(2.600매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=166');">83,764</a></td>
+				<td>2025-05-12 11:22:32</td>
+			</tr>
+			<tr>
+				<th>168</th>
+				<td>hih001034001</td>
+				<td class="left">TK-3165K 검정 (68,319매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=168');">204,881</a></td>
+				<td>2023-01-13 18:38:28</td>
+			</tr>
+			<tr>
+				<th>176</th>
+				<td>hih001035001</td>
+				<td class="left">MLT-K200L 검정(47,735매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=176');">519,766</a></td>
+				<td>2024-10-25 17:46:07</td>
+			</tr>
+			<tr>
+				<th>182</th>
+				<td>hih001036001</td>
+				<td class="left">CLT-K510S/C510S/M510S/Y510S_4색 1세트(재생)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=182');">477,272</a></td>
+				<td>2025-05-12 11:30:13</td>
+			</tr>
+			<tr>
+				<th>183</th>
+				<td>hih001036002</td>
+				<td class="left">CLT-K510S_검정</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=183');">90,537</a></td>
+				<td>2025-05-28 14:14:28</td>
+			</tr>
+			<tr>
+				<th>184</th>
+				<td>hih001036003</td>
+				<td class="left">CLT-C510S_파랑</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=184');">90,537</a></td>
+				<td>2025-05-28 14:14:28</td>
+			</tr>
+			<tr>
+				<th>185</th>
+				<td>hih001036004</td>
+				<td class="left">CLT-M510S_빨강</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=185');">90,537</a></td>
+				<td>2025-05-28 14:16:21</td>
+			</tr>
+			<tr>
+				<th>186</th>
+				<td>hih001036005</td>
+				<td class="left">CLT-Y510S_노랑</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=186');">90,537</a></td>
+				<td>2025-05-28 14:17:06</td>
+			</tr>
+			<tr>
+				<th>148</th>
+				<td>hih00123001</td>
+				<td class="left">T00V100 검정 (3,853매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=148');">36,776</a></td>
+				<td>2025-03-05 18:16:32</td>
+			</tr>
+			<tr>
+				<th>149</th>
+				<td>hih00123002</td>
+				<td class="left">T00V200 파랑 (3,103매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=149');">60,403</a></td>
+				<td>2025-03-05 18:16:44</td>
+			</tr>
+			<tr>
+				<th>150</th>
+				<td>hih00123003</td>
+				<td class="left">T00V300 빨강 (3,103매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=150');">60,403</a></td>
+				<td>2025-03-05 18:16:52</td>
+			</tr>
+			<tr>
+				<th>151</th>
+				<td>hih00123004</td>
+				<td class="left">T00V400 노랑 (3,103매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=151');">60,403</a></td>
+				<td>2025-03-05 18:17:01</td>
+			</tr>
+			<tr>
+				<th>157</th>
+				<td>hih00130001</td>
+				<td class="left">W1500A(975매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=157');">519,766</a></td>
+				<td>2025-03-05 18:17:16</td>
+			</tr>
+			<tr>
+				<th>154</th>
+				<td>hih0014001</td>
+				<td class="left">CF276A(1,925매)</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=154');">746,175</a></td>
+				<td>2025-03-05 18:17:56</td>
+			</tr>
+			<tr>
+				<th>4</th>
+				<td>hih002</td>
+				<td class="left">Server</td>
+				<td class="right"><a href="javascript:price_MOD('./price_mod.php?num=4');">0</a></td>
+				<td>2017-12-18 19:04:28</td>
+			</tr>
+			</tbody>
+		</table>
+	</td></tr>
+	<tr><td height="10px"></td></tr>
+ </table>
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

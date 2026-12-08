@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>그룹웨어 디자인 토큰</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: var(--gw-space-30); font-family: var(--gw-font-base); font-size: var(--gw-fs-body); color: var(--gw-text); background: var(--gw-bg-page); letter-spacing: var(--gw-ls-default); line-height: var(--gw-lh-normal); }
+  h1 { font-size: var(--gw-fs-page); margin: 0 0 var(--gw-space-5); }
+  h2 { font-size: var(--gw-fs-section); margin: var(--gw-space-40) 0 var(--gw-space-15); padding-bottom: var(--gw-space-10); border-bottom: 2px solid var(--gw-border-accent); }
+  .desc { color: var(--gw-text-muted); margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--gw-space-10); }
+  .sw { border: 1px solid var(--gw-border-light); }
+  .sw i { display: block; height: 48px; }
+  .sw span { display: block; padding: var(--gw-space-5) var(--gw-space-7); font-size: var(--gw-fs-11); }
+  .sw b { display: block; font-size: var(--gw-fs-12); }
+  .cat { display: flex; flex-direction: column; width: var(--gw-side-width); }
+  .cat div { color: var(--gw-text-inverse); font-size: var(--gw-fs-13); font-weight: var(--gw-fw-bold); text-align: center; padding: var(--gw-space-10) 0; }
+  .type p { margin: 0 0 var(--gw-space-10); }
+  .type code { color: var(--gw-text-subtle); font-size: var(--gw-fs-11); margin-left: var(--gw-space-10); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--gw-space-10); align-items: center; }
+  .btn { height: var(--gw-control-md); padding: 0 var(--gw-space-10); border-radius: var(--gw-radius-sm); font: inherit; border: 1px solid var(--gw-border); background: var(--gw-gray-50); color: var(--gw-text); cursor: pointer; }
+  .btn-primary { background: var(--gw-bg-brand); border-color: var(--gw-bg-brand); color: var(--gw-text-inverse); }
+  .btn-dark { background: var(--gw-gray-700); border-color: var(--gw-gray-750); color: var(--gw-text-inverse); }
+  .btn-lg { height: var(--gw-control-lg); }
+  .btn-danger { color: var(--gw-text-danger); }
+  .inp { height: var(--gw-control-md); border: 1px solid var(--gw-border); border-radius: 0; padding: 0 var(--gw-space-7); font: inherit; }
+  .inp:focus { outline: none; border-color: var(--gw-border-accent); }
+  table { border-collapse: collapse; width: 100%; max-width: var(--gw-content-md); }
+  th { background: var(--gw-bg-table-head); border: 1px solid var(--gw-border-light); border-top: 2px solid var(--gw-border-accent); padding: var(--gw-space-10) 0; font-size: var(--gw-fs-13); font-weight: var(--gw-fw-bold); }
+  td { border: 1px solid var(--gw-border-light); height: var(--gw-row-height); padding: var(--gw-space-7) var(--gw-space-10); }
+  td.c { text-align: center; } td.n { text-align: right; font-family: var(--gw-font-numeric); font-variant-numeric: tabular-nums; }
+  tr.hl td { background: var(--gw-bg-highlight); }
+  a { color: var(--gw-text-link); text-decoration: none; } a:hover { color: var(--gw-text-link-hover); }
+  .pager { display: flex; gap: var(--gw-space-5); }
+  .pager a { min-width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--gw-border); color: var(--gw-gray-550); }
+  .pager a.on { background: var(--gw-blue-800); border-color: var(--gw-blue-900); color: var(--gw-text-inverse); }
+  .cal { display: grid; grid-template-columns: repeat(7, 44px); gap: 1px; }
+  .cal span { height: 36px; display: flex; align-items: center; justify-content: center; background: var(--gw-gray-75); }
+  .pop { width: 320px; padding: var(--gw-space-20); background: var(--gw-white); border-radius: var(--gw-radius-lg); box-shadow: var(--gw-shadow-md); }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+  <h1>그룹웨어 디자인 토큰</h1>
+  <p class="desc">실제 그룹웨어에서 뽑은 값입니다. 규칙은 <code>DESIGN-RULES.md</code>, 값은 <code>tokens.css</code> / <code>tokens.json</code>에 있습니다. 이 클론에서만 씁니다.</p>
+
+  <h2>대표색 (blue)</h2>
+  <div class="grid" id="blue"></div>
+
+  <h2>회색 (gray)</h2>
+  <div class="grid" id="gray"></div>
+
+  <h2>메뉴 분류색</h2>
+  <div class="cat">
+    <div style="background:var(--gw-cat-quick)">퀵 메뉴</div>
+    <div style="background:var(--gw-cat-work)">업무관리</div>
+    <div style="background:var(--gw-cat-meeting)">회 의</div>
+    <div style="background:var(--gw-cat-schedule)">일정관리</div>
+    <div style="background:var(--gw-cat-board)">게시판</div>
+    <div style="background:var(--gw-cat-member)">직원정보</div>
+    <div style="background:var(--gw-cat-customer)">고객사 서비스</div>
+    <div style="background:var(--gw-cat-stats)">통계자료</div>
+    <div style="background:var(--gw-cat-admin)">관리자메뉴</div>
+  </div>
+
+  <h2>상태색</h2>
+  <div class="grid" id="status"></div>
+
+  <h2>글자</h2>
+  <div class="type">
+    <p style="font-size:var(--gw-fs-display);font-weight:700">공지사항<code>display 36</code></p>
+    <p style="font-size:var(--gw-fs-page);font-weight:700">직원정보 관리<code>page 26</code></p>
+    <p style="font-size:var(--gw-fs-section);font-weight:700">주요일정<code>section 20</code></p>
+    <p style="font-size:var(--gw-fs-subtitle);font-weight:700">오늘 외근일정<code>subtitle 16</code></p>
+    <p style="font-size:var(--gw-fs-body-lg);font-weight:700">표 머리 · 메뉴<code>body-lg 13</code></p>
+    <p style="font-size:var(--gw-fs-body)">본문 기본 글자입니다. 등록된 주요일정이 없습니다.<code>body 12</code></p>
+    <p style="font-size:var(--gw-fs-caption);color:var(--gw-text-subtle)">홈 &gt; 그룹웨어 &gt; 사내공지<code>caption 11</code></p>
+  </div>
+
+  <h2>버튼 · 입력창</h2>
+  <div class="row">
+    <button class="btn btn-primary">일지쓰기</button>
+    <button class="btn">검색</button>
+    <button class="btn btn-dark">신규등록</button>
+    <button class="btn btn-danger">삭제</button>
+    <button class="btn btn-lg">2026-12-07 전체보기</button>
+    <input class="inp" placeholder="고객사명">
+    <select class="inp"><option>고객유형</option></select>
+  </div>
+
+  <h2>표</h2>
+  <table>
+    <thead><tr><th>No</th><th>고객사</th><th>담당자</th><th>금액</th><th>상태</th></tr></thead>
+    <tbody>
+      <tr><td class="c">3</td><td><a href="#">(주)샘플기업001</a></td><td class="c">홍길동</td><td class="n">12,400,000</td><td class="c">진행</td></tr>
+      <tr class="hl"><td class="c">2</td><td><a href="#">샘플대학교001</a></td><td class="c">김샘플</td><td class="n">980,000</td><td class="c">미반영</td></tr>
+      <tr><td class="c">1</td><td><a href="#">샘플병원001</a></td><td class="c">이더미</td><td class="n">1,250,500</td><td class="c">완료</td></tr>
+    </tbody>
+  </table>
+
+  <h2>페이지 번호</h2>
+  <div class="pager"><a href="#" class="on">1</a><a href="#">2</a><a href="#">3</a><a href="#">4</a></div>
+
+  <h2>달력</h2>
+  <div class="cal">
+    <span style="color:var(--gw-red)">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span style="color:var(--gw-blue-day)">토</span>
+    <span style="color:var(--gw-red)">6</span><span>7</span><span style="background:var(--gw-green-today)">8</span><span>9</span><span>10</span><span style="background:var(--gw-pink-holiday)">11</span><span style="color:var(--gw-blue-day)">12</span>
+  </div>
+
+  <h2>팝업</h2>
+  <div class="pop"><b>레이어 팝업</b><p class="desc">그림자 md, 모서리 6px</p></div>
+
+<script>
+  const css = getComputedStyle(document.documentElement);
+  const fill = (id, names) => {
+    document.getElementById(id).innerHTML = names.map(n => {
+      const v = css.getPropertyValue('--gw-' + n).trim();
+      return '<div class="sw"><i style="background:' + v + '"></i><span><b>' + n + '</b>' + v + '</span></div>';
+    }).join('');
+  };
+  fill('blue', ['blue-50','blue-100','blue-200','blue-400','blue-500','blue-550','blue-600','blue-700','blue-800','blue-900']);
+  fill('gray', ['white','gray-50','gray-75','gray-100','gray-150','gray-200','gray-300','gray-400','gray-450','gray-500','gray-550','gray-600','gray-700','gray-750','gray-800','black']);
+  fill('status', ['red','red-strong','orange','blue-day','yellow','yellow-soft','green-today','green-soft','cyan-soft','pink-holiday','beige-head','cat-epay']);
+</script>
+</body>
+</html>

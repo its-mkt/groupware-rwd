@@ -1,0 +1,572 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>그룹웨어</title>
+<!-- 1) Google Fonts 로딩 최적화 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- 2) 기본 CSS -->
+<link rel="stylesheet" href="../include/css/default.css" />
+
+<!-- 3) Google Fonts 통합 (Lato, Roboto, Noto Sans KR, Asap Condensed, Oswald, Lobster, Poppins) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Lato:wght@300;400;700
+        &family=Roboto:wght@300;400;500;700
+        &family=Noto+Sans+KR:wght@300;400;500;700;900
+        &family=Asap+Condensed:ital,wght@0,400;0,600;1,400
+        &family=Oswald:wght@300;500;700
+        &family=Lobster
+        &family=Poppins:ital,wght@0,300;1,200;1,300
+        &display=swap">
+
+<!-- 4) 나눔 계열 (earlyaccess → 최신 css2 방식으로 변경) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Nanum+Gothic:wght@400;700;800
+        &family=Nanum+Gothic+Coding:wght@400;700
+        &family=Nanum+Myeongjo:wght@400;700;800
+        &display=swap">
+
+<!-- 5) NanumSquare (jsDelivr 하나만 유지) -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
+
+<!-- Digital-7: 이 URL은 실제로는 폰트가 안 나올 가능성이 큼 (Google Fonts에 없음) -->
+<!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Digital-7&display=swap"> -->
+
+<script type="text/javascript" src="../include/js/lib/jquery.min.js"></script>
+<style>
+div.quick a.jisi {
+    color: #333 !important;
+}
+div.quick a.jisi:hover,
+div.quick a.jisi:active {
+    color: #0076BD !important;
+}
+.gw-mobile-banner {
+    display:inline-block;
+    width:500px;
+    height:60px;
+    border:1px solid #000;
+    background-color:#fdec31;
+    margin:0px 0px 10px 60px;
+    line-height:60px;       /* 글자 세로 가운데 정렬 */
+    font-family:'Noto Sans KR',sans-serif;
+    font-size:40px;
+    text-align:center;      /* 가로 가운데 정렬 */
+    vertical-align:middle;  /* 로고와 수직 정렬 맞추기 */
+    cursor:pointer;         /* 마우스 올리면 손가락 커서 */
+}
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<script type="text/javascript">
+function signCheckBOX(ref, event) {
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+    var options = 'width=550,height=400,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+    window.open(ref, "signCheckBoxWin", options);
+}
+function signCheckBOXB(ref, event) {
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+    var options = 'width=550,height=390,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+    window.open(ref, "signCheckBoxWin", options);
+}
+</script>
+<script type="text/javascript">
+<!--
+function calendarBox(ref) {
+	var ua = navigator.userAgent || '';
+	var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+	var w = null;
+	if (mobile) {
+		w = window.open(ref, '_blank');
+	} else {
+		if (typeof calendarWinCount === 'undefined') calendarWinCount = 0;
+		calendarWinCount++;
+		var window_left = (screen.width - 1150) / 2;
+		var window_top = (screen.height - 950) / 2;
+		if (!window_left || window_left < 0 || isNaN(window_left)) window_left = 0;
+		if (!window_top || window_top < 0 || isNaN(window_top)) window_top = 0;
+		w = window.open(ref, 'calendarWin_' + calendarWinCount, 'width=1150,height=950,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left);
+	}
+	if (!w) {
+		location.href = ref;
+	}
+	return false;
+}
+function calendarRede(today) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open("../../its/calendar_read.html?mydate="+today+"&param=$para1","calendarWin",'width=1150,height=900,scrollbars=yes,status=no,top=0,left=0,location=yes');
+}
+
+//-->
+</script>
+<div id="wrap"><!-- 현재 1820px : 2023.02.08 -->
+	<div id="header" style="width:1320px">
+		<div class="gw-santa" data-duration="10" data-size="170" style="position:absolute;left:200px;top:8px;width:672px;height:64px;z-index:5"></div>
+		<script type="text/javascript" src="../include/js/gw-santa.js?v=261207c" defer></script>
+		<div class="logo">
+                <a href="../../its/index.html"><img src="../img/common/img_logo.png" /></a>
+        </div>
+		<div class="quick">
+			<ul><li>
+					<a href="javascript:void(0);" class="jisi" onclick="signCheckBOX('../../its/epay/signCheck.html?tot_lamp=0', event);"><b>전자결재 미결재건 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u><span><a href="javascript:void(0);" class="jisi" onclick="signCheckBOXB('../../its/epay/signCheckn.html?tot_lamp=0', event);">|</a></span>
+				 <a href="https://www.itket.com/" target="_blank">ITKET 바로가기</a> <span>|</span> <a href="../../its/ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+			</li></ul>
+	</div>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function Box1000(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"Win1000",'width=1000,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+a.jej { color:#0786d3 !important; }
+a.jej:hover,active { color:#FF3300; }
+a.under_dev { color:#aaa !important; }
+</style>
+<style>
+ #side dl dt {
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    position: relative;
+    cursor: pointer;
+    padding-right: 25px;
+    font-weight:500;
+  }
+
+ #side .toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 2px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+ #side dl dd {
+    display: none;
+    padding-left: 10px;
+    border-top:1px solid #eee !important;
+    padding:7px 7px 8px 7px !important;
+    transition: background-color 0.3s ease;
+  }
+ #side dl dd:hover,active {
+    background-color:#EBEBEB !important;
+  }
+ #side dl dd:hover,active a {
+    color:#000 !important;
+  }
+
+ #side dl dd a  {
+        color:#555 !important;
+  }
+ #side dl dd a:hover,active  {
+        color:#000 !important;
+  }
+
+ #side dl.active dd {
+    display: block;
+  }
+
+#side dl#pic_dl dd {
+    display: block !important;
+}
+#side dl#pic_dl dd:hover,active a {
+    text-decoration:underline;
+    background-color:#FFF !important;
+    text-underline-offset: 4px; /* 기본값은 auto, px나 em 가능 */
+    text-decoration-thickness: 1px; /* 기본 auto */
+    text-decoration-color: #0076bd;
+}
+
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd id="name_id">
+			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
+				정두빈 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
+					</dd>
+				</dl>
+			</li>
+			<li style="padding-bottom:20px;">
+				<dl style="border:1px solid #d8dcdd;">
+					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+						
+					<dd style="border-right:none"><a href="../../its/todaywork_list.html">업무일지</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/mkt/index.html">디자인요청서</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/monthly/index.html">월례회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/sales/index.html">영업본부 주간회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/schedule.html">외부일정 및 휴가</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/huga_list.html">휴가신청</a></dd>
+						
+					<dd style="border-right:none"><a href="../quotation/quot_list2.html">ITKET 견적문의 통계</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+                                        <dd><a href="../../its/dissent_list.html" class="user019">소통합시다</a></dd>
+					<dd><a href="../../its/todaywork_list.html">업무일지</a></dd>
+					<dd><a href="../../its/newcrm/index.html">CRM</a></dd>
+					<dd><a href="../../its/purchase/index.html">물품구매요청</a></dd>
+					<dd><a href="../delivery/index.html">배송요청</a></dd>
+					<dd><a href="../../its/mkt/index.html">디자인요청서</a></dd>
+					<dd><a href="../../its/setting_list.html">셋팅일지(구)</a></dd>
+					<dd><a href="../../its/setask_list.html">셋팅요청서</a></dd>
+					<dd><a href="../../its/quot/index.html">영업실적보고서</a></dd>
+					<dd><a href="../../its/form/form_list.html">업무양식</a></dd>
+					<dd><a href="../../its/docu/index.html">서류발급신청</a></dd>
+					<dd><a href="../../its/epay/epay_listn.html">전자결재</a></dd>
+					<dd><a href="../../its/phonequot/phone_log.html">전화상담접수</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dd><a href="../../its/monthly/index.html">월례회의</a></dd>
+					<dd><a href="../../its/sales/index.html">영업본부 주간회의</a></dd>
+					<dd><a href="../../its/tech/index.html">기술지원본부  주간회의</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dd><a href="../../its/car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
+					<dd><a href="../car/cardrive_daily.html">차량운행일지</a></dd>
+					<dd><a href="../../its/schedule.html">외부일정 및 휴가</a></dd>
+					<!--<dd><a href="javascript:calendarBox('/its/car_longtime.php');">차량장기일괄등록</a></dd>-->
+					<dd><a href="leave.html">직원 휴가관리</a></dd>
+					<dd><a href="../../its/huga_list.html" class="user019">휴가신청</a></dd>
+					<dd><a href="../../its/salesman_sche_list.html">영업대표 외출통계</a></dd>
+					<dd><a href="../../its/engineer_schedule.html">엔지니어 외출일정</a></dd>
+					<dd><a href="../../its/engineer_sche_list.html">엔지니어 월간 외출통계</a></dd>
+					<dd><a href="../../its/schedule_list.html">주요일정 정보관리</a></dd>
+					<dd><a href="../mroom/mroom_list.html">회의실 예약</a></dd>
+				</dl>
+			</li>
+            <li>
+                <dl>
+                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+					<dd><a href="../../its/notice_list.html">사내공지</a></dd>
+					<dd><a href="../../its/free_list.html">칭찬합시다</a></dd>
+                    <dd><a href="../../its/jean_list.html">제안/아이디어</a></dd>
+					<dd><a href="../../its/board/vote_list.html">이벤트게시판</a> <img src="../../its/image/ico/n_icon22.gif" border="0" width="14px"></dd>
+                 </dl>
+            </li>
+			<li>
+				<dl>
+					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dd><a href="#">직원 비상 연락망</a></dd>
+					<dd><a href="../../its/PCinfo.html">직원 PC 사양</a></dd>
+					<dd><a href="sawoo_dues.html">사우회비관리</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dd><a href="../../its/ad-insight/index.html">광고인사이트</a></dd>
+					<dd><a href="../quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
+					<dd><a href="../../its/naver/index.html">키워드광고 분석</a></dd>
+                                        <dd><a href="../../its/crm/index.html">매출정보</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dd><a href="../../its/hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
+					<dd><a href="../../its/mbr/member_list.html">직원정보관리</a></dd>
+				</dl>
+			</li>
+		</ul>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+document.addEventListener('DOMContentLoaded', function () {
+  // ?? 이 줄을 추가하면 새로고침 시 모든 메뉴 열림 상태 초기화
+  Object.keys(localStorage).forEach(function(key) {
+    if (key.startsWith('menuOpen_')) {
+      localStorage.removeItem(key);
+    }
+  });
+
+  const dls = document.querySelectorAll('dl');
+
+  dls.forEach(function(dl, index) {
+    const dt = dl.querySelector('dt');
+    const btn = dt.querySelector('.toggle-btn');
+
+    // 예외 처리
+    if (dt.id === 'picdt' || dt.id === 'qmenu') {
+      if (dt.id === 'qmenu') dl.classList.add('active');
+      return;
+    }
+
+    // ?? 아래 복원 코드는 이제 필요 없음 (초기화되었으니까)
+    // const isOpen = localStorage.getItem('menuOpen_' + index);
+    // if (isOpen === 'true') {
+    //   dl.classList.add('active');
+    //   if (btn) btn.textContent = '-';
+    // }
+
+    dt.addEventListener('click', function () {
+      dl.classList.toggle('active');
+      const isNowOpen = dl.classList.contains('active');
+      if (btn) btn.textContent = isNowOpen ? '-' : '+';
+      localStorage.setItem('menuOpen_' + index, isNowOpen);
+    });
+  });
+});
+-->
+</script>
+	</div>
+
+
+
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function yuncha_MOD(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"YunchaWin",'width=450,height=300,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function posang_BOX(ref) {
+   var window_left = (screen.width-640)/2+100;
+   var window_top = 100;
+   window.open(ref,"PosangHugaWin",'width=800,height=900,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"ChangeImageWin",'width=450,height=300,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function banban_Peep(id) {
+   var w = 600;
+   var h = 600;
+   var window_left = (screen.width-w)/2;
+   var window_top = (screen.height-h)/2;
+   window.open('banban_huga_peep.html?ID=' + encodeURIComponent(id), "BanbanPeep", 'width=' + w + ',height=' + h + ',scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left);
+}
+//-->
+</script>
+<div id="contents" style="background:#FFF; border-right:0px solid #CCC;padding-bottom:20px">
+<div id="todaywork_list_tbl" style="width:1300px; margin:20px 20px">
+<style type="text/css">
+div#leaveTitle { font-size:18px; padding:10px 0 20px 0; }
+table#leaveTbl { width:100%; background:#BBB; }
+table#leaveTbl thead tr th { background:#166290; color:#FFF; padding:15px 0; }
+table#leaveTbl thead tr th a { color:#FFF; }
+table#leaveTbl thead tr th a:hover,active { color:#FFFF00; text-decoration:under; }
+table#leaveTbl tbody tr th,
+table#leaveTbl tbody tr td { background:#FFF; padding:10px 0; text-align:center; }
+table#leaveTbl tbody tr td.day { font-family:'Lato',sans-serif !important; font-size:14px !important; }
+table#leaveTbl tbody tr td div { padding:5px 3px 5px 5px; text-align:left; color:#555; }
+table#leaveTbl tbody tr td div.topline { padding:5px 3px 5px 5px; border-top:1px solid #999; text-align:left; }
+table#leaveTbl tbody tr td div.bgcolor { background-color:#ddf6c2; }
+table#leaveTbl tbody tr td.status { padding:0 !important; line-height:1.12; }
+table#leaveTbl tbody tr td.status div { display:flex; align-items:center; padding:4px 8px; min-height:0; text-align:left; color:#555; }
+table#leaveTbl tbody tr td.status .status-label { flex:0 0 120px; box-sizing:border-box; padding-left:5px; text-align:left; white-space:nowrap; font-family:'Noto Sans KR',sans-serif; font-weight:normal; font-size:12px; }
+table#leaveTbl tbody tr td.status .status-colon { flex:0 0 14px; margin-left:-40px; text-align:center; font-family:'Noto Sans KR',sans-serif; font-weight:normal; font-size:12px; }
+table#leaveTbl tbody tr td.status .status-value { flex:1; padding-left:10px; text-align:left; font-family:'Lato',sans-serif; font-size:12px; }
+table#leaveTbl tbody tr td.status div.status-on-dark,
+table#leaveTbl tbody tr td.status div.status-on-dark .status-label,
+table#leaveTbl tbody tr td.status div.status-on-dark .status-colon,
+table#leaveTbl tbody tr td.status div.status-on-dark .status-value,
+table#leaveTbl tbody tr td.status div.status-on-dark font { color:#FFF !important; }
+table#leaveTbl tbody tr td.status a.banban-link { color:inherit; text-decoration:underline; cursor:pointer; }
+</style>
+<!--h3>세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화</h3-->
+<div id="leaveTitle">
+	<form name="form1" method="get" action="leave.html">
+	<select name="year" style="font-size:18px;color:#000" onChange="this.form.submit();";>
+<option value='2026' selected>2026</option>        <option value="">선택</option>
+        <option value="2027">2027</option>
+<option value='2026'>2026</option><option value='2025'>2025</option><option value='2024'>2024</option><option value='2023'>2023</option><option value='2022'>2022</option>		<option value="2021">2021</option>
+		<option value="2020">2020</option>
+		<option value="2019">2019</option>
+	</select>
+	년 연차휴가 정보
+	</form>
+</div>
+<div style="padding:0px 0px 10px 0px;font-size:12px;line-height:2.0">
+※ <font color="#238AE0">실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트</font>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+&nbsp;&nbsp;
+	<a href="javascript:yuncha_MOD('yuncha_desc.php');">연차일수</a>
+&nbsp;&nbsp;
+	<a href="../../its/hugause_list.html">직원휴가사용내역</a>
+<br>
+</div>
+
+<table id="leaveTbl" border="0" cellpadding="0" cellspacing="1">
+<colgroup>
+	<col width="130px" />
+	<col width="74px" />
+	<col width="74px" />
+	<col width="74px" />
+	<col width="74px" />
+	<col width="74px" />
+	<col width="74px" />
+	<col width="74px" />
+	<col width="74px" />
+	<col width="74px" />
+	<col width="74px" />
+	<col width="74px" />
+	<col width="74px" />
+	<col width="190px" />
+	<col />
+</colgroup>
+<thead>
+	<tr>
+		<th><a href="leave.html?orderby=">이름</a></th>
+		<th>1월</th>
+		<th>2월</th>
+		<th>3월</th>
+		<th>4월</th>
+		<th>5월</th>
+		<th>6월</th>
+		<th>7월</th>
+		<th>8월</th>
+		<th>9월</th>
+		<th>10월</th>
+		<th>11월</th>
+		<th>12월</th>
+		<th>휴가현황</th>
+		<th>관리</th>
+	</tr>
+</thead>
+<tbody>
+	<tr>
+		<th style="line-height:1.4; font-family:'Noto Sans KR','Lato',sans-serif; font-size:14px;font-weight:500">
+		정두빈 대리<br><font color="#777">(2026/10/01)</font>
+		</th>
+		<td class="day"  >0</td>
+		<td class="day"  >0</td>
+		<td class="day"  >0</td>
+		<td class="day"  >0</td>
+		<td class="day"  >0</td>
+		<td class="day"  >0</td>
+		<td class="day"  >0</td>
+		<td class="day"  >0</td>
+		<td class="day"  >0</td>
+		<td class="day"  >0</td>
+			<td class="day" style='background:#EBEBEB;color:#DD3300;cursor:pointer' onClick="javascript:window.open('holidayinfo_peep.html?ID=user043&mydate=2026-11','Peep','width=500, height=600');" style="cursor:pointer"  >- 1</td>
+		<td class="day"  >0</td>
+		<td class="status">
+						<div>
+							<span class="status-label">26년 연차일수</span><span class="status-colon">:</span>
+							<span class="status-value">2.00        							</span>
+						</div>
+						<div><span class="status-label">연차 사용일수</span><span class="status-colon">:</span><span class="status-value">1.00</span></div>
+						<div class="topline bgcolor" style="background-color:#ff9178"><span class="status-label">연차 남은일수</span><span class="status-colon">:</span><span class="status-value">1.00</span></div>
+						<div class="topline" style="cursor:pointer" onclick="location.href='../../its/exwork_huga_list.html?name1=%B1%C7%BC%F8%BF%EC';"><span class="status-label">특휴 남은일수</span><span class="status-colon">:</span><span class="status-value"><a class="banban-link" href="../../its/exwork_huga_list.html?name1=%B1%C7%BC%F8%BF%EC">0</a></span></div>
+						<div class="topline" style="background-color:#FFFFFF; border-top:none;"><span class="status-label">포휴 남은일수</span><span class="status-colon">:</span><span class="status-value">0</span></div>
+						<!--<div class="topline" style="border-top:none;"><span class="status-label">반반차 잔여휴가</span><span class="status-colon">:</span><span class="status-value"><a class="banban-link" href="javascript:void(0);" onclick="banban_Peep('user043');">0</a></span></div>-->
+		</td>
+        <td></td>
+	</tr>
+</tbody>
+</table>
+</div>
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../../its/image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../../its/image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../../its/image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../../its/image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="../../its/image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../../its/image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../../its/image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../../its/image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>
+<!-- <br />
+<b>Warning</b>:  include(./popup/popup_script.html) [<a href='#'>function.include</a>]: failed to open stream: No such file or directory in <b>/home/hosting_users/itketweb/www/its2/work/leave.php</b> on line <b>546</b><br />
+<br />
+<b>Warning</b>:  include(./popup/popup_script.html) [<a href='#'>function.include</a>]: failed to open stream: No such file or directory in <b>/home/hosting_users/itketweb/www/its2/work/leave.php</b> on line <b>546</b><br />
+<br />
+<b>Warning</b>:  include() [<a href='#'>function.include</a>]: Failed opening './popup/popup_script.html' for inclusion (include_path='.:/usr/local/php/lib/php') in <b>/home/hosting_users/itketweb/www/its2/work/leave.php</b> on line <b>546</b><br />
+ -->

@@ -1,0 +1,94 @@
+<html>
+<head><!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+
+<title>샘플병원003 가격변경</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../../css/style.css" type="text/css">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function InputCheck() {
+    var form = document.editor_form;
+    var unitprice = form.unitprice.value.trim(); // 입력값 가져오기 (공백 제거)
+
+    // 입력값이 비어 있는지 확인
+    if (unitprice === "") {
+        alert("단가 수정금액을 입력하세요.");
+        form.unitprice.focus();
+        return false;
+    }
+
+    // 숫자만 포함되어 있는지 확인
+    if (!/^\d+$/.test(unitprice)) {
+        alert("숫자만 입력하세요.");
+        form.unitprice.value = ""; // 잘못된 입력값 제거
+        form.unitprice.focus();
+        return false;
+    }
+
+    form.submit(); // 입력값이 올바르면 폼 제출
+}
+//-->
+</script>
+
+<style type="text/css">
+p#title {margin:20px auto; }
+table thead th { font-size:12px; background:#F5F5F5; height:35px; border-top:1px solid #aaa; border-bottom:1px solid #bbb;  border-left:1px solid #bbb; }
+table tbody th { font-size:12px; background:#F5F5F5; height:35px; border-bottom:1px solid #bbb; border-right:1px solid #bbb; border-left:1px solid #bbb; }
+table tbody td { font-size:12px; height:35px; border-bottom:1px solid #bbb; padding-left:10px;  }
+table tbody td input#unitprice { border:1px solid #bbb; height:28px; text-align:right; padding-right:10px;}
+table tbody td input#itsprice { border:1px solid #bbb; height:28px; text-align:right; padding-right:10px;}
+</style>
+<body>
+  <center>
+     <div id="wrap">
+		<p id="title">샘플병원003 품목 정보변경</p>
+		<table width="98%" border="0" cellpadding="0" cellspacing="0">
+     			<form method="post" name="editor_form" action="#"  enctype="multipart/form-data">
+			<input type="hidden" name="num" value="171">
+			<thead>
+				<tr>
+				<th>항목</th>
+				<th>값</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th align="center">품목</td>
+					<td>M12a</td>
+				</tr>
+				<tr>
+					<th align="center">단가</td>
+					<td>\0</td>
+				</tr>
+				<tr>
+					<th align="center">수정단가</td>
+					<td>
+						<input type="text" name="unitprice" id="unitprice" value="0">
+					</td>
+				</tr>
+				<tr>
+					<th align="center">its가격</td>
+					<td>\0</td>
+				</tr>
+				<tr>
+					<th align="center">its단가수정가</td>
+					<td>
+						<input type="text" name="itsprice" id="itsprice" value="0">
+					</td>
+				</tr>
+			</tbody>
+		</table>
+     		<div style="margin-top:30px; clear:both; overflow:hidden">
+			<a href="javascript:window.close();"><img src="../image/btn/btn_cancel.gif" border="0" align="absmiddle"></a>
+				&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+			<a href="javascript:InputCheck()"><img src="../image/btn/btn_modsave.gif" border="0" align="absmiddle"></a>
+		</div>
+		</form>
+   </div>
+  </center>
+</body>
+</html>

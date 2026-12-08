@@ -1,0 +1,148 @@
+<html>
+<head>
+<meta charset="utf-8"><title></title>
+<link rel="stylesheet" href="../../css/jej.css" type="text/css">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function edit_move(str)
+{
+  var str;
+  document.location = str;
+}
+
+function price_MOD(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"SrchSupWin",'width=450,height=300,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+
+function childSendit()
+{
+        var form=document.childForm;
+
+        if(form.name.value ==""){
+                alert("카테고리명을 입력해 주십시오.");
+                form.name.focus();
+                return false;
+        }else{
+                return true;
+        }
+}
+//-->
+</script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+ <table width="100%" border="0" cellpadding="0" cellspacing="0">
+    <tr><td height="40" bgcolor="#029FB7">&nbsp;&nbsp;<img src="../../hi/image/cate_mgt_title1.gif" border="0"></td></tr>
+    <tr><td height="20"></td></tr>
+    <tr><td style="color:#666666;font-family:gulim;font-size:12px">&nbsp;&nbsp;<b>부모 카테고리 <img src="../../hi/image/ico_arr1.gif" border="0" align="absmiddle"> <font color="#FF3300">샘플병원003 ( 코드 : hih )</font></b></td></tr>
+    <tr><td height="10"></td></tr>
+    <tr><td width="630" align="center">
+	    <table width="620" border="0" cellpadding="0" cellspacing="1" bgcolor="#CCCCCC">
+		<tr align="center" height="30" bgcolor="#EBEBEB">
+		    <td width="150" style="font-family:dotum;font-size:11px;color:#276872" background="../../images/prodlist_bg.gif"><b>카테고리 이름</b></td>
+		    <td width="150" style="font-family:dotum;font-size:11px;color:#276872" background="../../images/prodlist_bg.gif"><b>카테고리 코드</b></td>
+		    <td width="200" style="font-family:dotum;font-size:11px;color:#276872" background="../../images/prodlist_bg.gif"><b>족보Code</b></td>
+		    <td width="60" style="font-family:dotum;font-size:11px;color:#276872" background="../../images/prodlist_bg.gif"><b>우선순위</b></td>
+		</tr>
+		<form name ="pForm1" method="post" action="#">
+                <input type="hidden" name="num" value="4">
+                <input type="hidden" name="pcode" value="hih">
+                <input type="hidden" name="ppcode" value="hih">
+		<tr bgcolor="#FFFFFF">
+		     <td width="145" style="padding:10 0 7 10;font-size:11px;font-family:dotum">Server</td>
+		     <td width="150" style="padding:10 0 7 0;font-size:11px;font-family:dotum" align="center">hih002</td>
+		     <td width="195" style="padding:10 0 7 5;font-size:11px;font-family:dotum">hih</td>
+		     <td width="60" style="padding:10 0 7 0" align="center"><input type="text" size="2" name="po" value="1" style="font-family:dotum;font-size:11px;text-align:right">&nbsp;<input type="image" src="../../hi/image/btn_mod19.gif" border="0" align="absmiddle"></td>
+		</tr>
+		</form>
+		<form name ="pForm2" method="post" action="#">
+                <input type="hidden" name="num" value="3">
+                <input type="hidden" name="pcode" value="hih">
+                <input type="hidden" name="ppcode" value="hih">
+		<tr bgcolor="#FFFFFF">
+		     <td width="145" style="padding:10 0 7 10;font-size:11px;font-family:dotum">Printer</td>
+		     <td width="150" style="padding:10 0 7 0;font-size:11px;font-family:dotum" align="center">hih001</td>
+		     <td width="195" style="padding:10 0 7 5;font-size:11px;font-family:dotum">hih</td>
+		     <td width="60" style="padding:10 0 7 0" align="center"><input type="text" size="2" name="po" value="2" style="font-family:dotum;font-size:11px;text-align:right">&nbsp;<input type="image" src="../../hi/image/btn_mod19.gif" border="0" align="absmiddle"></td>
+		</tr>
+		</form>
+	    </table>
+	</td></tr>
+    <tr><td height="10"></td></tr>
+    <tr><td align="center">
+		<table width="500" border="0" cellpadding="0" cellspacing="0">
+		    <tr><td height="20"></td></tr>
+		    <tr><td style="color:#054163">&nbsp;<img src="../../hi/image/cat_reg_title.gif" border="0"></td></tr>
+		    <tr><td height="5"></td></tr>
+		    <tr><td width="500" align="center">
+			   <table width="500" border="0" cellpadding="0" cellspacing="1" bgcolor="#BEBEBE">
+				<form name="childForm" method="post" action="#" enctype="multipart/form-data" onSubmit="return childSendit();">
+                                <input type="hidden" name="pcode" value="hih">
+				<tr bgcolor="#FFFFFF">
+					<td width="100" style="padding:8 0 7 10;color:#333333" bgcolor="#F2F2F2">부모 카테고리</td>
+					<td width="380" bgcolor="#FFFFFF" style="padding:8 0 7 10;color:#000000"><b>샘플병원003 [ hih : <font color="#663e18">0 차</font> ]</b></td>
+				</tr>
+				<tr bgcolor="#FFFFFF">
+					<td width="100" style="padding:8 0 7 10;color:#333333" bgcolor="#F2F2F2">차수(Depth)</td>
+					<td width="380" bgcolor="#FFFFFF" style="padding:8 0 7 10;color:#663E18"><b>1 차 분류</b></td>
+				</tr>
+				<tr bgcolor="#FFFFFF">
+					<td width="100" style="padding:8 0 7 10;color:#333333" bgcolor="#F2F2F2">코드</td>
+					<td width="380" bgcolor="#FFFFFF" style="padding:8 0 7 10;color:#663E18">
+					    <input type="text" name="ccode" size="3" maxlength="3" value="003"> &nbsp;&nbsp;▶ 기존 코드
+                                       <select name="catname" size="1" style="font-size:12px">
+                                          <option>중복확인</option>
+<option value='hih001'> hih001 ( Printer ) </option><option value='hih002'> hih002 ( Server ) </option>                                       </select><br><br>&nbsp;(&nbsp;일련번호 XXX : 중복되지 않는 3자리 숫자 )
+
+					</td>
+				</tr>
+				<tr bgcolor="#FFFFFF">
+					<td width="100" style="padding:8 0 7 10;color:#333333" bgcolor="#F2F2F2">카테고리 이름</td>
+					<td width="380" bgcolor="#FFFFFF" style="padding:8 0 7 10;">
+						<input type="text" name="name" size="30">
+					</td>
+				</tr>
+				<tr bgcolor="#FFFFFF">
+					<td width="100" style="padding:8 0 7 10;color:#333333" bgcolor="#F2F2F2">단가</td>
+					<td width="380" bgcolor="#FFFFFF" style="padding:8 0 7 10;">
+						<input type="text" name="unitprice" size="20" style="text-align:right;padding-right:10px">
+					</td>
+				</tr>
+				<tr bgcolor="#FFFFFF">
+					<td width="100" style="padding:8 0 7 10;color:#333333" bgcolor="#F2F2F2">ITS가격</td>
+					<td width="380" bgcolor="#FFFFFF" style="padding:8 0 7 10;">
+						<input type="text" name="itsprice" size="20" style="text-align:right;padding-right:10px">
+					</td>
+				</tr>
+				<tr bgcolor="#FFFFFF">
+					<td width="100" style="padding:8 0 7 10;color:#333333" bgcolor="#F2F2F2">소비자가격</td>
+					<td width="380" bgcolor="#FFFFFF" style="padding:8 0 7 10;">
+						<input type="text" name="userprice" size="20" style="text-align:right;padding-right:10px">
+					</td>
+				</tr>
+				<tr bgcolor="#FFFFFF">
+					<td width="100" style="padding:8 0 7 10;color:#333333" bgcolor="#F2F2F2">카테고리 설명</td>
+					<td width="380" bgcolor="#FFFFFF" style="padding:8 0 7 10">
+						<textarea name="descript" cols="35" rows="1"></textarea>
+					</td>
+				</tr>
+			   </table>
+			</td></tr>
+		    <tr><td height="20"></td></tr>
+		    <tr><td align="center">
+					<input type=image src="../../hi/image/btn_catereg.gif" border="0" align="absmiddle">&nbsp;&nbsp;
+					<a href="javascript:window.close()"><img src="../../hi/image/btn_cateclose.gif" border="0" align="absmiddle"></a>
+			</td></tr>
+		    <tr><td height="30"></td></tr>
+		</table>
+	</td></tr>
+    <tr><td height="30"></td></tr>
+ </table>
+</body>
+</html>

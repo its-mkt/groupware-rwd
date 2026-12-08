@@ -1,0 +1,188 @@
+<html>
+<head>
+<title>아이티스정보통신(주) 그룹웨어</title>
+<link rel="shortcut icon" href="http://itketweb.cafe24.com/image/2011/itket.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 추가 : 2023.01.11 by 정두서 -->
+<link rel="STYLESHEET" type="text/css" href="../../css/default.css">
+<link rel="STYLESHEET" type="text/css" href="../../css/style.css">
+<style type="text/css">
+<!--
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+a:link {text-decoration: none; color:#333333;}
+a:visited {text-decoration: none; color:#333333;}
+a:active {text-decoration: none; color:#FF6600;}
+a:hover {ext-decoration: underline; color:#FF6600;}
+a.today:link {text-decoration: none; color:#FFFFFF;}
+a.today:visited {text-decoration: none; color:#FFFFFF;}
+a.today:active {text-decoration: none; color:#FF6600;}
+a.today:hover {ext-decoration: underline; color:#FF6600;}
+td {font-size:12px; color:#333333; }
+.input{ border-color:CCCCCC; border-width:1px; font-family:dotum; font-size:12px}
+.txt {font-size:12px; color:#000000;}
+-->
+</style>
+<style type="text/css">
+<!--
+  select,option {background-color:#F8F8F8;border-width:1pt;border-style:solid;border-color:#AAAAAA;font-family:dotum;font-size:12px;color:#333333}
+-->
+</style>
+<style>
+td {text-decoration:none; }
+A:link,A:active,A:visited{text-decoration:none;color:'#333333';}
+A:hover {text-decoration:none; color:'ff3300'}
+</style>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body bgcolor="#FFFFFF" style="margin:0; padding:0;text-align:left;" onLoad="document.LoginCheck1.ID.focus();">
+<script type="text/javascript" src="http://code.jquery.com/jquery-latest.min.js"></script>
+<script>
+<!--
+function reg_BOX(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = 100;
+   window.open(ref,"regWin",'width=1000,height=900,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function insu_BOX(ref) {
+   var window_left = (screen.width-640)/2-300;
+   var window_top = 100;
+   window.open(ref,"insuWin",'width=1200,height=800,scrollbars=yes,status=yes,location=yes,resizable=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+
+<style type="text/css">
+div#purchase_btn { margin:30px; text-align:center; }
+div#purchase_btn a { padding:7px 20px; background:#F7F7F7; border:1px solid #CCC; font-size:10pt;}
+div#purchase_btn a:hover,active { padding:7px 20px; background:#0076BD; border:1px solid #003B84;color:#FFF }
+</style>
+<style type="text/css">
+fieldset { padding:0 0 0 0; margin:0 0 0 0; }
+table#delivery_tbl { margin:0 auto; width:93%; background:#CCC; border:2px solid #999;}
+table#delivery_tbl tr th { background:#F7F7F7; font-size:12px; padding:10px; }
+table#delivery_tbl tr td { background:#FFF; text-align:left; padding:10px; }
+table#delivery_add_tbl { margin:0 auto; width:93%; background:#CCC; border:2px solid #999;}
+table#delivery_add_tbl tr th { background:#F7F7F7; font-size:12px; padding:10px; }
+table#delivery_add_tbl tr td { background:#FFF; text-align:left; padding:10px; }
+
+table#delivery_add_tbl input.inp_txt { padding-left:12px; height:28px !important; font-size:12px; color:#000;}
+button.insujeung { padding:5px 20px;background-color:#E2E2E2; border:1px solid #999; color:#000; }
+button.insujeung:hover,active { padding:5px 20px;background-color:#015CB7; border:1px solid #333; color:#FFF; }
+</style>
+<p style="padding:0px 30px 0px 0px;text-align:right"><button class="insujeung" onClick="javascript:window.close();insu_BOX('insu_sheetnew.html?index_no=10204');";>인수증 출력</button></p>
+<h3 style="padding:0px 0px 0px 35px">배송정보</h3>
+<table id="delivery_tbl" border="0" cellpadding="0" cellspacing="1">
+<colgroup>
+	<col width="120px" />
+	<col width="335px" />
+	<col width="120px" />
+	<col width="335px" />
+</colgroup>
+<tbody>
+	<tr>
+		<th>등록자</th>
+		<td colspan="3">윤차설</td>
+	</tr>
+	<tr>
+		<th>보내는 사람</th>
+		<td>윤차설</td>
+		<th>보내는 회사</th>
+		<td>아이티스정보통신(주)</td>
+	</tr>
+	<tr>
+		<th>보내는 사람 전화</th>
+		<td>010-0000-0092</td>
+		<th>배송자</th>
+		<td>조마은</td>
+	</tr>
+	<tr>
+		<th>고객사명</th>
+		<td>원익큐엔씨</td>
+		<th>배송요청일</th>
+		<td>2026-12-15</td>
+	</tr>
+	<tr>
+		<th>수령자</th>
+		<td>김태규 과장님</td>
+		<th>수령자 핸드폰</th>
+		<td>010-0000-0093</td>
+	</tr>
+	<tr>
+		<th>회사전화</td>
+		<td colspan="3"></td>
+	</tr>
+	<tr>
+		<th>배송주소</td>
+		<td colspan="3">서울특별시 샘플구 샘플로 106</td>
+	</tr>
+	<!--<tr>
+		<th>수령자 요청사항</td>
+		<td colspan="3"></td>
+	</tr>-->
+	<tr>
+		<th>배송자에게<br>요구사항</td>
+		<td colspan="3"></td>
+	</tr>
+</tbody>
+</table>
+<p style="text-align:right;font-size:9pt;padding-right:30px;padding-right:35px;color:#888">
+		<a href="#"  onClick="return confirm('정말 삭제하시겠습니까?')";><button class="bs_btn">삭제</button></a> &nbsp; &nbsp;
+		<a href="delivery_modify.html?index_no=10204"><button class="bs_btn">수정</button></a>
+</p>
+<p style="margin:0;padding:20px 0px 0px 30px;font-weight:bold;font-size:20px">배송품목</p>
+<p style="text-align:right;font-size:12px;color:#888;padding-right:30px">순서 1번이 대표품목 입니다.</p>
+<table id="delivery_add_tbl" border="0" cellpadding="0" cellspacing="1">
+<colgroup>
+        <col width="120px" />
+        <col />
+        <col width="50px" />
+        <col width="150x" />
+        <col width="50px" />
+</colgroup>
+<thead>
+   <tr>
+	<th>분류</th>
+	<th>품목</th>
+	<th>수량</th>
+	<th>비고</th>
+	<th style="padding:0">순서</th>
+   </tr>
+</thead>
+<tbody>
+        <tr>
+                <td>기타</td>
+                <td>HP 노트북 가방</td>
+                <td style="text-align:center">23</td>
+                <td style="text-align:center"></td>
+                <td style="text-align:center">1</td>
+        </tr>
+        <tr>
+                <td>기타</td>
+                <td>HP 무선마우스</td>
+                <td style="text-align:center">23</td>
+                <td style="text-align:center"></td>
+                <td style="text-align:center">1</td>
+        </tr>
+        <tr>
+                <td>노트북</td>
+                <td>HP EliteBook 6 G1i 16</td>
+                <td style="text-align:center">23</td>
+                <td style="text-align:center"></td>
+                <td style="text-align:center">1</td>
+        </tr>
+</tbody>
+</table>
+<p style="text-align:right;padding-right:30px;color:#888;font-size:12px">
+	<a href="baesongitem_modify.html?index_no=10204&mode=pre"><button class="bs_btn">배송품목 수정</button></a>
+</p>
+<p style="padding:0px;text-align:center">
+	<a href="javascript:window.close();"><button style="padding:7px 20px">창닫기</button></a>
+</p>
+
+</body>
+</html>

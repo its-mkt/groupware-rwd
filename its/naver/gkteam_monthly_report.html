@@ -1,0 +1,178 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="img/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>괸리팀별 비용</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<style type="text/css">
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+div#wrap { width:95%; margin:30px auto 10px; font-family:'Noto Sans KR',sans-serif;}
+div#wrap h2 {margin:10px auto 20px;text-align:center;}
+thead td { border-top:3px solid #0076bd; border-bottom:1px solid #aaa; border-left:1px solid #ccc; height:50px; text-align:center; color:#000;background:#ebebeb;}
+thead td:first-child { border-left:none;}
+tbody button { border:1px solid #ccc; padding:1px 10px;font-family:'Noto Sans KR',sans-serif; font-size:12px;}
+tbody button:hover { border:1px solid #222; background:#333; color:#fff;}
+tbody td { border-left:1px solid #ccc; height:45px; border-bottom:1px solid #ccc; text-align:center; }
+tbody td:first-child { border-left:none; }
+tbody td a.bd { color:#0076bd;}
+tbody td a.bd0 { color:#333333;}
+tbody td a.bd:hover { text-decoration:underline; text-underline-position: under; color:#000000;}
+tbody td a.bd0:hover { text-decoration:underline; text-underline-position: under; color:#000000;}
+tbody td.left { text-align:left; padding-left:15px; }
+tbody td.right{ text-align:right; padding-right:15px; }
+tbody td.lato { font-family:'Lato',sans-serif; color:000; font-size:14px; }
+tbody td.tdcolor { background:#ffedc1; }
+select.sel { padding:5px; border:1px solid #bbb; }
+td.tcolor { background:#b4fffe; }
+div#descript { padding:0px 20px 20px 20px; overflow:hidden; font-family:'Noto Sans KR',sans-serif; font-size:12px; color:#555;}
+div#descript p { padding-bottom:10px; font-size:13px; color:#444; }
+div#descript dt { padding:10px 10px 10px 0px; font-size:12px; color:#0076bd; }
+div#descript dd { padding:0px 10px 3px 20px; font-size:12px; color:#777;line-height:1.5; }
+</style>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function keyWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"keyWin",'width=500,height=300,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+//-->
+</script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap">
+	<h2><a href="gkteam_monthly_report.html"><img src="img/gkteam_monthly_report.png" border="0"></a></h2> 
+<div style="text-align:right;margin-bottom:10px;overflow:hidden;">
+   <ul>
+        <form name="frm" id="frm" enctype="multipart/form-data" method="get">
+	<li style="width:45%;float:left;text-align:left;font-family:'Noto Sans KR',sans-serif; font-size:13px;padding-top:8px;color:#666;font-weight:500">
+		관리부서명 : &nbsp;
+		<select name="manager" class="sel" onChange="this.form.submit();";>
+			<option value="">전체</option>
+<option value='Data Science팀'>Data Science팀</option><option value='기술지원본부'>기술지원본부</option><option value='영업기획부'>영업기획부</option><option value='온라인사업팀'>온라인사업팀</option>		</select>
+	</li>
+	<li style="width:55%;float:right">
+        <select class="sel" name="s_y" id="s_y">
+                        <option value="2026" selected>2026</option>
+<option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026'>2026</option>        </select>
+        <select class="sel" name="s_m" id="s_m">
+			<option value="12" selected>12</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option>        </select>
+~
+        <select class="sel" name="e_y" id="e_y">
+                        <option value="2026" selected>2026</option>
+<option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026'>2026</option>        </select>
+        <select class="sel" name="e_m" id="e_m">
+			<option value="12" selected>12</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option>        </select> &nbsp;
+
+        <input type="image" src="img/btn_search.png" alt="submit">
+	</li>
+	</form>
+   <ul>
+</div>
+<table id="tbl" width="100%" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="110px" />
+		<col width="120px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="80px" />
+		<col width="80px" />
+		<col width="80px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="80px" />
+		<col width="80px" />
+		<col />
+	<colgroup>
+	<thead>
+	   <tr>
+		<td>월</td>
+		<td>광고비</td>
+		<td>견적요청건<br><font style="font-size:11px">(온라인)</font></td>
+		<td>견적요청건<br><font style="font-size:11px">(온라인+30%)</font></td>
+		<td>건당비용</td>
+		<td>클릭수</td>
+		<td>평균순위</td>
+		<td>노출 키워드수</td>
+		<td>노출수</td>
+		<td>클릭율</td>
+		<td>클릭당금액</td>
+		<td>비고</td>
+	   </tr>
+	</thead>
+	<tbody>
+	   <tr>
+		<td><a href="gkteam_keyword.html?manager=&s_date=2026.12.01&e_date=2026.12.31" class="bd">2026년 &nbsp; 12월</a></td>
+		<td class="right"><a href="gkteam_keyword.html?manager=&s_date=2026.12.01&e_date=2026.12.31" class="bd">358,938원</a></td>
+		<td><a href="quotinfo_list.html?media=google&manager=&s_date=2026.12.01&e_date=2026.12.31">0</a></td>
+		<td>0</td>
+		<td class="right">-</td>
+		<td class="right">4,290</td>
+		<td>0.00</td>
+		<td class="right">434</td>
+		<td class="right">49,848</td>
+		<td>2.22</td>
+		<td class="right">834</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td class="tcolor">계</td>
+		<td class="right lato tcolor">358,938원</td>
+		<td class="lato tcolor"><a href="./quotinfo_list.php?media='google' and s_date=2026.12&e_date=2026.12">0</a></td>
+		<td class="lato tcolor">0</a></td>
+		<td class="lato tcolor">0</td>
+		<td class="right lato tcolor">4,290</td>
+		<td class="lato tcolor">0.00</td>
+		<td class="right lato tcolor">434</td>
+		<td class="right lato tcolor">49,848</td>
+		<td class="lato tcolor">2.22</td>
+		<td class="right lato tcolor">834</td>
+		<td class="right lato tcolor"></td>
+	   </tr>
+	
+	</tbody>
+	<tfoot>
+	    <tr>
+		<th colspan="11" style="border-bottom:1px solid #ccc"></th>
+	    </tr>
+	</tfoot>
+</table>
+	<div style="margin:40px auto 10px;text-align:center;">
+			<a href="javascript:history.go(-1);"><img src="img/btn_beforepage.png" border="0"></a> &nbsp; &nbsp; &nbsp;
+			<a href="javascript:window.close();"><img src="img/btn_winclosesmall.png" border="0"></a>
+	</div>
+	<div id="descript">
+		<p><자료 설명></p>
+		<dl>
+			<dt>① 견적요청건(온라인+30%)</dt>
+			<dd>「온라인」은 온라인으로 견적요청한 실제 수치이고, +30%는 최근 수개월간 전화로 요청한 견적요청건의 평균값으로 추정한 수치 입니다.</dd>
+		</dl>
+	</div>
+</div>
+</body>
+</html>

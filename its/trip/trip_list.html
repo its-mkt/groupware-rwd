@@ -1,0 +1,622 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>그룹웨어</title>
+<link type="text/css" rel="stylesheet" href="../epay/css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style>
+div.quick a.jisi { color:#333 !important;}
+div.quick a.jisi:hover,active { color:#0076BD !important;}
+@import url(https://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(https://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(https://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+@import url(https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css);
+@import url(https://cdn.rawgit.com/moonspam/NanumSquare/master/nanumsquare.css);
+@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:ital,wght@0,300;1,200;1,300&display=swap');
+@import url(//spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css);
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body style="text-align:center">
+<script type="text/javascript">
+function signCheckBOX(ref, event) {
+    // 마우스 클릭 위치
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+
+    // 팝업 창 옵션
+    var options = 'width=550,height=400,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+
+    // 팝업 창 열기
+    window.open(ref, "signCheckBoxWin", options);
+}
+</script>
+
+<script type="text/javascript">
+<!--
+function epayPopUp(ref) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open(ref,"epayWin",'width=600,height=600,scrollbars=yes,status=yes,top=50,left=' + window_left +'');
+}
+function epayWBOX(ref) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open(ref,"epayWWin",'width=800,height=1100,scrollbars=yes,status=yes,top=50,left=' + window_left +'');
+}
+
+function calendarRede(today) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open("../calendar_read.html?mydate="+today+"&param=$para1","calendarWin",'width=900,height=850,scrollbars=yes,status=no,top=0,left=0');
+}
+
+//-->
+</script>
+<div id="wrap"><!-- 현재 2100px : 2023.02.16 -->
+	<div id="header" style="border:0px solid red">
+		<div class="logo"><a href="../index.html"><img src="../../its2/img/common/img_logo.png" /></a></div>
+		<div class="quick">
+                        <ul><li>
+                                        <a href="javascript:void(0);" class="jisi" onclick="signCheckBOX('../epay/signCheck.html?tot_lamp=0', event);"><b>전자결재
+ 미결재건 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u><span>|</span>
+                                 <a href="https://www.itket.com" target="_blank">ITKET 바로가기</a> <span>|</span> <a href="../ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+                        </li></ul>
+
+	</div>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+li.epay { text-align:left; }
+a.jej { padding-left:10px;}
+a.jej:hover,active { color:#FF3300; }
+a.jej1 { padding-left:10px; color:#0076bd !important;}
+a.jej1:hover,active { color:#FF3300 !important; }
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #bbb;padding:9px 7px;box-shadow:5px 5px 10px #999999"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php');"><img src="../../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd style="padding-top:15px"><a href="../ITS_memberview.html?ID=user043">정두빈</a>(1)</dd>
+				</dl>
+			</li>
+			<li class="epay">
+				<dl>
+					<dt style="background:#FFD8D9;">전자결재</dt>
+                                        <dd><a href="../epay/epay_listn.html" class="user019">지출결의서</a></dd>
+                                        <dd><a href="../huga_listn.html" class="user019">휴가신청</a></dd>
+
+                                        <dd><a href="trip_list.html" class="user019">출장계획서</a></dd>
+                                        <dd><a href="tripreport_list.html" class="user019">출장보고서</a></dd>
+                                        <dd><a href="../exwork_list.html" class="user019">휴일/연장근무</a></dd>
+				</dl>
+			</li>
+		</ul>
+	</div>
+
+
+
+
+
+<style type="text/css">
+div#its_wrap { width:1250px; margin:20px auto 0 auto; }
+div#its_side { margin-right:20px; width:160px; float:left; }
+div#its_contents { width:100%; text-align:center; font-size:12px; margin-top:30px;}
+p.title { text-align:left; font-size:26px; font-weight:500; padding:10px 0px 0px 20px;     font-family: 'Spoqa Han Sans Neo', 'sans-serif';}
+div.reg { width:100%; overflow:hidden; text-align:right;margin:0 0 10px 0px; }
+table#sales_tbl { width:1250px; background:#CCC; margin-left:10px;font-family: 'Spoqa Han Sans Neo', 'sans-serif';}
+table#sales_tbl thead tr th { font-size:12px; background:#F7F7F7; padding:13px 0; font-size:13px;  font-family: 'Spoqa Han Sans Neo', 'sans-serif';}
+table#sales_tbl tbody tr td { padding:0; padding:10px 0px 10px;text-align:center; font-size:13px; color:#555;  font-family: 'Spoqa Han Sans Neo', 'sans-serif';}
+table#sales_tbl tbody tr td.left {  text-align:left; font-size:12px; color:#555; padding-left:10px;}
+table#sales_tbl tbody tr td.center {  text-align:center; font-size:12px; color:#555;}
+table#sales_tbl tbody tr td.right {  padding-right:10px; text-align:right; font-size:13px; color:#555; font-family:'Lato',sans-serif;}
+table#sales_tbl tbody tr td a.data {  color:#000;}
+table#sales_tbl tbody tr td a.data:visited {  color:#777;}
+a.creg { display:inline-block; border:1px solid #444; padding:7px 10px; color:#eee; background-color:#555; }
+a.creg:hover,active { border:1px solid #000; background-color:#000000; color:#fff; }
+select.epaylist { border:1px solid #ccc; padding:5px 10px; }
+table#sales_tbl tfoot tr th {  height:40px; background:#F5F5F5; }
+table#sales_tbl tfoot tr td {  height:40px; background:#F5F5F5; text-align:right; }
+div.reg { width:1250px; margin-left:10px; }
+</style>
+<script type="text/javascript">
+<!--
+function tripSBOX(ref) {
+        var window_left = (screen.width-640)/2;
+        var window_top = (screen.height-480)/2;
+        window.open(ref,"tripSWin",'width=400,height=330,scrollbars=yes,status=yes,top=50,left=' + window_left +'');
+}
+function tripLBOX(ref) {
+        var window_left = (screen.width-640)/2;
+        var window_top = (screen.height-480)/2;
+        window.open(ref,"tripLWin",'width=900,height=900,scrollbars=yes,status=yes,top=50,left=' + window_left +'');
+}
+//-->
+</script>
+<div id="contents">
+	<div style="margin-left:10px"><img src="../image/title/btripplan_title.jpg" border="0" width="1240px"></div>
+	<div id="its_contents">
+		<p class="title">출장계획서</p>
+		<div class="reg">
+		<ul><li style="width:90%; float:left">
+		<!--<form name="form1" action="trip_list.html" method="post">
+			<select name="smonth" class="epaylist" onChange="this.form.submit();";>
+<option value='2026-12'>2026-12</option><option value='2026-12'>2026-12</option><option value='2026-11'>2026-11</option><option value='2026-10'>2026-10</option><option value='2026-09'>2026-09</option><option value='2026-08'>2026-08</option><option value='2026-07'>2026-07</option><option value='2026-06'>2026-06</option><option value='2026-05'>2026-05</option><option value='2026-04'>2026-04</option><option value='2026-03'>2026-03</option><option value='2026-02'>2026-02</option><option value='2026-01'>2026-01</option><option value='2025-12'>2025-12</option><option value='2025-11'>2025-11</option><option value='2025-10'>2025-10</option><option value='2025-09'>2025-09</option><option value='2025-08'>2025-08</option><option value='2025-07'>2025-07</option><option value='2025-06'>2025-06</option><option value='2025-05'>2025-05</option><option value='2025-04'>2025-04</option><option value='2025-03'>2025-03</option><option value='2025-02'>2025-02</option><option value='2025-01'>2025-01</option><option value='2024-12'>2024-12</option><option value='2024-11'>2024-11</option><option value='2024-10'>2024-10</option><option value='2024-09'>2024-09</option><option value='2024-08'>2024-08</option><option value='2024-07'>2024-07</option><option value='2024-06'>2024-06</option><option value='2024-05'>2024-05</option><option value='2024-04'>2024-04</option><option value='2024-03'>2024-03</option><option value='2024-02'>2024-02</option><option value='2024-01'>2024-01</option>			</select>
+		</form>-->
+		</li>
+		<li style="width:10%;float:right; text-align:right">
+			<a href="javascript:tripLBOX('trip_regist.php');" class="creg">출장계획서 작성</a>
+		</li>
+		</div>
+		<table id="sales_tbl" border="0" cellpadding="0" cellspacing="1">
+		<colgroup>
+			<col width="60px" />
+			<col />
+			<col width="280px" />
+			<col width="150px" />
+			<col width="100px" />
+			<col width="100px" />
+			<col width="150px" />
+			<col width="70px"  />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>번호</th>
+				<th>출장업체</th>
+				<th>출장기간</th>
+				<th>출장자</th>
+				<th>예상비용</th>
+				<th>작성자</th>
+				<th>등록일시</th>
+				<th>진행<br>상태</th>
+			</tr>
+		</thead>
+		<tbody>
+			    <tr style="background-color:#ffffff">
+				<td>36</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=57');" class="comp">샘플대학교004,샘플대학교008</a></td>
+				<td class="center">26년 12월 02일(수) ~ 26년 12월 03일(목)</td>
+				<td class="center">임나수차장,이보은대리</td>
+				<td class="right">536,428</td>
+				<td style="text-align:left;padding-left:20px">임나수</td>
+				<td class="center" style="line-height:1.6">2026-11-30 16:11:54</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>35</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=56');" class="comp">아이마켓코리아</a></td>
+				<td class="center">26년 11월 09일(월) ~ 26년 11월 12일(목)</td>
+				<td class="center">김파현주임</td>
+				<td class="right">179,870</td>
+				<td style="text-align:left;padding-left:20px">임오담</td>
+				<td class="center" style="line-height:1.6">2026-11-23 17:21:48</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>34</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=53');" class="comp">제이와이이엔씨 (샘플대학교012)</a></td>
+				<td class="center">26년 11월 11일(수) ~ 26년 11월 12일(목)</td>
+				<td class="center">장조현과장,임라설주임</td>
+				<td class="right">370,939</td>
+				<td style="text-align:left;padding-left:20px">김무윤</td>
+				<td class="center" style="line-height:1.6">2026-11-12 09:09:59</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>33</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=52');" class="comp">싸이터 (부산 Office)</a></td>
+				<td class="center">26년 11월 03일(화) ~ 26년 11월 03일(화)</td>
+				<td class="center">조무준대리,이보은대리</td>
+				<td class="right">885,383</td>
+				<td style="text-align:left;padding-left:20px">박파진</td>
+				<td class="center" style="line-height:1.6">2026-10-28 15:11:03</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>32</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=51');" class="comp">인텔렉투스</a></td>
+				<td class="center">26년 11월 09일(월) ~ 26년 11월 10일(화)</td>
+				<td class="center">김모진대리,이보은대리</td>
+				<td class="right">722,212</td>
+				<td style="text-align:left;padding-left:20px">김모진</td>
+				<td class="center" style="line-height:1.6">2026-10-27 15:48:46</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>31</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=48');" class="comp">HP</a></td>
+				<td class="center">26년 10월 07일(수) ~ 26년 10월 11일(일)</td>
+				<td class="center">강오지</td>
+				<td class="right">48,656</td>
+				<td style="text-align:left;padding-left:20px">강오지</td>
+				<td class="center" style="line-height:1.6">2026-10-07 08:25:34</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>30</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=47');" class="comp">(주)샘플기업077</a></td>
+				<td class="center">26년 09월 16일(수) ~ 26년 09월 17일(목)</td>
+				<td class="center">임오담과장,이보은대리</td>
+				<td class="right">132,606</td>
+				<td style="text-align:left;padding-left:20px">최로윤</td>
+				<td class="center" style="line-height:1.6">2026-09-15 18:33:19</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>29</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=43');" class="comp">스마티</a></td>
+				<td class="center">26년 09월 15일(화) ~ 26년 09월 16일(수)</td>
+				<td class="center">장조현과장,장무온대리</td>
+				<td class="right">132,606</td>
+				<td style="text-align:left;padding-left:20px">윤차설</td>
+				<td class="center" style="line-height:1.6">2026-09-09 14:48:43</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>28</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=42');" class="comp">서진테크산업</a></td>
+				<td class="center">26년 08월 22일(토) ~ 26년 08월 23일(일)</td>
+				<td class="center">임오담과장</td>
+				<td class="right">218,973</td>
+				<td style="text-align:left;padding-left:20px">박파진</td>
+				<td class="center" style="line-height:1.6">2026-08-18 09:53:25</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>27</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=41');" class="comp">무스마 (GPUI서버 납품),에스엔에스이앤지</a></td>
+				<td class="center">26년 08월 19일(수) ~ 26년 08월 20일(목)</td>
+				<td class="center">최로윤팀장,장조현과장</td>
+				<td class="right">693,928</td>
+				<td style="text-align:left;padding-left:20px">최로윤</td>
+				<td class="center" style="line-height:1.6">2026-08-13 14:21:27</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>26</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=40');" class="comp">지엠디소프트</a></td>
+				<td class="center">26년 07월 29일(수) ~ 26년 07월 30일(목)</td>
+				<td class="center">이보은대리</td>
+				<td class="right">472,344</td>
+				<td style="text-align:left;padding-left:20px">김모진</td>
+				<td class="center" style="line-height:1.6">2026-07-27 16:24:10</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>25</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=39');" class="comp">샘플대학교013</a></td>
+				<td class="center">26년 07월 10일(금) ~ 26년 07월 10일(금)</td>
+				<td class="center">최로윤팀장,임오담과장</td>
+				<td class="right">150,996</td>
+				<td style="text-align:left;padding-left:20px">최로윤</td>
+				<td class="center" style="line-height:1.6">2026-07-08 10:59:36</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>24</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=38');" class="comp">록스텍코리아</a></td>
+				<td class="center">26년 04월 22일(수) ~ 26년 04월 22일(수)</td>
+				<td class="center">조파하대리</td>
+				<td class="right">354,027</td>
+				<td style="text-align:left;padding-left:20px">조파하</td>
+				<td class="center" style="line-height:1.6">2026-04-14 13:17:37</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>23</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=37');" class="comp">샘플공단001</a></td>
+				<td class="center">26년 04월 07일(화) ~ 26년 04월 08일(수)</td>
+				<td class="center">김모진대리</td>
+				<td class="right">472,344</td>
+				<td style="text-align:left;padding-left:20px">김모진</td>
+				<td class="center" style="line-height:1.6">2026-04-03 17:49:16</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>22</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=36');" class="comp">스마티</a></td>
+				<td class="center">26년 04월 08일(수) ~ 26년 04월 09일(목)</td>
+				<td class="center">장조현과장,조무준대리</td>
+				<td class="right">4,860,585</td>
+				<td style="text-align:left;padding-left:20px">윤차설</td>
+				<td class="center" style="line-height:1.6">2026-04-01 16:11:19</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>21</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=35');" class="comp">(주)샘플기업134</a></td>
+				<td class="center">26년 04월 06일(월) ~ 26년 04월 07일(화)</td>
+				<td class="center">강타연주임</td>
+				<td class="right">871,651</td>
+				<td style="text-align:left;padding-left:20px">김무윤</td>
+				<td class="center" style="line-height:1.6">2026-03-31 16:28:25</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>20</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=34');" class="comp">(주)샘플기업134</a></td>
+				<td class="center">26년 03월 23일(월) ~ 26년 03월 24일(화)</td>
+				<td class="center">장조현과장</td>
+				<td class="right">218,973</td>
+				<td style="text-align:left;padding-left:20px">김무윤</td>
+				<td class="center" style="line-height:1.6">2026-03-19 17:10:39</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>19</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=33');" class="comp">(주)샘플기업037</a></td>
+				<td class="center">26년 03월 23일(월) ~ 26년 03월 24일(화)</td>
+				<td class="center">임오담과장</td>
+				<td class="right">149,716</td>
+				<td style="text-align:left;padding-left:20px">김무윤</td>
+				<td class="center" style="line-height:1.6">2026-03-16 08:14:13</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>18</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=30');" class="comp">(주)샘플기업134</a></td>
+				<td class="center">26년 03월 09일(월) ~ 26년 03월 10일(화)</td>
+				<td class="center">임오담과장,이보은대리</td>
+				<td class="right">988,005</td>
+				<td style="text-align:left;padding-left:20px">김무윤</td>
+				<td class="center" style="line-height:1.6">2026-03-06 14:29:22</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>17</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=29');" class="comp">시큐어지니 / 한국인프라( 일주지앤에스)</a></td>
+				<td class="center">26년 02월 26일(목) ~ 26년 02월 27일(금)</td>
+				<td class="center">최로윤팀장,장조현과장</td>
+				<td class="right">536,428</td>
+				<td style="text-align:left;padding-left:20px">최로윤</td>
+				<td class="center" style="line-height:1.6">2026-02-25 18:10:56</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>16</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=27');" class="comp">티에케이정보시스템</a></td>
+				<td class="center">26년 01월 26일(월) ~ 26년 01월 27일(화)</td>
+				<td class="center">장조현과장</td>
+				<td class="right">354,027</td>
+				<td style="text-align:left;padding-left:20px">최로윤</td>
+				<td class="center" style="line-height:1.6">2026-01-25 17:15:22</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>15</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=26');" class="comp">티에케이정보시스템</a></td>
+				<td class="center">25년 12월 17일(수) ~ 25년 12월 18일(목)</td>
+				<td class="center">임오담</td>
+				<td class="right">374,487</td>
+				<td style="text-align:left;padding-left:20px">최로윤</td>
+				<td class="center" style="line-height:1.6">2025-12-17 14:05:53</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>14</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=25');" class="comp">스마티</a></td>
+				<td class="center">25년 12월 16일(화) ~ 25년 12월 17일(수)</td>
+				<td class="center">장조현대리,최부린주임</td>
+				<td class="right">767,315</td>
+				<td style="text-align:left;padding-left:20px">윤차설</td>
+				<td class="center" style="line-height:1.6">2025-12-15 09:50:24</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>13</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=24');" class="comp">오엠시코퍼레이션,에이포랩</a></td>
+				<td class="center">25년 12월 01일(월) ~ 25년 12월 02일(화)</td>
+				<td class="center">임나수차장,이보은주임</td>
+				<td class="right">203,891</td>
+				<td style="text-align:left;padding-left:20px">임나수</td>
+				<td class="center" style="line-height:1.6">2025-11-28 13:01:24</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>12</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=17');" class="comp">스마티</a></td>
+				<td class="center">25년 11월 11일(화) ~ 25년 11월 12일(수)</td>
+				<td class="center">장조현대리,강타연프로</td>
+				<td class="right">767,315</td>
+				<td style="text-align:left;padding-left:20px">윤차설</td>
+				<td class="center" style="line-height:1.6">2025-11-05 08:17:35</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>11</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=13');" class="comp">샘플대학교014</a></td>
+				<td class="center">25년 10월 21일(화) ~ 25년 10월 22일(수)</td>
+				<td class="center">장조현대리,조무준주임</td>
+				<td class="right">767,315</td>
+				<td style="text-align:left;padding-left:20px">박카진</td>
+				<td class="center" style="line-height:1.6">2025-10-16 18:22:56</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>10</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=15');" class="comp">(주)샘플기업059</a></td>
+				<td class="center">25년 10월 27일(월) ~ 25년 10월 28일(화)</td>
+				<td class="center">장조현대리,이보은주임</td>
+				<td class="right">556,471</td>
+				<td style="text-align:left;padding-left:20px">김무윤</td>
+				<td class="center" style="line-height:1.6">2025-10-16 17:36:54</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>9</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=12');" class="comp">유호전기공업</a></td>
+				<td class="center">25년 08월 18일(월) ~ 25년 08월 19일(화)</td>
+				<td class="center">장조현대리,이보은주임</td>
+				<td class="right">871,651</td>
+				<td style="text-align:left;padding-left:20px">장조현</td>
+				<td class="center" style="line-height:1.6">2025-08-20 09:40:16</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>8</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=11');" class="comp">(주)샘플기업116</a></td>
+				<td class="center">25년 07월 02일(수) ~ 25년 07월 03일(목)</td>
+				<td class="center">임나수차장</td>
+				<td class="right">487,748</td>
+				<td style="text-align:left;padding-left:20px">임나수</td>
+				<td class="center" style="line-height:1.6">2025-06-30 16:51:52</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>7</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=10');" class="comp">엔플러스솔루션스</a></td>
+				<td class="center">25년 02월 26일(수) ~ 25년 02월 26일(수)</td>
+				<td class="center">박파진팀장</td>
+				<td class="right">438,045</td>
+				<td style="text-align:left;padding-left:20px">박파진</td>
+				<td class="center" style="line-height:1.6">2025-02-21 16:04:21</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>6</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=9');" class="comp">티에케이정보시스템</a></td>
+				<td class="center">25년 02월 17일(월) ~ 25년 02월 18일(화)</td>
+				<td class="center">이보은주임,김모진주임</td>
+				<td class="right">218,973</td>
+				<td style="text-align:left;padding-left:20px">최로윤</td>
+				<td class="center" style="line-height:1.6">2025-02-17 13:00:32</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>5</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=8');" class="comp">티에케이정보시스테,투와이스솔루션,우린전자</a></td>
+				<td class="center">25년 01월 06일(월) ~ 25년 01월 08일(수)</td>
+				<td class="center">박무설과장,이보은대리</td>
+				<td class="right">536,428</td>
+				<td style="text-align:left;padding-left:20px">최로윤</td>
+				<td class="center" style="line-height:1.6">2025-01-03 16:43:05</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>4</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=7');" class="comp">티에케이정보시스템</a></td>
+				<td class="center">24년 11월 27일(수) ~ 24년 11월 28일(목)</td>
+				<td class="center">박무설과장,이보은대리</td>
+				<td class="right">533,300</td>
+				<td style="text-align:left;padding-left:20px">최로윤</td>
+				<td class="center" style="line-height:1.6">2024-11-26 16:56:03</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>3</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=6');" class="comp">샘플대학교018,무스마</a></td>
+				<td class="center">24년 11월 19일(화) ~ 24년 11월 20일(수)</td>
+				<td class="center">최로윤부장,임오담대리</td>
+				<td class="right">533,300</td>
+				<td style="text-align:left;padding-left:20px">최로윤</td>
+				<td class="center" style="line-height:1.6">2024-11-15 17:13:47</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>2</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=5');" class="comp">티에이케이정보시스템</a></td>
+				<td class="center">24년 10월 21일(월) ~ 24년 10월 22일(화)</td>
+				<td class="center">박무설과장</td>
+				<td class="right">691,454</td>
+				<td style="text-align:left;padding-left:20px">장카린</td>
+				<td class="center" style="line-height:1.6">2024-10-21 15:15:44</td>
+				<td class="center">결재완료</td>
+			    </tr>
+			    <tr style="background-color:#ffffff">
+				<td>1</td>
+				<td class="left" style="line-height:1.6"><a href="javascript:tripLBOX('trip_view.php?ixno=4');" class="comp">신한전자기기(기존),샘플대학교015(기존),샘플대학교016(기존)</a></td>
+				<td class="center">24년 09월 22일(일) ~ 24년 09월 24일(화)</td>
+				<td class="center">최로윤,임오담</td>
+				<td class="right">536,428</td>
+				<td style="text-align:left;padding-left:20px">최로윤</td>
+				<td class="center" style="line-height:1.6">2024-09-13 15:52:01</td>
+				<td class="center">결재완료</td>
+			    </tr>
+		</tbody>
+		</table>
+		<br><br><br>
+
+
+	</div>
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:center">
+	<table width="100%"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:center">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="100%" style="text-align:center">
+		<table width="1060px" border="0" cellpadding="0" cellspacing="0" style="margin:0 auto">
+			<tr>
+				<td width="18%" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
+				<td width="82%" valign="top" style="text-align:center">
+					<table width="100%" border="0" cellpadding="0" cellspacing="0">
+						<tr><td style="color:#A2A2A2;padding-left:40px;" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						</tr>
+						<tr><td height="7"></td></tr>
+						<tr><td height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td height="10"></td></tr>
+						<tr><td><img src="../image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

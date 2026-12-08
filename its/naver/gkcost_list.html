@@ -1,0 +1,1270 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="img/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>괸리팀별 비용</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<!--<script type="text/javascript" src="js/jquery.min.js"></script>-->
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" media="all" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://code.jquery.com/ui/1.8.18/jquery-ui.min.js" type="text/javascript"></script>
+<script>
+<!--
+$(function() {
+        $( "#datepicker1, #datepicker2" ).datepicker({
+                dateFormat: 'yy.mm.dd',
+                prevText: '이전 달',
+                nextText: '다음 달',
+                monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                dayNames: ['일','월','화','수','목','금','토'],
+                dayNamesShort: ['일','월','화','수','목','금','토'],
+                dayNamesMin: ['일','월','화','수','목','금','토'],
+                showMonthAfterYear: true,
+                yearSuffix: '년'
+        });
+});
+//-->
+</script>
+
+<style type="text/css">
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+div#wrap { width:95%; margin:30px 20px; font-family:'Noto Sans KR',sans-serif;}
+div#wrap h2 {margin:10px auto 20px;text-align:center;}
+thead td { border-top:3px solid #0076bd; border-left:1px solid #ccc; height:50px; text-align:center; color:#000;background:#ebebeb; border-bottom:1px solid #aaa;}
+thead td:first-child { border-left:none;}
+tbody button { border:1px solid #ccc; padding:1px 10px;font-family:'Noto Sans KR',sans-serif; font-size:12px;}
+tbody button:hover { border:1px solid #222; background:#333; color:#fff;}
+tbody td { height:45px; border-bottom:1px solid #ccc; text-align:center; border-left:1px solid #ccc; }
+tbody td:first-child { border-left: none; }
+tbody td a.bd0 { color:#333333;}
+tbody td a.bd0:hover { color:#000000;}
+tbody td.left { text-align:left; padding-left:10px; }
+tbody td.right{ text-align:right; padding-right:10px; }
+tbody td.lato { font-family:'Lato',sans-serif; color:000; font-size:14px; }
+tbody td.tdcolor { background:#ffedc1; }
+select.sel { padding:5px; border:1px solid #bbb; }
+td.tcolor { background:#b4fffe; }
+div#descript { padding:0px 20px 20px 20px; overflow:hidden; font-family:'Noto Sans KR',sans-serif; font-size:12px; color:#555;}
+div#descript p { padding-bottom:10px; font-size:15px; color:#000; }
+div#descript dt { padding:10px 10px 10px 0px; font-size:12px; color:#0076bd; }
+div#descript dd { padding:0px 10px 3px 20px; font-size:12px; color:#777;line-height:1.5; }
+p.title { text-align:center; font-size:22px; font-weight:bold; color:#555; padding-bottom:10px; }
+div.dateform { width:100%; both:clear; overflow:hidden; text-align:right; padding:5px 0 5px 5px; }
+div.dateform input.inp_txt { padding:5px 0 5px 5px; border:1px solid #bbbbbb;color:#444 !important;font-weight:bold; }
+div.dateform input.inp90  { width:90px; color:#999999 !important;}
+</style>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function keyWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"keyWin",'width=500,height=300,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+//-->
+</script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap">
+	<p class="title"><font style="color:#0076bd">2026.12.07 ~ 2026.12.07</font> 구글 키워드광고 현황</p> 
+        <div class="dateform">
+        <form name="cForm" action="gkcost_list.html" method="post" enctype="multipart/form-data">
+        검색기간 : <input type="text" id="datepicker1" name="s_date" class="inp90 inp_txt" value="2026.12.07" /> ~ <input type="text" name="e_date" class="inp90 inp_txt" id="datepicker2" value="2026.12.07" />
+         <input type="image" src="img/btn_search.png" alt="submit">
+        </form>
+        </div>
+<table id="tbl" width="100%" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="60px" />
+		<col width="120px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="80px" />
+		<col width="80px" />
+		<col width="100px" />
+		<col width="80px" />
+		<col />
+	<colgroup>
+	<thead>
+	   <tr>
+		<td>순위</td>
+		<td>키워드</td>
+		<td>소요비용</td>
+		<td>비용누계</td>
+		<td>비용점유율</td>
+		<td>노출수</td>
+		<td>클릭수</td>
+		<td>클릭율</td>
+		<td>비고</td>
+	   </tr>
+	</thead>
+	<tbody>
+	   <tr>
+		<td>1</td>
+		<td class="left"><a href="keyword_report.html?keyword=NetApp&s_date=2026.12.07&e_date=2026.12.07" class="bd">NetApp</a></td>
+		<td class="right tdcolor">8,396원</td>
+		<td class="right">8,396</td>
+		<td>4.3</td>
+		<td class="right">71</td>
+		<td>5</td>
+		<td>7.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>2</td>
+		<td class="left"><a href="keyword_report.html?keyword=AI%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5&s_date=2026.12.07&e_date=2026.12.07" class="bd">AI인공지능</a></td>
+		<td class="right tdcolor">7,799원</td>
+		<td class="right">45,180</td>
+		<td>4.3</td>
+		<td class="right">775</td>
+		<td>12</td>
+		<td>1.5</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>3</td>
+		<td class="left"><a href="keyword_report.html?keyword=DGX&s_date=2026.12.07&e_date=2026.12.07" class="bd">DGX</a></td>
+		<td class="right tdcolor">5,584원</td>
+		<td class="right">54,155</td>
+		<td>3.8</td>
+		<td class="right">156</td>
+		<td>8</td>
+		<td>5.1</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>4</td>
+		<td class="left"><a href="keyword_report.html?keyword=GSTARCAD&s_date=2026.12.07&e_date=2026.12.07" class="bd">GSTARCAD</a></td>
+		<td class="right tdcolor">9,980원</td>
+		<td class="right">30,190</td>
+		<td>3.5</td>
+		<td class="right">93</td>
+		<td>7</td>
+		<td>7.5</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>5</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EB%A0%88%EB%85%B8%EB%B2%84&s_date=2026.12.07&e_date=2026.12.07" class="bd">레노버</a></td>
+		<td class="right tdcolor">5,418원</td>
+		<td class="right">92,906</td>
+		<td>2.6</td>
+		<td class="right">60</td>
+		<td>4</td>
+		<td>6.7</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>6</td>
+		<td class="left"><a href="keyword_report.html?keyword=IT%EC%9D%B8%ED%94%84%EB%9D%BC&s_date=2026.12.07&e_date=2026.12.07" class="bd">IT인프라</a></td>
+		<td class="right tdcolor">6,039원</td>
+		<td class="right">86,544</td>
+		<td>2.5</td>
+		<td class="right">62</td>
+		<td>3</td>
+		<td>4.8</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>7</td>
+		<td class="left"><a href="keyword_report.html?keyword=4K%EB%AA%A8%EB%8B%88%ED%84%B0&s_date=2026.12.07&e_date=2026.12.07" class="bd">4K모니터</a></td>
+		<td class="right tdcolor">8,714원</td>
+		<td class="right">71,535</td>
+		<td>2.5</td>
+		<td class="right">238</td>
+		<td>6</td>
+		<td>2.5</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>8</td>
+		<td class="left"><a href="keyword_report.html?keyword=HPSERVER&s_date=2026.12.07&e_date=2026.12.07" class="bd">HPSERVER</a></td>
+		<td class="right tdcolor">5,365원</td>
+		<td class="right">90,866</td>
+		<td>2.4</td>
+		<td class="right">35</td>
+		<td>3</td>
+		<td>8.6</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>9</td>
+		<td class="left"><a href="keyword_report.html?keyword=DL20&s_date=2026.12.07&e_date=2026.12.07" class="bd">DL20</a></td>
+		<td class="right tdcolor">4,811원</td>
+		<td class="right">85,781</td>
+		<td>2.4</td>
+		<td class="right">70</td>
+		<td>3</td>
+		<td>4.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>10</td>
+		<td class="left"><a href="keyword_report.html?keyword=HPPROBOOK&s_date=2026.12.07&e_date=2026.12.07" class="bd">HPPROBOOK</a></td>
+		<td class="right tdcolor">6,316원</td>
+		<td class="right">92,878</td>
+		<td>2.3</td>
+		<td class="right">132</td>
+		<td>6</td>
+		<td>4.5</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>11</td>
+		<td class="left"><a href="keyword_report.html?keyword=3DCONNEXION&s_date=2026.12.07&e_date=2026.12.07" class="bd">3DCONNEXION</a></td>
+		<td class="right tdcolor">1,791원</td>
+		<td class="right">61,814</td>
+		<td>2.2</td>
+		<td class="right">34</td>
+		<td>4</td>
+		<td>11.8</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>12</td>
+		<td class="left"><a href="keyword_report.html?keyword=POLY&s_date=2026.12.07&e_date=2026.12.07" class="bd">POLY</a></td>
+		<td class="right tdcolor">4,089원</td>
+		<td class="right">30,446</td>
+		<td>2.2</td>
+		<td class="right">35</td>
+		<td>3</td>
+		<td>8.6</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>13</td>
+		<td class="left"><a href="keyword_report.html?keyword=SERVER&s_date=2026.12.07&e_date=2026.12.07" class="bd">SERVER</a></td>
+		<td class="right tdcolor">9,197원</td>
+		<td class="right">31,367</td>
+		<td>2.2</td>
+		<td class="right">237</td>
+		<td>4</td>
+		<td>1.7</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>14</td>
+		<td class="left"><a href="keyword_report.html?keyword=FORTINET&s_date=2026.12.07&e_date=2026.12.07" class="bd">FORTINET</a></td>
+		<td class="right tdcolor">9,330원</td>
+		<td class="right">12,506</td>
+		<td>2.1</td>
+		<td class="right">63</td>
+		<td>4</td>
+		<td>6.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>15</td>
+		<td class="left"><a href="keyword_report.html?keyword=MSA%202060&s_date=2026.12.07&e_date=2026.12.07" class="bd">MSA 2060</a></td>
+		<td class="right tdcolor">9,748원</td>
+		<td class="right">68,936</td>
+		<td>1.7</td>
+		<td class="right">17</td>
+		<td>2</td>
+		<td>11.8</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>16</td>
+		<td class="left"><a href="keyword_report.html?keyword=NAS&s_date=2026.12.07&e_date=2026.12.07" class="bd">NAS</a></td>
+		<td class="right tdcolor">2,159원</td>
+		<td class="right">15,213</td>
+		<td>1.6</td>
+		<td class="right">84</td>
+		<td>4</td>
+		<td>4.8</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>17</td>
+		<td class="left"><a href="keyword_report.html?keyword=HP%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C%EC%84%9C%EB%B2%84&s_date=2026.12.07&e_date=2026.12.07" class="bd">HP마이크로서버</a></td>
+		<td class="right tdcolor">4,139원</td>
+		<td class="right">66,423</td>
+		<td>1.6</td>
+		<td class="right">14</td>
+		<td>2</td>
+		<td>14.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>18</td>
+		<td class="left"><a href="keyword_report.html?keyword=PROLIANTMICROSERVER&s_date=2026.12.07&e_date=2026.12.07" class="bd">PROLIANTMICROSERVER</a></td>
+		<td class="right tdcolor">1,181원</td>
+		<td class="right">46,348</td>
+		<td>1.5</td>
+		<td class="right">21</td>
+		<td>2</td>
+		<td>9.5</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>19</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%A0%84%EC%9E%90%EC%B9%A0%ED%8C%90&s_date=2026.12.07&e_date=2026.12.07" class="bd">전자칠판</a></td>
+		<td class="right tdcolor">5,129원</td>
+		<td class="right">30,506</td>
+		<td>1.5</td>
+		<td class="right">105</td>
+		<td>3</td>
+		<td>2.9</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>20</td>
+		<td class="left"><a href="keyword_report.html?keyword=HP%EB%AA%A8%EB%8B%88%ED%84%B0&s_date=2026.12.07&e_date=2026.12.07" class="bd">HP모니터</a></td>
+		<td class="right tdcolor">3,518원</td>
+		<td class="right">45,579</td>
+		<td>1.5</td>
+		<td class="right">27</td>
+		<td>3</td>
+		<td>11.1</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>21</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%97%94%EB%B9%84%EB%94%94%EC%95%84%EC%A0%9C%ED%92%88&s_date=2026.12.07&e_date=2026.12.07" class="bd">엔비디아제품</a></td>
+		<td class="right tdcolor">3,468원</td>
+		<td class="right">43,614</td>
+		<td>1.4</td>
+		<td class="right">87</td>
+		<td>3</td>
+		<td>3.4</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>22</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%83%9D%EC%84%B1%ED%98%95AI&s_date=2026.12.07&e_date=2026.12.07" class="bd">생성형AI</a></td>
+		<td class="right tdcolor">3,403원</td>
+		<td class="right">63,085</td>
+		<td>1.4</td>
+		<td class="right">284</td>
+		<td>4</td>
+		<td>1.4</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>23</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EA%B3%A0%EC%84%B1%EB%8A%A5%EB%85%B8%ED%8A%B8%EB%B6%81&s_date=2026.12.07&e_date=2026.12.07" class="bd">고성능노트북</a></td>
+		<td class="right tdcolor">5,340원</td>
+		<td class="right">13,766</td>
+		<td>1.3</td>
+		<td class="right">146</td>
+		<td>3</td>
+		<td>2.1</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>24</td>
+		<td class="left"><a href="keyword_report.html?keyword=A100&s_date=2026.12.07&e_date=2026.12.07" class="bd">A100</a></td>
+		<td class="right tdcolor">1,074원</td>
+		<td class="right">61,408</td>
+		<td>1.2</td>
+		<td class="right">45</td>
+		<td>3</td>
+		<td>6.7</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>25</td>
+		<td class="left"><a href="keyword_report.html?keyword=SPACEMOUSE&s_date=2026.12.07&e_date=2026.12.07" class="bd">SPACEMOUSE</a></td>
+		<td class="right tdcolor">7,369원</td>
+		<td class="right">42,463</td>
+		<td>1.1</td>
+		<td class="right">22</td>
+		<td>2</td>
+		<td>9.1</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>26</td>
+		<td class="left"><a href="keyword_report.html?keyword=DELLR550&s_date=2026.12.07&e_date=2026.12.07" class="bd">DELLR550</a></td>
+		<td class="right tdcolor">2,658원</td>
+		<td class="right">51,675</td>
+		<td>1.1</td>
+		<td class="right">2</td>
+		<td>2</td>
+		<td>100.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>27</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%84%9C%EB%B2%84%EB%8D%B8&s_date=2026.12.07&e_date=2026.12.07" class="bd">서버델</a></td>
+		<td class="right tdcolor">1,611원</td>
+		<td class="right">67,462</td>
+		<td>1.1</td>
+		<td class="right">10</td>
+		<td>2</td>
+		<td>20.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>28</td>
+		<td class="left"><a href="keyword_report.html?keyword=HPE%EC%84%9C%EB%B2%84&s_date=2026.12.07&e_date=2026.12.07" class="bd">HPE서버</a></td>
+		<td class="right tdcolor">7,137원</td>
+		<td class="right">61,972</td>
+		<td>1.1</td>
+		<td class="right">67</td>
+		<td>2</td>
+		<td>3.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>29</td>
+		<td class="left"><a href="keyword_report.html?keyword=HP%20Z2&s_date=2026.12.07&e_date=2026.12.07" class="bd">HP Z2</a></td>
+		<td class="right tdcolor">7,570원</td>
+		<td class="right">868,899</td>
+		<td>1.0</td>
+		<td class="right">30</td>
+		<td>2</td>
+		<td>6.7</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>30</td>
+		<td class="left"><a href="keyword_report.html?keyword=FURY16G11&s_date=2026.12.07&e_date=2026.12.07" class="bd">FURY16G11</a></td>
+		<td class="right tdcolor">6,329원</td>
+		<td class="right">339,588</td>
+		<td>1.0</td>
+		<td class="right">5</td>
+		<td>2</td>
+		<td>40.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>31</td>
+		<td class="left"><a href="keyword_report.html?keyword=ZBook%20X&s_date=2026.12.07&e_date=2026.12.07" class="bd">ZBook X</a></td>
+		<td class="right tdcolor">1,377원</td>
+		<td class="right">552,587</td>
+		<td>1.0</td>
+		<td class="right">12</td>
+		<td>2</td>
+		<td>16.7</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>32</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%8B%9C%EB%86%80%EB%A1%9C%EC%A7%80%20%EB%82%98%EC%8A%A4&s_date=2026.12.07&e_date=2026.12.07" class="bd">시놀로지 나스</a></td>
+		<td class="right tdcolor">1,211원</td>
+		<td class="right">300,552</td>
+		<td>1.0</td>
+		<td class="right">9</td>
+		<td>2</td>
+		<td>22.2</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>33</td>
+		<td class="left"><a href="keyword_report.html?keyword=SYNOLOGY%20NAS&s_date=2026.12.07&e_date=2026.12.07" class="bd">SYNOLOGY NAS</a></td>
+		<td class="right tdcolor">1,307원</td>
+		<td class="right">160,236</td>
+		<td>1.0</td>
+		<td class="right">202</td>
+		<td>3</td>
+		<td>1.5</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>34</td>
+		<td class="left"><a href="keyword_report.html?keyword=GPU&s_date=2026.12.07&e_date=2026.12.07" class="bd">GPU</a></td>
+		<td class="right tdcolor">4,134원</td>
+		<td class="right">598,069</td>
+		<td>1.0</td>
+		<td class="right">83</td>
+		<td>3</td>
+		<td>3.6</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>35</td>
+		<td class="left"><a href="keyword_report.html?keyword=ASUS%20GX10&s_date=2026.12.07&e_date=2026.12.07" class="bd">ASUS GX10</a></td>
+		<td class="right tdcolor">5,907원</td>
+		<td class="right">314,781</td>
+		<td>0.9</td>
+		<td class="right">5</td>
+		<td>2</td>
+		<td>40.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>36</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%BB%B4%ED%93%A8%ED%84%B0%EB%B0%B1%EC%97%85&s_date=2026.12.07&e_date=2026.12.07" class="bd">컴퓨터백업</a></td>
+		<td class="right tdcolor">9,677원</td>
+		<td class="right">899,914</td>
+		<td>0.9</td>
+		<td class="right">8</td>
+		<td>1</td>
+		<td>12.5</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>37</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%97%94%ED%84%B0%ED%94%84%EB%9D%BC%EC%9D%B4%EC%A6%88%20%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%A7%80&s_date=2026.12.07&e_date=2026.12.07" class="bd">엔터프라이즈 스토리지</a></td>
+		<td class="right tdcolor">9,677원</td>
+		<td class="right">170,592</td>
+		<td>0.9</td>
+		<td class="right">71</td>
+		<td>1</td>
+		<td>1.4</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>38</td>
+		<td class="left"><a href="keyword_report.html?keyword=HPE%20STORAGE&s_date=2026.12.07&e_date=2026.12.07" class="bd">HPE STORAGE</a></td>
+		<td class="right tdcolor">3,257원</td>
+		<td class="right">371,969</td>
+		<td>0.9</td>
+		<td class="right">82</td>
+		<td>1</td>
+		<td>1.2</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>39</td>
+		<td class="left"><a href="keyword_report.html?keyword=SAN%20%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%A7%80&s_date=2026.12.07&e_date=2026.12.07" class="bd">SAN 스토리지</a></td>
+		<td class="right tdcolor">5,647원</td>
+		<td class="right">793,725</td>
+		<td>0.9</td>
+		<td class="right">11</td>
+		<td>1</td>
+		<td>9.1</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>40</td>
+		<td class="left"><a href="keyword_report.html?keyword=IT%EC%9C%A0%EC%A7%80%EB%B3%B4%EC%88%98&s_date=2026.12.07&e_date=2026.12.07" class="bd">IT유지보수</a></td>
+		<td class="right tdcolor">8,913원</td>
+		<td class="right">194,911</td>
+		<td>0.9</td>
+		<td class="right">10</td>
+		<td>1</td>
+		<td>10.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>41</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9C%A0%EC%A7%80%EB%B3%B4%EC%88%98&s_date=2026.12.07&e_date=2026.12.07" class="bd">시스템유지보수</a></td>
+		<td class="right tdcolor">8,567원</td>
+		<td class="right">602,833</td>
+		<td>0.9</td>
+		<td class="right">7</td>
+		<td>1</td>
+		<td>14.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>42</td>
+		<td class="left"><a href="keyword_report.html?keyword=BACKUPEXEC&s_date=2026.12.07&e_date=2026.12.07" class="bd">BACKUPEXEC</a></td>
+		<td class="right tdcolor">1,804원</td>
+		<td class="right">592,706</td>
+		<td>0.9</td>
+		<td class="right">19</td>
+		<td>1</td>
+		<td>5.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>43</td>
+		<td class="left"><a href="keyword_report.html?keyword=SAN%20STORAGE&s_date=2026.12.07&e_date=2026.12.07" class="bd">SAN STORAGE</a></td>
+		<td class="right tdcolor">2,153원</td>
+		<td class="right">405,900</td>
+		<td>0.8</td>
+		<td class="right">51</td>
+		<td>1</td>
+		<td>2.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>44</td>
+		<td class="left"><a href="keyword_report.html?keyword=HPEML30&s_date=2026.12.07&e_date=2026.12.07" class="bd">HPEML30</a></td>
+		<td class="right tdcolor">6,019원</td>
+		<td class="right">479,976</td>
+		<td>0.8</td>
+		<td class="right">3</td>
+		<td>1</td>
+		<td>33.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>45</td>
+		<td class="left"><a href="keyword_report.html?keyword=THINKSYSTEM&s_date=2026.12.07&e_date=2026.12.07" class="bd">THINKSYSTEM</a></td>
+		<td class="right tdcolor">8,261원</td>
+		<td class="right">471,023</td>
+		<td>0.8</td>
+		<td class="right">6</td>
+		<td>1</td>
+		<td>16.7</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>46</td>
+		<td class="left"><a href="keyword_report.html?keyword=AI%EC%84%9C%EB%B2%84&s_date=2026.12.07&e_date=2026.12.07" class="bd">AI서버</a></td>
+		<td class="right tdcolor">7,247원</td>
+		<td class="right">307,248</td>
+		<td>0.8</td>
+		<td class="right">18</td>
+		<td>2</td>
+		<td>11.1</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>47</td>
+		<td class="left"><a href="keyword_report.html?keyword=H200&s_date=2026.12.07&e_date=2026.12.07" class="bd">H200</a></td>
+		<td class="right tdcolor">7,581원</td>
+		<td class="right">459,719</td>
+		<td>0.8</td>
+		<td class="right">25</td>
+		<td>2</td>
+		<td>8.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>48</td>
+		<td class="left"><a href="keyword_report.html?keyword=HP%20Z6%20G4&s_date=2026.12.07&e_date=2026.12.07" class="bd">HP Z6 G4</a></td>
+		<td class="right tdcolor">7,756원</td>
+		<td class="right">665,658</td>
+		<td>0.8</td>
+		<td class="right">6</td>
+		<td>2</td>
+		<td>33.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>49</td>
+		<td class="left"><a href="keyword_report.html?keyword=ProLiant%20ML&s_date=2026.12.07&e_date=2026.12.07" class="bd">ProLiant ML</a></td>
+		<td class="right tdcolor">8,779원</td>
+		<td class="right">220,077</td>
+		<td>0.7</td>
+		<td class="right">23</td>
+		<td>1</td>
+		<td>4.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>50</td>
+		<td class="left"><a href="keyword_report.html?keyword=FORTIGATE&s_date=2026.12.07&e_date=2026.12.07" class="bd">FORTIGATE</a></td>
+		<td class="right tdcolor">7,179원</td>
+		<td class="right">224,788</td>
+		<td>0.7</td>
+		<td class="right">28</td>
+		<td>2</td>
+		<td>7.1</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>51</td>
+		<td class="left"><a href="keyword_report.html?keyword=%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0%ED%94%8C%EB%A0%89%EC%8A%A4&s_date=2026.12.07&e_date=2026.12.07" class="bd">클러스터플렉스</a></td>
+		<td class="right tdcolor">8,961원</td>
+		<td class="right">904,746</td>
+		<td>0.7</td>
+		<td class="right">46</td>
+		<td>1</td>
+		<td>2.2</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>52</td>
+		<td class="left"><a href="keyword_report.html?keyword=SR630&s_date=2026.12.07&e_date=2026.12.07" class="bd">SR630</a></td>
+		<td class="right tdcolor">5,558원</td>
+		<td class="right">781,769</td>
+		<td>0.7</td>
+		<td class="right">5</td>
+		<td>1</td>
+		<td>20.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>53</td>
+		<td class="left"><a href="keyword_report.html?keyword=DELLT150&s_date=2026.12.07&e_date=2026.12.07" class="bd">DELLT150</a></td>
+		<td class="right tdcolor">5,423원</td>
+		<td class="right">449,349</td>
+		<td>0.7</td>
+		<td class="right">2</td>
+		<td>1</td>
+		<td>50.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>54</td>
+		<td class="left"><a href="keyword_report.html?keyword=MICROSERVERGEN10&s_date=2026.12.07&e_date=2026.12.07" class="bd">MICROSERVERGEN10</a></td>
+		<td class="right tdcolor">8,445원</td>
+		<td class="right">988,554</td>
+		<td>0.6</td>
+		<td class="right">6</td>
+		<td>1</td>
+		<td>16.7</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>55</td>
+		<td class="left"><a href="keyword_report.html?keyword=1U%EC%84%9C%EB%B2%84&s_date=2026.12.07&e_date=2026.12.07" class="bd">1U서버</a></td>
+		<td class="right tdcolor">4,578원</td>
+		<td class="right">657,040</td>
+		<td>0.6</td>
+		<td class="right">4</td>
+		<td>1</td>
+		<td>25.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>56</td>
+		<td class="left"><a href="keyword_report.html?keyword=3d%EC%BB%A4%EB%84%A5%EC%85%98%20%EB%A7%88%EC%9A%B0%EC%8A%A4&s_date=2026.12.07&e_date=2026.12.07" class="bd">3d커넥션 마우스</a></td>
+		<td class="right tdcolor">1,720원</td>
+		<td class="right">798,046</td>
+		<td>0.6</td>
+		<td class="right">2</td>
+		<td>1</td>
+		<td>50.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>57</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%84%9C%EB%B2%84%EA%B0%80%EA%B2%A9&s_date=2026.12.07&e_date=2026.12.07" class="bd">서버가격</a></td>
+		<td class="right tdcolor">6,820원</td>
+		<td class="right">555,246</td>
+		<td>0.6</td>
+		<td class="right">4</td>
+		<td>1</td>
+		<td>25.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>58</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%84%9C%EB%B2%84&s_date=2026.12.07&e_date=2026.12.07" class="bd">서버</a></td>
+		<td class="right tdcolor">988원</td>
+		<td class="right">574,671</td>
+		<td>0.6</td>
+		<td class="right">23</td>
+		<td>1</td>
+		<td>4.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>59</td>
+		<td class="left"><a href="keyword_report.html?keyword=AI%EB%85%B8%ED%8A%B8%EB%B6%81&s_date=2026.12.07&e_date=2026.12.07" class="bd">AI노트북</a></td>
+		<td class="right tdcolor">988원</td>
+		<td class="right">865,712</td>
+		<td>0.6</td>
+		<td class="right">98</td>
+		<td>2</td>
+		<td>2.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>60</td>
+		<td class="left"><a href="keyword_report.html?keyword=DELLSERVER&s_date=2026.12.07&e_date=2026.12.07" class="bd">DELLSERVER</a></td>
+		<td class="right tdcolor">950원</td>
+		<td class="right">302,370</td>
+		<td>0.6</td>
+		<td class="right">22</td>
+		<td>1</td>
+		<td>4.5</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>61</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EA%B0%9C%EB%B0%9C%EC%9E%90%EB%85%B8%ED%8A%B8%EB%B6%81&s_date=2026.12.07&e_date=2026.12.07" class="bd">개발자노트북</a></td>
+		<td class="right tdcolor">936원</td>
+		<td class="right">175,116</td>
+		<td>0.5</td>
+		<td class="right">11</td>
+		<td>1</td>
+		<td>9.1</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>62</td>
+		<td class="left"><a href="keyword_report.html?keyword=HP%20Z8%20G4&s_date=2026.12.07&e_date=2026.12.07" class="bd">HP Z8 G4</a></td>
+		<td class="right tdcolor">902원</td>
+		<td class="right">306,014</td>
+		<td>0.5</td>
+		<td class="right">9</td>
+		<td>1</td>
+		<td>11.1</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>63</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EA%B3%A0%EC%84%B1%EB%8A%A5%EC%BB%B4%ED%93%A8%ED%84%B0&s_date=2026.12.07&e_date=2026.12.07" class="bd">고성능컴퓨터</a></td>
+		<td class="right tdcolor">900원</td>
+		<td class="right">767,414</td>
+		<td>0.5</td>
+		<td class="right">4</td>
+		<td>1</td>
+		<td>25.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>64</td>
+		<td class="left"><a href="keyword_report.html?keyword=HP%20Z8%20FURY%20G5&s_date=2026.12.07&e_date=2026.12.07" class="bd">HP Z8 FURY G5</a></td>
+		<td class="right tdcolor">895원</td>
+		<td class="right">108,298</td>
+		<td>0.5</td>
+		<td class="right">2</td>
+		<td>1</td>
+		<td>50.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>65</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EA%B3%A0%EC%82%AC%EC%96%91%EC%BB%B4%ED%93%A8%ED%84%B0&s_date=2026.12.07&e_date=2026.12.07" class="bd">고사양컴퓨터</a></td>
+		<td class="right tdcolor">888원</td>
+		<td class="right">172,926</td>
+		<td>0.5</td>
+		<td class="right">7</td>
+		<td>1</td>
+		<td>14.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>66</td>
+		<td class="left"><a href="keyword_report.html?keyword=NAS%20%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%A7%80&s_date=2026.12.07&e_date=2026.12.07" class="bd">NAS 스토리지</a></td>
+		<td class="right tdcolor">885원</td>
+		<td class="right">883,457</td>
+		<td>0.5</td>
+		<td class="right">20</td>
+		<td>1</td>
+		<td>5.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>67</td>
+		<td class="left"><a href="keyword_report.html?keyword=GPU%EC%9B%8C%ED%81%AC%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98&s_date=2026.12.07&e_date=2026.12.07" class="bd">GPU워크스테이션</a></td>
+		<td class="right tdcolor">878원</td>
+		<td class="right">918,245</td>
+		<td>0.5</td>
+		<td class="right">43</td>
+		<td>1</td>
+		<td>2.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>68</td>
+		<td class="left"><a href="keyword_report.html?keyword=NVIDIA%20DGX%20Spark&s_date=2026.12.07&e_date=2026.12.07" class="bd">NVIDIA DGX Spark</a></td>
+		<td class="right tdcolor">867원</td>
+		<td class="right">248,092</td>
+		<td>0.5</td>
+		<td class="right">5</td>
+		<td>1</td>
+		<td>20.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>69</td>
+		<td class="left"><a href="keyword_report.html?keyword=DELLR750&s_date=2026.12.07&e_date=2026.12.07" class="bd">DELLR750</a></td>
+		<td class="right tdcolor">864원</td>
+		<td class="right">828,092</td>
+		<td>0.5</td>
+		<td class="right">3</td>
+		<td>1</td>
+		<td>33.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>70</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EB%AF%B8%EB%8B%88%EC%9B%8C%ED%81%AC%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98&s_date=2026.12.07&e_date=2026.12.07" class="bd">미니워크스테이션</a></td>
+		<td class="right tdcolor">861원</td>
+		<td class="right">516,960</td>
+		<td>0.5</td>
+		<td class="right">12</td>
+		<td>1</td>
+		<td>8.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>71</td>
+		<td class="left"><a href="keyword_report.html?keyword=NVIDIA%20DGX%20OS&s_date=2026.12.07&e_date=2026.12.07" class="bd">NVIDIA DGX OS</a></td>
+		<td class="right tdcolor">840원</td>
+		<td class="right">236,176</td>
+		<td>0.5</td>
+		<td class="right">4</td>
+		<td>1</td>
+		<td>25.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>72</td>
+		<td class="left"><a href="keyword_report.html?keyword=WORKSTATION&s_date=2026.12.07&e_date=2026.12.07" class="bd">WORKSTATION</a></td>
+		<td class="right tdcolor">832원</td>
+		<td class="right">410,191</td>
+		<td>0.5</td>
+		<td class="right">28</td>
+		<td>1</td>
+		<td>3.6</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>73</td>
+		<td class="left"><a href="keyword_report.html?keyword=HP%20Z2%20MINI&s_date=2026.12.07&e_date=2026.12.07" class="bd">HP Z2 MINI</a></td>
+		<td class="right tdcolor">794원</td>
+		<td class="right">106,058</td>
+		<td>0.5</td>
+		<td class="right">7</td>
+		<td>1</td>
+		<td>14.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>74</td>
+		<td class="left"><a href="keyword_report.html?keyword=HP%20Z4%20WORKSTATION&s_date=2026.12.07&e_date=2026.12.07" class="bd">HP Z4 WORKSTATION</a></td>
+		<td class="right tdcolor">782원</td>
+		<td class="right">165,891</td>
+		<td>0.5</td>
+		<td class="right">2</td>
+		<td>1</td>
+		<td>50.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>75</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%8B%9C%EB%86%80%EB%A1%9C%EC%A7%80&s_date=2026.12.07&e_date=2026.12.07" class="bd">시놀로지</a></td>
+		<td class="right tdcolor">775원</td>
+		<td class="right">143,862</td>
+		<td>0.5</td>
+		<td class="right">42</td>
+		<td>1</td>
+		<td>2.4</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>76</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EB%B2%A0%EC%96%B4%EB%B3%B8PC&s_date=2026.12.07&e_date=2026.12.07" class="bd">베어본PC</a></td>
+		<td class="right tdcolor">771원</td>
+		<td class="right">744,723</td>
+		<td>0.5</td>
+		<td class="right">203</td>
+		<td>3</td>
+		<td>1.5</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>77</td>
+		<td class="left"><a href="keyword_report.html?keyword=GSTARCAD2026&s_date=2026.12.07&e_date=2026.12.07" class="bd">GSTARCAD2026</a></td>
+		<td class="right tdcolor">753원</td>
+		<td class="right">597,299</td>
+		<td>0.4</td>
+		<td class="right">209</td>
+		<td>2</td>
+		<td>1.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>78</td>
+		<td class="left"><a href="keyword_report.html?keyword=GPU%EC%84%9C%EB%B2%84%EA%B2%AC%EC%A0%81&s_date=2026.12.07&e_date=2026.12.07" class="bd">GPU서버견적</a></td>
+		<td class="right tdcolor">730원</td>
+		<td class="right">941,186</td>
+		<td>0.4</td>
+		<td class="right">2</td>
+		<td>1</td>
+		<td>50.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>79</td>
+		<td class="left"><a href="keyword_report.html?keyword=NVIDIA%20RTX%20PRO%206000&s_date=2026.12.07&e_date=2026.12.07" class="bd">NVIDIA RTX PRO 6000</a></td>
+		<td class="right tdcolor">730원</td>
+		<td class="right">207,455</td>
+		<td>0.4</td>
+		<td class="right">11</td>
+		<td>1</td>
+		<td>9.1</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>80</td>
+		<td class="left"><a href="keyword_report.html?keyword=HP%20Z2%20G9&s_date=2026.12.07&e_date=2026.12.07" class="bd">HP Z2 G9</a></td>
+		<td class="right tdcolor">723원</td>
+		<td class="right">246,465</td>
+		<td>0.4</td>
+		<td class="right">2</td>
+		<td>1</td>
+		<td>50.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>81</td>
+		<td class="left"><a href="keyword_report.html?keyword=GPU%EA%B2%AC%EC%A0%81&s_date=2026.12.07&e_date=2026.12.07" class="bd">GPU견적</a></td>
+		<td class="right tdcolor">723원</td>
+		<td class="right">919,963</td>
+		<td>0.4</td>
+		<td class="right">4</td>
+		<td>1</td>
+		<td>25.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>82</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%A7%80%EC%8A%A4%ED%83%80%EC%BA%90%EB%93%9C%20%ED%94%84%EB%A1%9C%EB%AA%A8%EC%85%98&s_date=2026.12.07&e_date=2026.12.07" class="bd">지스타캐드 프로모션</a></td>
+		<td class="right tdcolor">723원</td>
+		<td class="right">158,811</td>
+		<td>0.4</td>
+		<td class="right">5</td>
+		<td>1</td>
+		<td>20.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>83</td>
+		<td class="left"><a href="keyword_report.html?keyword=NPU&s_date=2026.12.07&e_date=2026.12.07" class="bd">NPU</a></td>
+		<td class="right tdcolor">716원</td>
+		<td class="right">287,077</td>
+		<td>0.4</td>
+		<td class="right">17</td>
+		<td>1</td>
+		<td>5.9</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>84</td>
+		<td class="left"><a href="keyword_report.html?keyword=HP%20Z6%20G5&s_date=2026.12.07&e_date=2026.12.07" class="bd">HP Z6 G5</a></td>
+		<td class="right tdcolor">710원</td>
+		<td class="right">851,133</td>
+		<td>0.4</td>
+		<td class="right">1</td>
+		<td>1</td>
+		<td>100.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>85</td>
+		<td class="left"><a href="keyword_report.html?keyword=HP%20Z4%20G5&s_date=2026.12.07&e_date=2026.12.07" class="bd">HP Z4 G5</a></td>
+		<td class="right tdcolor">669원</td>
+		<td class="right">191,035</td>
+		<td>0.4</td>
+		<td class="right">2</td>
+		<td>1</td>
+		<td>50.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>86</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%9B%8C%ED%81%AC%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98&s_date=2026.12.07&e_date=2026.12.07" class="bd">워크스테이션</a></td>
+		<td class="right tdcolor">653원</td>
+		<td class="right">141,980</td>
+		<td>0.4</td>
+		<td class="right">16</td>
+		<td>1</td>
+		<td>6.2</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>87</td>
+		<td class="left"><a href="keyword_report.html?keyword=HUAWEIROUTER&s_date=2026.12.07&e_date=2026.12.07" class="bd">HUAWEIROUTER</a></td>
+		<td class="right tdcolor">652원</td>
+		<td class="right">280,646</td>
+		<td>0.4</td>
+		<td class="right">5</td>
+		<td>1</td>
+		<td>20.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>88</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%A7%80%EC%8A%A4%ED%83%80%EC%BA%90%EB%93%9C&s_date=2026.12.07&e_date=2026.12.07" class="bd">지스타캐드</a></td>
+		<td class="right tdcolor">649원</td>
+		<td class="right">658,356</td>
+		<td>0.4</td>
+		<td class="right">33</td>
+		<td>1</td>
+		<td>3.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>89</td>
+		<td class="left"><a href="keyword_report.html?keyword=X1%20%EC%B9%B4%EB%B3%B8&s_date=2026.12.07&e_date=2026.12.07" class="bd">X1 카본</a></td>
+		<td class="right tdcolor">636원</td>
+		<td class="right">637,322</td>
+		<td>0.4</td>
+		<td class="right">237</td>
+		<td>2</td>
+		<td>0.8</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>90</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EB%94%94%EC%9E%90%EC%9D%B4%EB%84%88%EB%85%B8%ED%8A%B8%EB%B6%81&s_date=2026.12.07&e_date=2026.12.07" class="bd">디자이너노트북</a></td>
+		<td class="right tdcolor">611원</td>
+		<td class="right">125,576</td>
+		<td>0.4</td>
+		<td class="right">6</td>
+		<td>2</td>
+		<td>33.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>91</td>
+		<td class="left"><a href="keyword_report.html?keyword=AI%ED%95%98%EB%93%9C%EC%9B%A8%EC%96%B4&s_date=2026.12.07&e_date=2026.12.07" class="bd">AI하드웨어</a></td>
+		<td class="right tdcolor">603원</td>
+		<td class="right">231,791</td>
+		<td>0.4</td>
+		<td class="right">13</td>
+		<td>1</td>
+		<td>7.7</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>92</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EB%AF%B8%EB%8B%88%EB%8D%B0%EC%8A%A4%ED%81%AC%ED%83%91&s_date=2026.12.07&e_date=2026.12.07" class="bd">미니데스크탑</a></td>
+		<td class="right tdcolor">592원</td>
+		<td class="right">255,512</td>
+		<td>0.3</td>
+		<td class="right">25</td>
+		<td>1</td>
+		<td>4.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>93</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%9E%91%EC%97%85%EC%9A%A9%EB%85%B8%ED%8A%B8%EB%B6%81&s_date=2026.12.07&e_date=2026.12.07" class="bd">작업용노트북</a></td>
+		<td class="right tdcolor">565원</td>
+		<td class="right">907,036</td>
+		<td>0.3</td>
+		<td class="right">11</td>
+		<td>2</td>
+		<td>18.2</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>94</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%98%81%EC%83%81%ED%8E%B8%EC%A7%91%EB%85%B8%ED%8A%B8%EB%B6%81&s_date=2026.12.07&e_date=2026.12.07" class="bd">영상편집노트북</a></td>
+		<td class="right tdcolor">425원</td>
+		<td class="right">850,729</td>
+		<td>0.2</td>
+		<td class="right">32</td>
+		<td>2</td>
+		<td>6.2</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>95</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%9B%8C%ED%81%AC%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%85%98%20%EC%BB%B4%ED%93%A8%ED%84%B0&s_date=2026.12.07&e_date=2026.12.07" class="bd">워크스테이션 컴퓨터</a></td>
+		<td class="right tdcolor">328원</td>
+		<td class="right">677,668</td>
+		<td>0.2</td>
+		<td class="right">25</td>
+		<td>1</td>
+		<td>4.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>96</td>
+		<td class="left"><a href="keyword_report.html?keyword=THINKPAD%20X1&s_date=2026.12.07&e_date=2026.12.07" class="bd">THINKPAD X1</a></td>
+		<td class="right tdcolor">325원</td>
+		<td class="right">744,490</td>
+		<td>0.2</td>
+		<td class="right">155</td>
+		<td>2</td>
+		<td>1.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>97</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EB%85%B8%ED%8A%B8%EB%B6%81%20%EB%B2%84%EB%B2%85%EC%9E%84%20%ED%95%B4%EA%B2%B0&s_date=2026.12.07&e_date=2026.12.07" class="bd">노트북 버벅임 해결</a></td>
+		<td class="right tdcolor">302원</td>
+		<td class="right">822,680</td>
+		<td>0.2</td>
+		<td class="right">12</td>
+		<td>1</td>
+		<td>8.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>98</td>
+		<td class="left"><a href="keyword_report.html?keyword=HPZBOOK&s_date=2026.12.07&e_date=2026.12.07" class="bd">HPZBOOK</a></td>
+		<td class="right tdcolor">272원</td>
+		<td class="right">696,752</td>
+		<td>0.2</td>
+		<td class="right">14</td>
+		<td>1</td>
+		<td>7.1</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>99</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EB%94%A5%EB%9F%AC%EB%8B%9D&s_date=2026.12.07&e_date=2026.12.07" class="bd">딥러닝</a></td>
+		<td class="right tdcolor">253원</td>
+		<td class="right">292,201</td>
+		<td>0.1</td>
+		<td class="right">3</td>
+		<td>1</td>
+		<td>33.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>100</td>
+		<td class="left"><a href="keyword_report.html?keyword=WIFI7&s_date=2026.12.07&e_date=2026.12.07" class="bd">WIFI7</a></td>
+		<td class="right tdcolor">220원</td>
+		<td class="right">281,453</td>
+		<td>0.1</td>
+		<td class="right">1</td>
+		<td>1</td>
+		<td>100.0</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>101</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EC%9C%A0%EC%A7%80%EB%B3%B4%EC%88%98%EB%B9%84%EC%9A%A9&s_date=2026.12.07&e_date=2026.12.07" class="bd">유지보수비용</a></td>
+		<td class="right tdcolor">171원</td>
+		<td class="right">320,136</td>
+		<td>0.1</td>
+		<td class="right">3</td>
+		<td>1</td>
+		<td>33.3</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td>102</td>
+		<td class="left"><a href="keyword_report.html?keyword=%EB%A0%88%EB%85%B8%EB%B2%84%20AI%20%EB%85%B8%ED%8A%B8%EB%B6%81&s_date=2026.12.07&e_date=2026.12.07" class="bd">레노버 AI 노트북</a></td>
+		<td class="right tdcolor">141원</td>
+		<td class="right">772,125</td>
+		<td>0.1</td>
+		<td class="right">56</td>
+		<td>1</td>
+		<td>1.8</td>
+		<td class="right"></td>
+	   </tr>
+	   <tr>
+		<td colspan="2" class="tcolor">계</td>
+		<td class="right lato tcolor">772,125원</td>
+		<td class="right lato tcolor">772,125</td>
+		<td class="right lato tcolor"></td>
+		<td class="right lato tcolor">7,420</td>
+		<td class="lato tcolor">205</td>
+		<td></td>
+		<td></td>
+	   </tr>
+	
+	</tbody>
+	<tfoot>
+	    <tr>
+		<th colspan="10" style="border-bottom:1px solid #ccc"></th>
+	    </tr>
+	</tfoot>
+</table>
+	<div style="margin:40px auto;text-align:center">
+					<a href="javascript:history.go(-1);"><img src="img/btn_beforepage.png" border="0"></a> &nbsp; &nbsp;
+					<a href="javascript:window.close();"><img src="img/btn_winclosesmall.png" border="0"></a>
+	</div>
+</div>
+</body>
+</html>

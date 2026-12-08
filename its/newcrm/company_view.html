@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>������ ��</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+
+<script type="text/javascript">
+// ���� ���� Ŭ�� �� ȣ��
+function close_action() {
+  if (confirm('������ ����Ͻðڽ��ϱ�?')) {
+    window.close();
+  }
+}
+
+function openCompCatePopup() {
+  var w = 1150, h = 750;
+  var left = Math.round((screen.width - w) / 2);
+  var top = Math.round((screen.height - h) / 6);
+  var url = '#';
+  window.open(url, 'insertCompCateWin',
+    'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',scrollbars=yes,resizable=yes');
+}
+function applyCompCate(cate1, cate2, cate3) {
+  function normCate(v) {
+    if (v == null || v === undefined) return '';
+    v = String(v).replace(/^\s+|\s+$/g, '');
+    if (v === '' || v === 'CATE1' || v === 'CATE2' || v === 'CATE3') return '';
+    return v;
+  }
+  var el1 = document.getElementById('cate1');
+  var el2 = document.getElementById('cate2');
+  var el3 = document.getElementById('cate3');
+  if (el1) el1.value = normCate(cate1);
+  if (el2) el2.value = normCate(cate2);
+  if (el3) el3.value = normCate(cate3);
+}
+
+function openCompanyRelinkPick() {
+  var form = document.getElementById('companyRelinkForm');
+  var sourceNumEl = form ? form.elements['source_num'] : null;
+  var exclude = sourceNumEl ? sourceNumEl.value : '';
+  var url = 'company_relink_pick.html?exclude=' + encodeURIComponent(exclude);
+  window.open(url, 'companyRelinkPick', 'width=1100,height=700,scrollbars=yes,resizable=yes');
+  return false;
+}
+
+function submitCompanyRelink() {
+  var form = document.getElementById('companyRelinkForm');
+  var numEl = document.getElementById('target_num');
+  var nameEl = document.getElementById('target_company_name');
+  var targetSmEl = document.getElementById('target_salesman');
+  if (!form || !numEl || !numEl.value) {
+    alert('�������� �̵� ��������� �������ּ���.');
+    if (nameEl) nameEl.focus();
+    return false;
+  }
+  var sourceSm = String(form.getAttribute('data-source-salesman') || '').replace(/^\s+|\s+$/g, '');
+  var targetSm = targetSmEl ? String(targetSmEl.value || '').replace(/^\s+|\s+$/g, '') : '';
+  var isSuper = (form.getAttribute('data-is-super') === '1');
+  if (!isSuper && (sourceSm === '' || targetSm === '' || sourceSm !== targetSm)) {
+    alert('������ ������ ������ǥ�� �������� ������� ������ǥ�� �ٸ��ϴ�.\n����, �������� ��������� ���� ������ǥ�� ������ �Ŀ� �ٽ� �õ��ϼ���');
+    return false;
+  }
+  var msg = '������ ������� ������ȸ, Ȱ������, �������� �� ���������� �̵��մϴ�.\n���� ��������� �״�� �����˴ϴ�.\n�׷��� �����̵� �Ͻðڽ��ϱ�?';
+  if (!confirm(msg)) {
+    return false;
+  }
+  form.submit();
+  return false;
+}
+
+// SmartEditor �ο��ȣ ���̶���Ʈ
+function highlightQuotedTextInSmartEditor() {
+  const editorHtml = oEditors.getById["detail"].getIR();
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(editorHtml, "text/html");
+
+  // ���� ���̶���Ʈ ����
+  const yellowSpans = doc.querySelectorAll('span[style*="background-color: yellow"]');
+  yellowSpans.forEach(span => {
+    const textNode = document.createTextNode(span.textContent);
+    span.parentNode.replaceChild(textNode, span);
+  });
+
+  // �ο��ȣ ���̶���Ʈ
+  function processNode(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const text = node.nodeValue;
+      const regex = /(["'])(.+?)\1/g;
+      if (regex.test(text)) {
+        const wrapper = document.createElement("span");
+        wrapper.innerHTML = text.replace(regex, (m, q, inner) => {
+          return `${q}<span style="background-color: yellow;">${inner}</span>${q}`;
+        });
+        node.parentNode.replaceChild(wrapper, node);
+      }
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      Array.from(node.childNodes).forEach(child => processNode(child));
+    }
+  }
+  processNode(doc.body);
+  oEditors.getById["detail"].exec("SET_IR", [doc.body.innerHTML]);
+}
+
+// form validation
+
+function splitDamdangjaPos() {
+  var titles = ['���ӿ�����','�λ���','������','����','����','����','�̻�','����','����','��ǥ','����','���','����','�븮','����'];
+  var damEl = document.getElementById('damdangja');
+  var posEl = document.getElementById('pos');
+  if (!damEl) return;
+  var raw = String(damEl.value || '').replace(/^\s+|\s+$/g, '');
+  if (!raw) return;
+  for (var i = 0; i < titles.length; i++) {
+    var t = titles[i];
+    if (raw.length <= t.length) continue;
+    if (raw.substring(raw.length - t.length) !== t) continue;
+    var before = raw.substring(0, raw.length - t.length);
+    var namePart = before.replace(/[ \u00a0\t]+$/g, '');
+    var spaceLen = before.length - namePart.length;
+    if (spaceLen > 5) continue;
+    if (!namePart) continue;
+    damEl.value = namePart;
+    if (posEl) posEl.value = t;
+    return;
+  }
+}
+
+function validateAndSubmit() {
+  splitDamdangjaPos();
+  if (typeof oEditors !== 'undefined' && oEditors.length > 0) {
+    oEditors.getById["detail"].exec("UPDATE_CONTENTS_FIELD", []);
+  }
+
+  let required = [
+    { id: "company", message: "��ü���� �Է����ּ���." },
+    { id: "damdangja", message: "���Ŵ������ �̸��� �Է����ּ���." },
+    { id: "salesman", message: "������ǥ�� �̸���  �Է��ϼ���." },
+    { id: "email", message: "(���Ŵ����)�̸����ּҸ� �Է����ּ���." }
+  ];
+
+  for (let f of required) {
+    let el = document.getElementById(f.id);
+    if (!el || el.value.trim() === "") {
+      alert(f.message); el && el.focus(); return;
+    }
+    if (f.id === "hphone") {
+      let phonePattern = /^(01[016789]-?\d{3,4}-?\d{4}|\d{2,4}-?\d{3,4}-?\d{4})$/;
+      if (!phonePattern.test(el.value.trim())) {
+        alert("��ȿ�� ��ȭ��ȣ�� �Է����ּ���. ��: 010-0000-0066 �Ǵ� 02-0000-0067"); el.focus(); return;
+      }
+    }
+    if (f.id === "email") {
+      let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(el.value.trim())) {
+        alert("��ȿ�� �̸��� �ּҸ� �Է����ּ���."); el.focus(); return;
+      }
+    }
+  }
+
+  // ���� ����: ��ǥ��ȭ
+  let phoneEl = document.getElementById("phone");
+  if (phoneEl && phoneEl.value.trim() !== "") {
+    let telPattern = /^(\d{2,4}-)?\d{3,4}-\d{4}$/;
+    if (!telPattern.test(phoneEl.value.trim())) {
+      alert("��ȿ�� ��ǥ��ȭ ��ȣ�� �Է����ּ���.\n��: 02-0000-0067 �Ǵ� 1234-5678");
+      phoneEl.focus(); return;
+    }
+  }
+
+  let hphoneEl = document.getElementById("hphone");
+  if (hphoneEl && hphoneEl.value.trim() !== "") {
+    let hpPattern = /^(01[016789]-?\d{3,4}-?\d{4}|\d{2,4}-?\d{3,4}-?\d{4})$/;
+    if (!hpPattern.test(hphoneEl.value.trim())) {
+      alert("��ȿ�� ��ȭ��ȣ�� �Է����ּ���. ��: 010-0000-0066 �Ǵ� 02-0000-0067");
+      hphoneEl.focus(); return;
+    }
+  }
+
+  // ���� ����: Ȩ������
+  let homepageEl = document.getElementById("homepage");
+  if (homepageEl && homepageEl.value.trim() !== "") {
+    let urlPattern = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/.*)?$/i;
+    if (!urlPattern.test(homepageEl.value.trim())) {
+      alert("��ȿ�� Ȩ������ �ּҸ� �Է����ּ���. ��: https://www.example.com");
+      homepageEl.focus(); return;
+    }
+  }
+
+  // �ο��ȣ �˻�
+  let quoteCheckFields = ["homepage", "jongmok", "biz_category", "address", "detail"];
+  for (let id of quoteCheckFields) {
+    if (id === "detail") {
+      if (typeof oEditors !== 'undefined' && oEditors.length > 0) {
+        let content = oEditors.getById["detail"].getIR();
+        let hasQuote = /["']([^"']+)["']/.test(content);
+        if (hasQuote) {
+          highlightQuotedTextInSmartEditor();
+          alert("ȸ��Ұ� ���뿡 �ο��ȣ (' �Ǵ� \")�� ���ԵǾ� �ֽ��ϴ�.\n���̶���Ʈ�� �κ��� Ȯ�����ּ���.");
+          return;
+        }
+      }
+    } else {
+      let el = document.getElementById(id);
+      if (el) {
+        let value = el.value;
+        let match = value.match(/['"]/);
+        if (match) {
+          el.style.backgroundColor = "yellow";
+          let position = value.indexOf(match[0]);
+          alert(`�ο��ȣ (${match[0]}) �� ${position + 1}��° ���ڿ� ���ԵǾ� �ֽ��ϴ�.\n�ش� ���ڸ� �����ϰų� �������ּ���.`);
+          el.focus(); return;
+        } else {
+          el.style.backgroundColor = "";
+        }
+      }
+    }
+  }
+
+  window.onbeforeunload = null;
+  document.compForm.submit();
+}
+</script>
+<script type="text/javascript">
+  // �˾� A â�� ���� �̸� �ο� (���� ����)
+  if (!window.name) {
+    window.name = 'company_view_11720';
+  }
+</script>
+<style>
+/* �⺻ */
+body{ font-family:'Noto Sans KR',sans-serif; background:#fff; margin:0; padding:0; width:100%; overflow-x:hidden; }
+
+/* ��� */
+#headtitle{ width:100%; height:60px; display:flex; justify-content:space-between; align-items:center; margin:0; padding:0; font-family:'Noto Sans KR',sans-serif!important; font-size:18px; font-weight:700; background:#F6F8FA; border-bottom:1px solid #DDD; }
+#headtitle ul{ list-style:none; margin:0; padding:0; display:flex; align-items:center; width:100%; }
+#headtitle li{ display:flex; align-items:center; padding:0 5px 5px; }
+#headtitle li.left{ justify-content:flex-start; padding:5px 10px; color:#444; margin-left:10px; }
+#headtitle li.right{ margin-left:auto; display:flex; align-items:center; }
+.company-relink-form{ display:flex; align-items:center; gap:8px; margin-left:16px; font-size:13px; font-weight:500; }
+.company-relink-arrow{ color:#777; font-size:18px; font-weight:400; }
+.company-relink-form label{ white-space:nowrap; color:#444; }
+.company-relink-form input#target_company_name{ width:220px; height:32px; padding:0 8px; box-sizing:border-box; border:1px solid #bbb; background:#fff; color:#222; font-family:'Noto Sans KR',sans-serif; font-size:13px; cursor:pointer; }
+.company-relink-form button.company-relink-search{ height:34px; padding:0 10px; border:1px solid #bbb; border-radius:3px; background:#f5f5f5; color:#333; font-size:14px; cursor:pointer; }
+.company-relink-form button.company-relink-search:hover{ border-color:#333; background:#444; color:#fff; }
+.company-relink-form button{ height:34px; padding:0 12px; white-space:nowrap; border:1px solid #1B6797; border-radius:3px; background:#1B6EA3; color:#fff; font-family:'Noto Sans KR',sans-serif; font-size:12px; font-weight:500; cursor:pointer; }
+.company-relink-form button:hover{ background:#155980; border-color:#155980; }
+
+/* �� �������������������������������������������������������������������������������������������� */
+.tabs-wrap {
+  width:100%; background:#fff; border-bottom:0;
+  overflow-x:hidden; position:relative; z-index:2; margin:8px 0px 10px 23px;
+}
+@media (max-width:900px){ .tabs-wrap{ overflow-x:auto; } .tabs{ min-width:920px; } }
+
+.tabs{ display:flex; justify-content:flex-start; flex-wrap:nowrap; gap:0; padding:4px 0; }
+.tab-btn{
+  display:flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap;
+  min-width:120px; height:35px; padding:0 12px; line-height:28px; font-size:13px; font-weight:500;
+  background:#ebebeb; color:#555; border:1px solid #c9ced4; border-right:none; border-radius:0;
+  cursor:pointer; box-sizing:border-box; outline:none; font-family:'Noto Sans KR',sans-serif!important;
+}
+.tabs .tab-btn:first-child{ margin-left:0; border-left:1px solid #c9ced4; }
+.tabs .tab-btn + .tab-btn{ border-left:1px solid #c9ced4; }
+.tabs .tab-btn:last-child{ border-right:1px solid #c9ced4; }
+.tab-btn:hover{ background:#22A1F2; color:#f5f5f5; border-color:#2298E4; border-right:none; }
+.tab-btn.active{ background:#0a73b8; color:#fff; border-color:#075f96; border-right:none; }
+.tabs .tab-btn:first-child.active{ border-left-color:#075f96; }
+.tab-btn.active + .tab-btn{ border-left-color:#075f96; }
+.tabs .tab-btn:last-child.active{ border-right-color:#075f96; }
+.tab-btn:focus{ outline:1px dotted #88bde6; outline-offset:0; }
+
+.tabs-wrap .badge{
+  display:inline-block; min-width:42px; height:18px; line-height:18px; padding:0 6px; border-radius:999px;
+  font-size:11px; font-weight:600; text-align:center; background:#999; color:#fff; flex:0 0 auto;
+}
+
+/* �� �г� */
+.tab-panel{ width:97%;  display:none; margin:10px auto; border:0px solid #DDDDDD;  }
+.tab-panel.active{ display:block; }
+
+/* �� ����(�� �Ʒ� ��ħ ����) */
+#comp_wForm, .content-wrap, .table-scroll{ position:relative; z-index:1; margin-top:6px; }
+
+/* ��/��Ʈ�ѵ� */
+.page-container{ display:flex; justify-content:center; align-items:center; width:100%; height:100%; padding:0 0 3px; box-sizing:border-box; }
+
+.custom-select{ appearance:none; -webkit-appearance:none; -moz-appearance:none; background:#fff6e6; border:1px solid #d0d0d0; padding:5px 30px 5px 5px; font-size:12px; cursor:pointer; width:100%;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 5"><polygon fill="gray" points="2,0 4,2 0,2"/><polygon fill="gray" points="2,5 0,3 4,3"/></svg>');
+  background-repeat:no-repeat; background-position:right 10px center; background-size:7px; line-height:20px; height:32px; box-sizing:border-box;
+}
+.custom-select option{ padding:2px 10px; line-height:1.2; font-size:12px; }
+.custom-select:focus{ border:1px solid #2992eb; outline:none; line-height:20px; }
+
+form{ margin:0; }
+#comp_wForm{ width:100%; max-width:100%; min-width:600px; margin:10px auto 50px; background:#fff; padding:0 15px 0; border:0px solid #ccc; }
+.form-row { display:flex; flex-wrap:nowrap; gap:15px; margin-bottom:20px; }
+.input-group{ display:flex; align-items:center; width:100%; position:relative; }
+.input-group input{ flex:1; border:1px solid #bbb; padding-right:35px; background:#fff6e6; }
+input.form-control{ border-radius:0; box-shadow:none; }
+input:focus.form-control{ border:1px solid #2992eb; outline:none; box-shadow:none!important; }
+.icon-btn{ width:36px; height:32px; font-size:12px; background:#e1e3e1; border:1px solid #bbb; border-left:none; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.icon-btn i{ color:#555; }
+
+.form-group{ flex:1; min-width: calc(20% - (4 * 15px / 5)); }
+.form-group.small{ flex:0.25; min-width: calc(25% - (3 * 15px / 4)); }
+.form-group.three{ flex:0.75; min-width: calc(33.33% - (2 * 15px / 3)); }
+.form-group.half{ flex:0.5; min-width: calc(50% - (1 * 15px / 2)); }
+.form-group.full{ flex:1; width:100%; max-width:100%; overflow:hidden; }
+.form-row-prodcate{
+  align-items:flex-end;
+}
+.form-row-prodcate .prodcate-col{
+  flex:1;
+  min-width:0;
+}
+.form-row-prodcate .prodcate-label-row{
+  display:flex;
+  align-items:flex-end;
+  gap:0;
+  margin-bottom:6px;
+  min-height:25px;
+}
+.form-row-prodcate .prodcate-label-row label{
+  margin:0;
+  white-space:nowrap;
+  line-height:1.2;
+  display:inline-block;
+  height:auto;
+  padding-bottom:1px;
+  position:relative;
+  top:2px;
+}
+.form-row-prodcate .btn-cate-select{
+  margin-left:20px;
+  position:relative;
+  top:-4px;
+  height:25px;
+  padding:4px 10px 3px 10px;
+  border:1px solid #BBB;
+  border-radius:2px;
+  background:#f5f5f5;
+  cursor:pointer;
+  font-size:11px;
+  line-height:1;
+  white-space:nowrap;
+  flex-shrink:0;
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.form-row-prodcate .btn-cate-select:hover{
+  border:1px solid #333;
+  background:#555;
+  color:#FFF;
+}
+.form-row-prodcate .prodcate-col input{
+  width:100%;
+}
+
+
+.form-group input, .form-group select{ width:100%; height:32px; padding:5px; border:1px solid #d0d0d0; font-size:12px; line-height:20px; background:#fff6e6; box-sizing:border-box; }
+.form-group select.custom-select{ padding:5px 30px 5px 5px; }
+.form-group input:focus, .form-group select:focus{ border:1px solid #2992eb; outline:none; }
+
+.form-group label { font-weight:bold; color:#d9534f; font-size:12px; display:block; margin-bottom:9px; text-align:left; }
+.form-group label.black{ font-weight:bold; color:#666; font-size:12px; display:block; margin-bottom:9px; }
+.form-group label.blue{ font-weight:bold; color:#2992eb; }
+
+.editor-box{ width:calc(100% - 2px); max-width:calc(100% - 2px); min-width:400px; height:150px; border:1px solid #ccc; padding:10px; margin-top:5px; resize:horizontal; }
+
+.button-container{ width:100%; display:inline-flex; position:relative; margin-top:10px; justify-content:end; }
+.button{ display:flex; align-items:center; justify-content:center; width:110px; height:36px; color:#fff; font-size:14px; font-weight:bold; cursor:pointer; text-decoration:none; border-radius:3px; transition:background .3s; margin-left:10px; }
+.save-button{ background:#F0F0F0; border:1px solid #BBB; color:#444; font-weight:normal; letter-spacing:2px; font-family:'Noto Sans KR',sans-serif; }
+.save-button:hover{ background:#2992eb; border:1px solid #258de4; color:#fff; }
+.close-button{ background:#F0F0F0; border:1px solid #BBB; color:#444; font-weight:normal; letter-spacing:2px; font-family:'Noto Sans KR',sans-serif; }
+.close-button:hover{ background:#333; border:1px solid #222; color:#FFF; }
+.delete-button{
+  background:#F0F0F0 !important;
+  border:1px solid #BBB !important;
+  color:#444 !important;
+  font-weight:normal !important;
+  letter-spacing:2px;
+  font-family:'Noto Sans KR',sans-serif;
+}
+.delete-button:hover,
+.delete-button:focus,
+.delete-button:active{
+  background:#EE2200 !important;
+  border:1px solid #dd3300 !important;
+  color:#FFF !important;
+  font-weight:bold !important;
+  filter:none !important;
+}
+
+/* ������ */
+@media (max-width:768px){
+  .form-row{ flex-direction:column; }
+  .form-group{ margin-right:0; margin-bottom:10px; }
+}
+
+/* ��ũ�� */
+#addix_Files{ width:96%; margin:0 auto; clear:both; text-align:left; font-size:12px; text-decoration:none; color:#888; }
+#addix_Files a{ text-decoration:none; color:#888; }
+#addix_Files a:hover, #addix_Files a:active, #addix_Files a:focus{ text-decoration:underline; color:#258de4; }
+a.plus_icon{ text-decoration:none; }
+a.plus_icon:hover, a.plus_icon:active{ font-size:15px; font-weight:bold; color:#00f; }
+label span.auto{ color:#bbb; cursor:pointer; }
+label span.auto:hover{ color:#000; font-weight:bold; }
+
+/* ���� ����: ���� ��ũ�� ���� (������ ����) ���������������������������������� */
+.tab-panel .x-scroll{
+  width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  margin-top:6px;
+  scrollbar-width: thin;
+  scrollbar-color: #DDD transparent;
+}
+
+/* WebKit �迭(Chrome/Edge/Safari) */
+.tab-panel .x-scroll::-webkit-scrollbar{
+  height: 3px;            /* ���� ��ũ�� �β� */
+}
+.tab-panel .x-scroll::-webkit-scrollbar-track{
+  background: transparent; /* Ʈ���� ���� */
+  border: none;
+}
+.tab-panel .x-scroll::-webkit-scrollbar-thumb{
+  background: #DDD;       /* �巡�� ��(thumb) �� */
+  border: none;           /* �׵θ� ���� */
+  border-radius: 0;       /* �ձ� �𼭸� ����(���ϸ� 2px ������ �ٲ㵵 OK) */
+}
+/* ���� ǥ: ������ ������ ���η� Ŀ�� �� �ְ� �������������������������� */
+#salesChance, #activity{
+  width: max-content;   /* ������ ������ ǥ ��ü�� Ŀ�� */
+  min-width: 100%;      /* ȭ�麸�� ���� �� 100% ���� */
+  table-layout: auto;   /* ���� �������� Į���� ��� */
+  border:1px solid #ccc;
+  font-family:'Noto Sans KR',sans-serif;
+}
+
+/* �⺻�� �ٹٲ� ���(= �ٸ� Į���� �ʿ�� �ٹٲ�) */
+#salesChance th, #salesChance td,
+#activity   th, #activity   td{
+  white-space: normal;
+}
+
+/* ���� �ٽ�: '�þ��' �÷��� nowrap + �ּ��� �ο� �������������� */
+/* ������ȸ ��: 2�� = ������ȸ�� */
+#salesChance thead th:nth-child(2),
+#salesChance tbody td:nth-child(2){
+  white-space: nowrap;
+}
+
+/* Ȱ������ ��: 2�� = Ȱ����, 4�� = ������ȸ�� */
+#activity thead th:nth-child(2),
+#activity tbody td:nth-child(2),
+#activity thead th:nth-child(4),
+#activity tbody td:nth-child(4){
+  white-space: nowrap;
+}
+
+/* ǥ ���(���� ����) */
+#salesChance thead th, #activity thead th{
+  height:35px; text-align:center; font-size:13px; font-weight:500;
+  border-bottom:1px solid #ddd; border-right:1px solid #ddd; background-color:#dff3fc;
+}
+#salesChance thead th:last-child, #activity thead th:last-child{ border-right:none; }
+#salesChance tbody td, #activity tbody td{
+  height:35px; text-align:center; font-size:13px; font-weight:500;
+  border-bottom:1px solid #ddd; border-right:1px solid #ddd;
+}
+#salesChance tbody td:last-child, #activity tbody td:last-child{ border-right:none; }
+#salesChance tbody tr:last-child td, #activity tbody tr:last-child td{ border-bottom:none; }
+#salesChance tbody td.left,  #activity tbody td.left{ text-align:left;  padding-left:10px !important; }
+#salesChance tbody td.right, #activity tbody td.right{ text-align:right; padding-right:10px !important; font-family:'Noto Sans KR',sans-serif; }
+#salesChance tbody td.lato,  #activity tbody td.lato{  font-family:'Noto Sans KR',sans-serif; }
+
+/* ������������������ �Ӹ��� ��������(�巡�� �ڵ�) ������������������ */
+th.resizable {
+  position: relative;
+}
+.th-resizer {
+  position: absolute;
+  top: 0; right: 0;
+  width: 8px;              /* Ŭ��/�巡�� ���� */
+  height: 100%;
+  cursor: col-resize;
+  user-select: none;
+}
+
+button.win_close { margin-right:15px; font-size:12px; border:1px solid #BBB; padding:6px 15px 7px;}
+button.win_close:hover,
+button.win_close:focus { border:1px solid #333; background-color:#444; color:#FFF;}
+</style>
+<script type="text/javascript" src="smarteditor/js/HuskyEZCreator.js" charset="utf-8"></script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+<div id="headtitle">
+  <ul>
+    <li class="left">
+      ������� : &nbsp; <span style="color:#0076BD;font-size:28px;">�߿��������</span>
+    </li>
+    <li class="right"><button class="win_close" onClick="window.close();">â�ݱ�</button></li>
+  </ul>
+</div>
+
+<!-- �� �� -->
+<div class="tabs-wrap" role="tablist" aria-label="���������� �� ��">
+  <div class="tabs">
+    <div class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-info" tabindex="0" data-target="panel-info">����������</div>
+    <div class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-items" tabindex="-1" data-target="panel-items">��������(1)</div>
+    <div class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-salesChance" tabindex="-1" data-target="panel-salesChance">������ȸ<span class="badge">1</span></div>
+    <div class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-activity" tabindex="-1" data-target="panel-activity">Ȱ������<span class="badge">25</span></div>
+    <div class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-quot" tabindex="-1" data-target="panel-quot">������<span class="badge">6</span></div>
+    <div class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-files" tabindex="-1" data-target="panel-files">����<span class="badge">6</span></div>
+    <div class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-salesman" tabindex="-1" data-target="panel-salesman">������ǥ</div>
+  </div>
+</div>
+
+<!-- �г�: ȸ������(��) -->
+<div id="panel-info" class="tab-panel active" role="tabpanel" aria-labelledby="ȸ������">
+<form name="compForm" method="post" action="#" enctype="multipart/form-data" class="comp-form">
+  <input type="hidden" name="num" id="num" value="11720">
+  <input type="hidden" name="mode" id="mode" value="mode_modify">
+
+  <div id="comp_wForm">
+    <!-- 1�� -->
+    <div class="form-row">
+      <div class="form-group small">
+        <label>��ü��</label>
+        <input type="text" name="company" id="company" value="�߿��������">
+      </div>
+      <div class="form-group small">
+        <label>����������</label>
+        <select class="custom-select" name="custType" id="custType">
+          <option value='�ַ����Ʈ��'>�ַ����Ʈ��</option>          <option value="">����</option>
+          <option value="����������">����������</option>
+          <option value="������Ʈ��">������Ʈ��</option>
+          <option value="�ַ����Ʈ��">�ַ����Ʈ��</option>
+          <option value="����">����</option>
+          <option value="��Ÿ">��Ÿ</option>
+        </select>
+      </div>
+      <div class="form-group small">
+        <label>����/�ű�</label>
+        <select class="custom-select" name="NewOld" id="NewOld">
+          <option value='�ű�'>�ű�</option>          <option value="">����</option>
+          <option value="����">����</option>
+          <option value="�ű�">�ű�</option>
+        </select>
+      </div>
+      <div class="form-group small">
+        <label>������ ���� ���˰��  <font color="#DD3300">��</font></label>
+        <select class="custom-select" name="customer_from" id="customer_from">
+          <option value='��Ÿ'>��Ÿ</option>          <option value="">����</option>
+          <option value="�¶��ι���">�¶��ι���</option>
+          <option value="����ä��">����ä��</option>
+          <option value="���μҰ�">���μҰ�</option>
+          <option value="�����߱�">�����߱�</option>
+          <option value="��ȭ����">��ȭ����</option>
+          <option value="�̸��Ϲ���">�̸��Ϲ���</option>
+          <option value="ê������">ê������</option>
+          <option value="��Ÿ">��Ÿ</option>
+        </select>
+      </div>
+    </div>
+
+        <!-- 2row -->
+    <div class="form-row">
+      <div class="form-group small">
+        <label class="black">��ǥ�̻�</label>
+        <input type="text" name="ceo" id="ceo" value="">
+      </div>
+      <div class="form-group small">
+        <label class="black">��ǥ��ȭ</label>
+        <input type="text" name="phone" id="phone" value="">
+      </div>
+      <div class="form-group small">
+        <label>������ (�Ǵ� ���Ŵ����)</label>
+        <input type="text" name="damdangja" id="damdangja" value="���ع�" onblur="splitDamdangjaPos();">
+      </div>
+      <div class="form-group small">
+        <label>������ ��å</label>
+        <input type="text" name="pos" id="pos" value="�Ŵ���">
+      </div>
+    </div>
+
+    <!-- deptname/mainjob row -->
+    <div class="form-row">
+      <div class="form-group small">
+        <label>������ �μ���</label>
+        <input type="text" name="deptname" id="deptname" value="">
+      </div>
+      <div class="form-group three">
+        <label>������ �ֿ� ����</label>
+        <input type="text" name="mainjob" id="mainjob" value="">
+      </div>
+    </div>
+
+    <!-- phone/email/bizno row -->
+    <div class="form-row">
+      <div class="form-group small">
+        <label>������ �ڵ���(�Ǵ� ȸ����ȭ��ȣ)</label>
+        <input type="text" name="hphone" id="hphone" value="010-0000-0068">
+      </div>
+      <div class="form-group small">
+        <label>������ �̸����ּ�</label>
+        <input type="text" name="email" id="email" value="user052@example.com">
+      </div>
+      <div class="form-group small">
+        <label class="black">����ڹ�ȣ</label>
+        <input type="text" name="bizno" id="bizno" value="9926011331">
+      </div>
+      <div class="form-group small">
+        <label class="black">����</label>
+        <select class="custom-select" name="uptae" id="uptae">
+                    <option value="">����</option>
+          <option value="����">����</option>
+          <option value="����">����</option>
+          <option value="����">����</option>
+          <option value="����">����</option>
+          <option value="���Ҹ�">���Ҹ�</option>
+          <option value="����">����</option>
+          <option value="����Ʈ����">����Ʈ����</option>
+          <option value="����">����</option>
+          <option value="���">���</option>
+          <option value="����">����</option>
+          <option value="�Ƿ�">�Ƿ�</option>
+          <option value="���/�Ǽ�">���/�Ǽ�</option>
+          <option value="���/���/����">���/���/����</option>
+          <option value="���/â��">���/â��</option>
+          <option value="����/����">����/����</option>
+          <option value="�ε���/�Ӵ�">�ε���/�Ӵ�</option>
+          <option value="����">����</option>
+          <option value="��Ÿ">��Ÿ</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 4row -->
+    <div class="form-row">
+      <div class="form-group small">
+        <label class="black">����</label>
+        <input type="text" name="jongmok" id="jongmok" value="">
+      </div>
+      <div class="form-group small">
+        <label class="black">�������</label>
+        <select class="custom-select" name="grade" id="grade">
+          <option value='D'>D ���</option>          <option value="">����</option>
+          <option value="R">R���</option>
+          <option value="D">D���</option>
+          <option value="A">A���</option>
+          <option value="E">������</option>
+        </select>
+      </div>
+      <div class="form-group small">
+        <label class="black">Ȩ������</label>
+        <input type="text" name="homepage" id="homepage" value="">
+      </div>
+      <div class="form-group small">
+        <label>������ǥ��</label>
+        <input type="text" name="salesman" id="salesman" value="����ö" readonly="readonly">
+      </div>
+    </div>
+
+<!-- 5�� -->
+    <div class="form-row">
+      <div class="form-group half">
+        <label class="black">������ּ�</label>
+        <input type="text" name="address" id="address" value="">
+      </div>
+      <div class="form-group small">
+        <label class="black">������</label>
+        <input type="text" name="Min_Employee" id="Min_Employee" inputmode="numeric" autocomplete="off"
+               oninput="this.value=this.value.replace(/[^0-9]/g,'');"
+               value="90">
+      </div>
+      <div class="form-group small">
+        <label class="black">ERP Sync ����</label>
+        <select class="custom-select" name="ERP_sync" id="ERP_sync">
+          <option value="Y">Y</option>
+          <option value="N" selected="selected">N</option>
+        </select>
+      </div>
+    </div>
+
+            <!-- ���ǰ�� ī�װ��� -->
+    <div class="form-row form-row-prodcate">
+      <div class="form-group prodcate-col">
+        <div class="prodcate-label-row">
+          <label class="black">�ֿ� ����ǰ�� ī�װ���1</label>
+          <button type="button" class="btn-cate-select" onclick="openCompCatePopup();">ī�װ�������</button>
+        </div>
+        <input type="text" name="cate1" id="cate1" value="">
+      </div>
+      <div class="form-group prodcate-col">
+        <div class="prodcate-label-row">
+          <label class="black">�ֿ� ����ǰ�� ī�װ���2</label>
+        </div>
+        <input type="text" name="cate2" id="cate2" value="">
+      </div>
+      <div class="form-group prodcate-col">
+        <div class="prodcate-label-row">
+          <label class="black">�ֿ� ����ǰ�� ī�װ���3</label>
+        </div>
+        <input type="text" name="cate3" id="cate3" value="">
+      </div>
+    </div>
+
+<!-- 6�� -->
+    <div class="form-row">
+      <div class="form-group full">
+        <label class="black">�޸�</label>
+        <textarea name="detail" id="detail" style="width:100%; height:70px; padding:10px;border:1px solid #CCC;"></textarea>
+      </div>
+    </div>
+
+    <!-- ��ư -->
+    <div class="button-container">
+      <button type="button" class="button close-button" onclick="window.close();">â�ݱ�</button>
+    </div>
+  </div>
+
+<script type="text/javascript">if (typeof splitDamdangjaPos==='function') splitDamdangjaPos();</script>
+</form>
+</div><!-- /panel-info -->
+<style>
+#cusmanager { width: 100%; border:1px solid #ccc; }
+#cusmanager thead th { height:35px; text-align:center; font-size:13px; font-weight:500; border-bottom:1px solid #ccc; border-right:1px solid #ccc; background-color:#dff3fc; }
+#cusmanager thead th:last-child { border-right:none; }
+#cusmanager tbody td { height:32px; text-align:center; font-size:13px; font-weight:500; border-bottom:1px solid #ccc; border-right:1px solid #ccc; }
+#cusmanager tbody tr.cm-gubun-p td { background:#FFFF00; }
+#cusmanager tbody td:last-child { border-right: none; }
+#cusmanager tbody tr:last-child td { border-bottom: none; }
+
+
+#cusManager_add { width:100%; font-size:12px; border:1px solid #999; margin:0 auto; font-family:'Noto Sans KR',sans-serif; color:#666; border-collapse: collapse; }
+#cusManager_add th { height:40px; font-weight:500; text-align:center; font-size:12px; border:1px solid #ddd; background-color:#F5F5F5;}
+#cusManager_add td { height:40px; font-weight:500; text-align:left; border:1px solid #ddd; padding-left:10px; color:#bbb;}
+#cusManager_add td input.inp { border:1px solid #bbb; width:150px; padding-left:10px; height:28px;}
+#cusManager_add td input.inpe { border:1px solid #bbb; width:250px; padding-left:10px; height:28px;}
+#cusManager_add span.cm-hp-hint{display:inline-block;vertical-align:middle;margin-left:6px;font-size:11px;line-height:12px;font-weight:normal;color:#888;}
+
+
+#button-container, .tab-close-row { margin:45px auto 30px; text-align:center; }
+#button-container .button, .tab-close-row .button { display:inline-block; margin:0 10px; padding:5px 15px !important; border:1px solid #bbb; font-size:13px; color:#444; text-align:center;  text-decoration:none; background:#F0F0F0; font-weight:500;  font-family:'Noto Sans KR',sans-serif !important; cursor:pointer; }
+#button-container .button:hover,active, .tab-close-row .button:hover { border:1px solid #333; color:#fff; background:#444; font-weight:bold; }
+#button-container .button1 { display:inline-block; margin:0 10px; padding:8px 15px 9px !important; border:1px solid #1B6797; border-radius:4px; font-size:13px; color:#FFF; text-align:center;  text-decoration:none; background-color:#1B6EA3; font-weight:500; }
+#button-container .button1:hover,active { border:1px solid #333; color:#fff; background:#444; font-weight:bold; }
+
+table.customer-details {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff3e2;
+}
+
+table.customer-details th,
+table.customer-details td {
+    //border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+    font-size:12px;
+}
+
+table.customer-details th {
+    border-right:1px solid #ddd;
+    font-weight: bold;
+}
+table.customer-details th:nth-child(3) {
+    border-left:1px solid #ddd;
+}
+p#manager_add {
+    margin:30px 0px 10px 10px;
+    text-align: left;
+    font-family:'Noto Sans KR',sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #444;
+}
+a.view { text-decoration:none; color:#444; }
+a.view:hover { color:#22A1F2; font-weight:700; text-decoration: underline; }
+
+#cusmanager tbody td.left { text-align:left; padding-left:20px !important; }
+#cusmanager tbody td.num { font-family:'Noto Sans KR',sans-serif; }
+#cusmanager tbody td button.cusmod { font-size:11px; border:1px solid #ccc; padding:2px 10px; color:#555; border-radius:3px;  }
+#cusmanager tbody td button.cusmod:hover,active { border:1px solid #BBB; color:#111; background-color:#FFF;  }
+
+#cusManager_add td { text-align:left; padding-left:10px !important; color:#222; font-weight:normal;  }
+#cusManager_add td input { border:1px solid #bbb !important;  }
+</style>
+<!-- ��������(panel-items): customer �⺻ ���Ŵ�� + cusManager �߰� ���Ŵ�縸. cusManager���� �г��� ������ǥ�� ����. -->
+<div id="panel-items" class="tab-panel" role="tabpanel" aria-labelledby="��������">
+
+</div>
+
+
+
+<style>
+/* 1) ����: X�� ��ũ�Ѹ� */
+#panel-salesChance{
+  overflow-x:auto;
+}
+
+/* 2) ���̺�: ������ ���� + �ۼ�Ʈ ���̾ƿ� */
+#salesChance{
+  width:100%;
+  min-width:1100px;      /* �� 1300px �Ʒ��δ� ���� ���� �� ��ũ�� �߻� */
+  table-layout:fixed;    /* colgroup�� ������ ��Ȯ�� �ݿ� */
+  font-family:'Noto Sans KR',sans-serif;
+  border:1px solid #ccc;
+}
+
+#salesChance thead th:nth-child(2),
+#salesChance tbody td:nth-child(2){
+  min-width:300px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#salesChance { border:none !important; outline:1px solid #CCC; border-collapse:collapse;outline-offset: -1px; }
+#salesChance thead th { height:38px; text-align:center; font-size:12px; font-weight:500; border-top:1px solid #CCC; border-bottom:1px solid #CCC; border-right:1px solid #CCC; background-color:#dff3fc; }
+#salesChance thead th:last-child { border-right:none; }
+#salesChance tbody td { height:36px; text-align:center; font-size:12px; font-weight:500; border-bottom:1px solid #DDD; border-right:1px solid #DDD; border-left:1px solid #DDD !important;}
+#salesChance tbody td:last-child { border-right: none; }
+#salesChance tbody tr:last-child td { border-bottom: none; }
+#salesChance tbody td.left { text-align:left; padding-left:20px; }
+#salesChance tbody td.right { text-align:right; padding-right:20px; font-family:'Noto Sans KR',sans-serif; }
+#salesChance tbody td.lato { font-family:'Noto Sans KR',sans-serif; }
+
+/* 5) ���� ��ũ�ѹ�(�β� 5px, �ܰ� ���� ����, ���� 0) - WebKit */
+#panel-salesChance::-webkit-scrollbar{ height:5px; }
+#panel-salesChance::-webkit-scrollbar-track{ background:transparent; border:none; border-radius:0; }
+#panel-salesChance::-webkit-scrollbar-thumb{ background:#bdbdbd; border:none; border-radius:0; }
+/* Firefox �ٻ� */
+#panel-salesChance{ scrollbar-width:thin; scrollbar-color:#bdbdbd transparent; }
+
+.pagination-wrap{
+  margin-top:20px; text-align:center; font-family:'Noto Sans KR',sans-serif;
+}
+.pagination-wrap .page-btn{
+  display:inline-block; min-width:28px; padding:3px 5px; margin:0 2px;
+  font-size:12px; text-decoration:none; color:#888; border:1px solid #ccc; border-radius:0px;
+  font-family:'Noto Sans KR',sans-serif;
+}
+.pagination-wrap .page-btn.current{
+  background:#EBEBEB; color:#000; border-color:#BBB; cursor:default;
+    padding:2px 5px 3px;
+  font-family:'Noto Sans KR',sans-serif;
+}
+.pagination-wrap .page-btn.first,
+.pagination-wrap .page-btn.prev,
+.pagination-wrap .page-btn.next,
+.pagination-wrap .page-btn.last{ font-weight:600; }
+.go_view { font-family:'Noto Sans KR',sans-serif !important; font-weight:500; text-decoration:none; color:#444; }
+
+</style>
+<div id="panel-salesChance" class="tab-panel" role="tabpanel" aria-labelledby="������ȸ">
+
+</div>
+
+
+<style>
+/* 1) ����: X�� ��ũ�Ѹ� */
+#panel-quot {
+  overflow-x:auto;
+}
+
+/* 2) ���̺�: ������ ���� + �ۼ�Ʈ ���̾ƿ� */
+#quot_tab {
+  width:100%;
+  min-width:1100px;      /* �� 1300px �Ʒ��δ� ���� ���� �� ��ũ�� �߻� */
+  table-layout:fixed;    /* colgroup�� ������ ��Ȯ�� �ݿ� */
+  font-family:'Noto Sans KR',sans-serif;
+  border:1px solid #ccc;
+}
+
+#quot_tab thead th:nth-child(2),
+#quot_tab tbody td:nth-child(2){
+  min-width:300px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#quot_tab thead th { height:35px; text-align:center; font-size:12px; font-weight:500; border-bottom:1px solid #ddd; border-right:1px solid #ddd; background-color:#dff3fc; }
+#quot_tab thead th:last-child { border-right:none; }
+#quot_tab tbody td { height:32px; text-align:center; font-size:12px; font-weight:500; border-bottom:1px solid #ddd; border-right:1px solid #ddd; }
+#quot_tab tbody td:last-child { border-right: none; }
+#quot_tab tbody tr:last-child td { border-bottom: none; }
+#quot_tab tbody td.left { text-align:left; padding-left:10px !important; }
+#quot_tab tbody td.right { text-align:right; padding-right:10px; font-family:'Noto Sans KR',sans-serif; }
+#quot_tab tbody td.lato { font-family:'Noto Sans KR',sans-serif; }
+#quot_tab tbody td a.quot_btn { color:#0000FF; text-decoration:none; }
+#quot_tab tbody td a.quot_btn:hover { text-decoration:underline; }
+
+/* 5) ���� ��ũ�ѹ�(�β� 5px, �ܰ� ���� ����, ���� 0) - WebKit */
+#panel-quot::-webkit-scrollbar{ height:5px; }
+#panel-quot::-webkit-scrollbar-track{ background:transparent; border:none; border-radius:0; }
+#panel-quot::-webkit-scrollbar-thumb{ background:#bdbdbd; border:none; border-radius:0; }
+/* Firefox �ٻ� */
+#panel-quot{ scrollbar-width:thin; scrollbar-color:#bdbdbd transparent; }
+
+</style>
+
+
+<div id="panel-quot" class="tab-panel" role="tabpanel" aria-labelledby="������">
+
+</div>
+
+
+<style>
+/* 1) ����: X�� ��ũ�Ѹ� */
+#panel-activity {
+  overflow-x:auto;
+}
+
+/* 2) ���̺�: ������ ���� + �ۼ�Ʈ ���̾ƿ� */
+#activity {
+  width:100%;
+  min-width:1100px;      /* �� 1300px �Ʒ��δ� ���� ���� �� ��ũ�� �߻� */
+  table-layout:fixed;    /* colgroup�� ������ ��Ȯ�� �ݿ� */
+  font-family:'Noto Sans KR',sans-serif;
+  border:1px solid #ccc;
+    color:#555;
+}
+
+#activity thead th:nth-child(2),
+#activity tbody td:nth-child(2){
+  min-width:300px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#activity thead th { height:35px; text-align:center; font-size:12px; font-weight:500; border-bottom:1px solid #ddd; border-right:1px solid #ddd; background-color:#dff3fc; }
+#activity thead th:last-child { border-right:none; }
+#activity tbody td { height:32px; text-align:center; font-size:12px; font-weight:500; border-bottom:1px solid #ddd; border-right:1px solid #ddd; }
+#activity tbody td:last-child { border-right: none; }
+#activity tbody tr:last-child td { border-bottom: none; }
+#activity tbody td.left { text-align:left; padding-left:10px; }
+#activity tbody td.right { text-align:right; padding-right:10px; font-family:'Noto Sans KR',sans-serif; }
+#activity tbody td.lato { font-family:'Noto Sans KR',sans-serif; }
+
+/* 5) ���� ��ũ�ѹ�(�β� 5px, �ܰ� ���� ����, ���� 0) - WebKit */
+#panel-activity::-webkit-scrollbar{ height:5px; }
+#panel-activity::-webkit-scrollbar-track{ background:transparent; border:none; border-radius:0; }
+#panel-activity::-webkit-scrollbar-thumb{ background:#bdbdbd; border:none; border-radius:0; }
+/* Firefox �ٻ� */
+#panel-activity { scrollbar-width:thin; scrollbar-color:#bdbdbd transparent; }
+
+.pagination-wrap{
+  margin-top:20px; text-align:center; font-family:'Noto Sans KR',sans-serif;
+}
+.pagination-wrap .page-btn{
+  display:inline-block; min-width:28px; padding:3px 5px; margin:0 2px;
+  font-size:12px; text-decoration:none; color:#888; border:1px solid #ccc; border-radius:0px;
+  font-family:'Noto Sans KR',sans-serif;
+}
+.pagination-wrap .page-btn.current{
+  background:#EBEBEB; color:#000; border-color:#BBB; cursor:default;
+    padding:2px 5px 3px;
+  font-family:'Noto Sans KR',sans-serif;
+}
+.pagination-wrap .page-btn.first,
+.pagination-wrap .page-btn.prev,
+.pagination-wrap .page-btn.next,
+.pagination-wrap .page-btn.last{ font-weight:600; }
+.go_view { font-family:'Noto Sans KR',sans-serif !important; font-weight:500; text-decoration:none; color:#444; }
+
+</style>
+
+<div id="panel-activity" class="tab-panel" role="tabpanel" aria-labelledby="Ȱ��">
+
+</div>
+
+<style>
+/* ===== Files Tab (�߰���) ===== */
+#filesTable {
+    width: 100% !important;
+    border-collapse: collapse;
+    border: 1px solid #DDD;
+    font-family: 'Noto Sans KR', sans-serif;
+}
+#filesTable thead th {
+    height: 38px;
+    background: #dff3fc;
+    color: #333;
+    font-size: 13px;
+    font-weight: 500;
+    border-right: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+#filesTable tbody td {
+    height: 35px;
+    font-size: 12px;
+    border-right: 1px solid #DDD;
+    border-bottom: 1px solid #DDD;
+    text-align: center;
+    padding: 5px 10px !important;
+}
+#filesTable tbody td.left { text-align: left; }
+#filesTable a.file-link { color: #0a73b8; text-decoration: none; font-weight: 500; }
+#filesTable a.file-link:hover { text-decoration: underline; }
+
+.upload-area {
+    width: 100%;
+    border: 1px dashed #bbb;
+    background: #fafafa;
+    padding: 15px;
+    margin: 20px 0;
+}
+.upload-area .row { display: flex; align-items: center; gap: 10px; }
+.upload-area input[type="text"] { height: 32px; border: 1px solid #ccc; padding: 0 10px; }
+.btn-upload { width: 100px; height: 32px; background: #0a73b8; color: #fff; border: none; cursor: pointer; border-radius: 3px; font-weight: bold; }
+</style>
+
+
+
+<div id="panel-files" class="tab-panel" role="tabpanel" aria-labelledby="����">
+</div>
+
+
+
+
+
+
+
+
+
+
+<div id="panel-salesman" class="tab-panel" role="tabpanel" aria-labelledby="������ǥ">
+</div>
+
+<style>
+#salesmanTable {
+  width: 100% !important;
+  border-collapse: collapse;
+  border: 1px solid #DDD;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+#salesmanTable thead th {
+  height: 38px;
+  background: #dff3fc;
+  color: #333;
+  font-size: 13px;
+  font-weight: 500;
+  border-right: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+  padding: 0 6px;
+}
+#salesmanTable tbody td {
+  height: 35px;
+  font-size: 12px;
+  border-right: 1px solid #DDD;
+  border-bottom: 1px solid #DDD;
+  text-align: center;
+  padding: 5px 10px !important;
+}
+#salesmanTable td button.cusmod { font-size:11px; border:1px solid #ccc; padding:3px 10px; color:#555; border-radius:0; margin:0 2px; }
+#salesmanTable td button.cusmod:hover,active { border:1px solid #BBB; color:#111; background-color:#FFF;  }
+.salesman-change-button-row { padding:12px 0 4px; text-align:center; }
+.salesman-change-button {
+  border:1px solid #bbb;
+  background:#F0F0F0;
+  color:#333;
+  padding:6px 18px;
+  font-weight:500;
+  font-size:12px;
+  cursor:pointer;
+}
+.salesman-change-button:hover {
+  border-color:#111;
+  background:#333;
+  color:#FFF;
+}
+</style>
+
+<div id="panel-opinion" class="tab-panel" role="tabpanel" aria-labelledby="�ǰ�">
+</div>
+
+<div id="panel-history" class="tab-panel" role="tabpanel" aria-labelledby="�����丮">
+  <div class="content-wrap" style="padding:12px 16px; color:#666;">���������� �����丮 ������</div>
+  <div class="tab-close-row">
+    <button type="button" class="button" onclick="window.close();">â�ݱ�</button>
+  </div>
+</div>
+
+<!-- ��ƿ ��ũ��Ʈ�� (�������� ���) -->
+<script>
+function openCustomerPopup(){ /* �ʿ� �� ���� */ }
+function openMemberPopup(){ /* �ʿ� �� ���� */ }
+
+// ��Ӵٿ� ���/���� �� (���� �״�� �ʿ� �� �߰�)
+</script>
+
+<script>
+// ������ �������� (���� ��� ����, ���������θ� Ȯ��)
+function makeResizable(tableId, resizableIdx){
+  var table = document.getElementById(tableId);
+  if(!table) return;
+
+  var thead = table.tHead;
+  var colgroup = table.querySelector('colgroup');
+  if(!thead || !colgroup) return;
+
+  var ths  = thead.rows[0].cells;
+  var cols = colgroup.children;
+
+  // colgroup <col> ������ th ������ �����
+  while(cols.length < ths.length){
+    colgroup.appendChild(document.createElement('col'));
+  }
+  cols = colgroup.children;
+
+  var state = null; // { startX, startW, colEl, tableW, widths[] }
+
+  // ǥ�� �� ��ȣ(1����) -> 0-based set
+  var targets = new Set(resizableIdx.map(function(i){ return i-1; }));
+
+  // �������� �ڵ� ����
+  for (var i=0; i<ths.length; i++){
+    if(!targets.has(i)) continue;
+    ths[i].classList.add('resizable');
+
+    var handle = document.createElement('div');
+    handle.className = 'th-resizer';
+    handle.addEventListener('mousedown', onMouseDown.bind(null, i));
+    ths[i].appendChild(handle);
+  }
+
+  function px(n){ return (n|0) + 'px'; }
+
+  function snapshotAndLock(){
+    // ��� ���� ���� ǥ������ �����ؼ� px�� ����
+    var widths = [];
+    var sum = 0;
+    for (var i=0; i<ths.length; i++){
+      var w = Math.max(0, ths[i].getBoundingClientRect().width);
+      widths.push(w);
+      cols[i].style.width = px(w); // �� �� col �� �ȼ� ����
+      sum += w;
+    }
+    // ǥ ��ü ���� �ȼ��� ���(��й� ����)
+    table.style.width   = px(sum);
+    table.style.minWidth = '';       // ��� �߿� �����
+    return { widths: widths, tableW: sum };
+  }
+
+  function onMouseDown(colIndex, e){
+    e.preventDefault();
+
+    // ���� ������ ��ױ�
+    var snap = snapshotAndLock();
+
+    state = {
+      startX: e.clientX,
+      startW: snap.widths[colIndex],
+      colEl: cols[colIndex],
+      tableW: snap.tableW,
+      widths: snap.widths
+    };
+
+    document.addEventListener('mousemove', onMouseMove);
+    document.addEventListener('mouseup', onMouseUp);
+  }
+
+  function onMouseMove(e){
+    if(!state) return;
+    var dx   = e.clientX - state.startX;
+    var newW = Math.max(80, state.startW + dx); // �ּ� 80px
+    var delta = newW - state.startW;
+
+    // ��� �� ���� ����
+    state.colEl.style.width = px(newW);
+
+    // ǥ ��ü ���� ���� ��ŭ �÷���(�ٿ���) ��й踦 ��õ ����
+    table.style.width = px(state.tableW + delta);
+  }
+
+  function onMouseUp(){
+    if(!state) return;
+
+    // �巡�� ���� ��: ǥ�� �� Ŀ���ٸ� ���ۿ��� ��ũ��; 
+    // ���� ���� ����(����ڰ� ������ �� �״��)
+    // �ٸ� ǥ�� �ʹ� ������ �ּ� 100%�� ����
+    var curW = table.getBoundingClientRect().width;
+    table.style.minWidth = '100%';
+    if (curW < table.parentElement.clientWidth) {
+      table.style.width = '100%';
+    }
+
+    state = null;
+    document.removeEventListener('mousemove', onMouseMove);
+    document.removeEventListener('mouseup', onMouseUp);
+  }
+}
+
+// Ȱ��ȭ: ������ȸ(2��), Ȱ������(2��=Ȱ����, 4��=������ȸ��)
+document.addEventListener('DOMContentLoaded', function(){
+  makeResizable('salesChance', [2]);      // ������ȸ��
+  makeResizable('activity',    [2, 4]);   // Ȱ����, ������ȸ��
+});
+</script>
+
+
+<!-- �� ��ȯ/���� ��ũ��Ʈ -->
+<script>
+(function () {
+  var tabBar = document.querySelector('.tabs');
+  var tabs   = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+
+  function safeSetURLParam(targetId){
+    try{
+      if (history && history.replaceState && typeof URL!=='undefined'){
+        var url=new url(#);
+        url.searchParams.set('tab', targetId);
+        history.replaceState(null,'',url.toString());
+      }else{
+        location.hash='tab='+encodeURIComponent(targetId);
+      }
+    }catch(e){
+      location.hash='tab='+encodeURIComponent(targetId);
+    }
+  }
+
+  function activate(targetId, skipNavigate){
+    var panel=document.getElementById(targetId), tab=null;
+    for (var i=0;i<tabs.length;i++){
+      if (tabs[i].getAttribute('data-target')===targetId){ tab=tabs[i]; break; }
+    }
+    if(!panel||!tab) return;
+
+    if(!skipNavigate){
+      try{
+        var url=new url(#);
+        var currentTab=url.searchParams.get('tab')||'panel-info';
+        if(currentTab!==targetId){
+          url.searchParams.set('tab',targetId);
+          if(targetId!=='panel-activity' && targetId!=='panel-salesChance' && targetId!=='panel-quot'){
+            url.searchParams.delete('page');
+          }
+          if(targetId!=='panel-files'){
+            url.searchParams.delete('file_page');
+          }
+          location.href=url.toString();
+          return;
+        }
+      }catch(e){}
+    }
+
+    for (var i=0;i<tabs.length;i++){
+      var on=(tabs[i]===tab);
+      tabs[i].className='tab-btn'+(on?' active':'');
+      tabs[i].setAttribute('aria-selected', on?'true':'false');
+      tabs[i].setAttribute('tabindex', on?'0':'-1');
+    }
+    for (var j=0;j<panels.length;j++){
+      panels[j].className='tab-panel'+(panels[j].id===targetId?' active':'');
+    }
+    safeSetURLParam(targetId);
+    var off=panel.offsetTop; window.scrollTo(0,(off>10?off-10:0));
+  }
+
+  function initialTab(){
+    try{
+      var u=new url(#), q=u.searchParams.get('tab');
+      if(q) return q;
+    }catch(e){}
+    var m=(location.hash||'').match(/tab=([^&]+)/);
+    if(m){ try{ return decodeURIComponent(m[1]); }catch(e){ return m[1]; } }
+    return (tabs[0] && tabs[0].getAttribute('data-target')) || 'panel-info';
+  }
+
+  if(tabBar){
+    tabBar.addEventListener('click', function(e){
+      var btn=e.target.closest? e.target.closest('.tab-btn'): null;
+      if(!btn||!tabBar.contains(btn)) return;
+      var id=btn.getAttribute('data-target'); if(id) activate(id, false);
+    });
+    tabBar.addEventListener('keydown', function(e){
+      var btn=e.target.closest? e.target.closest('.tab-btn'): null;
+      if(!btn||!tabBar.contains(btn)) return;
+      if(e.keyCode===13||e.keyCode===32){ e.preventDefault(); activate(btn.getAttribute('data-target'), false); }
+      if(e.keyCode===37||e.keyCode===39){
+        e.preventDefault();
+        var list=[].slice.call(tabs), idx=list.indexOf(btn);
+        if(idx<0) return;
+        var next=(e.keyCode===37)? (idx-1+list.length)%list.length : (idx+1)%list.length;
+        list[next].focus(); activate(list[next].getAttribute('data-target'), false);
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function(){ activate(initialTab(), true); });
+})();
+</script>
+
+<!-- ERP ���� �� ��ƿ -->
+<script type="text/javascript">
+var CAN_ERP_SYNC = false;
+function _trim(s){ return (s || '').replace(/^\s+|\s+$/g,''); }
+function _hidden(form, name, value){
+  var input = document.createElement('input'); input.type='hidden'; input.name=name; input.value=value; form.appendChild(input);
+}
+function validateAndERPSync(){
+  if(!CAN_ERP_SYNC){ alert('ERP �ݿ� ������ �����ϴ�.'); return false; }
+  var f=document.forms['compForm']; if(!f){ alert('�� ��ü�� ã�� �� �����ϴ�.'); return false; }
+  var company=_trim(f.company.value), bizno=_trim(f.bizno.value);
+  if(!company){ alert('��ü��(company)�� �ݵ�� �Է��ؾ� �մϴ�.'); f.company.focus(); return false; }
+  if(!bizno){ alert('����ڹ�ȣ(bizno)�� �ݵ�� �Է��ؾ� �մϴ�.'); f.bizno.focus(); return false; }
+  var biznoNorm=bizno.replace(/[^0-9A-Za-z]/g,'');
+  var temp=document.createElement('form'); temp.method='post'; temp.action='erp_sync.html';
+  _hidden(temp,'company',company); _hidden(temp,'bizno',biznoNorm); _hidden(temp,'num',(f.num&&f.num.value)?f.num.value:'');
+  document.body.appendChild(temp); temp.submit(); return false;
+}
+</script>
+
+
+<script>
+// iframe ���� ����(�ʿ��)
+function sendHeightToParent(){ var h=document.body.scrollHeight; window.parent.postMessage({frameHeight:h},"*"); }
+window.onload=sendHeightToParent; window.addEventListener("resize",sendHeightToParent);
+</script>
+<script>
+function cusReadBOX(ref) {
+  var window_left = (screen.width-640)/2;
+  window.open(ref,"cusReadWin",'width=400,height=500,scrollbars=yes,status=yes,top=50,left=' + window_left +'' );
+}
+function custAddBOX(ref, event) {
+  var popupWidth = 900;
+  var popupHeight = 600;
+  var window_left = (event && typeof event.screenX === 'number') ? (event.screenX + 30) : ((screen.width - popupWidth) / 2);
+  var window_top = (event && typeof event.screenY === 'number') ? (event.screenY - (popupHeight / 2)) : 50;
+  if (window_top < 0) window_top = 0;
+  window.open(ref, "custAddBOXWin", 'width=' + popupWidth + ',height=' + popupHeight + ',scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left);
+}
+function openSmChangePopup(ref) {
+  var window_left = (screen.width-500)/2;
+  window.open(ref, "changeSMWin", 'width=500,height=380,scrollbars=yes,status=yes,top=80,left=' + window_left);
+}
+function scReadBOX(ref) {
+  var window_left = (screen.width-640)/2;
+  window.open(ref,"cusReadWin",'width=1400,height=900,scrollbars=yes,status=yes,top=50,left=' + window_left +'' );
+}
+</script>
+
+
+<script>
+function goDeleteCompany(company, num, isJej){
+    if (!num) {
+        alert('���� ��� ������ �����ϴ�.');
+        return false;
+    }
+
+    var msg;
+    if (isJej) {
+        msg = company + ' �� �����ϸ� ������ ������ȸ, Ȱ������, ���� �� ������ �Բ� �����˴ϴ�.\n\n�׷��� �����Ͻðڽ��ϱ�?';
+    } else {
+        msg = company + ' �����縦 �����մϴ�.\n������ȸ/Ȱ������/���� �� ���� ���������� ���� ������ ������ �� �����ϴ�.\n\n�׷��� �����Ͻðڽ��ϱ�?';
+    }
+
+    if (confirm(msg)) {
+        location.href = "#" + encodeURIComponent(num);
+    }
+    return false;
+}
+</script>
+
+<script language="JavaScript" type="text/JavaScript">
+function addCategory(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = 10;
+   var popupHeight = screen.height - 150;   // �ٽ�
+   window.open(ref,"quotViewWin",'width=1200,height='+ popupHeight +',scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+
+function onFileUploadSubmit(f) {
+    if (!f['files[]'].value) { alert('������ �����ϼ���.'); return false; }
+    if (!f.filedesc.value.trim()) { alert('���� ������ �Է��ϼ���.'); f.filedesc.focus(); return false; }
+    return true;
+}
+
+function openFileEditPopup(url) {
+    var opt = "width=900,height=600,scrollbars=yes,resizable=yes";
+    window.open(url, "fileEditWin", opt);
+}
+
+</script>
+</body>
+</html>
+

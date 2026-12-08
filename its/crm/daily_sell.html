@@ -1,0 +1,422 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>CRM</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<!--<script type="text/javascript" src="../naver/js/jquery.min.js"></script>-->
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" media="all" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://code.jquery.com/ui/1.8.18/jquery-ui.min.js" type="text/javascript"></script>
+<script>
+<!--
+$(function() {
+        $( "#datepicker1, #datepicker2" ).datepicker({
+                dateFormat: 'yy.mm.dd',
+                prevText: '이전 달',
+                nextText: '다음 달',
+                monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                dayNames: ['일','월','화','수','목','금','토'],
+                dayNamesShort: ['일','월','화','수','목','금','토'],
+                dayNamesMin: ['일','월','화','수','목','금','토'],
+                showMonthAfterYear: true,
+                yearSuffix: '년'
+        });
+});
+//-->
+</script>
+
+<style>
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
+#topwrap { }
+#topwrap #topmenu { }
+#wrap { }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function checkBox(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"checkBoxWin",'width=500,height=500,scrollbars=yes,status=no,top=30,left=' + window_left + '');
+}
+//-->
+</script>
+
+<style>
+
+#trade_tbl { width:1240px; margin:0px auto; }
+#trade_tbl thead th { text-align:center; font-family:'malgun Gothic',sans-serif; font-weight:700; color:#333; border-top:2px solid #0076bd; border-bottom:1px solid #bbb; border-left:1px solid #ccc; background:#F4F4F4; }
+#trade_tbl thead th:last-child { border-right:1px solid #ccc; }
+#trade_tbl thead th a { text-decoration:underline; color:#333333; text-underline-position: under; }
+#trade_tbl thead th a:hover { text-decoration:underline; color:#0076BD; }
+#trade_tbl tbody tr { height:35px;}
+#trade_tbl tbody td { padding-left:10px; border-bottom:1px solid #ddd; border-left:1px solid #ddd; color:#555;  }
+#trade_tbl tbody td:last-child { border-right:1px solid #ddd;  }
+#trade_tbl tbody td.center { text-align:center; padding-left:0px;}
+#trade_tbl tbody td.right { text-align:right; padding-right:10px;}
+#trade_tbl tbody td.num { font-family:'Lato',sans-serif; font-weight:700; color:#555; font-size:10pt;}
+#trade_tbl tbody td a.black { color:#000;}
+#trade_tbl tbody td a.black:hover,active { text-decoration: underline; text-decoration-position:under; }
+#trade_tbl tfoot td { border-bottom:1px solid #ccc; border-left:1px solid #ccc; height:50px; background:#b4fffe; font-size:14px; font-family:'Lato',sans-serif; text-align:center;}
+#trade_tbl tfoot td:last-child { border-right:1px solid #ccc;  }
+#trade_tbl tfoot td.left { text-align:left;padding-left:10px;}
+#trade_tbl tfoot td.right { text-align:right; padding-right:7px;}
+
+#trade_table { width:1240px; border:0px solid #bbb; margin:20px auto; }
+#trade_table select.sel { padding:5px 3px; border:1px solid #bbb; }
+#trade_table input.selbtn { padding:5px 20px; border-radius:0px; background:#333333;border:1px solid #222; color:#eee;font-weight:bold;}
+#trade_table input.selbtn:hover { background:#0076bd;color:#fff; border:1px solid #0f5985;}
+#trade_table  td.mtitle { font-size:26px; color:#4b4b4b; padding:20px 0px 10px; text-align:center; }
+#trade_table  a.seemanager { color:#0076bd; }
+#trade_table  a.seemanager:hover { color:#000000; text-decoration:underline; text-underline-position: under; }
+#trade_table  a.update { color:#666666; text-decoration:underline; text-underline-position:under; }
+#trade_table  a.update:hover { color:#0076bd; }
+#trade_table  a.rank { color:#666666; }
+#trade_table  a.rank:hover { color:#0076bd; }
+#trade_table  input#searchbox { height:27px; border:1px solid #bbb; padding-left:5px; }
+#trade_table  input#searchbox:active,focus { border:1px solid #0076bd; color:#000; }
+a.round { color:#26A8E3; font-size:18px; }
+a.round:visited { color:#0076BD; }
+a.round:hover,active { color:#FF0000; font-weight:bold; }
+#trade_table  a.ranking { display: inline-block; width:26px;height:22px;padding-top:4px; border:1px solid #0076bd; color:#fff; background:#26a8e3; border-radius:14px;  }
+a.pagenation { display:inline-block;border:1px solid #bbb;width:26px;height:22px; color:#888; padding-top:5px;}
+a.pagenation:hover,active { border:1px solid #bbb;color:#333; background:#EBEBEB;}
+a.pagenation_cur { display:inline-block;border:1px solid #bbb;width:26px;height:22px; color:#ff0000; padding-top:5px; }
+button#allbtn { border:1px solid #bbb; padding:3px 10px; font-family:'malgun gothic',sans-serif; font-size:12px;}
+button#allbtn:hover,active { color:#000; padding:3px 10px; }
+select#s_opt { border:1px solid #bbb; height:27px; }
+span#salesdata { border:1px solid #bbb; padding:3px 10px;  font-family:'malgun gothic',sans-serif; font-size:12px; background:#f0f0f0;}
+span#salesdata:hover,active { color:#000; font-weight:bold;}
+div.gocust { width:1300px; text-align:right; margin:5px auto; }
+div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5px 10px; }
+table#trade_table input.inp_txt { padding:5px 0 5px 5px; border:1px solid #bebebe; }
+table#trade_table input.inp120 { width:120px; color:#999; }
+table#trade_table input.inp90  { width:90px; color:#999;}
+button.cls { padding:8px 30px 10px; border:1px solid #bbb; font-weight:bold;}
+button.cls:hover,active { border:1px solid #333; background:#4B4B4B; color:#fff; font-weight:bold;}
+a.ym { border:1px solid #bbb; padding:4px 10px 5px; color:#000; background:#F0F0F0; }
+a.ym:hover,active { border:1px solid #333; color:#fff; background:#444444; }
+</style>
+
+<body>
+		    <table id="trade_table" width="100%" border="0" cellpadding="0" cellspacing="0">
+			<colgroup>
+				<col width="50%" />
+				<col width="50%" />
+			</colgroup>
+                        <tr><td colspan="2" class="mtitle"><font color="#0076bd">2026.12.01</font> 매출현황</td></tr>
+			<form name="cForm" action="daily_sell.html" method="post" enctype="multipart/form-data">
+			<tr><td width="60%">
+				검색일자 &nbsp; <input type="text" id="datepicker1" name="sdate" class="inp90 inp_txt" value="2026.12.01" />
+					<input type="image" src="../naver/img/btn_search.png" alt="submit">
+				</td>
+				<td style="width:40%;text-align:right;padding-bottom:10px">
+			</td></tr>
+			</form>
+     <form name="viewForm" method="post">
+            <input type="hidden" name="select_str" value="">
+     </form>
+			<tr><td valign="top" colspan="2">
+				<table id="trade_tbl" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed">
+				<colgroup>
+					<col width="60px" />
+					<col width="120px" />
+                                        <col />
+					<col width="80px" />
+					<col width="120px" />
+					<col width="120px" />
+					<col width="120px" />
+					<col width="100px" />
+				</colgroup>
+				<thead>
+                                   <tr height="45">
+                                        <th>번호</th>
+                                        <th>등록번호</th>
+                                        <th>품목</th>
+                                        <th>영업대표</th>
+                                        <th>공급가</th>
+                                        <th>부가세</th>
+                                        <th>금액합계</th>
+                                        <th>비고</th>
+                                   </tr>
+				</thead>
+				<tbody>
+				<tr>
+                                        <td class="center">22</td>
+                                        <td>2026/12/01 -1</td>
+                                        <td>삼성 SSD PRO 990 2TB M.2 NVME</td>
+                                        <td class="center">임부은</td>
+                                        <td class="right">761,578</td>
+                                        <td class="right">37,072</td>
+                                        <td class="right">676,711</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">21</td>
+                                        <td>2026/12/01 -11</td>
+                                        <td>HP Z2 Tower G1i</td>
+                                        <td class="center">임로솔</td>
+                                        <td class="right">3,861,046</td>
+                                        <td class="right">820,779</td>
+                                        <td class="right">4,171,494</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">20</td>
+                                        <td>2026/12/01 -12</td>
+                                        <td>HP 260 G9 MINI (i5_W11P)</td>
+                                        <td class="center">임로솔</td>
+                                        <td class="right">113,431</td>
+                                        <td class="right">63,008</td>
+                                        <td class="right">2,592,965</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">19</td>
+                                        <td>2026/12/01 -13</td>
+                                        <td>HP EliteBook 6 G1i 16_(2608) 외 1건</td>
+                                        <td class="center">임로솔</td>
+                                        <td class="right">9,392,825</td>
+                                        <td class="right">748,347</td>
+                                        <td class="right">7,203,680</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">18</td>
+                                        <td>2026/12/01 -14</td>
+                                        <td>LCD HP S5 PRO 527PF FHD</td>
+                                        <td class="center">임로솔</td>
+                                        <td class="right">622,873</td>
+                                        <td class="right">38,993</td>
+                                        <td class="right">508,385</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">17</td>
+                                        <td>2026/12/01 -15</td>
+                                        <td>3Dconnexion CADMOUSE COMPACT WIRELESS</td>
+                                        <td class="center">조파하</td>
+                                        <td class="right">4,708,083</td>
+                                        <td class="right">511,873</td>
+                                        <td class="right">8,786,067</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">16</td>
+                                        <td>2026/12/01 -16</td>
+                                        <td>HP ZBOOK X G2i 16 외 2건</td>
+                                        <td class="center">박파진</td>
+                                        <td class="right">7,942,508</td>
+                                        <td class="right">860,059</td>
+                                        <td class="right">2,592,372</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">15</td>
+                                        <td>2026/12/01 -2</td>
+                                        <td>전산장비 유지보수료 (샘플기업145액티브코리아)</td>
+                                        <td class="center">조무준</td>
+                                        <td class="right">6,814,673</td>
+                                        <td class="right">670,324</td>
+                                        <td class="right">6,798,121</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">14</td>
+                                        <td>2026/12/01 -28</td>
+                                        <td>HP 260 G9 MINI (i5_FD)</td>
+                                        <td class="center">윤우인</td>
+                                        <td class="right">31,552,877</td>
+                                        <td class="right">6,433,002</td>
+                                        <td class="right">49,085,346</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">13</td>
+                                        <td>2026/12/01 -29</td>
+                                        <td>HP EliteBook 6 G1i 16_(2608) 외 3건</td>
+                                        <td class="center">임로솔</td>
+                                        <td class="right">87,060,288</td>
+                                        <td class="right">2,329,654</td>
+                                        <td class="right">98,346,511</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">12</td>
+                                        <td>2026/12/01 -3</td>
+                                        <td>HPE DL360 Gen11 8SFF NC CTO Server 외 1건</td>
+                                        <td class="center">조파하</td>
+                                        <td class="right">90,876,870</td>
+                                        <td class="right">3,826,930</td>
+                                        <td class="right">73,900,952</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">11</td>
+                                        <td>2026/12/01 -30</td>
+                                        <td>HP EliteDesk 8 G1i TWR 외 8건</td>
+                                        <td class="center">윤차설</td>
+                                        <td class="right">3,204,388</td>
+                                        <td class="right">368,581</td>
+                                        <td class="right">8,274,431</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">10</td>
+                                        <td>2026/12/01 -31</td>
+                                        <td>HP EliteDesk 8 G1i TWR 외 7건</td>
+                                        <td class="center">윤차설</td>
+                                        <td class="right">10,911,153</td>
+                                        <td class="right">9,373,193</td>
+                                        <td class="right">11,340,081</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">9</td>
+                                        <td>2026/12/01 -32</td>
+                                        <td>HP EliteDesk 8 G1i TWR 외 7건</td>
+                                        <td class="center">윤차설</td>
+                                        <td class="right">48,023,598</td>
+                                        <td class="right">4,161,913</td>
+                                        <td class="right">34,107,469</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">8</td>
+                                        <td>2026/12/01 -33</td>
+                                        <td>HP EliteDesk 8 G1i TWR 외 6건</td>
+                                        <td class="center">윤차설</td>
+                                        <td class="right">7,630,027</td>
+                                        <td class="right">689,974</td>
+                                        <td class="right">5,568,943</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">7</td>
+                                        <td>2026/12/01 -34</td>
+                                        <td>HP EliteDesk 8 G1i TWR 외 3건</td>
+                                        <td class="center">윤차설</td>
+                                        <td class="right">6,276,469</td>
+                                        <td class="right">214,438</td>
+                                        <td class="right">4,405,028</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">6</td>
+                                        <td>2026/12/01 -35</td>
+                                        <td>EZNET NEXT-362DCP EX 유선랜카드</td>
+                                        <td class="center">윤차설</td>
+                                        <td class="right">48,744</td>
+                                        <td class="right">8,857</td>
+                                        <td class="right">11,212</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">5</td>
+                                        <td>2026/12/01 -4</td>
+                                        <td>HP 260 G9 MINI (W11P) 외 1건</td>
+                                        <td class="center">조파하</td>
+                                        <td class="right">7,203,901</td>
+                                        <td class="right">468,230</td>
+                                        <td class="right">2,344,670</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">4</td>
+                                        <td>2026/12/01 -5</td>
+                                        <td>HP 260 G9 MINI (i3_FD)_2607 외 1건</td>
+                                        <td class="center">강오지</td>
+                                        <td class="right">768,266</td>
+                                        <td class="right">65,691</td>
+                                        <td class="right">440,285</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">3</td>
+                                        <td>2026/12/01 -6</td>
+                                        <td>HP ZBOOK X G2i 16_(2611) 외 1건</td>
+                                        <td class="center">임나수</td>
+                                        <td class="right">4,310,326</td>
+                                        <td class="right">643,153</td>
+                                        <td class="right">5,036,655</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">2</td>
+                                        <td>2026/12/01 -7</td>
+                                        <td>HP EliteDesk 8 G1i TWR_(2604) 외 1건</td>
+                                        <td class="center">조도하</td>
+                                        <td class="right">6,141,986</td>
+                                        <td class="right">639,080</td>
+                                        <td class="right">4,864,672</td>
+                                        <td class="center"></td>
+                                </tr>
+				<tr>
+                                        <td class="center">1</td>
+                                        <td>2026/12/01 -9</td>
+                                        <td>HP 260 G9 MINI (i5_W11P) 외 1건</td>
+                                        <td class="center">조도하</td>
+                                        <td class="right">5,756,347</td>
+                                        <td class="right">371,516</td>
+                                        <td class="right">1,397,684</td>
+                                        <td class="center"></td>
+                                </tr>
+				</tbody>
+
+				<tfoot>
+				   <tr>
+					<td></td>
+					<td colspan="3">2026.12.01</td>
+					<td class="right">483,344,426</td>
+					<td class="right">49,129,091</td>
+					<td class="right">598,194,520</td>
+					<td></td>
+				   </tr>
+				</tfoot>
+                                </table>
+                            </td></tr>
+                        <tr><td colspan="2" height="15"></td></tr>
+                   	<tr>  <!-- 헤드 제목 컬럼 임 -->
+                     		<td colspan="2">
+                       			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+                         			<tr>
+                           			<td height="25">
+                             				<div align="center">
+                             				</div>
+                           			</td>
+                         			</tr>
+						<tr><td style="text-align:center">
+							<button class="cls" onClick="javascript:history.go(-1);">이전으로</button>
+								&nbsp; &nbsp; 
+							<button class="cls" onClick="javascript:window.close();">창닫기</button>
+						</td></tr>
+						<tr><td height="20"></td></tr>
+
+                       			</table>
+                     		</td>
+                   	</tr>
+		</table>
+</body>
+</html>

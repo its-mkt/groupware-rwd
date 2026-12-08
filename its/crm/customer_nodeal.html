@@ -1,0 +1,296 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>CRM</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<!--<script type="text/javascript" src="../naver/js/jquery.min.js"></script>-->
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" media="all" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://code.jquery.com/ui/1.8.18/jquery-ui.min.js" type="text/javascript"></script>
+<script>
+<!--
+$(function() {
+        $( "#datepicker1, #datepicker2" ).datepicker({
+                dateFormat: 'yy.mm.dd',
+                prevText: '이전 달',
+                nextText: '다음 달',
+                monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                dayNames: ['일','월','화','수','목','금','토'],
+                dayNamesShort: ['일','월','화','수','목','금','토'],
+                dayNamesMin: ['일','월','화','수','목','금','토'],
+                showMonthAfterYear: true,
+                yearSuffix: '년'
+        });
+});
+//-->
+</script>
+
+<style>
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
+#topwrap { }
+#topwrap #topmenu { }
+#wrap { }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function openWin(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"openWin",'width=1500,height=1000,scrollbars=yes,status=no,top=10,left=' + window_left + '');
+}
+function smallWin(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"smallWin",'width=500,height=100,scrollbars=yes,status=no,top=10,left=' + window_left + '');
+}
+function UpdateWin(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"UpdatelWin",'width=600,height=400,scrollbars=yes,status=no,top=10,left=' + window_left + '');
+}
+//-->
+</script>
+
+<style>
+
+#notice_tbl { margin:0px 0px 0px 0px; font-family:'malgun Gothic',sans-serif; font-weight:normal; color:#000; }
+#notice_tbl thead th { text-align:center; font-family:'Noto Sans KR',sans-serif; font-weight:bold; color:#333; border-top:2px solid #0076bd; border-bottom:1px solid #bbb; border-left:1px solid #ccc; background:#F4F4F4; font-size:13px;line-height:1.6; }
+#notice_tbl thead th:last-child { border-right:1px solid #ccc; }
+#notice_tbl thead th a { text-decoration:underline; color:#333333; text-underline-position: under; }
+#notice_tbl thead th a:hover { text-decoration:underline; color:#0076BD; }
+#notice_tbl tbody tr { height:40px;}
+#notice_tbl tbody td { padding-left:10px; border-bottom:1px solid #ddd; border-left:1px solid #ddd; color:#444; font-weight:bold;  }
+#notice_tbl tbody td:last-child { border-right:1px solid #ddd;  }
+#notice_tbl tbody td.center { text-align:center; padding-left:0px;}
+#notice_tbl tbody td.right { text-align:right; padding-right:10px;}
+#notice_tbl tbody td.num { font-family:'Lato',sans-serif; font-weight:normal; color:#000; font-size:10pt;}
+#notice_tbl tbody td.tdcolor_2019 { background:#dbfff0; font-family:'Lato',sans-serif;}
+#notice_tbl tbody td.tdcolor_2020 { background:#fdffd1; font-family:'Lato',sans-serif;}
+#notice_tbl tbody td.tdcolor_2021 { background:#dfedff; font-family:'Lato',sans-serif;}
+#notice_tbl tbody td.tdcolor_2022 { background:#fff0dd; font-family:'Lato',sans-serif;}
+#notice_tbl tbody td.tdcolor_2023 { background:#f4ddff; font-family:'Lato',sans-serif;}
+#notice_tbl tbody td.tdcolor_2024 { background:#e3ffdd; font-family:'Lato',sans-serif;}
+#notice_tbl tbody td a { color:#333; font-size:13px; font-weight:bold; }
+#notice_tbl tbody td a:hover,active { color:#0076bd;}
+#notice_tbl tbody td a.black { color:#000;}
+#notice_tbl tbody td a.black:hover,active { text-decoration: underline; text-decoration-position:under; }
+#notice_tbl tfoot td { border-bottom:1px solid #ccc; border-left:1px solid #ccc; height:40px; background:#b4fffe; font-size:14px; font-family:'Lato',sans-serif; text-align:right; padding-right:10px; font-weight:bold;}
+#notice_tbl tfoot td:last-child { border-right:1px solid #ccc;  }
+#notice_tbl tfoot td.left { text-align:left;padding-left:10px;}
+#notice_tbl tfoot td.right { text-align:right; padding-right:7px;}
+
+#keyword_table { border:0px solid #bbb; font-family:'malgun gothic',sans-serif;font-weight:normal;color:#000; }
+#keyword_table select.sel { padding:5px 3px; border:1px solid #bbb; }
+#keyword_table input.selbtn { padding:5px 20px; border-radius:0px; background:#333333;border:1px solid #222; color:#eee;font-weight:bold;}
+#keyword_table input.selbtn:hover { background:#0076bd;color:#fff; border:1px solid #0f5985;}
+#keyword_table  a.title { font-size:32px; color:#4b4b4b; }
+#keyword_table  a.seemanager { color:#0076bd; }
+#keyword_table  a.seemanager:hover { color:#000000; text-decoration:underline; text-underline-position: under; }
+#keyword_table  a.update { color:#666666; text-decoration:underline; text-underline-position:under; }
+#keyword_table  a.update:hover { color:#0076bd; }
+#keyword_table  a.rank { color:#666666; }
+#keyword_table  a.rank:hover { color:#0076bd; }
+#keyword_table  input#searchbox { height:27px; border:1px solid #bbb; padding-left:5px; }
+#keyword_table  input#searchbox:active,focus { border:1px solid #0076bd; color:#000; }
+a.round { color:#26A8E3; font-size:18px; }
+a.round:visited { color:#0076BD; }
+a.round:hover,active { color:#FF0000; font-weight:bold; }
+#keyword_table  a.ranking { display: inline-block; width:26px;height:22px;padding-top:4px; border:1px solid #0076bd; color:#fff; background:#26a8e3; border-radius:14px;  }
+a.pagenation { display:inline-block;border:1px solid #bbb;width:26px;height:22px; color:#888; padding-top:5px;}
+a.pagenation:hover,active { border:1px solid #bbb;color:#333; background:#EBEBEB;}
+a.pagenation_cur { display:inline-block;border:1px solid #bbb;width:26px;height:22px; color:#ff0000; padding-top:5px; }
+button#allbtn { border:1px solid #bbb; padding:3px 10px; font-family:'malgun gothic',sans-serif; font-size:12px;}
+button#allbtn:hover,active { color:#000; padding:3px 10px; }
+select#s_opt { border:1px solid #bbb; height:27px; }
+select.ssel { border:1px solid #bbb; height:27px;padding:0px 10px; }
+span#salesdata { border:1px solid #bbb; padding:3px 10px;  font-family:'malgun gothic',sans-serif; font-size:12px; background:#f0f0f0;}
+span#salesdata:hover,active { color:#000; font-weight:bold;}
+div.gocust { width:1700px; overflow:hidden; text-align:right; margin:5px auto; }
+div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5px 10px; }
+table#keyword_table input.inp_txt { padding:5px 0 5px 5px; border:1px solid #bebebe; }
+table#keyword_table input.inp120 { width:120px; color:#999; }
+table#keyword_table input.inp90  { width:90px; color:#999;}
+span.sbtn { padding:5px 10px; border:1px solid #333;margin-right:10px; background:#444; color:#eee; font-weight:bold; cursor:pointer; }
+span.sbtn:hover,active { background:#dd3300; border:1px solid #bb4400; color:#eee; font-weight:bold; cursor:pointer; }
+span#processing { margin-left:30px; font-weight:bold; color:#4B4B4B; font-size:13px; }
+span.opti { border:1px solid #bbb; padding:5px 10px; }
+span.opti:hover,active { border:1px solid #333; background:#444; color:#fff; }
+</style>
+
+<body>
+<div id="topwrap">
+        <div id="topmenu">
+                <ul>
+                <li style="width:70%; float:left; padding:8px 0px 8px 20px;">
+                        &bull; <a href="../index.html">그룹웨어홈</a>
+                </li>
+                <li style="width:30%; float:right; text-align:right; padding:8px 10px 8px 0px">
+                                        정두빈님 &nbsp; &nbsp;
+                        <a href="#">로그아웃</a>
+                                </li>
+                </ul>
+        </div>
+</div>
+<div class="gocust">
+	<ul>
+	   <li style="width:49%;text-align:left;float:left;padding-top:9px">
+		<span>거래업체수 : 총 9,928개</span>
+	   </li>
+	   <li style="width:50%; text-align:right;float:right">
+                <a href="index.html" class="gocustomer">고객사</a>
+                <a href="sale_list.html" class="gocustomer">매출현황</a>
+                <a href="customer_sale_list.html" class="gocustomer">고객사별 매출정보</a>
+                <a href="#" class="gocustomer">고객사별 연간매출</a>
+                <a href="#" class="gocustomer">연도별 거래고객정보 <span style="color:red;font-weight:bold">&#9733;</span></a>
+                <a href="salesman_yearly.html" class="gocustomer">영업대표별 연간매출</a>
+	   </li>
+	</ul>
+</div>
+<div id="wrap">
+		    <table id="keyword_table" width="100%" border="0" cellpadding="0" cellspacing="0">
+			<colgroup>
+				<col width="80%" />
+				<col width="20%" />
+			</colgroup>
+                        <tr><td colspan="2" style="padding:0px 0px 20px 0px; text-align:center;font-size:32px; font-weight:700;color:#0076bd;">년 월 이후 <font color="#666">미거래 고객사</font></td></tr>
+			<form name="cForm" action="customer_nodeal.html" method="post" enctype="multipart/form-data">
+			<tr><td style="">
+				<a href="#">
+				<img src="img/exel.jpg" border="0" width="20px">
+				</a> &nbsp; &nbsp;
+				<select name="year" class="ssel"  onChange="this.form.submit();">
+		<option value='2026'>2026 년</option><option value='2025'>2025 년</option><option value='2024'>2024 년</option><option value='2023'>2023 년</option><option value='2022'>2022 년</option><option value='2021'>2021 년</option><option value='2020'>2020 년</option><option value='2019'>2019 년</option>				</select>
+				<select name="month" class="ssel" onChange="this.form.submit();">
+		<option value='01'>01 월</option><option value='02'>02 월</option><option value='03'>03 월</option><option value='04'>04 월</option><option value='05'>05 월</option><option value='06'>06 월</option><option value='07'>07 월</option><option value='08'>08 월</option><option value='09'>09 월</option><option value='10'>10 월</option><option value='11'>11 월</option><option value='12'>12 월</option>				</select> &nbsp; <font style="font-size:15px; color:#dd3300; font-weight:bold;"></font>
+					<span id="processing"></span>
+				&nbsp; &nbsp; &nbsp;
+						</td>
+				<td style="text-align:right;padding-bottom:10px">
+				<select name="s_opt" id="s_opt">
+					<option value="">선택</option>
+					<option value="company">고객사</option>
+					<option value="salesman">영업대표</option>
+				</select>
+				<input type="text" id="searchbox" name="s_con" size="12" placeholder="검색어" value="">
+				<input type="image" src="../naver/img/btn_search.png" alt="submit">
+			</td></tr>
+			</form>
+			<tr><td valign="top" colspan="2">
+				<table id="notice_tbl" width="1700px" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed">
+				<colgroup>
+                                        <col width="50px" />
+                                        <col width="200px" />
+					<col width="100px" />
+					<col width="100px" />
+					<col width="100px" />
+					<col width="110px" />
+					<col width="120px" />
+					<col width="180px" />
+					<col />
+					<col width="220px" />
+				</colgroup>
+				<thead>
+                                   <tr height="55">
+                                        <th>번호</th>
+                                        <th>고객사</th>
+                                        <th>現 영업대표</th>
+                                        <th>년 월<br>이전 거래건수</th>
+                                        <th>년 월<br>이후 거래건수</th>
+                                        <th>담당자</th>
+                                        <th>전화번호</th>
+                                        <th>이메일</th>
+                                        <th>주소</th>
+                                        <th>미거래사유</th>
+                                   </tr>
+				</thead>
+				<tbody>
+				<tfoot>
+					<tr>
+						<td></td>
+						<td style="text-align:center">개 업체</td>
+						<td colspan="8"></td>
+					</tr>
+				</tfoot>
+				</tbody>
+                                </table>
+                            </td></tr>
+                        <tr><td colspan="2" height="15"></td></tr>
+		</table>
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:1px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:center">
+	<table width="100%"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:center">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="100%">
+		<table width="100%" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="30%" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
+				<td width="70%" valign="top" align="center">
+					<table width="100%" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

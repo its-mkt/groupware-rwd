@@ -1,0 +1,271 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>그룹웨어</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style>
+div.quick a.jisi { color:#333 !important;}
+div.quick a.jisi:hover,active { color:#0076BD !important;}
+@import url(https://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(https://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(https://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+@import url(https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css);
+@import url(https://cdn.rawgit.com/moonspam/NanumSquare/master/nanumsquare.css);
+@import url('https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:ital,wght@0,300;1,200;1,300&display=swap');
+@import url(//spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css);
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body style="text-align:center">
+<script type="text/javascript">
+function signCheckBOX(ref, event) {
+    // 마우스 클릭 위치
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+
+    // 팝업 창 옵션
+    var options = 'width=550,height=400,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+
+    // 팝업 창 열기
+    window.open(ref, "signCheckBoxWin", options);
+}
+</script>
+
+<script type="text/javascript">
+<!--
+function epayPopUp(ref) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open(ref,"epayWin",'width=600,height=600,scrollbars=yes,status=yes,top=50,left=' + window_left +'');
+}
+function epayWBOX(ref) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open(ref,"epayWWin",'width=800,height=1100,scrollbars=yes,status=yes,top=50,left=' + window_left +'');
+}
+
+function calendarRede(today) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open("../calendar_read.html?mydate="+today+"&param=$para1","calendarWin",'width=900,height=850,scrollbars=yes,status=no,top=0,left=0');
+}
+
+//-->
+</script>
+<div id="wrap"><!-- 현재 2100px : 2023.02.16 -->
+	<div id="header" style="border:0px solid red">
+		<div class="logo"><a href="../index.html"><img src="../../its2/img/common/img_logo.png" /></a></div>
+		<div class="quick">
+                        <ul><li>
+                                        <a href="javascript:void(0);" class="jisi" onclick="signCheckBOX('signCheck.html?tot_lamp=0', event);"><b>전자결재
+ 미결재건 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u><span>|</span>
+                                 <a href="https://www.itket.com" target="_blank">ITKET 바로가기</a> <span>|</span> <a href="../ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+                        </li></ul>
+
+	</div>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+li.epay { text-align:left; }
+a.jej { padding-left:10px;}
+a.jej:hover,active { color:#FF3300; }
+a.jej1 { padding-left:10px; color:#0076bd !important;}
+a.jej1:hover,active { color:#FF3300 !important; }
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #bbb;padding:9px 7px;box-shadow:5px 5px 10px #999999"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php');"><img src="../../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd style="padding-top:15px"><a href="../ITS_memberview.html?ID=user043">정두빈</a>(1)</dd>
+				</dl>
+			</li>
+			<li class="epay">
+				<dl>
+					<dt style="background:#FFD8D9;">전자결재</dt>
+                                        <dd><a href="epay_listn.html" class="user019">지출결의서</a></dd>
+                                        <dd><a href="../huga_listn.html" class="user019">휴가신청</a></dd>
+
+                                        <dd><a href="../trip/trip_list.html" class="user019">출장계획서</a></dd>
+                                        <dd><a href="../trip/tripreport_list.html" class="user019">출장보고서</a></dd>
+                                        <dd><a href="../exwork_list.html" class="user019">휴일/연장근무</a></dd>
+				</dl>
+			</li>
+		</ul>
+	</div>
+
+
+
+
+
+<style type="text/css">
+div#its_wrap { width:1250px; margin:20px auto 0 auto; }
+div#its_side { margin-right:20px; width:160px; float:left; }
+div#its_contents { width:100%; text-align:center; font-size:12px; margin-top:30px;}
+p.title { text-align:left; font-size:26px; font-weight:500; padding:10px 0px 0px 20px;     font-family: 'Spoqa Han Sans Neo', 'sans-serif';}
+div.reg { width:100%; overflow:hidden; text-align:right;margin:0 0 10px 0px; }
+table#sales_tbl { width:1250px; background:#CCC; margin-left:10px;font-family: 'Spoqa Han Sans Neo', 'sans-serif';}
+table#sales_tbl thead tr th { font-size:12px; background:#F7F7F7; padding:13px 0; font-size:13px;  font-family: 'Spoqa Han Sans Neo', 'sans-serif';}
+table#sales_tbl tbody tr td { padding:0; height:60px;  text-align:center; font-size:13px; color:#555;  font-family: 'Spoqa Han Sans Neo', 'sans-serif';}
+table#sales_tbl tbody tr td.left {  text-align:left; font-size:13px; color:#555;}
+table#sales_tbl tbody tr td.center {  text-align:center; font-size:13px; color:#555;}
+table#sales_tbl tbody tr td.right {  padding-right:10px; text-align:right; font-size:13px; color:#555;}
+table#sales_tbl tbody tr td a.data {  color:#000;}
+table#sales_tbl tbody tr td a.data:visited {  color:#777;}
+a.creg { display:inline-block; border:1px solid #444; padding:7px 10px; color:#eee; background-color:#555; }
+a.creg:hover,active { border:1px solid #000; background-color:#000000; color:#fff; }
+select.epaylist { border:1px solid #ccc; padding:5px 10px; }
+table#sales_tbl tfoot tr th {  height:40px; background:#F5F5F5; }
+table#sales_tbl tfoot tr td {  height:40px; background:#F5F5F5; text-align:right; }
+</style>
+<script type="text/javascript">
+<!--
+function epayWBOX(ref) {
+        var window_left = (screen.width-640)/2;
+        var window_top = (screen.height-480)/2;
+        window.open(ref,"epayWWin",'width=400,height=330,scrollbars=yes,status=yes,top=50,left=' + window_left +'');
+}
+function epayBBOX(ref) {
+        var window_left = (screen.width-640)/2;
+        var window_top = (screen.height-480)/2;
+        window.open(ref,"epayWWin",'width=900,height=900,scrollbars=yes,status=yes,top=50,left=' + window_left +'');
+}
+//-->
+</script>
+<div id="contents">
+	<div style="margin-left:10px"><img src="../image/title/epay_title.jpg" border="0" width="1250px"></div>
+	<div id="its_contents" style="width:1250px">
+		<p class="title">지출결의서</p>
+		<div class="reg">
+		<ul><li style="width:90%; float:left">
+		<form name="form1" action="epay_listn.html" method="post">
+			<select name="smonth" class="epaylist" onChange="this.form.submit();";>
+<option value='2026-12'>2026-12</option><option value='2026-12'>2026-12</option><option value='2026-11'>2026-11</option><option value='2026-10'>2026-10</option><option value='2026-09'>2026-09</option><option value='2026-08'>2026-08</option><option value='2026-07'>2026-07</option><option value='2026-06'>2026-06</option><option value='2026-05'>2026-05</option><option value='2026-04'>2026-04</option><option value='2026-03'>2026-03</option><option value='2026-02'>2026-02</option><option value='2026-01'>2026-01</option><option value='2025-12'>2025-12</option><option value='2025-11'>2025-11</option><option value='2025-10'>2025-10</option><option value='2025-09'>2025-09</option><option value='2025-08'>2025-08</option><option value='2025-07'>2025-07</option><option value='2025-06'>2025-06</option><option value='2025-05'>2025-05</option><option value='2025-04'>2025-04</option><option value='2025-03'>2025-03</option><option value='2025-02'>2025-02</option><option value='2025-01'>2025-01</option><option value='2024-12'>2024-12</option><option value='2024-11'>2024-11</option><option value='2024-10'>2024-10</option><option value='2024-09'>2024-09</option><option value='2024-08'>2024-08</option><option value='2024-07'>2024-07</option><option value='2024-06'>2024-06</option><option value='2024-05'>2024-05</option><option value='2024-04'>2024-04</option><option value='2024-03'>2024-03</option><option value='2024-02'>2024-02</option><option value='2024-01'>2024-01</option>			</select>
+            &nbsp; &nbsp;
+            <select name="writer" class="epaylist" onChange="this.form.submit();">
+                            <option value="">직원명</option>
+            <option value="조도하">조도하</option><option value="이보온">이보온</option><option value="정두빈">정두빈</option><option value="임부은">임부은</option><option value="박다민">박다민</option><option value="장모결">장모결</option><option value="정주준">정주준</option><option value="윤바수">윤바수</option><option value="조무준">조무준</option><option value="임나수">임나수</option><option value="장구현">장구현</option><option value="김소진">김소진</option><option value="이라린">이라린</option><option value="최추결">최추결</option><option value="조파하">조파하</option><option value="윤우인">윤우인</option><option value="김마서">김마서</option><option value="강아율">강아율</option><option value="장도린">장도린</option><option value="조두준">조두준</option><option value="장조현">장조현</option><option value="윤차설">윤차설</option><option value="김모진">김모진</option><option value="박파진">박파진</option><option value="강오지">강오지</option><option value="장무온">장무온</option><option value="최우린">최우린</option><option value="조마은">조마은</option><option value="윤부진">윤부진</option><option value="최로윤">최로윤</option><option value="박마솔">박마솔</option><option value="강타연">강타연</option><option value="이루수">이루수</option><option value="임라설">임라설</option><option value="박카진">박카진</option><option value="강보지">강보지</option><option value="윤오결">윤오결</option><option value="김무윤">김무윤</option><option value="임로솔">임로솔</option><option value="박구연">박구연</option><option value="정소설">정소설</option><option value="이보은">이보은</option><option value="정두서">정두서</option><option value="정주솔">정주솔</option><option value="김파현">김파현</option><option value="정마인">정마인</option><option value="윤타지">윤타지</option>            </select>
+		</form>
+		</li>
+		<li style="width:10%;float:right;">
+			<a href="javascript:epayBBOX('epay_regist.php');" class="creg">지출결의서 작성</a>
+		</li>
+		</div>
+		<table id="sales_tbl" border="0" cellpadding="0" cellspacing="1">
+		<colgroup>
+			<col width="100px" />
+			<col width="100px" />
+			<col />
+			<col width="100px" />
+			<col width="60px" />
+			<col width="60px" />
+			<col width="60px" />
+			<col width="60px" />
+			<col width="60px" />
+			<col width="60px" />
+			<col width="60px" />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>작성일</th>
+				<th>작성자</th>
+				<th>적요</th>
+				<th>총지출금액</th>
+				<th>작성자</th>
+				<th>팀장</th>
+				<th>부장</th>
+				<th>본부장</th>
+				<th>부사장</th>
+				<th>대표이사</th>
+				<th>진행상황</th>
+			</tr>
+		</thead>
+		<tbody>
+		</tbody>
+		</table>
+		<br><br><br>
+
+
+	</div>
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:center">
+	<table width="100%"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:center">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="100%" style="text-align:center">
+		<table width="1060px" border="0" cellpadding="0" cellspacing="0" style="margin:0 auto">
+			<tr>
+				<td width="18%" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
+				<td width="82%" valign="top" style="text-align:center">
+					<table width="100%" border="0" cellpadding="0" cellspacing="0">
+						<tr><td style="color:#A2A2A2;padding-left:40px;" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						</tr>
+						<tr><td height="7"></td></tr>
+						<tr><td height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td height="10"></td></tr>
+						<tr><td><img src="../image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

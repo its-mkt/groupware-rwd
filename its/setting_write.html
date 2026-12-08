@@ -1,0 +1,643 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>그룹웨어</title>
+<link type="text/css" rel="stylesheet" href="../its2/include/css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<!-- 1) Google Fonts 로딩 최적화 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- 2) 기본 CSS -->
+<link rel="stylesheet" href="../its2/include/css/default.css" />
+
+<!-- 3) Google Fonts 통합 (Lato, Roboto, Noto Sans KR, Asap Condensed, Oswald, Lobster, Poppins) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Lato:wght@300;400;700
+        &family=Roboto:wght@300;400;500;700
+        &family=Noto+Sans+KR:wght@300;400;500;700;900
+        &family=Asap+Condensed:ital,wght@0,400;0,600;1,400
+        &family=Oswald:wght@300;500;700
+        &family=Lobster
+        &family=Poppins:ital,wght@0,300;1,200;1,300
+        &display=swap">
+
+<!-- 4) 나눔 계열 (earlyaccess → 최신 css2 방식으로 변경) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Nanum+Gothic:wght@400;700;800
+        &family=Nanum+Gothic+Coding:wght@400;700
+        &family=Nanum+Myeongjo:wght@400;700;800
+        &display=swap">
+
+<!-- 5) NanumSquare (jsDelivr 하나만 유지) -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
+
+
+<script type="text/javascript" src="../its2/include/js/lib/jquery.min.js"></script>
+<style>
+div.quick a.jisi { color:#333 !important;}
+div.quick a.jisi:hover,active { color:#0076BD !important;}
+// 2025.01.14 정두서 추가
+        .se2_textarea {
+            tab-size: 2;
+            -moz-tab-size: 2;
+            -o-tab-size: 2;
+        }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+<script type="text/javascript">
+<!--
+/***
+function calendarBox(ref) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open(ref,"calendarWin",'width=1080,height=850,scrollbars=yes,status=yes,top=0,left=0');
+}
+***/
+
+var calendarWinCount1 = 0;
+
+function calendarBox(ref) {
+	var ua = navigator.userAgent || '';
+	var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+	var w = null;
+	if (mobile) {
+		w = window.open(ref, '_blank');
+	} else {
+		if (typeof calendarWinCount === 'undefined') calendarWinCount = 0;
+		calendarWinCount++;
+		var window_left = (screen.width - 1150) / 2;
+		var window_top = (screen.height - 950) / 2;
+		if (!window_left || window_left < 0 || isNaN(window_left)) window_left = 0;
+		if (!window_top || window_top < 0 || isNaN(window_top)) window_top = 0;
+		w = window.open(ref, 'calendarBWin_' + calendarWinCount, 'width=1150,height=950,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left);
+	}
+	if (!w) {
+		location.href = ref;
+	}
+	return false;
+}
+
+var calendarWinCount = 0;
+
+function calendarRede(today) {
+    calendarWinCount++;
+
+    var window_left = (screen.width  - 1150) / 2;
+    var window_top  = (screen.height - 900)  / 2;
+
+    var features = "width=1150,height=900,scrollbars=yes,status=no" +
+                   ",left=" + window_left +
+                   ",top=" + window_top +
+                   ",location=yes";
+
+    var url = "calendar_read.html?mydate=" + today + "&param=$para1";
+
+    window.open(url, "calendarWin_" + calendarWinCount, features);
+}
+
+
+//-->
+</script>
+<div id="wrap"><!-- 현재 2100px : 2023.02.16 -->
+	<div id="header">
+		<div class="logo"><a href="index.html"><img src="../its2/img/common/img_logo.png" /></a></div>
+		<div class="quick">
+			<ul>
+			<li style="width:1220px;">
+							<a href="huga_list.html" class="jisi"><b>휴가결재요청 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u> &nbsp; &nbsp; | &nbsp; &nbsp;
+					<a href="../its2/work/jisi_list.html?itsid=user043" class="jisi">업무일지 지시사항 (<font style="color:#FF0000;font-weight:bold"><blink>0</blink></font>)</a>
+		 <span>|</span> <a href="https://www.itket.com/" target="_blank">쇼핑몰 바로가기</a> <span>|</span> <a href="ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+			</li>
+			</ul>
+	</div>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function Box1000(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"Win1000",'width=1000,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+a.jej { color:#0786d3 !important; }
+a.jej:hover,active { color:#FF3300; }
+a.under_dev { color:#aaa !important; }
+</style>
+<style>
+ #side dl dt {
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    position: relative;
+    cursor: pointer;
+    padding-right: 25px;
+    font-weight:500;
+  }
+
+ #side .toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 2px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+ #side dl dd {
+    display: none;
+    padding-left: 10px;
+    border-top:1px solid #eee !important;
+    padding:7px 7px 8px 7px !important;
+    transition: background-color 0.3s ease;
+  }
+ #side dl dd:hover,active {
+    background-color:#EBEBEB !important;
+  }
+ #side dl dd:hover,active a {
+    color:#000 !important;
+  }
+
+ #side dl dd a  {
+        color:#555 !important;
+  }
+ #side dl dd a:hover,active  {
+        color:#000 !important;
+  }
+
+ #side dl.active dd {
+    display: block;
+  }
+
+#side dl#pic_dl dd {
+    display: block !important;
+}
+#side dl#pic_dl dd:hover,active a {
+    text-decoration:underline;
+    background-color:#FFF !important;
+    text-underline-offset: 4px; /* 기본값은 auto, px나 em 가능 */
+    text-decoration-thickness: 1px; /* 기본 auto */
+    text-decoration-color: #0076bd;
+}
+
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd id="name_id">
+			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
+				정두빈 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
+					</dd>
+				</dl>
+			</li>
+			<li style="padding-bottom:20px;">
+				<dl style="border:1px solid #d8dcdd;">
+					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+						
+					<dd style="border-right:none"><a href="todaywork_list.html">업무일지</a></dd>
+						
+					<dd style="border-right:none"><a href="mkt/index.html">디자인요청서</a></dd>
+						
+					<dd style="border-right:none"><a href="monthly/index.html">월례회의</a></dd>
+						
+					<dd style="border-right:none"><a href="sales/index.html">영업본부 주간회의</a></dd>
+						
+					<dd style="border-right:none"><a href="schedule.html">외부일정 및 휴가</a></dd>
+						
+					<dd style="border-right:none"><a href="huga_list.html">휴가신청</a></dd>
+						
+					<dd style="border-right:none"><a href="../its2/quotation/quot_list2.html">ITKET 견적문의 통계</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+                                        <dd><a href="dissent_list.html" class="user019">소통합시다</a></dd>
+					<dd><a href="todaywork_list.html">업무일지</a></dd>
+					<dd><a href="newcrm/index.html">CRM</a></dd>
+					<dd><a href="purchase/index.html">물품구매요청</a></dd>
+					<dd><a href="../its2/delivery/index.html">배송요청</a></dd>
+					<dd><a href="mkt/index.html">디자인요청서</a></dd>
+					<dd><a href="setting_list.html">셋팅일지(구)</a></dd>
+					<dd><a href="setask_list.html">셋팅요청서</a></dd>
+					<dd><a href="quot/index.html">영업실적보고서</a></dd>
+					<dd><a href="form/form_list.html">업무양식</a></dd>
+					<dd><a href="docu/index.html">서류발급신청</a></dd>
+					<dd><a href="epay/epay_listn.html">전자결재</a></dd>
+					<dd><a href="phonequot/phone_log.html">전화상담접수</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dd><a href="monthly/index.html">월례회의</a></dd>
+					<dd><a href="sales/index.html">영업본부 주간회의</a></dd>
+					<dd><a href="tech/index.html">기술지원본부  주간회의</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dd><a href="car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
+					<dd><a href="../its2/car/cardrive_daily.html">차량운행일지</a></dd>
+					<dd><a href="schedule.html">외부일정 및 휴가</a></dd>
+					<!--<dd><a href="javascript:calendarBox('/its/car_longtime.php');">차량장기일괄등록</a></dd>-->
+					<dd><a href="../its2/work/leave.html">직원 휴가관리</a></dd>
+					<dd><a href="huga_list.html" class="user019">휴가신청</a></dd>
+					<dd><a href="salesman_sche_list.html">영업대표 외출통계</a></dd>
+					<dd><a href="engineer_schedule.html">엔지니어 외출일정</a></dd>
+					<dd><a href="engineer_sche_list.html">엔지니어 월간 외출통계</a></dd>
+					<dd><a href="schedule_list.html">주요일정 정보관리</a></dd>
+					<dd><a href="../its2/mroom/mroom_list.html">회의실 예약</a></dd>
+				</dl>
+			</li>
+            <li>
+                <dl>
+                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+					<dd><a href="notice_list.html">사내공지</a></dd>
+					<dd><a href="free_list.html">칭찬합시다</a></dd>
+                    <dd><a href="jean_list.html">제안/아이디어</a></dd>
+					<dd><a href="board/vote_list.html">이벤트게시판</a> <img src="image/ico/n_icon22.gif" border="0" width="14px"></dd>
+                 </dl>
+            </li>
+			<li>
+				<dl>
+					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dd><a href="#">직원 비상 연락망</a></dd>
+					<dd><a href="PCinfo.html">직원 PC 사양</a></dd>
+					<dd><a href="../its2/work/sawoo_dues.html">사우회비관리</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dd><a href="ad-insight/index.html">광고인사이트</a></dd>
+					<dd><a href="../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
+					<dd><a href="naver/index.html">키워드광고 분석</a></dd>
+                                        <dd><a href="crm/index.html">매출정보</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dd><a href="hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
+					<dd><a href="mbr/member_list.html">직원정보관리</a></dd>
+				</dl>
+			</li>
+		</ul>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+document.addEventListener('DOMContentLoaded', function () {
+  // ?? 이 줄을 추가하면 새로고침 시 모든 메뉴 열림 상태 초기화
+  Object.keys(localStorage).forEach(function(key) {
+    if (key.startsWith('menuOpen_')) {
+      localStorage.removeItem(key);
+    }
+  });
+
+  const dls = document.querySelectorAll('dl');
+
+  dls.forEach(function(dl, index) {
+    const dt = dl.querySelector('dt');
+    const btn = dt.querySelector('.toggle-btn');
+
+    // 예외 처리
+    if (dt.id === 'picdt' || dt.id === 'qmenu') {
+      if (dt.id === 'qmenu') dl.classList.add('active');
+      return;
+    }
+
+    // ?? 아래 복원 코드는 이제 필요 없음 (초기화되었으니까)
+    // const isOpen = localStorage.getItem('menuOpen_' + index);
+    // if (isOpen === 'true') {
+    //   dl.classList.add('active');
+    //   if (btn) btn.textContent = '-';
+    // }
+
+    dt.addEventListener('click', function () {
+      dl.classList.toggle('active');
+      const isNowOpen = dl.classList.contains('active');
+      if (btn) btn.textContent = isNowOpen ? '-' : '+';
+      localStorage.setItem('menuOpen_' + index, isNowOpen);
+    });
+  });
+});
+-->
+</script>
+	</div>
+
+
+
+
+<script language="JavaScript">
+<!--
+// 전송 단추 클릭 시 호출
+function send_post(){
+ var form = document.bbsForm;
+
+ if(!form.title.value) {
+     alert("셋팅장비명을 입력하세요!");
+     form.title.focus();
+     return ;
+  }
+ if(!form.customer.value) {
+     alert("고객사명을 입력하세요!");
+     form.customer.focus();
+     return ;
+  }
+ if(!form.salesman_id.value) {
+     alert("영업담당자를 선택하세요!");
+     form.salesman_id.focus();
+     return ;
+  }
+ if(!form.engineer1.value) {
+     alert("주(메인) 작업엔지니어 이름을 입력하세요!");
+     form.engineer1.focus();
+     return ;
+  }
+ if(!form.set_dur.value && !form.set_dur1.value) {
+     alert("소요시간을 입력하셔야 합니다.");
+     form.set_dur.focus();
+     return ;
+ }
+ if( form.set_dur.value && isNaN(form.set_dur.value)) {
+  	alert("시간이 숫자가 아닙니다.");
+     	form.set_dur.focus();
+     	return ;
+ }
+ if( form.set_dur1.value && isNaN(form.set_dur1.value)) {
+  	alert("분이 숫자가 아닙니다.");
+     	form.set_dur1.focus();
+     	return ;
+ }
+
+ if(!form.content.value) {
+     alert("셋팅내용을  입력하세요.");
+     form.content.focus();
+     return ;
+  }
+
+ form.submit();
+}
+
+function openSetting(ref) {
+   var window_left = (screen.width-640)/2+230;;
+   var window_top = 100;
+   window.open(ref,"OpenSetWin",'width=1000,height=500,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+
+<style>
+#tbl td { padding-left:10px; }
+</style>
+<div id="contents" style="background:#FFF; border-right:1px solid #CCC;width:910px">
+            	      <table id="tbl" width="1050px" border="0" cellpadding="0" cellspacing="0" style="margin-left:10px">
+                            <tr>
+                                <td style="padding:1px 1px 1px 1px" style="background:#D5DCCC">
+                                        <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                                        <tr><td style="padding:8px 5px 6px 10px;color:#666666;font-size:11px" style="background:#FAFAFA">
+                                                        <img src="image/btn/ico_nloc.gif" border="0" align="absmiddle">
+                                                        <a href="#" class=loc1>홈</a> &gt; <a href="index.html" class=loc1>그룹웨어</a> &gt; <a href="setting_list.html" class=loc1>셋팅정보</a>
+                                                </td></tr>
+                                        </table>
+                                </td>
+                            </tr>
+         		    <tr><td height="20"></td></tr>
+         		    <tr><td><img src="image/title/setting_write_title.gif" border="0"></td></tr>
+         		    <tr><td height="20"></td></tr>
+         		    <tr><td style="font-size:12px; color:#777;padding-bottom:10px">※ 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공</td></tr>
+         		    <tr><td style="text-align:right;padding:10px;color:#888">등록자 : 정두빈 ( user043 )</td></tr>
+<style>
+#wform_tbl { width:100%; background-color:#D0D0D0; }
+#wform_tbl th { padding-left: 10px; background-color:#EBEBEB; text-align:right; padding-right:20px; color:#4B4B4B; }
+#wform_tbl td { padding-left: 10px; background-color:#FFF; color:#666;}
+#wform_tbl td input { padding-left: 10px; border:1px solid #ABABAB; background-color:#F5F5F5; color:#000; }
+.date_style { width:80px; height:26px; border:1px solid #888;  }
+.send_style { width:150px; height:26px; border:1px solid #888;  }
+textarea { border:1px solid #888; padding:10px; color:#000; font-size:12px; font-family:'malgun gothic','dotum'; }
+button.recall { padding:5px 20px; font-family:'NanumSquare',sans-serif; font-size:12px; border:1px solid #333;background-color:#444; color:#F0F0F0;  }
+</style>
+      			    <form method='post' name='bbsForm' action='#' enctype='multipart/form-data'>
+        		    <input type="hidden" name="board_code" value="setting_tb">
+         		    <tr><td width="100%">
+           			<table id="wform_tbl" border="0" cellspacing="1" cellpadding="0">
+				    <colgroup>
+					<col width="15%"></col>
+					<col width="85%"></col>
+				    </colgroup>
+             			    <tr height="40" style="background:#F1F5F9">
+               				<th> 셋팅장비명</th>
+               				<td>
+                        			<input type=text name="title" size="80" value="" style="color:#333333;font-size:12px;height:27px;"> (장비명에 대수를 입력하지 마세요) &nbsp; &nbsp; &nbsp; <button type="button" class="recall" onClick="javascript:openSetting('setask_call.html');">셋팅정보 불러오기</button></td>
+              			    </tr>
+             			    <tr height="40">
+               				<th> 고객사</th>
+               				<td>
+                        			<input type=text name="customer" size="50" value="" style="color:#333333;font-size:12px;height:27px;"></td>
+					</td>
+              			    </tr>
+             			    <tr height="90">
+               				<th> 장비 및 대수</th>
+               				<td style="line-height:2.8">
+						서버 <input type="checkbox" name="setsvr" value="setsvr"> &nbsp;<input type="text" name="setsvrno" size="1" maxlength="3" style="padding:0 1px;height:22px;text-align:right"> 대 &nbsp; / &nbsp;
+						웍데스크탑 <input type="checkbox" name="wrkdes" value="wrkdes"> &nbsp;<input type="text" name="wrkdesno" size="1" maxlength="3" style="padding:0 1px;height:22px;text-align:right"> 대 &nbsp; / &nbsp;
+						웍노트북 <input type="checkbox" name="wrknot" value="wrknot"> &nbsp;<input type="text" name="wrknotno" size="1" maxlength="3" style="padding:0 1px;height:22px;text-align:right"> 대 &nbsp; / &nbsp;
+						PC데스크탑 <input type="checkbox" name="pcdes" value="pcdes"> &nbsp;<input type="text" name="pcdesno" size="1" maxlength="3" style="padding:0 1px;height:22px;text-align:right"> 대 &nbsp; / &nbsp;
+						PC노트북 <input type="checkbox" name="pcnot" value="pcnot"> &nbsp;<input type="text" name="pcnotno" size="1" maxlength="3" style="padding:0 1px;height:22px;text-align:right"> 대 &nbsp; / &nbsp;
+						<br> 기타
+                        			<input type=text name="devicenum" size="70" value="" style="color:#333333;font-size:12px;height:27px;"> &nbsp; 기타품목은 이름1/대수1,이름2/대수2 이런 형태로 입력.</td>
+					</td>
+              			    </tr>
+             			    <tr height="40">
+               				<th> 납품예정일</th>
+               				<td>
+						<select class="date_style" name="s_yyyy">
+					<option value='2026'>&nbsp; 2026</option>						<option value="2017">2017</option>
+						<option value="2018">2018</option>
+						<option value="2019">2019</option>
+						<option value="2020">2020</option>
+						<option value="2021">2021</option>
+						<option value="2022">2022</option>
+						</select> 년
+						<select class="date_style" name="s_mm">
+					<option value='12'>&nbsp; 12</option><option value='1'>&nbsp; 1</option><option value='2'>&nbsp; 2</option><option value='3'>&nbsp; 3</option><option value='4'>&nbsp; 4</option><option value='5'>&nbsp; 5</option><option value='6'>&nbsp; 6</option><option value='7'>&nbsp; 7</option><option value='8'>&nbsp; 8</option><option value='9'>&nbsp; 9</option><option value='10'>&nbsp; 10</option><option value='11'>&nbsp; 11</option><option value='12'>&nbsp; 12</option>						</select> 월
+						<select class="date_style" name="s_dd">
+					<option value='08'>&nbsp; 08</option><option value='1'>&nbsp; 1</option><option value='2'>&nbsp; 2</option><option value='3'>&nbsp; 3</option><option value='4'>&nbsp; 4</option><option value='5'>&nbsp; 5</option><option value='6'>&nbsp; 6</option><option value='7'>&nbsp; 7</option><option value='8'>&nbsp; 8</option><option value='9'>&nbsp; 9</option><option value='10'>&nbsp; 10</option><option value='11'>&nbsp; 11</option><option value='12'>&nbsp; 12</option><option value='13'>&nbsp; 13</option><option value='14'>&nbsp; 14</option><option value='15'>&nbsp; 15</option><option value='16'>&nbsp; 16</option><option value='17'>&nbsp; 17</option><option value='18'>&nbsp; 18</option><option value='19'>&nbsp; 19</option><option value='20'>&nbsp; 20</option><option value='21'>&nbsp; 21</option><option value='22'>&nbsp; 22</option><option value='23'>&nbsp; 23</option><option value='24'>&nbsp; 24</option><option value='25'>&nbsp; 25</option><option value='26'>&nbsp; 26</option><option value='27'>&nbsp; 27</option><option value='28'>&nbsp; 28</option><option value='29'>&nbsp; 29</option><option value='30'>&nbsp; 30</option><option value='31'>&nbsp; 31</option>						</select> 일
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+					<font color="#1681BE">보관(추후배송)</font> &nbsp;&nbsp;<input type="checkbox" name="delay" value="보관">
+					</td>
+              			    </tr>
+             			    <tr height="40">
+               				<th> 영업담당</th>
+               				<td>
+						<select name="salesman_id">
+							<option value="">영업자선택</option>
+<option value='ghkang'>김가연</option><option value='gskang'>최아현</option><option value='user037'>조도하</option><option value='user011'>이보온</option><option value='user043'>정두빈</option><option value='user032'>임부은</option><option value='user007'>박다민</option><option value='user031'>장모결</option><option value='user030'>정주준</option><option value='user028'>윤바수</option><option value='user001'>조무준</option><option value='user002'>임나수</option><option value='user035'>장구현</option><option value='sykim'>정마담</option><option value='user046'>김소진</option><option value='user016'>이라린</option><option value='user025'>최추결</option><option value='jhkim'>조사은</option><option value='tskim'>장다윤</option><option value='user013'>조파하</option><option value='hskim2'>임오담</option><option value='hskim'>박무설</option><option value='khnoh'>이로온</option><option value='user005'>윤우인</option><option value='user012'>김마서</option><option value='user033'>강아율</option><option value='user042'>장도린</option><option value='smpark'>이호은</option><option value='sjpark'>윤라아</option><option value='user008'>조두준</option><option value='user022'>장조현</option><option value='user017'>윤차설</option><option value='user004'>김모진</option><option value='user024'>박파진</option><option value='user015'>강오지</option><option value='user023'>장무온</option><option value='user038'>최우린</option><option value='user009'>조마은</option><option value='kcyang'>윤호솔</option><option value='ysyeom'>임보담</option><option value='online'>오픈마켓</option><option value='mkok'>정조설</option><option value='user029'>윤부진</option><option value='user003'>최로윤</option><option value='user044'>박마솔</option><option value='user040'>강타연</option><option value='sunjin'>장소준</option><option value='user041'>이루수</option><option value='ymlee'>최호하</option><option value='user026'>임라설</option><option value='user018'>박카진</option><option value='user021'>강보지</option><option value='cmlee'>최부린</option><option value='user045'>윤오결</option><option value='user010'>김무윤</option><option value='user027'>임로솔</option><option value='user006'>박구연</option><option value='user034'>정소설</option><option value='shcho'>임호인</option><option value='yjj7272'>장카린</option><option value='user036'>이보은</option><option value='user019'>정두서</option><option value='sychoi'>임부아</option><option value='user014'>정주솔</option><option value='user039'>김파현</option><option value='user047'>정마인</option><option value='user020'>윤타지</option><option value='hnhwang'>김소온</option>						</select>
+					</td>
+              			    </tr>
+             			    <tr height="40">
+               				<th> 발송방법</th>
+               				<td>
+						<select class="send_style" name="send_method">
+							<option value="">선택하세요</option>
+							<option value="택배발송">택배발송</option>
+							<option value="경동화물">경동화물</option>
+							<option value="영업담당자 직배송">영업담당자 직배송</option>
+							<option value="조마은차장 배송">조마은차장 배송</option>
+							<option value="보관(추후배송)">보관(추후배송)</option>
+							<option value="방문수령">방문수령</option>
+							<option value="기타">기타</option>
+						</select>
+					</td>
+              			    </tr>
+             			    <tr height="40">
+               				<th> 작업엔지니어(<font color="#0076bd">메인</font>)</th>
+					<td><input type="text" name="engineer1" size="50" value="" style="height:27px">
+					화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다
+					</td> 
+				    </tr>
+             			    <tr height="70">
+               				<th> 작업엔지니어(<font color="#FF0000">보조</font>)</th>
+                        		<td><input type=text name="engineer" size="100" value="" style="color:#333333;font-size:12px;height:27px;"><br><br>
+					더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용
+					</td>
+              			    </tr>
+             			    <tr height="40">
+               				<th> 셋팅작업일자</th>
+               				<td>
+                                                <select class="date_style" name="e_yyyy">
+                                        <option value='2026'>&nbsp; 2026</option>						<option value="2017">2017</option>
+						<option value="2018">2018</option>
+						<option value="2019">2019</option>
+						<option value="2020">2020</option>
+						<option value="2021">2021</option>
+						<option value="2022">2022</option>
+                                                </select> 년
+                                                <select class="date_style" name="e_mm">
+                                        <option value='12'>&nbsp; 12</option><option value='1'>&nbsp; 1</option><option value='2'>&nbsp; 2</option><option value='3'>&nbsp; 3</option><option value='4'>&nbsp; 4</option><option value='5'>&nbsp; 5</option><option value='6'>&nbsp; 6</option><option value='7'>&nbsp; 7</option><option value='8'>&nbsp; 8</option><option value='9'>&nbsp; 9</option><option value='10'>&nbsp; 10</option><option value='11'>&nbsp; 11</option><option value='12'>&nbsp; 12</option>                                                </select> 월
+                                                <select class="date_style" name="e_dd">
+                                        <option value='08'>&nbsp; 08</option><option value='1'>&nbsp; 1</option><option value='2'>&nbsp; 2</option><option value='3'>&nbsp; 3</option><option value='4'>&nbsp; 4</option><option value='5'>&nbsp; 5</option><option value='6'>&nbsp; 6</option><option value='7'>&nbsp; 7</option><option value='8'>&nbsp; 8</option><option value='9'>&nbsp; 9</option><option value='10'>&nbsp; 10</option><option value='11'>&nbsp; 11</option><option value='12'>&nbsp; 12</option><option value='13'>&nbsp; 13</option><option value='14'>&nbsp; 14</option><option value='15'>&nbsp; 15</option><option value='16'>&nbsp; 16</option><option value='17'>&nbsp; 17</option><option value='18'>&nbsp; 18</option><option value='19'>&nbsp; 19</option><option value='20'>&nbsp; 20</option><option value='21'>&nbsp; 21</option><option value='22'>&nbsp; 22</option><option value='23'>&nbsp; 23</option><option value='24'>&nbsp; 24</option><option value='25'>&nbsp; 25</option><option value='26'>&nbsp; 26</option><option value='27'>&nbsp; 27</option><option value='28'>&nbsp; 28</option><option value='29'>&nbsp; 29</option><option value='30'>&nbsp; 30</option><option value='31'>&nbsp; 31</option>                                                </select> 일
+						&nbsp; &nbsp; &nbsp; &nbsp; 소요시간 : &nbsp; &nbsp;
+						<input type="text" name="set_dur" size="2" maxlength="2" style="height:25px;text-align:right;padding-right:10px;background-color:#fff"> 시간 &nbsp; &nbsp;
+						<input type="text" name="set_dur1" size="2" maxlength="2" style="height:25px;text-align:right;padding-right:10px;background-color:#fff"> 분 &nbsp; &nbsp; ( 소요시간 입력)
+
+					</td>
+              			    </tr>
+              			    <tr>
+               				<th> 셋팅요청내용</th>
+               				<td style="padding:10px;">
+						<textarea name="ask_content" class="content" cols="145" rows="7"></textarea>
+               				</td>
+             			    </tr>
+              			    <tr>
+               				<th> 셋팅내용</th>
+               				<td style="padding:10px;">
+						<textarea name="content" class="content" cols="145" rows="7"></textarea>
+               				</td>
+             			    </tr>
+        		   	     <tr>
+                                        <th> 특이사항</th>
+                                        <td style="padding:10px;line-height:1.6;color:#555">
+						<textarea name="etc" class="content" cols="145" rows="4"></textarea><br><br>
+						더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개<br> 그러시면 추후 유사내용 요청시 참고가 될것입니다.
+                                        </td>
+             			    </tr>
+           			</table>
+          			</td>
+        		   </tr>
+        		   <tr>
+          			<td height="60" valign="bottom" align="center">
+             				<a href="javascript:send_post()"><img border="0" src="image/btn/btn_storeset.gif"></a>
+                			&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="javascript:history.go(-1)"><img border="0" src="image/btn/btn_bbcancel.gif"></a>
+          			</td>
+        		   </tr>
+       			   </form>
+         		    <tr><td height="30"></td></tr>
+                         </table>
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

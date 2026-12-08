@@ -1,0 +1,635 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>연간 영업실적리포트</title>
+<link type="text/css" rel="stylesheet" href="../../its2/include/css/default.css" />
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style type="text/css">
+
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+
+div#its_wrap { width:1500px; margin:20px auto 0 auto; }
+div#its_contents { width:1235px; margin:0px; text-align:center; font-size:12px; position:relative; }
+p.title { font-family:'Noto Sans KR',sans-serif; font-size:32px; font-weight:600;color:#444; margin-bottom:50px; }
+table#y_report { width:1230px; margin-top:20px; background:#FFF; }
+table#y_report thead tr th { background:#f0f0f0; padding:10px 0; font-size:14px; color:#444;line-height:1.8; border-top:2px solid #999; border-bottom:1px solid #aaa; border-left:1px solid #bbb;  font-weight:bold;}
+table#y_report thead tr td { background:#f0f0f0; padding:10px 0; font-size:14px; color:#444;line-height:1.8; border-top:2px solid #999; border-right:1px solid #bbb; border-bottom:1px solid #aaa; font-weight:bold;}
+table#y_report tbody tr th { padding:15px 10px; font-size:13px; text-align:center; color:#111; border-left:1px solid #bbb; border-right:1px solid #ccc; border-bottom:1px solid #ddd; font-size:15px; font-family:'Lato',sans-serif;  }
+table#y_report tbody tr td { padding:15px 10px; font-size:13px; text-align:center; color:#111; border-right:1px solid #bbb; border-bottom:1px solid #ddd;font-size:14px; font-family:'Lato',sans-serif;}
+table#y_report tbody tr td.right { padding:15px 25px 15px 0px; text-align:right; }
+table#y_report tbody tr td.tot { background:#FFFFFF; }
+table#y_report tbody tr td.new { background:#C8F3B9; }
+table#y_report tbody tr td.old { background:#F3DFB9; }
+table#y_report tbody tr td.tot1 { background:#B2F9FF; color:#000; }
+table#y_report tfoot tr th { background:#FFF; padding:10px 0; text-align:left; }
+
+div#clear { clear:both; }
+
+div#quot_list_btn { width:100%; margin-top:20px; }
+div#quot_list_btn ul li { float:left; padding:10px 40px; background:#F7F7F7; border:1px solid #CCC; margin-right:-1px; }
+div#quot_list_btn ul li:hover,active { float:left; padding:10px 40px; background:#072C78; border:1px solid #06305F; margin-right:-1px; color:#FFF;}
+
+div#quot_list_btn2 { margin:10px 0px 0px;text-align:right; }
+div#quot_list_btn2 select.sel { padding:5px;}
+div#quot_list_btn2 input.selbtn { padding:4px 20px;}
+div#quot_list_btn2 input#quot_title { padding:5px 10px;}
+button.btn_excel { border:1px solid #bbb; font-size:12px;margin-right:10px; padding:5px 15px; background-color:#F0F0F0; color:#666; }
+button.btn_excel a:hover,active { color:#000; text-decoration:underline; font-weight:bold; }
+
+</style>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function popBox(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = 100;
+   window.open(ref,"NewWin",'width=600,height=700,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+
+<body>
+<div id="wrap">
+    <div id="header" style="width:1400px !important;">
+        <div class="logo"><a href="../index.html"><img src="../../its2/img/common/img_logo.png" /></a></div>
+        <div class="quick"><a href="#" target="_blank">홈페이지 바로가기</a> <span>|</span> <a href="../ITS_memberview.html">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+     </div>
+<script src="select.js"></script>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function Box1000(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"Win1000",'width=1000,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+a.jej { color:#0786d3 !important; }
+a.jej:hover,active { color:#FF3300; }
+a.under_dev { color:#aaa !important; }
+</style>
+<style>
+ #side dl dt {
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    position: relative;
+    cursor: pointer;
+    padding-right: 25px;
+    font-weight:500;
+  }
+
+ #side .toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 2px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+ #side dl dd {
+    display: none;
+    padding-left: 10px;
+    border-top:1px solid #eee !important;
+    padding:7px 7px 8px 7px !important;
+    transition: background-color 0.3s ease;
+  }
+ #side dl dd:hover,active {
+    background-color:#EBEBEB !important;
+  }
+ #side dl dd:hover,active a {
+    color:#000 !important;
+  }
+
+ #side dl dd a  {
+        color:#555 !important;
+  }
+ #side dl dd a:hover,active  {
+        color:#000 !important;
+  }
+
+ #side dl.active dd {
+    display: block;
+  }
+
+#side dl#pic_dl dd {
+    display: block !important;
+}
+#side dl#pic_dl dd:hover,active a {
+    text-decoration:underline;
+    background-color:#FFF !important;
+    text-underline-offset: 4px; /* 기본값은 auto, px나 em 가능 */
+    text-decoration-thickness: 1px; /* 기본 auto */
+    text-decoration-color: #0076bd;
+}
+
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd id="name_id">
+			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
+				정두빈 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
+					</dd>
+				</dl>
+			</li>
+			<li style="padding-bottom:20px;">
+				<dl style="border:1px solid #d8dcdd;">
+					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+						
+					<dd style="border-right:none"><a href="../todaywork_list.html">업무일지</a></dd>
+						
+					<dd style="border-right:none"><a href="../mkt/index.html">디자인요청서</a></dd>
+						
+					<dd style="border-right:none"><a href="../monthly/index.html">월례회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../sales/index.html">영업본부 주간회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../schedule.html">외부일정 및 휴가</a></dd>
+						
+					<dd style="border-right:none"><a href="../huga_list.html">휴가신청</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its2/quotation/quot_list2.html">ITKET 견적문의 통계</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+                                        <dd><a href="../dissent_list.html" class="user019">소통합시다</a></dd>
+					<dd><a href="../todaywork_list.html">업무일지</a></dd>
+					<dd><a href="../newcrm/index.html">CRM</a></dd>
+					<dd><a href="../purchase/index.html">물품구매요청</a></dd>
+					<dd><a href="../../its2/delivery/index.html">배송요청</a></dd>
+					<dd><a href="../mkt/index.html">디자인요청서</a></dd>
+					<dd><a href="../setting_list.html">셋팅일지(구)</a></dd>
+					<dd><a href="../setask_list.html">셋팅요청서</a></dd>
+					<dd><a href="index.html">영업실적보고서</a></dd>
+					<dd><a href="../form/form_list.html">업무양식</a></dd>
+					<dd><a href="../docu/index.html">서류발급신청</a></dd>
+					<dd><a href="../epay/epay_listn.html">전자결재</a></dd>
+					<dd><a href="../phonequot/phone_log.html">전화상담접수</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dd><a href="../monthly/index.html">월례회의</a></dd>
+					<dd><a href="../sales/index.html">영업본부 주간회의</a></dd>
+					<dd><a href="../tech/index.html">기술지원본부  주간회의</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dd><a href="../car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
+					<dd><a href="../../its2/car/cardrive_daily.html">차량운행일지</a></dd>
+					<dd><a href="../schedule.html">외부일정 및 휴가</a></dd>
+					<!--<dd><a href="javascript:calendarBox('/its/car_longtime.php');">차량장기일괄등록</a></dd>-->
+					<dd><a href="../../its2/work/leave.html">직원 휴가관리</a></dd>
+					<dd><a href="../huga_list.html" class="user019">휴가신청</a></dd>
+					<dd><a href="../salesman_sche_list.html">영업대표 외출통계</a></dd>
+					<dd><a href="../engineer_schedule.html">엔지니어 외출일정</a></dd>
+					<dd><a href="../engineer_sche_list.html">엔지니어 월간 외출통계</a></dd>
+					<dd><a href="../schedule_list.html">주요일정 정보관리</a></dd>
+					<dd><a href="../../its2/mroom/mroom_list.html">회의실 예약</a></dd>
+				</dl>
+			</li>
+            <li>
+                <dl>
+                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+					<dd><a href="../notice_list.html">사내공지</a></dd>
+					<dd><a href="../free_list.html">칭찬합시다</a></dd>
+                    <dd><a href="../jean_list.html">제안/아이디어</a></dd>
+					<dd><a href="../board/vote_list.html">이벤트게시판</a> <img src="../image/ico/n_icon22.gif" border="0" width="14px"></dd>
+                 </dl>
+            </li>
+			<li>
+				<dl>
+					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dd><a href="#">직원 비상 연락망</a></dd>
+					<dd><a href="../PCinfo.html">직원 PC 사양</a></dd>
+					<dd><a href="../../its2/work/sawoo_dues.html">사우회비관리</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dd><a href="../ad-insight/index.html">광고인사이트</a></dd>
+					<dd><a href="../../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
+					<dd><a href="../naver/index.html">키워드광고 분석</a></dd>
+                                        <dd><a href="../crm/index.html">매출정보</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dd><a href="../hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
+					<dd><a href="../mbr/member_list.html">직원정보관리</a></dd>
+				</dl>
+			</li>
+		</ul>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+document.addEventListener('DOMContentLoaded', function () {
+  // ?? 이 줄을 추가하면 새로고침 시 모든 메뉴 열림 상태 초기화
+  Object.keys(localStorage).forEach(function(key) {
+    if (key.startsWith('menuOpen_')) {
+      localStorage.removeItem(key);
+    }
+  });
+
+  const dls = document.querySelectorAll('dl');
+
+  dls.forEach(function(dl, index) {
+    const dt = dl.querySelector('dt');
+    const btn = dt.querySelector('.toggle-btn');
+
+    // 예외 처리
+    if (dt.id === 'picdt' || dt.id === 'qmenu') {
+      if (dt.id === 'qmenu') dl.classList.add('active');
+      return;
+    }
+
+    // ?? 아래 복원 코드는 이제 필요 없음 (초기화되었으니까)
+    // const isOpen = localStorage.getItem('menuOpen_' + index);
+    // if (isOpen === 'true') {
+    //   dl.classList.add('active');
+    //   if (btn) btn.textContent = '-';
+    // }
+
+    dt.addEventListener('click', function () {
+      dl.classList.toggle('active');
+      const isNowOpen = dl.classList.contains('active');
+      if (btn) btn.textContent = isNowOpen ? '-' : '+';
+      localStorage.setItem('menuOpen_' + index, isNowOpen);
+    });
+  });
+});
+-->
+</script>
+	</div>
+     <div id="its_contents" style="margin-left:160px;">
+	<p class="title">연도별 견적 / 수주 통계자료</p>
+	<table id="y_report" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="80px" />
+			<col width="70px" />
+			<col width="200px" />
+			<col width="180px" />
+			<col width="100px" />
+			<col width="180px" />
+			<col width="100px" />
+			<col width="180px" />
+			<col width="100px" />
+		</colgroup>
+		<thead>
+		   <tr>
+			<th colspan="2" style="border-right:1px solid #bbb;">연도</th>
+			<td>합계</td>
+			<td colspan="2">기존고객</td>
+			<td colspan="2">신규고객</td>
+			<td colspan="2">미지정고객</td>
+		   </tr>
+		</thead>
+		<tbody>
+		   <tr style="background:">
+			<th rowspan="2" style="border-bottom:1px solid #999;">2015</th>
+			<td>견적</td>
+			<td class="right">184,964,938</td>
+			<td class="right">184,964,938</td>
+			<td>100 ％</td>
+			<td class="right">0</td>
+			<td>0 ％</td>
+			<td class="right">0</td>
+			<td>0 ％</td>
+		   </tr>
+		   <tr style="background:">
+			<td style="border-bottom:1px solid #999;">수주</td>
+			<td class="right" style="border-bottom:1px solid #999;">56,713,740</td>
+			<td class="right" style="border-bottom:1px solid #999;">56,713,740</td>
+			<td style="border-bottom:1px solid #999;">100 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">0</td>
+			<td style="border-bottom:1px solid #999;">0 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">0</td>
+			<td style="border-bottom:1px solid #999;">0 ％</td>
+		   </tr>
+		   <tr style="background:#F0F0F0 !important">
+			<th rowspan="2" style="border-bottom:1px solid #999;">2016</th>
+			<td>견적</td>
+			<td class="right">1,502,724,159</td>
+			<td class="right">1,502,724,159</td>
+			<td>100 ％</td>
+			<td class="right">0</td>
+			<td>0 ％</td>
+			<td class="right">0</td>
+			<td>0 ％</td>
+		   </tr>
+		   <tr style="background:#F0F0F0 !important">
+			<td style="border-bottom:1px solid #999;">수주</td>
+			<td class="right" style="border-bottom:1px solid #999;">2,422,436,723</td>
+			<td class="right" style="border-bottom:1px solid #999;">2,422,436,723</td>
+			<td style="border-bottom:1px solid #999;">100 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">0</td>
+			<td style="border-bottom:1px solid #999;">0 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">0</td>
+			<td style="border-bottom:1px solid #999;">0 ％</td>
+		   </tr>
+		   <tr style="background:">
+			<th rowspan="2" style="border-bottom:1px solid #999;">2017</th>
+			<td>견적</td>
+			<td class="right">84,477,099,517</td>
+			<td class="right">84,477,099,517</td>
+			<td>100 ％</td>
+			<td class="right">0</td>
+			<td>0 ％</td>
+			<td class="right">0</td>
+			<td>0 ％</td>
+		   </tr>
+		   <tr style="background:">
+			<td style="border-bottom:1px solid #999;">수주</td>
+			<td class="right" style="border-bottom:1px solid #999;">2,177,715,018</td>
+			<td class="right" style="border-bottom:1px solid #999;">2,177,715,018</td>
+			<td style="border-bottom:1px solid #999;">100 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">0</td>
+			<td style="border-bottom:1px solid #999;">0 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">0</td>
+			<td style="border-bottom:1px solid #999;">0 ％</td>
+		   </tr>
+		   <tr style="background:#F0F0F0 !important">
+			<th rowspan="2" style="border-bottom:1px solid #999;">2018</th>
+			<td>견적</td>
+			<td class="right">35,947,008,855</td>
+			<td class="right">35,947,008,855</td>
+			<td>100 ％</td>
+			<td class="right">0</td>
+			<td>0 ％</td>
+			<td class="right">0</td>
+			<td>0 ％</td>
+		   </tr>
+		   <tr style="background:#F0F0F0 !important">
+			<td style="border-bottom:1px solid #999;">수주</td>
+			<td class="right" style="border-bottom:1px solid #999;">4,514,239,950</td>
+			<td class="right" style="border-bottom:1px solid #999;">4,514,239,950</td>
+			<td style="border-bottom:1px solid #999;">100 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">0</td>
+			<td style="border-bottom:1px solid #999;">0 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">0</td>
+			<td style="border-bottom:1px solid #999;">0 ％</td>
+		   </tr>
+		   <tr style="background:">
+			<th rowspan="2" style="border-bottom:1px solid #999;">2019</th>
+			<td>견적</td>
+			<td class="right">65,539,333,973</td>
+			<td class="right">65,539,333,973</td>
+			<td>100 ％</td>
+			<td class="right">0</td>
+			<td>0 ％</td>
+			<td class="right">0</td>
+			<td>0 ％</td>
+		   </tr>
+		   <tr style="background:">
+			<td style="border-bottom:1px solid #999;">수주</td>
+			<td class="right" style="border-bottom:1px solid #999;">9,757,696,059</td>
+			<td class="right" style="border-bottom:1px solid #999;">9,757,696,059</td>
+			<td style="border-bottom:1px solid #999;">100 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">0</td>
+			<td style="border-bottom:1px solid #999;">0 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">0</td>
+			<td style="border-bottom:1px solid #999;">0 ％</td>
+		   </tr>
+		   <tr style="background:#F0F0F0 !important">
+			<th rowspan="2" style="border-bottom:1px solid #999;">2020</th>
+			<td>견적</td>
+			<td class="right">15,950,096,349</td>
+			<td class="right">71,271,029,205</td>
+			<td>81 ％</td>
+			<td class="right">9,539,705,503</td>
+			<td>19 ％</td>
+			<td class="right">594,653</td>
+			<td>0 ％</td>
+		   </tr>
+		   <tr style="background:#F0F0F0 !important">
+			<td style="border-bottom:1px solid #999;">수주</td>
+			<td class="right" style="border-bottom:1px solid #999;">7,071,070,630</td>
+			<td class="right" style="border-bottom:1px solid #999;">7,925,512,131</td>
+			<td style="border-bottom:1px solid #999;">89 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">791,847,214</td>
+			<td style="border-bottom:1px solid #999;">11 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">0</td>
+			<td style="border-bottom:1px solid #999;">0 ％</td>
+		   </tr>
+		   <tr style="background:">
+			<th rowspan="2" style="border-bottom:1px solid #999;">2021</th>
+			<td>견적</td>
+			<td class="right">10,168,868,277</td>
+			<td class="right">16,182,147,080</td>
+			<td>62 ％</td>
+			<td class="right">78,732,146,554</td>
+			<td>38 ％</td>
+			<td class="right">2,720,602</td>
+			<td>0 ％</td>
+		   </tr>
+		   <tr style="background:">
+			<td style="border-bottom:1px solid #999;">수주</td>
+			<td class="right" style="border-bottom:1px solid #999;">5,541,698,434</td>
+			<td class="right" style="border-bottom:1px solid #999;">5,120,148,313</td>
+			<td style="border-bottom:1px solid #999;">83 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">691,336,355</td>
+			<td style="border-bottom:1px solid #999;">17 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">7,333,880</td>
+			<td style="border-bottom:1px solid #999;">0 ％</td>
+		   </tr>
+		   <tr style="background:#F0F0F0 !important">
+			<th rowspan="2" style="border-bottom:1px solid #999;">2022</th>
+			<td>견적</td>
+			<td class="right">86,717,604,592</td>
+			<td class="right">93,702,412,901</td>
+			<td>72 ％</td>
+			<td class="right">1,970,917,789</td>
+			<td>28 ％</td>
+			<td class="right">6,368,483</td>
+			<td>0 ％</td>
+		   </tr>
+		   <tr style="background:#F0F0F0 !important">
+			<td style="border-bottom:1px solid #999;">수주</td>
+			<td class="right" style="border-bottom:1px solid #999;">3,657,718,209</td>
+			<td class="right" style="border-bottom:1px solid #999;">9,912,936,183</td>
+			<td style="border-bottom:1px solid #999;">89 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">718,696,447</td>
+			<td style="border-bottom:1px solid #999;">11 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">0</td>
+			<td style="border-bottom:1px solid #999;">0 ％</td>
+		   </tr>
+		   <tr style="background:">
+			<th rowspan="2" style="border-bottom:1px solid #999;">2023</th>
+			<td>견적</td>
+			<td class="right">26,080,122,778</td>
+			<td class="right">54,188,031,423</td>
+			<td>72 ％</td>
+			<td class="right">8,942,437,808</td>
+			<td>28 ％</td>
+			<td class="right">0</td>
+			<td>0 ％</td>
+		   </tr>
+		   <tr style="background:">
+			<td style="border-bottom:1px solid #999;">수주</td>
+			<td class="right" style="border-bottom:1px solid #999;">1,787,030,939</td>
+			<td class="right" style="border-bottom:1px solid #999;">6,593,455,605</td>
+			<td style="border-bottom:1px solid #999;">89 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">954,573,458</td>
+			<td style="border-bottom:1px solid #999;">11 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">0</td>
+			<td style="border-bottom:1px solid #999;">0 ％</td>
+		   </tr>
+		   <tr style="background:#F0F0F0 !important">
+			<th rowspan="2" style="border-bottom:1px solid #999;">2024</th>
+			<td>견적</td>
+			<td class="right">49,501,156,289</td>
+			<td class="right">7,488,551,038</td>
+			<td>63 ％</td>
+			<td class="right">8,097,231,533</td>
+			<td>37 ％</td>
+			<td class="right">0</td>
+			<td>0 ％</td>
+		   </tr>
+		   <tr style="background:#F0F0F0 !important">
+			<td style="border-bottom:1px solid #999;">수주</td>
+			<td class="right" style="border-bottom:1px solid #999;">193,567,665</td>
+			<td class="right" style="border-bottom:1px solid #999;">724,555,168</td>
+			<td style="border-bottom:1px solid #999;">92 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">69,516,698</td>
+			<td style="border-bottom:1px solid #999;">8 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">6,048,176</td>
+			<td style="border-bottom:1px solid #999;">1 ％</td>
+		   </tr>
+		   <tr style="background:">
+			<th rowspan="2" style="border-bottom:1px solid #999;">2025</th>
+			<td>견적</td>
+			<td class="right">87,598,451,703</td>
+			<td class="right">61,370,634,880</td>
+			<td>55 ％</td>
+			<td class="right">90,088,646,740</td>
+			<td>45 ％</td>
+			<td class="right">0</td>
+			<td>0 ％</td>
+		   </tr>
+		   <tr style="background:">
+			<td style="border-bottom:1px solid #999;">수주</td>
+			<td class="right" style="border-bottom:1px solid #999;">7,085,333,067</td>
+			<td class="right" style="border-bottom:1px solid #999;">5,302,890,870</td>
+			<td style="border-bottom:1px solid #999;">79 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">755,059,002</td>
+			<td style="border-bottom:1px solid #999;">21 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">0</td>
+			<td style="border-bottom:1px solid #999;">0 ％</td>
+		   </tr>
+		   <tr style="background:#F0F0F0 !important">
+			<th rowspan="2" style="border-bottom:1px solid #999;">2026</th>
+			<td>견적</td>
+			<td class="right">51,051,739,082</td>
+			<td class="right">45,716,945,970</td>
+			<td>60 ％</td>
+			<td class="right">83,468,827,994</td>
+			<td>40 ％</td>
+			<td class="right">0</td>
+			<td>0 ％</td>
+		   </tr>
+		   <tr style="background:#F0F0F0 !important">
+			<td style="border-bottom:1px solid #999;">수주</td>
+			<td class="right" style="border-bottom:1px solid #999;">9,166,449,103</td>
+			<td class="right" style="border-bottom:1px solid #999;">6,849,770,051</td>
+			<td style="border-bottom:1px solid #999;">75 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">124,938,394</td>
+			<td style="border-bottom:1px solid #999;">25 ％</td>
+			<td class="right" style="border-bottom:1px solid #999;">0</td>
+			<td style="border-bottom:1px solid #999;">0 ％</td>
+		   </tr>
+		</tbody>
+	</table>
+
+    </div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

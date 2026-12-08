@@ -1,0 +1,275 @@
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" media="all" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://code.jquery.com/ui/1.8.18/jquery-ui.min.js" type="text/javascript"></script>
+<script>
+<!--
+$(function() {
+        $( "#datepicker1" ).datepicker({
+                dateFormat: 'yy-mm-dd     XX 시',
+                prevText: '이전 달',
+                nextText: '다음 달',
+                monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                dayNames: ['일','월','화','수','목','금','토'],
+                dayNamesShort: ['일','월','화','수','목','금','토'],
+                dayNamesMin: ['일','월','화','수','목','금','토'],
+                showMonthAfterYear: true,
+                yearSuffix: '년'
+        });
+        $( "#datepicker2" ).datepicker({
+                dateFormat: 'yy-mm-dd',
+                prevText: '이전 달',
+                nextText: '다음 달',
+                monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                dayNames: ['일','월','화','수','목','금','토'],
+                dayNamesShort: ['일','월','화','수','목','금','토'],
+                dayNamesMin: ['일','월','화','수','목','금','토'],
+                showMonthAfterYear: true,
+                yearSuffix: '년'
+        });
+});
+//-->
+</script>
+
+<script language="JavaScript">
+<!--
+// 전송 단추 클릭 시 호출
+function send_post(){
+ var form = document.bbsForm;
+
+ oEditors.getById["base_spec"].exec("UPDATE_CONTENTS_FIELD", []);     // 에디터의 내용이 textarea에 적용됩니다.;
+ oEditors.getById["detail_desc"].exec("UPDATE_CONTENTS_FIELD", []);     // 에디터의 내용이 textarea에 적용됩니다.;
+
+ var dateInput = form.spec_no.value;
+ var regex = /^\d{4}\/\d{2}\/\d{2}/;
+
+ if (!regex.test(dateInput)) {
+     alert("잘못된 형식입니다. 올바른 형식은 YYYY/MM/DD - N 입니다.");
+ }
+ if(!form.ask_man.value) {
+     alert("요청자를 입력하세요!");
+     form.ask_man.focus();
+     return ;
+  }
+ if(!form.customer.value) {
+     alert("고객사명을 입력하세요!");
+     form.customer.focus();
+     return ;
+  }
+
+    if (!form.device_type.value && !form.device_type1.value) {
+        alert("장비 종류를 선택하거나 입력해주세요!");
+        form.device_type.focus();
+        return;
+    }
+
+ if(!form.device_no.value) {
+     alert("셋팅장비수량을 입력하세요!");
+     form.device_no.focus();
+     return ;
+  }
+
+ form.submit();
+}
+
+        function validateDateFormat() {
+            var dateInput = document.getElementsByName('spec_no')[0].value;
+            var regex = /^\d{4}\/\d{2}\/\d{2}/;
+
+            if (!regex.test(dateInput)) {
+                alert("잘못된 형식입니다. 올바른 형식은 YYYY/MM/DD 입니다.");
+		dateInputField.focus();
+            }
+        }
+
+        window.onload = function() {
+            var dateInputField = document.getElementsByName('spec_no')[0];
+            dateInputField.addEventListener('blur', validateDateFormat);
+        }
+
+-->
+</script>
+<style>
+#tbl td { padding-left:10px; }
+</style>
+            	      <table id="tbl" width="1050px" border="0" cellpadding="0" cellspacing="0" style="margin-left:10px">
+         		    <tr><td height="20"></td></tr>
+         		    <tr><td style="font-family:'Noto Sans KR',sans-serif; font-size:18px;font-weight:bold">셋팅요청서 작성</td></tr>
+         		    <tr><td height="20"></td></tr>
+<style>
+#wform_tbl { width:100%; border:1px solid #888;}
+#wform_tbl thead th.thead_title { height:50px; background-color:#EBEBEB; text-align:center; color:#000; font-family:'Noto Sans KR',sans-serif; font-size:20px; border-bottom:1px solid #555; border-right:none; }
+#wform_tbl thead th { height:50px; text-align:center; color:#666; border-right:1px solid #777; border-bottom:1px solid #777; font-size:13px; }
+#wform_tbl thead th:nth-of-type(2) { height:50px; text-align:center; color:#666; border-bottom:1px solid #777; border-left:1px solid #777; }
+#wform_tbl thead td { height:50px; text-align:left; color:#000; border-right:0px solid #777; border-bottom:1px solid #777; font-size:12px; }
+#wform_tbl thead td:nth-of-type(2) { height:50px; text-align:left; color:#000; border-right:none; border-bottom:1px solid #777; }
+#wform_tbl tbody th { height:50px; text-align:center; color:#666; border-right:1px solid #777; border-bottom:1px solid #777; font-size:13px; }
+#wform_tbl td { padding-left: 10px; background-color:#FFF; color:#666; border-bottom:1px solid #777; font-size:13px;}
+#wform_tbl thead td input { padding-left: 10px; height:28px; border:1px solid #bbb; background-color:#F5F5F5; font-size:13px; font-weight:bold; color:#0076bd !important; }
+#wform_tbl tbody td input { padding-left: 10px; height:28px; border:1px solid #bbb; background-color:#F5F5F5; font-size:13px; font-weight:bold; color:#000 !important; }
+#wform_tbl td input.inp_50 { width:50px; text-align:right; padding-right:10px; }
+#wform_tbl td input.inp_80 { width:80px; }
+#wform_tbl td input.inp_200 { width:200px; }
+#wform_tbl td select.sel { height:26px; border:1px solid #999;}
+.date_style { width:80px; height:26px; border:1px solid #888;  }
+.send_style { width:150px; height:26px; border:1px solid #888;  }
+#wform_tbl tbody th.setdevice { font-family:'Noto Sans KR',sans-serif; font-size:18px; border-bottom:1px solid #bbb; font-weight:bold; }
+#wform_tbl tbody td #base_spec { border:1px solid #bbb; width:800px; height:200px; color:#000; font-size:12px; font-weight:bold; box-sizing: border-box; }
+#wform_tbl tbody td #detail_desc { border:1px solid #bbb; width:800px; height:200px; color:#000; font-size:12px; font-weight:bold;box-sizing: border-box;  }
+#wform_tbl tbody td #file1 { border:none;  }
+textarea { border:1px solid #888; padding:10px; color:#000; font-size:12px; font-family:'malgun gothic','dotum'; }
+
+.ui-datepicker { width:250px; font-size:12px; }
+</style>
+<script type="text/javascript" src="js/HuskyEZCreator.js" charset="utf-8"></script>
+      			    <form method='post' name='bbsForm' action='#' enctype='multipart/form-data'>
+                        <input type="hidden" name="asktype" value="set">
+         		    <tr><td width="100%">
+           			<table id="wform_tbl" border="0" cellspacing="0" cellpadding="0">
+				    <colgroup>
+					<col width="115px"></col>
+					<col width="400px"></col>
+					<col width="115px"></col>
+					<col width="400px"></col>
+				    </colgroup>
+				    <thead> 
+					<tr><th colspan="4" class="thead_title">셋 팅 요 청 서 / Setting Request</th></tr>
+					<tr>
+						<th>명세서 번호</th>
+						<td><input type="text" name="spec_no" class="inp_200" placeholder="YYYY/MM/DD -NN"> &nbsp; 예) 2024/07/30 -12</td>
+						<th>셋팅요청자</th>
+						<td><input type="text" name="ask_man" class="inp_200" value="정두빈"></td>
+					</tr>
+					<tr>
+						<th>고객사</th>
+						<td><input type="text" name="customer" class="inp_200"></td>
+                                                <th>납품형태</th>
+                                                <td>
+                                                <select class="sel" name="delivery_type">
+                                                        <option value="">선택하세요</option>
+                                                        <option value="택배발송">택배발송</option>
+                                                        <option value="경동화물">경동화물</option>
+                                                        <option value="영업담당자 직배송">영업담당자 직배송</option>
+                                                        <option value="조마은차장 배송">조마은차장 배송</option>
+                                                        <option value="보관(추후배송)">보관(추후배송)</option>
+                                                        <option value="방문수령">방문수령</option>
+                                                        <option value="기타">기타</option>
+                                                </select>
+                                                </td>
+					</tr>
+					<tr>
+						<th>셋팅완료요청일시</th>
+						<td><input type="text" id="datepicker1" name="edate" class="inp_200"> ( <span style="color:#ff0000;font-weight:bold">※ 긴급한 경우만 입력</span>)</td>
+						<th>납품일자</th>
+						<td><input type="text" id="datepicker2" name="delivery_date" class="inp_200"></td>
+					</tr>
+				    </thead>
+				    <tbody>	
+            				<tr height="40" style="background:#cff1ff">
+               					<th colspan="4" class="setdevice"> 셋팅장비 및 셋팅요청 정보</th>
+					</tr>
+					<tr>
+						<th>장비종류</th>
+						<td colspan="3">
+							<select name="device_type" class="sel">
+								<option value="">선택하세요</option>
+								<option value="서버">서버</option>
+								<option value="NAS">NAS</option>
+								<option value="기타 스토리지">기타 스토리지</option>
+								<option value="데스크탑 워크스테이션">데스크탑 워크스테이션</option>
+								<option value="노트북 워크스테이션">노트북 워크스테이션</option>
+								<option value="데스크탑 PC">데스크탑 PC</option>
+								<option value="노트북 PC">노트북 PC</option>
+							</select>
+							&nbsp; &nbsp;
+							기타 <input type="text" name="device_type1" class="inp_200">
+							&nbsp; &nbsp;
+							수량 <input type="text" name="device_no" class="inp_50">
+						</td>
+					</tr>
+					<tr>
+						<th>기본사양</th>
+						<td colspan="3" style="padding:10px">
+							<textarea name="base_spec" id="base_spec">&nbsp;</textarea></td>
+					</tr>
+					<tr>
+						<th>셋팅요청정보<br><span style="color:#999;font-size:11px">(상세히 기록)</span></th>
+						<td colspan="3" style="padding:10px">
+							<textarea name="detail_desc" id="detail_desc">(1)OS(운영체제)<br>(2)메모리(추가/교체)<br>(3)HDD/SSD(추가/교체)<BR>(4)RAID<br>(5)기타</textarea></td>
+					</tr>
+					<tr height="40">
+						<th> 첨부 (견적서)</th>
+						<td colspan="3" style="padding:10px"><input type="file" id="file1" name="file1"></td>
+              			    	</tr>
+				    </tbody>
+           			</table>
+          			</td>
+        		   </tr>
+        		   <tr>
+          			<td height="60" valign="bottom" align="center">
+                			<a href="javascript:window.close()"><img border="0" src="image/btn/btn_winclose.gif"></a>
+					&nbsp; &nbsp; &nbsp; &nbsp;
+             				<a href="javascript:send_post()"><img border="0" src="image/btn/btn_save.gif"></a>
+          			</td>
+        		   </tr>
+       			   </form>
+         		    <tr><td height="30"></td></tr>
+                         </table>
+</body>
+<script type="text/javascript">
+var oEditors = [];
+
+// 추가 글꼴 목록
+//var aAdditionalFontSet = [["MS UI Gothic", "MS UI Gothic"], ["Comic Sans MS", "Comic Sans MS"],["TEST","TEST"]];
+
+nhn.husky.EZCreator.createInIFrame({
+        oAppRef: oEditors,
+        elPlaceHolder: "base_spec",
+        sSkinURI: "./SmartEditor2Skin.html",
+        fCreator: "createSEditor2",
+	    htParams: {
+	        fOnAppLoad: function () {
+                // 에디터 로드 후 포커스를 주고 스타일 설정
+                oEditors.getById["base_spec"].exec("FOCUS"); 
+                oEditors.getById["base_spec"].exec("SET_STYLE", [{ 
+                fontFamily: "돋움", 
+                fontSize: "12px", 
+                fontWeight: "bold" 
+            }]);
+        }
+    }
+});
+nhn.husky.EZCreator.createInIFrame({
+        oAppRef: oEditors,
+        elPlaceHolder: "detail_desc",
+        sSkinURI: "./SmartEditor2Skin.html",
+        fCreator: "createSEditor2",
+            htParams: {
+                fOnAppLoad: function () {
+                // 에디터 로드 후 포커스를 주고 스타일 설정
+                oEditors.getById["detail_desc"].exec("FOCUS");
+                oEditors.getById["detail_desc"].exec("SET_STYLE", [{
+                fontFamily: "돋움",
+                fontSize: "12px",
+                fontWeight: "bold"
+            }]);
+        }
+    }
+});
+
+</script>
+
+</html>

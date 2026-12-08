@@ -1,0 +1,118 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>ERP데이터 보기</title>
+<link type="text/css" rel="stylesheet" href="../../its2/include/css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style type="text/css">
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+
+div#wrap { width:90%; margin:20px 20px; font-family:'Noto Sans KR',sans-serif;}
+div#wrap p  {font-family:'Noto Sans KR',sans-serif; font-size:13px; font-weight:500; margin:10px; color:#666;}
+div#wrap p span {font-family:'Noto Sans KR',sans-serif; font-size:13px; font-weight:500; color:#0076bd;}
+
+#tbl2 { width:100%; margin:30px 0px; border:1px solid #ccc; }
+#tbl2 thead th { border-bottom:1px solid #ccc; height:40px; background:#F0F0F0;}
+#tbl2 tbody td { background:#fff; text-align:center; color:#666; text-align:left;}
+
+div#btn { width:100%; overflow:hidden; margin:10px; text-align:center;}
+div#btn button.execute { padding:3px 10px 5px; border:1px solid #999; background:#F0F0F0; color:#333;}
+div#btn button.execute:hover { border:1px solid #333; background:#4b4b4b; color:#fff; font-weight:bold;}
+div#btn button.close { padding:5px 30px 7px; border:1px solid #555; background:#666; color:#f0f0f0;}
+div#btn button.close:hover { border:1px solid #000; background:#222222; color:#fff; font-weight:bold;}
+div#btn input.filebox { margin-left:100px;}
+
+
+</style>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function keyWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"keyWin",'width=500,height=300,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+//-->
+</script>
+<script language=javascript>
+<!--
+// 전송 단추 클릭 시 호출
+
+function send_post(){
+ var form = document.form1;
+
+ if(!form.fname.value) {
+     alert("파일을 선택하세요!");
+     form.fname.focus();
+     return ;
+  }
+ form.submit();
+}
+
+//-->
+</script>
+<style>
+table th { height:35px; border-right:1px solid #ccc; border-bottom:1px solid #ddd; background:#F5F5F5; }
+table td { height:35px; padding-left:10px; border-bottom:1px solid #ddd;}
+button.del_btn { margin:30px auto; padding:6px 12px; border:1px solid #bbb; }
+button.del_btn:hover,active { border:1px solid #dd3300; background:#EE5500;color:#FFF;font-weight:bold; }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap">
+	<p style="margin:30px auto; text-align:center;font-size:25px; font-weight:bold">판매정보 확인</p>
+	<table width="95%" border="0" cellpadding="0" cellspacing="0" style="border:1px solid #ddd;margin:0 auto;border-bottom:none;">
+		<colgroup>
+			<col width="140px" />
+			<col />
+		</colgroup>
+		<tr>
+			<th>ERP등록번호</th>
+			<td>2026/12/07 -9		</tr>
+		<tr>
+			<th>영업대표</th>
+			<td>임로솔		</tr>
+		<tr>
+			<th>고객사명</th>
+			<td>(주)샘플기업117		</tr>
+		<tr>
+			<th>픔목명</th>
+			<td>HP 260 G9 MINI (i5_FD)		</tr>
+		<tr>
+			<th>금액</th>
+			<td>10221818		</tr>
+		<tr>
+			<th>부가세</th>
+			<td>1022182		</tr>
+		<tr>
+			<th>합계</th>
+			<td>11244000		</tr>
+		<tr>
+			<th>그룹웨어 등록일시</th>
+			<td>2026.12.07 19:21:21		</tr>
+	</table>
+	<div style="width:100%; text-align:center;">
+		<a href="#" onClick="return confirm('정말 삭제하시겠습니까?');";><button class="del_btn">삭제</button></a>
+	</div>
+
+</div>
+</body>
+</html>

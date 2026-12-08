@@ -1,0 +1,689 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>New CRM</title>
+<link type="text/css" rel="stylesheet" href="css/inner_style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" />
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<script>
+<!--
+$(function() {
+    $("#datepicker1, #datepicker2, #datepicker3").datepicker({
+        dateFormat: "yyyy-mm-dd",
+        dayNamesMin: ["일", "월", "화", "수", "목", "금", "토"], // 한글 한 글자 요일 설정
+        monthNames: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"], // 월 이름
+        showMonthAfterYear: true, // "2024년 3월" 형태로 표시
+        yearSuffix: "년", // 년도 뒤에 "년" 붙이기
+        beforeShow: function(input, inst) {
+            setTimeout(function() {
+                inst.dpDiv.css({
+                    "font-size": "11px",
+                    "width": "180px",
+                    "left": (inst.dpDiv.offset().left - 10) + "px"
+                });
+            }, 0);
+        },
+        onSelect: function() {
+            var daysOfWeek = ["일", "월", "화", "수", "목", "금", "토"];
+            var date = $(this).datepicker("getDate");
+
+            var year = date.getFullYear(); // '2025' 형식
+            var month = (date.getMonth() + 1).toString().padStart(2, '0');
+            var day = date.getDate().toString().padStart(2, '0');
+            var dayName = daysOfWeek[date.getDay()]; // 한글 한 글자 요일
+
+            var formattedDate = year + "-" + month + "-" + day;
+            $(this).val(formattedDate);
+        }
+    });
+});
+
+-->
+</script>
+<style>
+/* 전체 달력 크기 조절 */
+.ui-datepicker {
+    width: 260px; /* 달력 전체 크기 조절 */
+    font-size: 11px; /* 폰트 크기 조절 */
+}
+
+.ui-datepicker table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* 각 테두리에서 겹치는 부분을 제거 */
+.ui-datepicker td:first-child {
+    border-left: none !important;
+}
+
+.ui-datepicker td:last-child {
+    border-right: none !important;
+}
+
+.ui-datepicker tr:first-child td {
+    border-top: none !important;
+}
+
+.ui-datepicker tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* 날짜 칸 크기 조절 */
+.ui-datepicker table tbody tr td {
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 15px !important;
+    padding: 1 !important;
+}
+
+/* 헤더(이전/다음 버튼 영역) 크기 조절 */
+.ui-datepicker-header {
+    font-size: 11px;
+    padding: 2px 0;
+}
+/* 날짜 폰트 크기 */
+.ui-datepicker {
+    font-size: 11px;
+}
+
+/* 네비게이션(월/연도 선택) 폰트 크기 */
+.ui-datepicker-title {
+    font-size: 12px;
+}
+
+/* 요일(일~토) 폰트 크기 */
+.ui-datepicker th {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 날짜 숫자 크기 */
+.ui-datepicker td span,
+.ui-datepicker td a {
+    font-size: 11px;
+    padding: 2px;
+}
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', '맑은 고딕', Dotum, '돋움', sans-serif;
+}
+
+#side-menu { transform: translateX(-100%); transition: transform .25s; }
+#side-menu.is-open { transform: translateX(0); }
+
+#content { margin-left: 0; transition: margin-left .25s; }
+#content.is-shifted { margin-left: 200px; }
+
+
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+
+
+
+<style>
+#sc-content {
+  padding: 10px 10px 0 10px;
+  box-sizing: border-box;
+}
+#cnhTable {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+  color: #444;
+  border: 1px solid #bbb;
+}
+#cnhTable th,
+#cnhTable td {
+  border: 1px solid #ccc;
+  padding: 8px 6px;
+  vertical-align: middle;
+  word-break: break-word;
+  text-align: center;
+}
+#cnhTable th:first-child,
+#cnhTable td:first-child {
+  border-left-color: #bbb;
+}
+#cnhTable th:last-child,
+#cnhTable td:last-child {
+  border-right-color: #bbb;
+  min-width: 80px;
+}
+#cnhTable thead th {
+  background: #F0F0F0;
+  font-weight: 600;
+  font-size: 14px;
+  height: 35px;
+  text-align: center;
+  border-top: 1px solid #bbb;
+  border-bottom: 1px solid #bbb;
+}
+/* 왼쪽 ALIGN (tbody만): 변경전/후 고객사명, 비고 */
+#cnhTable tbody td.left {
+  text-align: left;
+  padding-left: 10px !important;
+}
+#cnhTable tbody td {
+  padding: 5px 0 7px;
+  height: auto;
+  background: #fff;
+  font-size: 14px;
+  color: #444;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 500;
+}
+#cnhTable tbody tr:hover td {
+  background: #fafafa;
+}
+#cnhTable a.go_view {
+  text-decoration: none;
+  color: #444;
+}
+#cnhTable a.go_view:hover {
+  color: #0076bd;
+  text-decoration: underline;
+}
+#cnhTable tbody td.cnh-after-name,
+#cnhTable tbody td.cnh-after-name a.go_view {
+  color: #0076BD;
+}
+#cnhTable tbody td.cnh-after-name a.go_view:hover {
+  color: #005a94;
+  text-decoration: underline;
+}
+#cnh_filter {
+  margin: 20px 0 0 0;
+}
+#cnh_list_hscroll {
+  overflow-x: auto;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+#cnhTable tfoot tr.list-tfoot-bar td {
+  border: 1px solid #bbb;
+  border-top: 1px solid #ccc;
+  padding: 8px 10px;
+  background: #fff;
+}
+.list-tfoot-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.list-tfoot-left {
+  white-space: nowrap;
+  font-size: 13px;
+  padding-left: 10px;
+}
+.list-tfoot-note {
+  display: inline-block;
+  margin-left: 20px;
+  font-size: 12px;
+  color: #AAA;
+  font-weight: 400;
+  vertical-align: middle;
+}
+
+#cnhFilterTable{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+  margin:0 0 8px 0;
+}
+#cnhFilterTable th{
+  height:34px;
+  padding:2px 4px;
+  font-weight:400;
+  text-align:center;
+  vertical-align:middle;
+  border:none;
+  background:transparent;
+}
+#cnhFilterTable th.th-filter-search{
+  text-align:left !important;
+  padding-left:0;
+}
+#cnhFilterTable .th-filter-search-inner{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:nowrap;
+}
+#cnhFilterTable .inp_txt{
+  height:29px;
+  line-height:29px;
+  width:220px;
+  font-size:12px;
+  padding:2px 8px;
+  border:1px solid #bbb;
+  box-sizing:border-box;
+  font-family:'Noto Sans KR',sans-serif;
+  vertical-align:middle;
+}
+#cnhFilterTable .search-btn{
+  height:29px;
+  padding:0 14px;
+  border:1px solid #0076bd;
+  background:#0076bd;
+  color:#fff;
+  cursor:pointer;
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:12px;
+  vertical-align:middle;
+}
+#cnhFilterTable th.th-filter-salesman{
+  text-align:center;
+  padding:2px 4px;
+}
+#cnhFilterTable select.cnh-salesman-sel,
+#cnhFilterTable select.sel{
+  width:100%;
+  max-width:100%;
+  height:29px;
+  border:1px solid #bbb;
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:12px;
+  box-sizing:border-box;
+  background:#CEFFDA;
+  padding:0 4px;
+}
+#cnhFilterTable th.th-filter-empty{
+  background:transparent;
+}
+</style>
+
+<div id="sc-content">
+
+  <form id="cnh_filter" method="get" action="">
+  <div id="cnh_filter_wrap">
+    <table id="cnhFilterTable">
+      <colgroup>
+        <col style="width:4%" />
+        <col style="width:12%" />
+        <col style="width:12%" />
+        <col style="width:7%" />
+        <col style="width:7%" />
+        <col style="width:7%" />
+        <col style="width:12%" />
+        <col style="width:12%" />
+        <col style="width:12%" />
+        <col style="width:8%" />
+        <col style="width:7%" />
+      </colgroup>
+      <tr>
+        <th colspan="9" class="th-filter-search">
+          <div class="th-filter-search-inner">
+            <input type="text" name="srchword" class="inp_txt" value=""
+                   placeholder="고객사명" autocomplete="off">
+            <input type="hidden" name="lines" value="20">
+            <button type="submit" class="search-btn">검색</button>
+          </div>
+        </th>
+        <th class="th-filter-salesman">
+              <select class="cnh-salesman-sel" name="salesman1" onchange="this.form.submit()">
+                <option value="all" selected>전체보기</option><option value="조도하">조도하</option><option value="이보온">이보온</option><option value="임부은">임부은</option><option value="임나수">임나수</option><option value="장구현">장구현</option><option value="조파하">조파하</option><option value="윤우인">윤우인</option><option value="윤차설">윤차설</option><option value="김모진">김모진</option><option value="박파진">박파진</option><option value="최로윤">최로윤</option><option value="박카진">박카진</option><option value="김무윤">김무윤</option><option value="임로솔">임로솔</option><option value="정마인">정마인</option><option value="" disabled>----------</option><option value="임오담">임오담</option><option value="강오지">강오지</option><option value="김수연">김수연</option><option value="온라인">온라인</option><option value="윤부진">윤부진</option><option value="김조율">김조율</option><option value="정두서">정두서</option><option value="none">미지정</option>              </select>
+                      </th>
+        <th class="th-filter-empty">&nbsp;</th>
+      </tr>
+    </table>
+  </div>
+
+  <div id="cnh_list_hscroll">
+    <table id="cnhTable">
+      <colgroup>
+        <col style="width:4%" />
+        <col style="width:12%" />
+        <col style="width:12%" />
+        <col style="width:7%" />
+        <col style="width:7%" />
+        <col style="width:7%" />
+        <col style="width:12%" />
+        <col style="width:12%" />
+        <col style="width:12%" />
+        <col style="width:8%" />
+        <col style="width:7%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>번호</th>
+          <th>변경전 고객사명</th>
+          <th>변경후 고객사명</th>
+          <th>영업기회수</th>
+          <th>활동정보수</th>
+          <th>구매담당자수</th>
+          <th>변경전 고객사 최초등록일자</th>
+          <th>변경후 고객사 최초등록일자</th>
+          <th>고객사명 변경일시</th>
+          <th>담당 영업대표</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>27</td>
+          <td class="left">오엔정보통신</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=12460');" class="go_view">(주)샘플기업050</a></td>
+          <td>1</td>
+          <td>3</td>
+          <td>1</td>
+          <td>2026.12.07 11:05:41</td>
+          <td>2026.12.07 11:05:41</td>
+          <td style="color:#0076BD">2026-12-07 11:06</td>
+          <td>조파하</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>26</td>
+          <td class="left">도구모음</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=12429');" class="go_view">(주)샘플기업055</a></td>
+          <td>1</td>
+          <td>2</td>
+          <td>1</td>
+          <td>2026.11.30 17:53:09</td>
+          <td>2026.11.30 17:53:09</td>
+          <td style="color:#0076BD">2026-12-01 10:24</td>
+          <td>정마인</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>25</td>
+          <td class="left">세아씨엠</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=12424');" class="go_view">세아씨엠(온코어)</a></td>
+          <td>1</td>
+          <td>2</td>
+          <td>1</td>
+          <td>2026.11.30 13:45:51</td>
+          <td>2026.11.30 13:45:51</td>
+          <td style="color:#0076BD">2026-11-30 15:48</td>
+          <td>임부은</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>24</td>
+          <td class="left">트라이앵글스</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=12426');" class="go_view">트라이앵글스(온코어)</a></td>
+          <td>1</td>
+          <td>2</td>
+          <td>1</td>
+          <td>2026.11.30 15:46:49</td>
+          <td>2026.11.30 15:46:49</td>
+          <td style="color:#0076BD">2026-11-30 15:47</td>
+          <td>임부은</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>23</td>
+          <td class="left">씨씨에스충북방송</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=12073');" class="go_view">(주)샘플기업021</a></td>
+          <td>2</td>
+          <td>19</td>
+          <td>1</td>
+          <td>2026.09.09 17:30:41</td>
+          <td>2026.09.09 17:30:41</td>
+          <td style="color:#0076BD">2026-11-25 17:00</td>
+          <td>임부은</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>22</td>
+          <td class="left">에스엔에이</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=12062');" class="go_view">(주)샘플기업081</a></td>
+          <td>3</td>
+          <td>12</td>
+          <td>2</td>
+          <td>2026.09.08 16:05:52</td>
+          <td>2026.09.08 16:05:52</td>
+          <td style="color:#0076BD">2026-11-25 16:59</td>
+          <td>임부은</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>21</td>
+          <td class="left">켐서비스아시아</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=12351');" class="go_view">(주)샘플기업032</a></td>
+          <td>1</td>
+          <td>5</td>
+          <td>1</td>
+          <td>2026.11.13 10:02:19</td>
+          <td>2026.11.13 10:02:19</td>
+          <td style="color:#0076BD">2026-11-25 16:59</td>
+          <td>임부은</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>20</td>
+          <td class="left">파워이십일</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=11981');" class="go_view">(주)샘플기업064</a></td>
+          <td>4</td>
+          <td>17</td>
+          <td>2</td>
+          <td>2026.08.25 16:56:49</td>
+          <td>2026.08.25 16:56:49</td>
+          <td style="color:#0076BD">2026-11-25 16:59</td>
+          <td>임부은</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>19</td>
+          <td class="left">(주)샘플기업022</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=12407');" class="go_view">(주)샘플기업018</a></td>
+          <td>1</td>
+          <td>0</td>
+          <td>1</td>
+          <td>2026.11.24 18:37:13</td>
+          <td>2026.11.24 18:37:13</td>
+          <td style="color:#0076BD">2026-11-25 08:57</td>
+          <td>박카진</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>18</td>
+          <td class="left">에스텍시스템</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=12384');" class="go_view">에이텍시스템</a></td>
+          <td>1</td>
+          <td>2</td>
+          <td>1</td>
+          <td>2026.11.20 14:43:08</td>
+          <td>2026.11.20 14:43:08</td>
+          <td style="color:#0076BD">2026-11-20 14:44</td>
+          <td>조파하</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>17</td>
+          <td class="left">비알씨테크</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=12331');" class="go_view">비알씨테크(온코어)</a></td>
+          <td>1</td>
+          <td>8</td>
+          <td>1</td>
+          <td>2026.11.09 17:11:43</td>
+          <td>2026.11.09 17:11:43</td>
+          <td style="color:#0076BD">2026-11-09 17:59</td>
+          <td>임부은</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>16</td>
+          <td class="left">자유전설</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=12112');" class="go_view">(주)샘플기업056</a></td>
+          <td>1</td>
+          <td>7</td>
+          <td>1</td>
+          <td>2026.09.17 17:52:46</td>
+          <td>2026.09.17 17:52:46</td>
+          <td style="color:#0076BD">2026-09-23 13:14</td>
+          <td>임나수</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td class="left"><a href="javascript:CustReadBOX('./company_view.php?num=6939');" class="go_view">(주)샘플기업082</a></td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=615');" class="go_view">PRO PC</a></td>
+          <td>3</td>
+          <td>11</td>
+          <td>1</td>
+          <td>2026.06.24 13:58:40</td>
+          <td>2026.06.24 13:58:40</td>
+          <td style="color:#0076BD">2026-09-23 11:17</td>
+          <td>임부은</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td class="left">다음정보시스템즈</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=12076');" class="go_view">(주)샘플기업023</a></td>
+          <td>1</td>
+          <td>7</td>
+          <td>1</td>
+          <td>2026.09.10 13:31:07</td>
+          <td>2026.09.10 13:31:07</td>
+          <td style="color:#0076BD">2026-09-16 15:48</td>
+          <td>조파하</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td class="left">아이티비전</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=11959');" class="go_view">(주)샘플기업083</a></td>
+          <td>1</td>
+          <td>7</td>
+          <td>1</td>
+          <td>2026.08.19 09:06:39</td>
+          <td>2026.08.19 09:06:39</td>
+          <td style="color:#0076BD">2026-09-02 15:47</td>
+          <td>조파하</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td class="left">(주)샘플기업057</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=3083');" class="go_view">(주)샘플기업110</a></td>
+          <td>3</td>
+          <td>15</td>
+          <td>2</td>
+          <td>2026.06.24 13:58:40</td>
+          <td>2026.06.24 13:58:40</td>
+          <td style="color:#0076BD">2026-08-31 15:30</td>
+          <td>조파하</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td class="left">일산</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=12011');" class="go_view">(주)샘플기업111</a></td>
+          <td>1</td>
+          <td>6</td>
+          <td>1</td>
+          <td>2026.08.28 13:37:25</td>
+          <td>2026.08.28 13:37:25</td>
+          <td style="color:#0076BD">2026-08-28 13:42</td>
+          <td>김무윤</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td class="left">YM</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=11932');" class="go_view">(주)샘플기업137</a></td>
+          <td>17</td>
+          <td>76</td>
+          <td>3</td>
+          <td>2026.08.11 15:30:01</td>
+          <td>2026.08.11 15:30:01</td>
+          <td style="color:#0076BD">2026-08-25 17:04</td>
+          <td>조도하</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td class="left">엔서</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=11953');" class="go_view">(주)샘플기업138</a></td>
+          <td>1</td>
+          <td>7</td>
+          <td>1</td>
+          <td>2026.08.18 14:08:40</td>
+          <td>2026.08.18 14:08:40</td>
+          <td style="color:#0076BD">2026-08-18 14:09</td>
+          <td>조파하</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td class="left">한화솔루션</td>
+          <td class="left cnh-after-name"><a href="javascript:CustReadBOX('./company_view.php?num=11741');" class="go_view">(주)샘플기업084 큐셀 가산사업장</a></td>
+          <td>2</td>
+          <td>11</td>
+          <td>2</td>
+          <td>2026.07.03 11:12:33</td>
+          <td>2026.07.03 11:12:33</td>
+          <td style="color:#0076BD">2026-08-14 14:32</td>
+          <td>조파하</td>
+          <td class="left">&nbsp;</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="list-tfoot-bar">
+          <td colspan="11" class="list-tfoot-bar-cell">
+            <div class="list-tfoot-bar-inner">
+              <div class="list-tfoot-left">
+                검색건수 : 27 건
+                <select class="sel" name="lines" onchange="cnhChangeLines(this.value);">
+                  <option value="20">20</option>
+                  <option value="10">10</option>
+                  <option value="20">20</option>
+                  <option value="30">30</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                </select>
+                <span class="list-tfoot-note">※ 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인</span>
+              </div>
+              <div id="page_navi">
+<span class='cbox'>1</span><a href='compname_change_history.html?salesman1=all&lines=20&page=2'><span class='box'>2</span></a>              </div>
+            </div>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  </form>
+</div>
+
+<script>
+function CustReadBOX(ref) {
+  var window_left = (screen.width - 640) / 2;
+  window.open(ref, 'CustReadWin', 'width=1400,height=900,scrollbars=yes,status=yes,top=50,left=' + window_left);
+}
+function cnhChangeLines(lines) {
+  var url = new url(#);
+  url.searchParams.set('lines', lines);
+  url.searchParams.set('page', '1');
+  window.location.href = url.toString();
+}
+</script>
+
+</body>
+</html>

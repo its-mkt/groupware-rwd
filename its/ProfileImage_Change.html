@@ -1,0 +1,65 @@
+<html>
+<head><!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+<title>그룹웨어 사진수정</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../css/style.css" type="text/css">
+<link rel="stylesheet" href="../css/wisenut.css" type="text/css">
+<style type="text/css">
+<!--
+a  {text-decoration:none; color:#000080; font-size: 9pt;}
+a:link {color:#202020;text-decoration:none;}
+a:visited {color:#202020; text-decoration:none;}
+a:hover {color:#CE0202; text-decoration:underline;}
+td { color:#3B3B3B; font-family: "돋움"; font-size: 9pt;}
+-->
+</style>
+<script language=javascript>
+<!--
+// 전송 단추 클릭 시 호출
+function send_post(){
+ var form = document.bbsForm;
+
+ if(!form.fname.value) {
+     alert("이미지를 선택하세요!");
+     form.fname.focus();
+     return ;
+  }
+ form.submit();
+}
+
+//-->
+</script>
+<body>
+		    <table width="97%" border="0" cellpadding="0" cellspacing="0">
+			<tr><td style="text-align:center;padding:20px"><img src="../its2/img/member/user043.jpg"  width="150px" border="0" style="border:1px solid #000000"></td></tr>
+			<FORM ACTION='#' METHOD=POST NAME='bbsForm' enctype='multipart/form-data'>
+			<input type="hidden" name="ID" value="user043">
+			<tr><td height="20"></td></tr>
+			<tr><td height="10"><b>프로필 이미지 수정</b><br><br>
+				- 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍<br>
+				- 이미지타입 : jpg만 가능합니다.
+				</td></tr>
+			<tr><td height="20"></td></tr>
+			<tr><td valign="top" style="text-align:center">
+				<table width="100%" border="0" cellpadding="0" cellspacing="0" style="background:#DADADA">
+				    <tr height="32" style="background:#FFFFFF">
+					<td>
+						<input type="file" name="fname" size="50" style="font-size:12px;color:#000000;height:30px; border:1px solid #CCCCCC;height:24px">
+					</td>
+				    </tr>
+				</table>
+			    </td></tr>
+			<tr><td height="29"></td></tr>
+			<tr><td height="20" align="center">
+                	<a href="javascript:window.close();"><img src="image/btn/btn_registcancel.gif" border="0"></a>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+                	<a href="javascript:send_post()"><img src="image/btn/btn_registsave.gif" border="0"></a>
+			</td></tr>
+			</form>
+			<tr><td height="20"></td></tr>
+		    </table>
+</body>
+</html>

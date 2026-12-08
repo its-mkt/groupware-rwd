@@ -1,0 +1,90 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>양식등록</title>
+<link type="text/css" rel="stylesheet" href="../../its2/include/css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style type="text/css">
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+
+p.title { text-align:center; margin:30px 0px 10px; font-family:'Noto Sans KR',sans-serif; font-size:22px; }
+
+.form_tbl { width:460px; margin:30px auto; }
+.form_tbl td { text-align:left; padding-left:10px;}
+.form_tbl td input#title  { text-align:left; padding-left:10px; border:1px solid #bbb; height:30px; width:95%}
+
+</style>
+<script language=javascript>
+<!--
+// 전송 단추 클릭 시 호출
+function send_post(){
+ var form = document.bbsForm;
+
+ if(!form.title.value) {
+     alert("양식명을 입력하세요!");
+     form.title.focus();
+     return ;
+  }
+ if(!form.fname1.value) {
+     alert("파일을 선택하세요!");
+     form.fname1.focus();
+     return ;
+  }
+
+ form.submit();
+}
+
+//-->
+</script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+		<p class="title">업무양식 수정</p>
+
+		    <table class="form_tbl" border="0" cellpadding="0" cellspacing="0">
+			<FORM ACTION='#' METHOD=POST NAME='bbsForm' enctype='multipart/form-data' accept-charset="utf-8">
+				<input type="hidden" name="num" value="28">
+				<input type="hidden" name="mode" value="modify">
+			    <tr height="32" style="background:#FFFFFF">
+				<td align="center">양식명</td>
+			    </tr>
+			    <tr height="35" style="background:#FFFFFF">
+				<td>
+				<input type="text" id="title" name="title" value="25년도 중소기업확인서(공공입찰용)">
+				</td>
+			    </tr>
+			    <tr><td height="30px"></td></tr>
+			    <tr height="35" style="background:#FFFFFF">
+				<td align="center">첨부파일</td>
+			    </tr>
+			    <tr height="35" style="background:#FFFFFF">
+				<td style="line-height:2.3">
+				<input type="file" id="fname1" name="fname1"><br> 기존파일명 : 25년도_중소기업확인서_공공입찰용.pdf				</td>
+			    </tr>
+			    <tr><td height="100" style="text-align:center">
+                		<a href="javascript:window.close();"><img src="../image/btn/btn_winclose.gif" border="0"></a> &nbsp; &nbsp;
+                		<a href="javascript:send_post()"><img src="../image/btn/btn_modsave.gif" border="0"></a>
+				</td></tr>
+			</form>
+			<tr><td height="20"></td></tr>
+		    </table>
+</body>
+</html>

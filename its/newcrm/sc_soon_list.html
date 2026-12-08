@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html>
+<head><!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<link type="text/css" rel="stylesheet" href="css/style.css" />
+<link type="text/css" rel="stylesheet" href="css/inner_style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/pretendard.css">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@300..800&family=Bebas+Neue&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Noto+Sans+KR:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/earlyaccess/nanumgothic.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+<!-- jQuery UI Timepicker Addon 추가 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.js"></script>
+<script>
+$(function() {
+    $("#datepicker1, #datepicker2").datepicker({
+        dateFormat: 'yy-mm-dd',
+        controlType: 'select', // 드롭다운으로 시간 선택
+        oneLine: true, // 한 줄로 표시
+        prevText: '이전 달',
+        nextText: '다음 달',
+        monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        dayNames: ['일','월','화','수','목','금','토'],
+        dayNamesShort: ['일','월','화','수','목','금','토'],
+        dayNamesMin: ['일','월','화','수','목','금','토'],
+        showMonthAfterYear: true,
+        yearSuffix: '년'
+    });
+});
+</script>
+<style>
+/* 전체 달력 크기 조절 */
+.ui-datepicker {
+    width: 180px; /* 달력 전체 크기 조절 */
+    font-size: 11px; /* 폰트 크기 조절 */
+}
+
+.ui-datepicker table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* 각 테두리에서 겹치는 부분을 제거 */
+.ui-datepicker td:first-child {
+    border-left: none !important;
+}
+
+.ui-datepicker td:last-child {
+    border-right: none !important;
+}
+
+.ui-datepicker tr:first-child td {
+    border-top: none !important;
+}
+
+.ui-datepicker tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* 날짜 칸 크기 조절 */
+.ui-datepicker table tbody tr td {
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 15px !important;
+    padding: 1 !important;
+}
+
+/* 헤더(이전/다음 버튼 영역) 크기 조절 */
+.ui-datepicker-header {
+    font-size: 11px;
+    padding: 2px 0;
+}
+/* 날짜 폰트 크기 */
+.ui-datepicker {
+    font-size: 11px;
+}
+
+/* 네비게이션(월/연도 선택) 폰트 크기 */
+.ui-datepicker-title {
+    font-size: 12px;
+}
+
+/* 요일(일~토) 폰트 크기 */
+.ui-datepicker th {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 날짜 숫자 크기 */
+.ui-datepicker td span,
+.ui-datepicker td a {
+    font-size: 11px;
+    padding: 2px;
+}
+
+</style>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+}
+</style>
+<body>
+<style type="text/css">
+body { background:#fff; color:#444; }
+.sc-soon-wrap {
+  width: calc(100% - 20px);
+  margin: 0 auto;
+}
+.sc-soon-title {
+  margin: 20px 0 0;
+  padding: 0;
+  font-size: 32px;
+  font-weight: 500;
+  color: #444;
+  font-family: Pretendard, "Noto Sans KR", sans-serif;
+  line-height: 1.35;
+}
+.sc-soon-title,
+.sc-soon-title .sc-soon-date,
+.sc-soon-title .sc-soon-who,
+.sc-soon-title .sc-soon-emph {
+  font-weight: 500;
+}
+.sc-soon-title .sc-soon-date {
+  color: #0076bd;
+  font-family: Lato, sans-serif;
+}
+.sc-soon-title .sc-soon-who { color: #359128; }
+.sc-soon-title .sc-soon-emph { color: #da157b; }
+.sc-soon-bar {
+  margin: 14px 0 8px;
+  text-align: right;
+}
+.sc-soon-bar select {
+  height: 31px;
+  min-width: 140px;
+  font-size: 13px;
+  font-family: Pretendard, "Noto Sans KR", sans-serif;
+  color: #444;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background: #fff;
+  padding: 0 8px;
+}
+table.sc-soon-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #bbb;
+  table-layout: fixed;
+  font-size: 13px;
+  font-family: Pretendard, "Noto Sans KR", sans-serif;
+  color: #444;
+}
+table.sc-soon-tbl th,
+table.sc-soon-tbl td {
+  border: 1px solid #bbb;
+  padding: 6px 4px;
+  vertical-align: middle;
+  word-break: break-all;
+}
+table.sc-soon-tbl thead th {
+  background: #def4ff;
+  font-weight: 500;
+  text-align: center;
+  height: 40px;
+}
+table.sc-soon-tbl td.sc-c,
+table.sc-soon-tbl th.sc-c { text-align: center; }
+table.sc-soon-tbl thead th:nth-child(2),
+table.sc-soon-tbl thead th:nth-child(4),
+table.sc-soon-tbl td.sc-l { text-align: left; padding-left: 10px; }
+table.sc-soon-tbl thead th:nth-child(5),
+table.sc-soon-tbl td.sc-r { text-align: right; padding-right: 10px; }
+table.sc-soon-tbl td.sc-r { font-family: Lato, sans-serif; }
+table.sc-soon-tbl td.sc-num,
+table.sc-soon-tbl td.sc-date { font-family: Lato, sans-serif; text-align: center; }
+table.sc-soon-tbl tr.sc-soon-near td { background: #FFFF00; }
+table.sc-soon-tbl tr.sc-soon-near td.sc-next,
+table.sc-soon-tbl tr.sc-soon-near td.sc-alarm { color: #FF0000; }
+table.sc-soon-tbl tr.sc-soon-week td.sc-next,
+table.sc-soon-tbl tr.sc-soon-mid td.sc-next,
+table.sc-soon-tbl tr.sc-soon-week td.sc-alarm,
+table.sc-soon-tbl tr.sc-soon-mid td.sc-alarm { color: #444; }
+table.sc-soon-tbl .sc-bell {
+  display: inline-block;
+  font-family: "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  font-size: 13px;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  vertical-align: middle;
+  color: initial;
+}
+table.sc-soon-tbl td.sc-empty { text-align: center; color: #888; padding: 18px 0; }
+table.sc-soon-tbl th:nth-child(2),
+table.sc-soon-tbl td:nth-child(2),
+table.sc-soon-tbl th:nth-child(4),
+table.sc-soon-tbl td:nth-child(4) {
+  padding-left: 10px !important;
+  text-align: left;
+}
+table.sc-soon-tbl th:nth-child(5),
+table.sc-soon-tbl td:nth-child(5) {
+  padding-right: 10px !important;
+}
+table.sc-soon-tbl td.sc-sm { word-break: keep-all; }
+table.sc-soon-tbl th.sc-alarm-h { font-size: 11px; line-height: 1.2; }
+#page_navi {
+  margin: 14px 0 20px;
+  text-align: center;
+  font-family: Lato, sans-serif;
+}
+#page_navi a {
+  text-decoration: none;
+  color: #444;
+  line-height: 1;
+}
+#page_navi .box,
+#page_navi .cbox,
+#page_navi .prev,
+#page_navi .next {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 24px;
+  height: 24px;
+  line-height: 22px;
+  margin: 0 2px;
+  padding: 0 6px;
+  border: 1px solid #bbb;
+  background: #fff;
+  color: #444;
+  font-size: 12px;
+  font-family: Lato, sans-serif;
+  text-align: center;
+  vertical-align: middle;
+}
+#page_navi .cbox {
+  border-color: #0076bd;
+  background: #0076bd;
+  color: #fff;
+  font-weight: 700;
+}
+#page_navi a:hover .box,
+#page_navi a:hover .prev,
+#page_navi a:hover .next {
+  border-color: #0076bd;
+  color: #0076bd;
+}
+table.sc-soon-tbl td.sc-next { cursor: pointer; }
+table.sc-soon-tbl td.sc-alarm { cursor: pointer; }
+table.sc-soon-tbl td.sc-alarm .sc-bell { cursor: pointer; }
+tr.sc-ncheck-row-lit > td,
+tr.sc-ncheck-row-lit > th { background-color: #f7f737 !important; }
+#scNcheckPanel {
+  display: none;
+  position: fixed;
+  z-index: 10080;
+  width: 450px;
+  height: 450px;
+  box-sizing: border-box;
+  border: 1px solid #0076BD;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.32);
+}
+#scNcheckPanel iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+}
+.sc-soon-close { margin: 16px 0 28px; text-align: center; }
+.sc-soon-close button {
+  min-width: 88px;
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid #888;
+  border-radius: 4px;
+  background: #f5f5f5;
+  color: #444;
+  font-size: 13px;
+  font-family: Pretendard, "Noto Sans KR", sans-serif;
+  cursor: pointer;
+}
+.sc-soon-close button:hover { background: #e8e8e8; border-color: #666; }
+table.sc-soon-tbl a.sc-soon-title-link { color: #444; text-decoration: none; cursor: pointer; }
+table.sc-soon-tbl a.sc-soon-title-link:hover { color: #2992eb; }
+</style>
+<div class="sc-soon-wrap">
+<div class="sc-soon-title"><span class="sc-soon-date">2026-12-08</span> <span class="sc-soon-who">정두빈 대리</span> <span class="sc-soon-emph">처리임박</span> 영업기회 목록</div>
+<div class="sc-soon-bar">
+<form method="get" action="sc_soon_list.html" accept-charset="utf-8">
+<select name="Salesman" onchange="this.form.submit();">
+<option value="all">전체</option>
+<option value="조도하">조도하</option><option value="이보온">이보온</option><option value="임부은">임부은</option><option value="임나수">임나수</option><option value="장구현">장구현</option><option value="조파하">조파하</option><option value="윤우인">윤우인</option><option value="윤차설">윤차설</option><option value="김모진">김모진</option><option value="박파진">박파진</option><option value="강오지">강오지</option><option value="최로윤">최로윤</option><option value="박카진">박카진</option><option value="김무윤">김무윤</option><option value="임로솔">임로솔</option><option value="정두서">정두서</option><option value="정마인">정마인</option><option value="정두빈" selected="selected">정두빈</option></select>
+</form>
+</div>
+<table class="sc-soon-tbl">
+<colgroup>
+<col style="width:60px" />
+<col />
+<col style="width:100px" />
+<col style="width:220px" />
+<col style="width:110px" />
+<col style="width:95px" />
+<col style="width:100px" />
+<col style="width:50px" />
+<col style="width:100px" />
+</colgroup>
+<thead>
+<tr>
+<th class="sc-c">번호</th>
+<th>영업기회명</th>
+<th class="sc-c">영업진행단계</th>
+<th>고객사명</th>
+<th>견적금액</th>
+<th class="sc-c">최종활동일자</th>
+<th class="sc-c">다음체크일자</th>
+<th class="sc-c sc-alarm-h">알람<br>여부</th>
+<th class="sc-c">영업대표</th>
+</tr>
+</thead>
+<tbody>
+<tr><td class="sc-empty" colspan="9">해당 영업기회가 없습니다.</td></tr></tbody>
+</table>
+<div class="sc-soon-close"><button type="button" onclick="window.close();">창닫기</button></div>
+</div>
+<script type="text/javascript">
+function scReadBOX(ref) {
+  var window_left = (screen.width-640)/2;
+  window.open(ref,"scReadWin",'width=1400,height=900,scrollbars=yes,status=yes,top=50,left=' + window_left );
+}
+
+function scSoonReloadParent() {
+  try {
+    if (window.opener && !window.opener.closed) {
+      window.opener.location.reload();
+    }
+  } catch (e) {}
+}
+function scSoonAlarmOff(e, ixno) {
+  if (e && e.stopPropagation) e.stopPropagation();
+  ixno = parseInt(ixno, 10) || 0;
+  if (ixno < 1 || window.__scSoonAlarmBusy) return;
+  window.__scSoonAlarmBusy = true;
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', 'sc_soon_list.html', true);
+  xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState !== 4) return;
+    window.__scSoonAlarmBusy = false;
+    var txt = (xhr.responseText || '').replace(/^\s+|\s+$/g, '');
+    if (xhr.status === 200 && txt === 'ok') {
+      scSoonReloadParent();
+      location.reload();
+      return;
+    }
+    alert('알람을 끄지 못했습니다.');
+  };
+  xhr.send('sc_soon_alarm=Y&ixno=' + encodeURIComponent(String(ixno)));
+}
+function scNcheckPopupClose() {
+  var prev = window.__scNcheckLitRow;
+  if (prev && prev.classList) prev.classList.remove('sc-ncheck-row-lit');
+  window.__scNcheckLitRow = null;
+  window.__scNcheckOpenIxno = null;
+  var panel = document.getElementById('scNcheckPanel');
+  if (panel) {
+    panel.style.display = 'none';
+    var fr = document.getElementById('scNcheckFrame');
+    if (fr) fr.src = 'about:blank';
+  }
+}
+function scNcheckPopupOutside(ev) {
+  var panel = document.getElementById('scNcheckPanel');
+  if (!panel || panel.style.display === 'none') return;
+  var t = ev.target || ev.srcElement;
+  if (panel.contains && panel.contains(t)) return;
+  if (t && t.closest && (t.closest('.sc-next') || t.closest('.sc-alarm'))) return;
+  scNcheckPopupClose();
+}
+function scNcheckPopupEnsure() {
+  var panel = document.getElementById('scNcheckPanel');
+  if (!panel) {
+    panel = document.createElement('div');
+    panel.id = 'scNcheckPanel';
+    panel.innerHTML = '<iframe id="scNcheckFrame" title="" frameborder="0" scrolling="auto"></iframe>';
+    document.body.appendChild(panel);
+    if (!window.__scNcheckOutsideBound) {
+      document.addEventListener('mousedown', scNcheckPopupOutside, true);
+      window.__scNcheckOutsideBound = true;
+    }
+  }
+  return panel;
+}
+function scNcheckPopup(e, ixno) {
+  if (e && e.stopPropagation) e.stopPropagation();
+  var panel = scNcheckPopupEnsure();
+  if (panel.style.display !== 'none' && String(window.__scNcheckOpenIxno) === String(ixno)) {
+    scNcheckPopupClose();
+    return;
+  }
+  var w = 450, h = 450, left = 8, top = 8, cell = null;
+  if (e) {
+    var src = "#" || e.target || e.srcElement;
+    if (src && src.closest) cell = src.closest('td');
+    else if (src && src.tagName && String(src.tagName).toLowerCase() === 'td') cell = src;
+  }
+  var rowEl = null;
+  if (cell && cell.parentNode && String(cell.parentNode.tagName || '').toLowerCase() === 'tr') rowEl = cell.parentNode;
+  var prevLit = window.__scNcheckLitRow;
+  if (prevLit && prevLit.classList) prevLit.classList.remove('sc-ncheck-row-lit');
+  window.__scNcheckLitRow = null;
+  if (rowEl && rowEl.classList) {
+    rowEl.classList.add('sc-ncheck-row-lit');
+    window.__scNcheckLitRow = rowEl;
+  }
+  if (cell && cell.getBoundingClientRect) {
+    var r = cell.getBoundingClientRect();
+    left = Math.round(r.left);
+    top = Math.round(r.bottom);
+  }
+  left = left - 140;
+  if (left + w > window.innerWidth - 4) left = Math.max(4, window.innerWidth - w - 4);
+  if (top + h > window.innerHeight - 4) top = Math.max(4, window.innerHeight - h - 4);
+  if (left < 4) left = 4;
+  if (top < 4) top = 4;
+  panel.style.display = 'block';
+  panel.style.left = left + 'px';
+  panel.style.top = top + 'px';
+  window.__scNcheckOpenIxno = ixno;
+  var fr = document.getElementById('scNcheckFrame');
+  if (fr) fr.src = '#' + encodeURIComponent(ixno || '') + '&sc_soon=1';
+}
+</script>

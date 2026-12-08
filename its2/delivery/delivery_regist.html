@@ -1,0 +1,177 @@
+<html>
+<head>
+<title>아이티스정보통신(주) 그룹웨어</title>
+<link rel="shortcut icon" href="http://itketweb.cafe24.com/image/2011/itket.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 추가 : 2023.01.11 by 정두서 -->
+<link rel="STYLESHEET" type="text/css" href="../../css/default.css">
+<link rel="STYLESHEET" type="text/css" href="../../css/style.css">
+<style type="text/css">
+<!--
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+a:link {text-decoration: none; color:#333333;}
+a:visited {text-decoration: none; color:#333333;}
+a:active {text-decoration: none; color:#FF6600;}
+a:hover {ext-decoration: underline; color:#FF6600;}
+a.today:link {text-decoration: none; color:#FFFFFF;}
+a.today:visited {text-decoration: none; color:#FFFFFF;}
+a.today:active {text-decoration: none; color:#FF6600;}
+a.today:hover {ext-decoration: underline; color:#FF6600;}
+td {font-size:12px; color:#333333; }
+.input{ border-color:CCCCCC; border-width:1px; font-family:dotum; font-size:12px}
+.txt {font-size:12px; color:#000000;}
+-->
+</style>
+<style type="text/css">
+<!--
+  select,option {background-color:#F8F8F8;border-width:1pt;border-style:solid;border-color:#AAAAAA;font-family:dotum;font-size:12px;color:#333333}
+-->
+</style>
+<style>
+td {text-decoration:none; }
+A:link,A:active,A:visited{text-decoration:none;color:'#333333';}
+A:hover {text-decoration:none; color:'ff3300'}
+</style>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body bgcolor="#FFFFFF" style="margin:0; padding:0;text-align:left;" onLoad="document.LoginCheck1.ID.focus();">
+<script>
+<!--
+function frmCheck(){
+        var frm = document.frm;
+
+        if( !frm.recvCompany.value ){
+              alert("고객사명을 입력하세요!");
+              frm.recvCompany.focus();
+              return;
+        }
+        if( !frm.recvCP.value && !frm.recvPhone.value){
+              alert("전화번호를 입력하세요!");
+              frm.recvPhone.focus();
+              return;
+        }
+        if( !frm.recvAddr.value ){
+              alert("배송주소를 입력하세요!");
+              frm.recvAddr.focus();
+              return;
+        }
+
+        frm.submit();
+}
+-->
+</script>
+
+<style type="text/css">
+div#purchase_btn { margin:30px; text-align:center; }
+div#purchase_btn a { padding:10px 30px; background:#F7F7F7; border:1px solid #CCC; }
+div#purchase_btn a:hover,active { padding:10px 30px; background:#0076BD; border:1px solid #003B84;color:#FFF }
+</style>
+<style type="text/css">
+fieldset { padding:0 0 0 0; margin:0 0 0 0; }
+table#delivery_add_tbl { margin:0 auto; width:93%; background:#CCC; border:2px solid #999;}
+table#delivery_add_tbl tr th { background:#F7F7F7; font-size:12px; padding:10px; }
+table#delivery_add_tbl tr td { background:#FFF; text-align:left; padding:10px; }
+
+table#delivery_add_tbl input { height:30px;}
+table#delivery_add_tbl input.txt { padding-left:12px; height:22px !important; font-size:12px; color:#000;}
+table#delivery_add_tbl select { background-color:#0D6D98; color:#FFF; border:1px solid #084C6B;}
+</style>
+
+<h3 style="padding:30px 0px 0px 35px">배송 요청정보 등록</h3>
+<p style="text-align:right;padding-right:40px;font-size:12px"> 작성자 : 정두빈</p>
+<form name="frm" id="frm" enctype="multipart/form-data" method="post" action="#">
+<input type="hidden" name="mode" value="write" />
+<input type="hidden" name="fkey" value="" />
+<table id="delivery_add_tbl" border="0" cellpadding="0" cellspacing="1">
+<colgroup>
+	<col width="120px" />
+	<col width="335px" />
+	<col width="120px" />
+	<col width="335px" />
+</colgroup>
+<tbody>
+	<tr>
+		<th>보내는사람</th>
+		<td><input type="text" name="sender" size="20" value="정두빈" style="background-color:#0d6d98;color:#FFFFFF"> (고객에게 보내는 사람)</td>
+		<th>보내는회사명</th>
+		<td><input type="text" name="sender_company" size="20" value="아이티스정보통신(주)" style="background-color:#0d6d98;color:#FFFFFF"> (고객에게 보내는 회사명)</td>
+	</tr>
+	<tr>
+		<th>보내는사람 전화</th>
+		<td><input type="text" name="sender_phone" size="15" value="" style="background-color:#0d6d98;color:#FFFFFF"> ( 예 : 010-0000-0094 )</td>
+		<th>배송자</th>
+		<td>
+			<select name="baesongja" style="width:110px; height:22px;">
+				<option value="">선택</option>
+				<option value="user009">조마은차장</option>
+				<option value="user021">강보지과장</option>
+				<option value="">----------</option>
+				<option value="quick">퀵배송</option>
+				<option value="">----------</option>
+				<option value="quicka">퀵배송(착불)</option>
+				<option value="">----------</option>
+				<option value="gongcha">공차</option>
+				<option value="">----------</option>
+<option value='user037'>조도하</option><option value='user011'>이보온</option><option value='user043'>정두빈</option><option value='user032'>임부은</option><option value='user007'>박다민</option><option value='user031'>장모결</option><option value='user030'>정주준</option><option value='user028'>윤바수</option><option value='user001'>조무준</option><option value='user002'>임나수</option><option value='user035'>장구현</option><option value='user046'>김소진</option><option value='user016'>이라린</option><option value='user025'>최추결</option><option value='user013'>조파하</option><option value='user005'>윤우인</option><option value='user012'>김마서</option><option value='user042'>장도린</option><option value='user008'>조두준</option><option value='user022'>장조현</option><option value='user017'>윤차설</option><option value='user004'>김모진</option><option value='user024'>박파진</option><option value='user015'>강오지</option><option value='user023'>장무온</option><option value='user038'>최우린</option><option value='user029'>윤부진</option><option value='user003'>최로윤</option><option value='user044'>박마솔</option><option value='sunjin'>장소준</option><option value='user041'>이루수</option><option value='user026'>임라설</option><option value='user018'>박카진</option><option value='user021'>강보지</option><option value='user045'>윤오결</option><option value='user010'>김무윤</option><option value='user027'>임로솔</option><option value='user006'>박구연</option><option value='user034'>정소설</option><option value='user036'>이보은</option><option value='user019'>정두서</option><option value='user014'>정주솔</option><option value='user047'>정마인</option><option value='user020'>윤타지</option>			</select>
+		</td>
+	</tr>
+	<tr>
+		<th>고객사명</th>
+		<td><input type="text" class="txt" name="recvCompany" size="20" value=""> (주)샘플기업142, 붙여서입력</td>
+		<th>배송요청일</th>
+		<td>
+			<select name="syyyy" style="width:50px; height:22px">
+				<option value="2026">2026</option>
+				<option value="2025">2025</option>
+				<option value="2027">2027</option>
+			</select>년&nbsp;
+			<select name="smm" style="width:50px;">
+				<option value="12">12</option>
+<option value='1'>1</option><option value='2'>2</option><option value='3'>3</option><option value='4'>4</option><option value='5'>5</option><option value='6'>6</option><option value='7'>7</option><option value='8'>8</option><option value='9'>9</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option>			</select>월&nbsp;
+			<select name="sdd" style="width:50px;">
+				<option value="08">08</option>
+<option value='1'>1</option><option value='2'>2</option><option value='3'>3</option><option value='4'>4</option><option value='5'>5</option><option value='6'>6</option><option value='7'>7</option><option value='8'>8</option><option value='9'>9</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option><option value='24'>24</option><option value='25'>25</option><option value='26'>26</option><option value='27'>27</option><option value='28'>28</option><option value='29'>29</option><option value='30'>30</option><option value='31'>31</option>			</select>일
+		</td>
+	</tr>
+	<tr>
+		<th>수령자</th>
+		<td><input type="text" class="txt" name="recvName" size="20" value=""></td>
+		<th>수령자 핸드폰</th>
+		<td><input type="text" class="txt" name="recvCP" size="20" value=""> 예) 010-xxx-xxxx </td>
+	</tr>
+	<tr>
+		<th>회사전화</td>
+		<td colspan="3"><input type="text" class="txt" name="recvPhone" size="20" value=""> 예) 032-xxxx-xxxx </td>
+	</tr>
+	<tr>
+		<th>배송주소</td>
+		<td colspan="3" style="line-height:2.0">
+			<input type="text" class="txt" name="recvAddr" size="100" value=""> 정확히 입력<br>
+			※ 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세
+		</td>
+	</tr>
+	<!--<tr>
+		<th>수령자 요청사항</td>
+		<td colspan="3"><input type="text" class="txt" name="recv_ask" size="100" maxlength="100"></td>
+	</tr>-->
+	<tr>
+		<th>배송자에게<br>요구사항</td>
+		<td colspan="3">
+			<textarea name="baesongja_ask" cols="100" rows="5" value=""></textarea>
+		</td>
+	</tr>
+</tbody>
+</table>
+<div id="purchase_btn">
+<a href="javascript:window.close();"><b>창닫기</b></a> &nbsp; &nbsp; &nbsp;
+<a href="javascript:frmCheck();"><b>등록하기</b></a>
+</a>
+</form>
+</div>
+</body>
+</html>

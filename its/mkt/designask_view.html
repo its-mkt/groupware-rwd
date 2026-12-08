@@ -1,0 +1,219 @@
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!-- jQuery 및 jQuery UI 로드 -->
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+<!-- jQuery UI Timepicker Addon 추가 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.js"></script>
+<script>
+$(function() {
+    $("#datepicker1, #datepicker2").datetimepicker({
+        dateFormat: 'yy-mm-dd',
+        timeFormat: 'HH',  // 시간만 표시
+        controlType: 'select', // 드롭다운으로 시간 선택
+        oneLine: true, // 한 줄로 표시
+        prevText: '이전 달',
+        nextText: '다음 달',
+        monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        dayNames: ['일','월','화','수','목','금','토'],
+        dayNamesShort: ['일','월','화','수','목','금','토'],
+        dayNamesMin: ['일','월','화','수','목','금','토'],
+        showMonthAfterYear: true,
+        yearSuffix: '년'
+    });
+});
+</script>
+<script language=javascript>
+<!--
+function regBox(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"regBoxWin",'width=900,height=800,location=yes,scrollbars=yes,resizable=yes,top=100,left=' + window_left + '');
+}
+
+function modWin(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"modWinBox",'width=500,height=250,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+
+<script language="JavaScript">
+<!--
+// 전송 단추 클릭 시 호출
+function send_post(){
+ var form = document.bbsForm;
+
+ oEditors.getById["detail_desc"].exec("UPDATE_CONTENTS_FIELD", []);     // 에디터의 내용이 textarea에 적용됩니다.;
+
+
+ if(!form.title.value) {
+     alert("제목을 입력하세요!");
+     form.title.focus();
+     return ;
+  }
+ if(!form.detail_desc.value) {
+     alert("상세내용을 입력하세요!");
+     form.detail_desc.focus();
+     return ;
+  }
+
+ form.submit();
+}
+
+-->
+</script>
+<style>
+#tbl { width:95%;  }
+#wform_tbl { width:100%; border:1px solid #888;}
+#wform_tbl th { height:50px; text-align:center; color:#666; border-right:1px solid #bbb; border-bottom:1px solid #bbb; font-size:13px; }
+#wform_tbl td { padding-left: 10px; background-color:#FFF; color:#666; border-bottom:1px solid #bbb; font-size:13px;}
+#wform_tbl tbody td input { padding-left: 10px; height:28px; border:1px solid #bbb; background-color:#F5F5F5; font-size:13px; font-weight:bold; color:#000 !important; }
+#wform_tbl td input.inp_500 { width:680px; }
+#wform_tbl tbody td #detail_desc { border:1px solid #bbb; width:100%; height:200px; color:#000; font-size:12px; font-weight:bold;box-sizing: border-box;  }
+#wform_tbl tbody td #file1 { border:none;  }
+textarea { border:1px solid #888; padding:10px; color:#000; font-size:12px; font-family:'malgun gothic','dotum'; }
+
+.ui-datepicker { width:250px; font-size:12px; }
+    #wform_tbl {
+        table-layout: fixed;
+        width: 100%;
+    }
+
+    #wform_tbl th {
+        width: 140px !important;
+        min-width: 140px !important;
+        max-width: 140px !important;
+        word-break: break-word;
+    }
+</style>
+<script type="text/javascript" src="../js/HuskyEZCreator.js" charset="utf-8"></script>
+            	      <table id="tbl" border="0" cellpadding="0" cellspacing="0" style="margin-left:10px">
+         		    <tr><td height="20"></td></tr>
+         		    <tr><td style="font-family:'Noto Sans KR',sans-serif; font-size:18px;font-weight:bold">디자인요청서 내용보기</td></tr>
+         		    <tr><td height="20"></td></tr>
+         		    <tr><td width="100%">
+           			<table id="wform_tbl" border="0" cellspacing="0" cellpadding="0">
+				    <colgroup>
+					<col width="140px"></col>
+					<col width="280px"></col>
+					<col width="140px"></col>
+					<col ></col>
+				    </colgroup>
+					<tr>
+						<th>디자인요청자</th>
+						<td colspan="3">김마서</td>
+					</tr>
+					<tr>
+						<th>요청일</th>
+						<td>2026-11-30</td>
+						<th style="border-left:1px solid #bbb;">완료 요청일</th>
+						<td>2026-12-03</td>
+					</tr>
+					<tr>
+						<th>제목</th>
+						<td colspan="3">온코어 스마트스토어 12월 프로모션 이미지 제작 요청 건</td>
+					</tr>
+					<tr>
+						<th>요청내용</th>
+						<td colspan="3" style="padding:10px; padding:10px; word-break:break-all; white-space:normal;"><p style="color: rgb(102, 102, 102); font-family: &quot;Noto Sans KR&quot;; font-size: 13px;">안녕하세요,</p><p style="color: rgb(102, 102, 102); font-family: &quot;Noto Sans KR&quot;; font-size: 13px;">온라인사업팀 김마서대리입니다.</p><p style="color: rgb(102, 102, 102); font-family: &quot;Noto Sans KR&quot;; font-size: 13px;">&nbsp;</p><p style="color: rgb(102, 102, 102); font-family: &quot;Noto Sans KR&quot;; font-size: 13px;">실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터</p><p style="color: rgb(102, 102, 102); font-family: &quot;Noto Sans KR&quot;; font-size: 13px;">&nbsp;</p><p style="color: rgb(102, 102, 102); font-family: &quot;Noto Sans KR&quot;; font-size: 13px;"><span style="background-color: rgb(255, 255, 255);">[제작 내용]</span></p><p style="color: rgb(102, 102, 102); font-family: &quot;Noto Sans KR&quot;; font-size: 13px;"><span style="background-color: rgb(255, 255, 255);">1) ASUS SSD 더블업</span><span style="background-color: rgb(255, 255, 255);">&nbsp;프로모션 이미지 내 문구 수정</span></p><p style="color: rgb(102, 102, 102); font-family: &quot;Noto Sans KR&quot;; font-size: 13px;"><span style="background-color: rgb(255, 255, 255);">&nbsp; &nbsp;- ASUS ExpertCenter D7 슬림타워 더블업 이벤트!</span></p><p style="color: rgb(102, 102, 102); font-family: &quot;Noto Sans KR&quot;; font-size: 13px;"><span style="background-color: rgb(255, 255, 255);">&nbsp; &nbsp;- 이벤트 기간: 12/1~12/30&nbsp;</span></p><p style="color: rgb(102, 102, 102); font-family: &quot;Noto Sans KR&quot;; font-size: 13px;"><span style="background-color: rgb(255, 255, 255);">&nbsp; &nbsp;- 기존 프로모션 이미지 첨부드립니다.</span></p><p style="color: rgb(102, 102, 102); font-family: &quot;Noto Sans KR&quot;; font-size: 13px;"><span style="background-color: rgb(255, 255, 255);">&nbsp;</span></p><p style="color: rgb(102, 102, 102); font-family: &quot;Noto Sans KR&quot;; font-size: 13px;"><span style="background-color: rgb(255, 255, 255);">궁금하신 부분은 언제든 편하게 말씀주세요.</span></p><p style="color: rgb(102, 102, 102); font-family: &quot;Noto Sans KR&quot;; font-size: 13px;"><span style="background-color: rgb(255, 255, 255);">감사합니다.</span></p></td>
+					</tr>
+					<tr>
+						<th>진행상태</th>
+						<td colspan="3">종료</td>
+					</tr>
+					<tr height="40">
+						<th> 첨부파일#1</th>
+						<td colspan="3" style="padding:10px"><a href="upload/20261130101131_designer_20261028_2611_%EB%84%A4%EC%9D%B4%EB%B2%84%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%ED%94%84%EB%A1%9C%EB%AA%A8%EC%85%98_%EB%B0%B0%EB%84%88PC.jpg">20261130101131_designer_20261028_2611_네이버스마트스토어프로모션_배너PC.jpg</a></td>
+              			    	</tr>
+					<tr height="40">
+						<th> 첨부파일#2</th>
+						<td colspan="3" style="padding:10px"><a href="upload/20261130101131_2611_%EB%84%A4%EC%9D%B4%EB%B2%84%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%ED%94%84%EB%A1%9C%EB%AA%A8%EC%85%98_M.jpg">20261130101131_2611_네이버스마트스토어프로모션_M.jpg</a></td>
+              			    	</tr>
+					<tr height="40">
+						<th> 첨부파일#3</th>
+						<td colspan="3" style="padding:10px"><a href="#"></a></td>
+              			    	</tr>
+					<tr>
+						<th>담당디자이너</th>
+						<td>이루수</td>
+						<th style="border-left:1px solid #bbb;">작업 완료일</th>
+						<td>2026-11-30 10:45:41</td>
+					</tr>
+					<tr height="40">
+						<th>디자이너 메모</th>
+						<td colspan="3" style="padding:10px"><p>안녕하세요 김마서 대리님,</p><p>마케팅팀 이루수 주임입니다.</p><p>&nbsp;</p><p>화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미</p><p>확인 후 수정사항 있으시면 말씀 부탁드립니다.</p><p>&nbsp;</p><p>감사합니다.</p><p>이루수 드림</p></td>
+              			    	</tr>
+					<tr height="40">
+						<th> 디자이너 첨부파일#1</th>
+						<td colspan="3" style="padding:10px"><a href="upload/designer_20261130_2612_%EB%84%A4%EC%9D%B4%EB%B2%84%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%ED%94%84%EB%A1%9C%EB%AA%A8%EC%85%98_%EB%B0%B0%EB%84%88PC.jpg">더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용</a></td>
+              			    	</tr>
+					<tr height="40">
+						<th> 디자이너 첨부파일#2</th>
+						<td colspan="3" style="padding:10px"><a href="upload/designer_20261130_2612_%EB%84%A4%EC%9D%B4%EB%B2%84%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%8A%A4%ED%86%A0%EC%96%B4%ED%94%84%EB%A1%9C%EB%AA%A8%EC%85%98_M.jpg">화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미</a></td>
+              			    	</tr>
+					<tr height="40">
+						<th> 디자이너 첨부파일#3</th>
+						<td colspan="3" style="padding:10px"><a href="#"></a></td>
+              			    	</tr>
+           			</table>
+          			</td>
+        		   </tr>
+        		   <tr>
+          			<td height="60" valign="bottom" align="center">
+                			<a href="javascript:window.close()"><img border="0" src="../image/btn/btn_winclose.gif"></a>
+					&nbsp; &nbsp;
+             				<a href="#" onClick="return confirm('정말 삭제하시겠습니까?');"><img border="0" src="../image/btn/btn_delete.gif"></a>
+					&nbsp; &nbsp;
+             				<a href="designask_mod.html?ixno=158&mode=modify_pre"><img border="0" src="../image/btn/btn_mod.gif"></a>
+					&nbsp; &nbsp;
+             				<a href="javascript:modWin('./designer_assign.php?ixno=158');"><img border="0" src="../image/btn/btn_designer.gif"></a>
+					&nbsp; &nbsp;
+             				<a href="javascript:regBox('./designer_update.php?ixno=158&mode=designer_update');"><img border="0" src="../image/btn/btn_designer_update.gif"></a>
+          			</td>
+        		   </tr>
+         		    <tr><td height="30"></td></tr>
+                         </table>
+</body>
+<script type="text/javascript">
+var oEditors = [];
+
+// 추가 글꼴 목록
+//var aAdditionalFontSet = [["MS UI Gothic", "MS UI Gothic"], ["Comic Sans MS", "Comic Sans MS"],["TEST","TEST"]];
+
+nhn.husky.EZCreator.createInIFrame({
+        oAppRef: oEditors,
+        elPlaceHolder: "detail_desc",
+        sSkinURI: "#",
+        fCreator: "createSEditor2",
+	    htParams: {
+	        fOnAppLoad: function () {
+                // 에디터 로드 후 포커스를 주고 스타일 설정
+                oEditors.getById["detail_desc"].exec("FOCUS"); 
+                oEditors.getById["detail_desc"].exec("SET_STYLE", [{ 
+                fontFamily: "돋움", 
+                fontSize: "12px", 
+                fontWeight: "bold" 
+            }]);
+        }
+    }
+});
+
+</script>
+
+</html>

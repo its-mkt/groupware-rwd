@@ -1,0 +1,379 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="img/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>키워드광고 보고서</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function commonWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"TopWinBox",'width=1100,height=1000,scrollbars=yes,status=no,top=50,left=' + window_left + '');
+}
+function commonWindow1(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"TopWinBox1",'width=1200,height=1000,scrollbars=yes,status=no,top=50,left=' + window_left + '');
+}
+function commonWindow2(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"TopWinBox2",'width=1100,height=1000,scrollbars=yes,status=no,top=50,left=' + window_left + '');
+}
+//-->
+</script>
+
+<style>
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="topwrap">
+	<div id="topmenu">
+		<ul>
+		<li id="left_tm">
+			&bull; <a href="../index.html">그룹웨어홈</a> 〉 <a href="gkeyword_list.html">광고홈</a> &nbsp; &nbsp;
+			<a href="javascript:commonWindow1('/its/naver/quotinfo_list.php')" class="strong">견적요청자료입력+</a> &nbsp; &nbsp;
+			<a href="javascript:commonWindow2('/its/naver/google_groupteam.php')" class="strong">구글 그룹팀관리</a> &nbsp; &nbsp;
+			<a href="gkeyword_list.html">구글키워드광고</a> &nbsp; &nbsp;
+		</li>
+		<li id="right_tm">
+					정두빈님 &nbsp; &nbsp;
+			<a href="#">로그아웃</a>
+				</li>
+		</ul>
+	</div>
+</div>
+<div id="wrap">
+
+
+
+
+<script language="JavaScript">
+<!--
+function ALLWork_Read(a){
+	document.location='http://itketweb.cafe24.com/its/todaywork_read.php?ALLRead=Y&viewday='+a;
+ }
+
+function searchBox() {
+	f = document.bbs_Form;
+	if(f.s_con.value == "") {
+		alert('검색어를 입력하세요');
+		f.s_con.focus();
+		return;
+	}
+	f.submit();
+}
+//-->
+</script>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function keyWindowsG(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"keyWindowsG",'width=900,height=700,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+function detailBoxG(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"DetailWinG",'width=1100,height=800,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+//-->
+</script>
+
+<style>
+.gwloc { font-weight:normal; font-size:11px; color:#666; }
+
+#notice_tbl thead th { text-align:center; font-family:'malgun Gothic',sans-serif; font-weight:700; color:#333; border-top:2px solid #0076bd; border-bottom:1px solid #bbb; border-left:1px solid #ccc; background:#F4F4F4;line-height:1.5; }
+#notice_tbl thead th:last-child { border-right:1px solid #ccc; }
+#notice_tbl thead th a { text-decoration:underline; color:#333333; text-underline-position: under; }
+#notice_tbl thead th a:hover { text-decoration:underline; color:#0076BD; }
+#notice_tbl tbody tr { height:35px;}
+#notice_tbl tbody td { font-family:'Malgun Gothic',sans-serif; text-align:center; font-weight:600; color:#777; border-bottom:1px solid #ddd; border-left:1px solid #ddd;  }
+#notice_tbl tbody td a { color:#666666;}
+#notice_tbl tbody td a.above { color:#DD3300;}
+#notice_tbl tbody td:last-child { border-right:1px solid #ddd;  }
+#notice_tbl tbody td.left { font-family:'Malgun Gothic',sans-serif; text-align:center; font-weight:600; text-align:left;padding-left:10px; color:#555;}
+
+#keyword_table select.sel { padding:5px; border:1px solid #bbb; }
+#keyword_table input.selbtn { padding:5px 20px; border-radius:0px; background:#333333;border:1px solid #222; color:#eee;font-weight:bold;}
+#keyword_table input.selbtn:hover { background:#0076bd;color:#fff; border:1px solid #0f5985;}
+#keyword_table a.seekey { text-decoration: underline; text-underline-position: under;  }
+#keyword_table a.seekey:hover { color:#0076bd;  }
+
+
+</style>
+<div id="contents" style="background:#FFF;">
+
+		    <table id="keyword_table" width="100%" border="0" cellpadding="0" cellspacing="0">
+			<colgroup>
+				<col width="50%" />
+				<col width="50%" />
+			</colgroup>
+                        <tr><td height="15" colspan="2"></td></tr>
+                        <tr><td align="center" colspan="2"><img src="img/google_dailyreport_title.png" border="0"></td></tr>
+                        <tr><td height="30" colspan="2"></td></tr>
+			<form name="frm" id="frm" enctype="multipart/form-data" method="get">
+			<tr><td align="left">
+				<a href="javascript:detailBoxG('./gkmonthly_report.php');"><img src="img/qm_monthly.png" border="0"></a> &nbsp; 
+				<a href="javascript:detailBoxG('./gkweekly_report.php');"><img src="img/btn_nkweekly_report.gif" border="0"></a>
+				</td>
+				<td align="right">
+
+
+        <select class="sel" name="s_y" id="s_y">
+<option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026' selected >2026</option>        </select>
+        <select class="sel" name="s_m" id="s_m">
+<option value='01' >01</option><option value='02' >02</option><option value='03' >03</option><option value='04' >04</option><option value='05' >05</option><option value='06' >06</option><option value='07' >07</option><option value='08' >08</option><option value='09' >09</option><option value='10' >10</option><option value='11' >11</option><option value='12' selected >12</option>        </select>
+        <select class="sel" name="s_d" id="s_d">
+<option value='01' selected >01</option><option value='02' >02</option><option value='03' >03</option><option value='04' >04</option><option value='05' >05</option><option value='06' >06</option><option value='07' >07</option><option value='08' >08</option><option value='09' >09</option><option value='10' >10</option><option value='11' >11</option><option value='12' >12</option><option value='13' >13</option><option value='14' >14</option><option value='15' >15</option><option value='16' >16</option><option value='17' >17</option><option value='18' >18</option><option value='19' >19</option><option value='20' >20</option><option value='21' >21</option><option value='22' >22</option><option value='23' >23</option><option value='24' >24</option><option value='25' >25</option><option value='26' >26</option><option value='27' >27</option><option value='28' >28</option><option value='29' >29</option><option value='30' >30</option><option value='31' >31</option>        </select>
+
+~
+
+        <select class="sel" name="e_y" id="e_y">
+<option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026' selected >2026</option>        </select>
+        <select class="sel" name="e_m" id="e_m">
+<option value='01' >01</option><option value='02' >02</option><option value='03' >03</option><option value='04' >04</option><option value='05' >05</option><option value='06' >06</option><option value='07' >07</option><option value='08' >08</option><option value='09' >09</option><option value='10' >10</option><option value='11' >11</option><option value='12' selected >12</option>        </select>
+        <select class="sel" name="e_d" id="e_d">
+<option value='01' >01</option><option value='02' >02</option><option value='03' >03</option><option value='04' >04</option><option value='05' >05</option><option value='06' >06</option><option value='07' selected >07</option><option value='08' >08</option><option value='09' >09</option><option value='10' >10</option><option value='11' >11</option><option value='12' >12</option><option value='13' >13</option><option value='14' >14</option><option value='15' >15</option><option value='16' >16</option><option value='17' >17</option><option value='18' >18</option><option value='19' >19</option><option value='20' >20</option><option value='21' >21</option><option value='22' >22</option><option value='23' >23</option><option value='24' >24</option><option value='25' >25</option><option value='26' >26</option><option value='27' >27</option><option value='28' >28</option><option value='29' >29</option><option value='30' >30</option><option value='31' >31</option>        </select> &nbsp; 
+
+		<input type="image" src="img/btn_search.png" alt="검색"> &nbsp; &nbsp;
+
+
+			</td></tr>
+			</form>
+                        <tr>
+				<td style="font-family:'Noto Sans KR',sans-serif; font-size:16px;font-weight:500"> &nbsp; 정렬순서 : <font style="color:#0076bd">리포팅일자</font></td>
+				<td align="right" style="padding:15px 10px 10px 0px;color:#999"> &nbsp;
+					<a href="gkeyword_list.html" class="seekey">키워드별 보기</a> &nbsp; &nbsp; &nbsp;
+					최종 반영된 자료일자 : 2026.12.07 &nbsp; 
+				</td>
+			</tr>
+			<tr><td valign="top" colspan="2">
+				<table id="notice_tbl" width="100%" border="0" cellpadding="0" cellspacing="0">
+				<colgroup>
+					<col width="140px">
+					<col width="100px">
+					<col width="100px">
+					<col width="100px">
+					<col width="100px">
+					<col width="100px">
+					<col width="100px">
+					<col width="70px">
+					<col width="70px">
+					<col width="70px">
+					<col width="70px">
+					<col />
+				</colgroup>
+				<thead>
+                                   <tr height="45">
+                                        <th><a href="gkdaily_report.html?s_y=2026&s_m=12&s_d=01&e_y=2026&e_m=12&e_d=07&group_by=report_date&order_by=report_date">날짜</a></th>
+                                        <th><a href="gkdaily_report.html?s_y=2026&s_m=12&s_d=01&e_y=2026&e_m=12&e_d=07&group_by=report_date&order_by=cost">소요비용 ▼</a></th>
+                                        <th><a href="gkdaily_report.html?s_y=2026&s_m=12&s_d=01&e_y=2026&e_m=12&e_d=07&group_by=report_date&order_by=showup">노출수 ▼</a></th>
+                                        <th><a href="gkdaily_report.html?s_y=2026&s_m=12&s_d=01&e_y=2026&e_m=12&e_d=07&group_by=report_date&order_by=click">클릭수 ▼</a></th>
+                                        <th>클릭률</a></th>
+                                        <th>클릭당비용</th>
+                                        <th>평균순위</th>
+                                        <th>견적요청<br>건수 계</th>
+                                        <th>전화견적<br>요청건수</th>
+                                        <th>온라인<br>요청건수</th>
+                                        <th>이메일<br>요청건수</th>
+                                        <th>기타</th>
+                                   </tr>
+				</thead>
+				<tbody>
+				   <tr style="background:">
+                                        <td title="일자"  style="color:#333" onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">
+					<a href="javascript:detailBoxG('./gkteam_cost.php?s_date=2026.12.07&e_date=2026.12.07');">2026 . 12 . 07 (<font color="#333333">월</font>)</a></td>
+                                        <td title="총비용" style="text-align:right; padding-right:10px;color:#000"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''"><a href="javascript:detailBoxG('./gkteam_cost.php?s_date=2026.12.07&e_date=2026.12.07');">554,266</a></td>
+                                        <td title="노출수" style="text-align:right; padding-right:10px;"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">7,961</td>
+                                        <td title="클릭수"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">205</td>
+                                        <td title="클릭율">2.36</td>
+                                        <td title="클릭당 비용" style="text-align:right; padding-right:10px;"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">834</td>
+                                        <td title="평균순위">0.00</td>
+                                        <td title="견적요청건수 계" style="color:;background:#ffedc1">0</td>
+                                        <td title="전화견적요청건수"><a href="javascript:detailBoxG('./quotinfo_list.php?report_date=2026.12.07&qtype=T');" class="">0</a></td>
+                                        <td title="온라인견적요청건수"><a href="javascript:detailBoxG('./quotinfo_list.php?report_date=2026.12.07&qtype=O');" class="">0</a></td>
+                                        <td title="이메일견적요청건수"><a href="javascript:detailBoxG('./quotinfo_list.php?report_date=2026.12.07&qtype=E');" class="">0</a></td>
+                                        <td title="비고"></td>
+                                    </tr>
+				   <tr style="background:">
+                                        <td title="일자"  style="color:#333" onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">
+					<a href="javascript:detailBoxG('./gkteam_cost.php?s_date=2026.12.04&e_date=2026.12.04');">2026 . 12 . 04 (<font color="#333333">금</font>)</a></td>
+                                        <td title="총비용" style="text-align:right; padding-right:10px;color:#000"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''"><a href="javascript:detailBoxG('./gkteam_cost.php?s_date=2026.12.04&e_date=2026.12.04');">311,457</a></td>
+                                        <td title="노출수" style="text-align:right; padding-right:10px;"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">3,237</td>
+                                        <td title="클릭수"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">191</td>
+                                        <td title="클릭율">2.23</td>
+                                        <td title="클릭당 비용" style="text-align:right; padding-right:10px;"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">880</td>
+                                        <td title="평균순위">0.00</td>
+                                        <td title="견적요청건수 계" style="color:;background:#ffedc1">0</td>
+                                        <td title="전화견적요청건수"><a href="javascript:detailBoxG('./quotinfo_list.php?report_date=2026.12.04&qtype=T');" class="">0</a></td>
+                                        <td title="온라인견적요청건수"><a href="javascript:detailBoxG('./quotinfo_list.php?report_date=2026.12.04&qtype=O');" class="">0</a></td>
+                                        <td title="이메일견적요청건수"><a href="javascript:detailBoxG('./quotinfo_list.php?report_date=2026.12.04&qtype=E');" class="">0</a></td>
+                                        <td title="비고"></td>
+                                    </tr>
+				   <tr style="background:">
+                                        <td title="일자"  style="color:#333" onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">
+					<a href="javascript:detailBoxG('./gkteam_cost.php?s_date=2026.12.03&e_date=2026.12.03');">2026 . 12 . 03 (<font color="#333333">목</font>)</a></td>
+                                        <td title="총비용" style="text-align:right; padding-right:10px;color:#000"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''"><a href="javascript:detailBoxG('./gkteam_cost.php?s_date=2026.12.03&e_date=2026.12.03');">555,792</a></td>
+                                        <td title="노출수" style="text-align:right; padding-right:10px;"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">2,943</td>
+                                        <td title="클릭수"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">200</td>
+                                        <td title="클릭율">2.03</td>
+                                        <td title="클릭당 비용" style="text-align:right; padding-right:10px;"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">824</td>
+                                        <td title="평균순위">0.00</td>
+                                        <td title="견적요청건수 계" style="color:;background:#ffedc1">0</td>
+                                        <td title="전화견적요청건수"><a href="javascript:detailBoxG('./quotinfo_list.php?report_date=2026.12.03&qtype=T');" class="">0</a></td>
+                                        <td title="온라인견적요청건수"><a href="javascript:detailBoxG('./quotinfo_list.php?report_date=2026.12.03&qtype=O');" class="">0</a></td>
+                                        <td title="이메일견적요청건수"><a href="javascript:detailBoxG('./quotinfo_list.php?report_date=2026.12.03&qtype=E');" class="">0</a></td>
+                                        <td title="비고"></td>
+                                    </tr>
+				   <tr style="background:">
+                                        <td title="일자"  style="color:#333" onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">
+					<a href="javascript:detailBoxG('./gkteam_cost.php?s_date=2026.12.02&e_date=2026.12.02');">2026 . 12 . 02 (<font color="#333333">수</font>)</a></td>
+                                        <td title="총비용" style="text-align:right; padding-right:10px;color:#000"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''"><a href="javascript:detailBoxG('./gkteam_cost.php?s_date=2026.12.02&e_date=2026.12.02');">898,769</a></td>
+                                        <td title="노출수" style="text-align:right; padding-right:10px;"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">9,484</td>
+                                        <td title="클릭수"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">213</td>
+                                        <td title="클릭율">2.41</td>
+                                        <td title="클릭당 비용" style="text-align:right; padding-right:10px;"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">775</td>
+                                        <td title="평균순위">0.00</td>
+                                        <td title="견적요청건수 계" style="color:;background:#ffedc1">0</td>
+                                        <td title="전화견적요청건수"><a href="javascript:detailBoxG('./quotinfo_list.php?report_date=2026.12.02&qtype=T');" class="">0</a></td>
+                                        <td title="온라인견적요청건수"><a href="javascript:detailBoxG('./quotinfo_list.php?report_date=2026.12.02&qtype=O');" class="">0</a></td>
+                                        <td title="이메일견적요청건수"><a href="javascript:detailBoxG('./quotinfo_list.php?report_date=2026.12.02&qtype=E');" class="">0</a></td>
+                                        <td title="비고"></td>
+                                    </tr>
+				   <tr style="background:">
+                                        <td title="일자"  style="color:#333" onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">
+					<a href="javascript:detailBoxG('./gkteam_cost.php?s_date=2026.12.01&e_date=2026.12.01');">2026 . 12 . 01 (<font color="#333333">화</font>)</a></td>
+                                        <td title="총비용" style="text-align:right; padding-right:10px;color:#000"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''"><a href="javascript:detailBoxG('./gkteam_cost.php?s_date=2026.12.01&e_date=2026.12.01');">165,885</a></td>
+                                        <td title="노출수" style="text-align:right; padding-right:10px;"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">5,062</td>
+                                        <td title="클릭수"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">203</td>
+                                        <td title="클릭율">2.11</td>
+                                        <td title="클릭당 비용" style="text-align:right; padding-right:10px;"  onmouseover="this.style.background='#ffff00'" onmouseout="this.style.background=''">863</td>
+                                        <td title="평균순위">0.00</td>
+                                        <td title="견적요청건수 계" style="color:;background:#ffedc1">0</td>
+                                        <td title="전화견적요청건수"><a href="javascript:detailBoxG('./quotinfo_list.php?report_date=2026.12.01&qtype=T');" class="">0</a></td>
+                                        <td title="온라인견적요청건수"><a href="javascript:detailBoxG('./quotinfo_list.php?report_date=2026.12.01&qtype=O');" class="">0</a></td>
+                                        <td title="이메일견적요청건수"><a href="javascript:detailBoxG('./quotinfo_list.php?report_date=2026.12.01&qtype=E');" class="">0</a></td>
+                                        <td title="비고"></td>
+                                    </tr>
+				</tbody>
+				<tfoot>
+					<tr style="background:#FFFFFF;height:50px">
+						<td style="text-align:center;font-size:13px">비용합계</td>
+						<td style="text-align:right; padding-right:10px;font-size:13px;font-family:'Lato',sans-serif;color:#000000">395,450</td>
+						<td></td>
+						<td style="text-align:center;font-family:'Lato',sans-serif;font-size:13px">5,915</td>
+						<td colspan="4"></td>
+					</tr>
+				</tfoot>
+                                </table>
+                            </td></tr>
+                        <tr><td height="5"></td></tr>
+                   <tr>  <!-- 헤드 제목 컬럼 임 -->
+                     <td>
+                       <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                         <tr>
+                           <td height="25">
+                             <div align="center">
+                             </div>
+                           </td>
+                         </tr>
+			<tr><td height="20"></td></tr>
+                       </table>
+                     </td>
+                   </tr>
+
+
+
+
+
+				</table>
+			    </td></tr>
+			<tr><td height="10"></td></tr>
+		    </table>
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>
+<!-- <br />
+<b>Warning</b>:  include(./popup/popup_script.html) [<a href='#'>function.include</a>]: failed to open stream: No such file or directory in <b>/home/hosting_users/itketweb/www/its/naver/gkdaily_report.php</b> on line <b>378</b><br />
+<br />
+<b>Warning</b>:  include(./popup/popup_script.html) [<a href='#'>function.include</a>]: failed to open stream: No such file or directory in <b>/home/hosting_users/itketweb/www/its/naver/gkdaily_report.php</b> on line <b>378</b><br />
+<br />
+<b>Warning</b>:  include() [<a href='#'>function.include</a>]: Failed opening './popup/popup_script.html' for inclusion (include_path='.:/usr/local/php/lib/php') in <b>/home/hosting_users/itketweb/www/its/naver/gkdaily_report.php</b> on line <b>378</b><br />
+ -->

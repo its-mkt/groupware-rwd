@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html>
+<head><!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<link type="text/css" rel="stylesheet" href="css/style.css" />
+<link type="text/css" rel="stylesheet" href="css/inner_style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/pretendard.css">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@300..800&family=Bebas+Neue&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Noto+Sans+KR:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/earlyaccess/nanumgothic.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+<!-- jQuery UI Timepicker Addon 추가 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.js"></script>
+<script>
+$(function() {
+    $("#datepicker1, #datepicker2").datepicker({
+        dateFormat: 'yy-mm-dd',
+        controlType: 'select', // 드롭다운으로 시간 선택
+        oneLine: true, // 한 줄로 표시
+        prevText: '이전 달',
+        nextText: '다음 달',
+        monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        dayNames: ['일','월','화','수','목','금','토'],
+        dayNamesShort: ['일','월','화','수','목','금','토'],
+        dayNamesMin: ['일','월','화','수','목','금','토'],
+        showMonthAfterYear: true,
+        yearSuffix: '년'
+    });
+});
+</script>
+<style>
+/* 전체 달력 크기 조절 */
+.ui-datepicker {
+    width: 180px; /* 달력 전체 크기 조절 */
+    font-size: 11px; /* 폰트 크기 조절 */
+}
+
+.ui-datepicker table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* 각 테두리에서 겹치는 부분을 제거 */
+.ui-datepicker td:first-child {
+    border-left: none !important;
+}
+
+.ui-datepicker td:last-child {
+    border-right: none !important;
+}
+
+.ui-datepicker tr:first-child td {
+    border-top: none !important;
+}
+
+.ui-datepicker tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* 날짜 칸 크기 조절 */
+.ui-datepicker table tbody tr td {
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 15px !important;
+    padding: 1 !important;
+}
+
+/* 헤더(이전/다음 버튼 영역) 크기 조절 */
+.ui-datepicker-header {
+    font-size: 11px;
+    padding: 2px 0;
+}
+/* 날짜 폰트 크기 */
+.ui-datepicker {
+    font-size: 11px;
+}
+
+/* 네비게이션(월/연도 선택) 폰트 크기 */
+.ui-datepicker-title {
+    font-size: 12px;
+}
+
+/* 요일(일~토) 폰트 크기 */
+.ui-datepicker th {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 날짜 숫자 크기 */
+.ui-datepicker td span,
+.ui-datepicker td a {
+    font-size: 11px;
+    padding: 2px;
+}
+
+</style>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+}
+</style>
+<body>
+<script language="JavaScript">
+<!--
+// 전송 단추 클릭 시 호출
+    function cancel_action() {
+     // if (confirm('정말로 창을 닫으시겠습니까?')) {
+	window.close();
+        // 취소 시 실행할 로직 삽입 가능
+      // }
+    }
+// submit 값 validation 
+
+function scRegistTodayYmd() {
+  var now = new Date();
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  return now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+}
+function scRegistNextCheckDateOk(dateText) {
+  dateText = String(dateText || '').substring(0, 10);
+  if (!dateText) return true;
+  if (dateText <= scRegistTodayYmd()) {
+    alert('설정하고자 하는 날자가 잘못되었습니다.');
+    return false;
+  }
+  return true;
+}
+function send_post() {
+    function __getField(id, nameFallback) {
+        var el = document.getElementById(id);
+        if (!el && nameFallback) {
+            el = document.querySelector('[name="' + nameFallback + '"]');
+        }
+        return el;
+    }
+
+    const requiredFields = [
+        { id: "sc_Title", label: "영업기회명", name: "sc_Title" },
+        { id: "sc_From", label: "영업기회출처", name: "sc_From" },
+        { id: "sc_Step", label: "영업기회단계", name: "sc_Step" },
+        { id: "Customer", label: "고객사", name: "Customer" },
+        { id: "cDamdang", label: "구매담당자", name: "cDamdang" },
+        { id: "cdamdang_Phone", label: "구매담당자 전화", name: "cdamdang_Phone" },
+        { id: "cdamdang_Email", label: "구매담당자 이메일", name: "cdamdang_Email" }
+    ];
+
+    for (let field of requiredFields) {
+        let inputElement = __getField(field.id, field.name);
+        if (!inputElement) {
+            alert("필수 입력 필드를 찾을 수 없습니다: " + field.label + " (" + field.id + ")");
+            return false;
+        }
+        let value = (inputElement.value || "").trim();
+        if (value === "") {
+            if (field.id === "Customer") {
+                window.alert('\uace0\uac1d\uc0ac\ub294 \uace0\uac1d\uc0ac \uc785\ub825\ud504\ub85c\uadf8\ub7a8(insert_customer.php)\uc5d0\uc11c \uc120\ud0dd\ud574 \uc8fc\uc138\uc694.');
+            } else {
+                alert(field.label + " 을(를) 입력하세요!");
+            }
+            inputElement.focus();
+            return false;
+        }
+    }
+
+    // ===== 추가: 길이/형식 유효성 체크 =====
+
+    // 1) 고객사: 최소 2자
+    var customerEl = __getField("Customer", "Customer");
+    if (customerEl) {
+        var customer = customerEl.value.trim();
+        if (customer.length < 2) {
+            window.alert('\uace0\uac1d\uc0ac\ub294 \uace0\uac1d\uc0ac \uc785\ub825\ud504\ub85c\uadf8\ub7a8(insert_customer.php)\uc5d0\uc11c \uc120\ud0dd\ud574 \uc8fc\uc138\uc694.');
+            customerEl.focus();
+            return false;
+        }
+    }
+
+    // 2) 구매담당자: 최소 2자
+    var damdangEl = __getField("cDamdang", "cDamdang");
+    if (damdangEl) {
+        var damdang = damdangEl.value.trim();
+        if (damdang.length < 2) {
+            alert("구매담당자는 최소 2자 이상 입력하세요.");
+            damdangEl.focus();
+            return false;
+        }
+    }
+
+    // 3) 전화번호 체크 (숫자 및 - ( ) 만 허용, 숫자만 추리면 최소 8자리)
+    var phoneEl = __getField("cdamdang_Phone", "cdamdang_Phone");
+    if (phoneEl) {
+        var phone = phoneEl.value.trim();
+
+        // 허용 문자 외가 있으면 실패
+        if (!/^[0-9\-\(\)]+$/.test(phone)) {
+            alert("구매담당자 전화 형식이 올바르지 않습니다. (숫자, -, (, ) 만 사용)");
+            phoneEl.focus();
+            return false;
+        }
+
+        // 숫자만 남겨서 길이 체크
+        var phoneDigits = phone.replace(/[^0-9]/g, "");
+        if (phoneDigits.length < 8) {
+            alert("구매담당자 전화는 숫자 기준 최소 8자 이상 입력하세요!");
+            phoneEl.focus();
+            return false;
+        }
+    }
+
+    // 4) 이메일 체크 (일반적인 이메일 패턴)
+    var emailEl = __getField("cdamdang_Email", "cdamdang_Email");
+    if (emailEl) {
+        var email = emailEl.value.trim();
+
+        // 공백 제거(중간 공백도 방지)
+        if (/\s/.test(email)) {
+            alert("구매담당자 이메일에 공백이 포함될 수 없습니다.");
+            emailEl.focus();
+            return false;
+        }
+
+        // 기본 이메일 형식 검사
+        var emailRe = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+        if (!emailRe.test(email)) {
+            alert("구매담당자 이메일 형식이 올바르지 않습니다.");
+            emailEl.focus();
+            return false;
+        }
+    }
+
+
+    /* 매출예상일자(sales_month)가 비어 있거나 선택되지 않은 경우 체크
+    let salesMonth = document.getElementById("sales_month");
+    if (!salesMonth || salesMonth.value.trim() === "") {
+        alert("매출예상월을 선택하세요!");
+        salesMonth.focus();
+        return false;
+    }
+    */
+
+    /* QUOT or ORDER requires amount, margin, rate, possible */
+    var __scStepEl = __getField("sc_Step", "sc_Step");
+    var __scStepVal = __scStepEl ? String(__scStepEl.value || "").replace(/^\s+|\s+$/g, "") : "";
+    if (__scStepVal === "견적" || __scStepVal === "수주") {
+      var __cmEl = __getField("contract_Money", "contract_Money");
+      var __mrEl = __getField("margin_Rate", "margin_Rate");
+      var __pfEl = __getField("Profit", "Profit");
+      var __psEl = __getField("possible", "possible");
+      var __cm = __cmEl ? String(__cmEl.value || "").replace(/,/g, "").replace(/^\s+|\s+$/g, "") : "";
+      var __mr = __mrEl ? String(__mrEl.value || "").replace(/^\s+|\s+$/g, "") : "";
+      var __pf = __pfEl ? String(__pfEl.value || "").replace(/,/g, "").replace(/^\s+|\s+$/g, "") : "";
+      var __ps = __psEl ? String(__psEl.value || "").replace(/^\s+|\s+$/g, "") : "";
+      var __psOk = (__ps === "100" || __ps === "75" || __ps === "50" || __ps === "25");
+      if (__cm === "" || __mr === "" || __pf === "" || !__psOk || isNaN(Number(__cm)) || Number(__cm) <= 0) {
+        alert("견적 또는 수주 단계에서는 견적금액, 마진금액, 이익률, 거래가능성을 모두 입력해야 합니다.");
+        if (__cmEl && (__cm === "" || isNaN(Number(__cm)) || Number(__cm) <= 0)) { __cmEl.focus(); }
+        else if (__mrEl && __mr === "") { __mrEl.focus(); }
+        else if (__pfEl && __pf === "") { __pfEl.focus(); }
+        else if (__psEl) { __psEl.focus(); }
+        return false;
+      }
+    }
+
+    // 모든 필드가 정상적으로 입력되었을 경우, form을 제출
+    var ncdEl = document.getElementById("next_CheckDate");
+    var ncdPost = document.getElementById("next_CheckDate_post");
+    if (ncdEl) ncdEl.disabled = false;
+    if (ncdPost && ncdEl && ncdEl.value) ncdPost.value = ncdEl.value;
+    var ncdVal = (ncdPost && ncdPost.value) ? ncdPost.value : (ncdEl ? ncdEl.value : "");
+    if (!scRegistNextCheckDateOk(ncdVal)) return false;
+    alert("입력하신 데이터의 유효성 검사 통과하였습니다. \n 데이터를 저장하시겠습니까?");
+    document.bbsForm.submit();
+}
+
+function send_post_quot() {
+
+    // 기존 send_post()와 동일한 검증 로직 재사용
+    if (send_post() === false) {
+        return false;
+    }
+
+    // mode 값을 추가하기 위한 hidden input 생성
+    var form = document.bbsForm;
+
+    var modeInput = document.createElement("input");
+    modeInput.type = "hidden";
+    modeInput.name = "mode_mode";
+    modeInput.value = "quot_regist";
+
+    form.appendChild(modeInput);
+
+    // 최종 submit
+    form.submit();
+}
+
+// sc_regist.php의 <script> 태그 내부에 추가
+function send_post_excel() {
+    // 1. 유효성 검사 (기존 send_post 로직 활용)
+    if (send_post() === false) {
+        return false;
+    }
+
+    var form = document.bbsForm;
+
+    // 2. mode_mode 값을 담을 hidden 필드가 없다면 생성, 있다면 값만 변경
+    var modeInput = form.querySelector("input[name='mode_mode']");
+    if (!modeInput) {
+        modeInput = document.createElement("input");
+        modeInput.type = "hidden";
+        modeInput.name = "mode_mode";
+        form.appendChild(modeInput);
+    }
+    
+    // 이 버튼의 목적에 맞는 모드 값 설정
+    modeInput.value = "quot_excel"; 
+
+    // 3. 폼 전송
+    form.submit();
+}
+
+-->
+</script>
+
+<style>
+/* 숫자 입력 input의 기본 화살표 제거 (크롬, 엣지 등) */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* 파이어폭스용 */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* input 전체 영역에서 달력이 호출되도록 설정 */
+input[type="month"] {
+    position: relative;
+}
+
+/* 브라우저 기본 아이콘을 전체 영역으로 확장하고 투명하게 만듦 */
+input[type="month"]::-webkit-calendar-picker-indicator {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    opacity: 0; /* 아이콘을 숨기지만 클릭 영역은 유지 */
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 800px;
+    margin: 0 auto;
+}
+#headtitle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background:#1B6EA3;
+    margin:0 0 5px;
+    padding: 0px;
+    font-family: 'Noto Sans KR', sans-serif !important;
+    font-size: 18px;
+    font-weight: 500;
+    border: none !important; /* border 완전 제거 */
+    outline: none;
+}
+
+/* 헤더 스타일 */
+#headtitle ul {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px;
+    list-style: none;
+    background: #1B6EA3;
+    border-bottom: 1px solid #196493;
+	color:#FFF;
+}
+
+    ul {
+      list-style: none;  /* 기본 리스트 스타일 제거 */
+      margin: 0;
+      padding: 0;
+      display: flex;     /* Flexbox 적용 */
+      width: 100%;
+    }
+
+    li {
+      padding: 5px 10px;
+    }
+
+    .left {
+      justify-self: flex-start; /* 왼쪽 정렬 */
+    }
+
+    .right {
+      margin-left: auto;  /* 자동 여백으로 오른쪽 정렬 */
+    }
+#sc_wform { width:96%; max-width:2000px; min-width:800px;  border-collapse: collapse; font-size:12px; border:1px solid #ddd; margin:10px auto 0px; table-layout: fixed; }
+#sc_wform th { height:45px; border-bottom:1px solid #DDD; background:#FFFFFF; text-align:left; white-space: nowrap; padding-left:10px; font-size:13px; color:#555; letter-spacing:-.5px; }
+#sc_wform th.red { color:#dd3300; }
+#sc_wform th.black { color:black; }
+#sc_wform th.blue { color:blue; }
+#sc_wform th.cs  { background:#fcefc2; }
+#sc_wform th.dark  { border-bottom:1px solid #bbb; }
+#sc_wform th.its { background:#caebf8; }
+#sc_wform th:nth-child(3) { border-left:1px solid #ddd !important; }
+#sc_wform td { width: auto; border-left:1px solid #ddd; border-bottom:1px solid #ddd; text-align:left; padding-left:10px !important; }
+#sc_wform td.dark  { border-bottom:1px solid #bbb; }
+#sc_wform td span.desc  { font-size:11px; color:#666; }
+#sc_wform td select.sel-readonly { pointer-events:none; cursor:default; }
+#sc_wform td input[readonly].pinkbg { cursor:default; }
+#sc_wform td input { text-align:left; padding-left:10px; border:1px solid #ccc; height:35px; background-color:#FFF6E6; font-size:14px; }
+
+#sc_wform td input[type="month"] { text-align:left; padding-left:10px; }
+#sc_wform td input[type="date"] { text-align:left; padding-left:10px; }
+#sc_wform td span.pos { font-size:11px; color:#999; }
+#sc_wform td input.inp_80 { width:80px; }
+#sc_wform td input.inp_100 { width:100px; }
+#sc_wform td input.inp_130 { width:130px; }
+#sc_wform td input.inp_150 { width:150px; }
+#sc_wform td input.inp_170 { width:170px; }
+#sc_wform td input.inp_200 { width:200px; }
+#sc_wform td input.inp_270 { width:100%; max-width:250px; min-width:150px; box-sizing: border-box; }
+#sc_wform td input.inp_300 { width:100%; max-width:300px; min-width:150px; box-sizing: border-box; }
+#sc_wform td input.inp_400 { width:100%; max-width:400px; min-width:250px; box-sizing: border-box; }
+#sc_wform td input.inp_460 { width:460px; }
+#sc_wform td input.inp_700 { width:96%; }
+#sc_wform td input.pinkbg { background-color:#FFF6E6; }
+#sc_wform td input.greenbg { background-color:#e4ffef; }
+#sc_wform td input.bluebg { background-color:#CAF8FF; }
+#sc_wform td select.pinkbg { background-color:#FFF6E6; }
+#sc_wform td select.greenbg { background-color:#e4ffef; }
+#sc_wform td select.bluebg { background-color:#CAF8FF; }
+#sc_wform td select { height:35px; line-height:35px; width: 200px; border:1px solid #ccc; color:#000; font-size:12px; background-color:#FFF6E6; text-align:left; text-align-last:left; padding-left:10px; box-sizing:border-box;}
+#sc_wform td select.sel { height:35px; line-height:35px; padding:0 10px 0 10px !important; width: 300px; border:1px solid #ccc; color:#000; font-size:12px; background-color:#FFF6E6; text-align:left !important; text-align-last:left !important;
+  -webkit-appearance: menulist;
+  -moz-appearance: menulist;
+  appearance: menulist;
+  box-sizing:border-box;
+}
+#sc_wform tr:last-child th,
+#sc_wform tr:last-child td {
+	border-bottom:none; 
+}
+
+/* 전체 입력 필드 래퍼 */
+.won-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+/* \ 기호 박스 스타일 - 입력 필드 높이에 맞춰 조정 */
+.won-box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;  /* 입력 필드 높이에 맞춤 */
+  display: flex;  /* 중앙 정렬을 위한 Flexbox */
+  align-items: center;  /* 수직 중앙 정렬 */
+  justify-content: center;  /* 수평 중앙 정렬 */
+  background-color: #F4F4F4;  /* 박스 배경색 */
+  border: 1px solid #bbb;  /* 박스 테두리 */
+  padding: 0 8px;  /* 내부 여백 조정 */
+  font-size: 13px;  /* \ 기호 크기 */
+  color: #555;
+  font-weight: bold;
+  box-sizing: border-box;
+  pointer-events: none;  /* 입력 방해 방지 */
+}
+
+/* 입력 필드 스타일 */
+.won-wrapper input {
+  padding-left: 45px;  /* \ 박스 공간 확보 */
+  box-sizing: border-box;
+  width: 185px;
+  text-align: right;
+  padding-right: 10px;
+  height: 36px;  /* 입력 필드 높이 명시적으로 설정 */
+  border: 1px solid #bbb;
+}
+
+#sc_wform td .won-wrapper input,
+#sc_wform td input.won {
+  text-align: right !important;
+  padding-left: 45px;
+  padding-right: 10px;
+}
+#sc_wform td .ratio-wrapper input.ratio {
+  text-align: right !important;
+}
+input.won { font-size:12px; font-family:'Lato',sans-serif; }
+
+/* 입력 필드 포커스 시 테두리 스타일 제거 */
+.won-wrapper input:focus {
+  outline: none;  /* 기본 포커스 테두리 제거 */
+  border: 1px solid #ccc;  /* 기존 테두리 유지 */
+  box-shadow: none;  /* 브라우저 기본 포커스 그림자 제거 */
+}
+
+/* \ 기호 박스 포커스 시 테두리 유지 */
+.won-wrapper:focus-within .won-box {
+  border: 1px solid #ccc;  /* 포커스 시에도 테두리 유지 */
+}
+
+   .ratio-wrapper {
+      position: relative;
+      display: inline-block;
+      width: 100px;
+      vertical-align: middle;
+    }
+    .possible-label {
+      display: inline-block;
+      margin: 0 8px 0 43px;
+      vertical-align: middle;
+      color: #333;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    /* % 기호 박스 스타일 */
+    .ratio-box {
+      position: absolute;
+      right: 0;  /* 오른쪽에 위치 */
+      top: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #F4F4F4;  /* 박스 배경색 */
+      border: 1px solid #bbb;  /* 박스 테두리 */
+      padding: 0 6px;  /* 내부 여백 */
+      font-size: 13px;
+      color: #555;
+      font-weight: bold;
+      box-sizing: border-box;
+      pointer-events: none;  /* 입력 방해 방지 */
+    }
+
+    /* 입력 필드 스타일 */
+    .ratio-wrapper.possible-wrap {
+      width: 100px;
+    }
+    #sc_wform td .ratio-wrapper select.ratio,
+    .ratio-wrapper select.ratio {
+      padding: 0 28px 0 6px;
+      box-sizing: border-box;
+      width: 100px !important;
+      min-width: 100px;
+      max-width: 100px;
+      text-align: right;
+      height: 36px;
+      line-height: 34px;
+      border: 1px solid #ccc;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+    }
+    #sc_wform td select#possible.sel,
+    #sc_wform td select#possible {
+      -webkit-appearance: none !important;
+      -moz-appearance: none !important;
+      appearance: none !important;
+      width: 80px !important;
+      min-width: 80px !important;
+      max-width: 80px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+      text-align: center !important;
+      text-align-last: center !important;
+      -moz-text-align-last: center;
+      background-image: none !important;
+    }
+    #sc_wform td select#possible option {
+      text-align: center;
+      padding: 0;
+    }
+
+    .ratio-wrapper input.ratio {
+      padding-right: 15px;  /* % 기호 박스 공간 확보 */
+      box-sizing: border-box;
+      width: 100px;  /* 고정 너비 */
+      text-align: right;
+      height: 36px;
+      border: 1px solid #ccc;
+    }
+
+    input.ratio {  font-size:12px; font-family:'Lato',sans-serif; text-align:right;padding-right:35px;  }
+
+/* 입력 필드 포커스 시 테두리 스타일 제거 */
+.ratio-wrapper input:focus {
+  outline: none;  /* 기본 포커스 테두리 제거 */
+  border: 1px solid #bbb;  /* 기존 테두리 유지 */
+  box-shadow: none;  /* 브라우저 기본 포커스 그림자 제거 */
+}
+
+/* \ 기호 박스 포커스 시 테두리 유지 */
+.ratio-wrapper:focus-within .ratio-box {
+  border: 1px solid #bbb;  /* 포커스 시에도 테두리 유지 */
+}
+
+
+textarea#memo { width: 90%; border:1px solid #ccc; padding:10px; color:#000; font-size:12px; font-family:'malgun gothic','dotum'; resize:none; background-color:#e4ffef;}
+
+   .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100px;
+      height: 28px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      margin-right: 20px; /* 버튼 간 간격 */
+      transition: background-color 0.3s, color 0.3s;
+      border: 1px solid transparent;
+    }
+
+    /* 저장 버튼 스타일 */
+    .save-button {
+      width:130px; 
+      height:36px;
+      background-color: #F0F0F0;
+      border-color: #BEBEBE;
+      border-radius:5px;
+      letter-spacing:.5px;
+      color:#222;
+    }
+
+    .save-button:hover {
+      color:#F27522;
+    }
+
+    .save-button::before {
+    content: "\f0c7"; /* FontAwesome 체크 아이콘 */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 600;
+    font-size: 16px;
+    margin-right: 5px;
+    color: #777;
+    }
+    .save-button:hover:before {
+    color: #D96C24;
+    }
+
+    /* 취소 버튼 스타일 */
+    .cancel-button {
+      height:36px;
+      border-radius:5px;
+      background-color: #F0F0F0; /* 기본 밝은 회색 */
+      color: #333; /* 기본 글자 색상 */
+      border: 1px solid #ccc;
+      letter-spacing:.5px;
+    }
+
+    .cancel-button:hover {
+      background-color: #404040; /* 마우스 오버 시 어두운 회색 */
+      border: 1px solid #222;
+      color: #FFF; /* 마우스 오버 시 글자 색상 흰색 */
+    }
+
+    /* 취소 버튼 아이콘 */
+    .cancel-button::before {
+        content: "\f00d"; /* FontAwesome X 아이콘 */
+        font-family: "Font Awesome 5 Free";
+        font-weight: 600;
+        font-size: 16px;
+        margin-right: 5px;
+        color: #444;
+    }
+    .cancel-button:hover:before {
+        color:#fff;
+    }
+
+    /* 취소 버튼 스타일 */
+    .before-button {
+      height:36px;
+      border-radius:5px;
+      background-color: #F0F0F0; /* 기본 밝은 회색 */
+      color: #333; /* 기본 글자 색상 */
+      border: 1px solid #ccc;
+      letter-spacing:.5px;
+    }
+
+    .before-button:hover {
+      color: #000; /* 마우스 오버 시 글자 색상 흰색 */
+    }
+
+    /* 취소 버튼 아이콘 */
+    .before-button::before {
+        content: "\f104"; /* FontAwesome X 아이콘 */
+        font-family: "Font Awesome 5 Free";
+        font-weight: 600;
+        font-size: 16px;
+        margin-right: 5px;
+        color: #777;
+    }
+    .before-button:hover:before {
+        color:#000;
+    }
+
+    /* 저장 버튼 스타일 */
+    .save-quotexcel-button {
+      width:160px;
+      height:36px;
+      background-color: #F0F0F0;
+      border-color: #BEBEBE;
+      border-radius:5px;
+      letter-spacing:.5px;
+      color:#333;
+    }
+
+    .save-quotexcel-button:hover {
+      color:#1B6EA3;
+      font-weight:900 !important;
+    }
+
+
+    /* 저장 버튼 스타일 */
+    .save-quot-button {
+      width:140px;
+      height:36px;
+      background-color: #F0F0F0;
+      border-color: #BEBEBE;
+      border-radius:5px;
+      letter-spacing:.5px;
+      color:#444;
+    }
+
+    .save-quot-button:hover {
+      color:#1B6EA3;
+      font-weight:900 !important;
+    }
+
+
+    .save-quot-button::before {
+    content: "\f303"; /* FontAwesome 체크 아이콘 */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 600;
+    font-size: 14px;
+    margin-right: 5px;
+    color: #888;
+    }
+    .save-quot-button:hover:before {
+    color: #1B6EA3;
+    }
+
+    /* 저장 버튼 스타일 */
+    .quot-button {
+      width:110px;
+      height:36px;
+      background-color: #4B932B;
+      border-color: #418324;
+      border-radius:5px;
+      letter-spacing:.5px;
+    }
+
+    .quot-button:hover {
+      background-color: #333333;
+      border-color:#111111;
+    }
+
+    .quot-button::before {
+    content: "\f477"; /* FontAwesome 체크 아이콘 */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 600;
+    font-size: 16px;
+    margin-right: 5px;
+    color: #eee;
+    }
+    .quot-button:hover:before {
+    color: #fff;
+    }
+
+
+
+
+.item-table-wrapper {
+  width: 96%;             /* 고정된 부모 박스 */
+  margin:5px 5px 5px 20px;
+  overflow-x: auto;          /* x 스크롤 강제 */
+  border-left: 1px solid #ccc;
+  border-right: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+  padding:0px;
+  box-sizing: border-box;
+}
+
+/* 스크롤 영역 */
+.item-table-wrapper::-webkit-scrollbar {
+  height: 10px;  /* X축 스크롤바 높이 */
+}
+
+/* 스크롤 바 배경색 (트랙) */
+.item-table-wrapper::-webkit-scrollbar-track {
+  background-color: #FFFFFF;
+}
+
+/* 스크롤 바 핸들 (움직이는 부분) */
+.item-table-wrapper::-webkit-scrollbar-thumb {
+  background-color: #CCC;  /* 원하는 핸들 색상 */
+  border-radius: 0px;
+}
+
+/* 스크롤 바 호버 시 색상 변경 (선택사항) */
+.item-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background-color: #258DE4;
+}
+
+.item-table {
+  width: 1300px;         /* 테이블 너비는 강제로 넓게 */
+  min-width: 1300px;         /* 테이블 너비는 강제로 넓게 */
+  max-width: 3000px;         /* 테이블 너비는 강제로 넓게 */
+  border-collapse: collapse;
+  font-size: 12px;
+    table-layout: fixed;
+}
+
+.item-table th,
+.item-table td {
+  border: 1px solid #ccc;
+  padding: 5px;
+  text-align: center;
+  white-space: nowrap;
+}
+.item-table th {
+    position: relative;
+}
+.item-table .resize-handle {
+  position:absolute;
+  top:0; right:-3px;       /* 테두리 위에 걸치도록 약간 바깥 */
+  width:6px; height:100%;
+  cursor:col-resize;
+  user-select:none;
+  touch-action:none;
+}
+.item-table .resizing {    /* 드래그 중 비주얼 피드백(선택 방지) */
+  cursor:col-resize !important;
+}
+.item-table th:first-child {
+	border-left:none;
+}
+.item-table td:first-child {
+	border-left:none;
+}
+
+.item-table th:last-child {
+	border-right:none;
+}
+.item-table td:last-child {
+	border-right:none;
+}
+.item-table tbody td input {
+	border:1px solid #ddd;
+	height:25px;
+}
+.item-table tbody td input:focus {
+	border:1px solid #2992eb !important;
+}
+
+.item-table col.col-amount { width: 8%; }
+
+  .item-buttons {
+	width:97%;
+    margin: 10px auto 5px;
+    text-align:left;
+  }
+
+  .item-buttons button {
+    font-size: 14px;
+    margin-right: 2px;
+    padding: 3px 10px !important;
+    cursor: pointer;
+	border:1px solid #bbb;
+	color:#555;
+  }
+  .item-buttons button:hover,active {
+	border:1px solid #258DE4;
+	background:#2992eb;
+	color:#fff;
+	font-weight:bold;
+  }
+
+  .item-buttons button.default {
+    font-size: 14px;
+    margin-left: 5px;
+    padding: 4px 15px 6px !important;
+    cursor: pointer;
+	border:1px solid #196493;
+	color:#EEE;
+	background-color:#1B6EA3;
+  }
+  .item-buttons button.default:hover,active {
+	border:1px solid #222222;
+	background:#333333;
+	color:#fff;
+	font-weight:bold;
+  }
+
+  .item-buttons button.temp_btn {
+    font-size: 14px;
+    margin-right: 10px;
+    padding: 2px 6px;
+    cursor: pointer;
+	border:1px solid #999;
+	color:#333;
+  }
+  .item-buttons button.temp_btn:hover,active {
+	border:1px solid #333;
+	background:#444;
+	color:#fff;
+	font-weight:bold;
+  }
+
+
+
+
+    /* 버튼 컨테이너 정렬 */
+
+    span.magnifier { font-size:13px; opacity:0.4; }
+    span.magnifier:hover,active { opacity:1.0; cursor:pointer; }
+	#Customer_From { width: 50px; border:none !important; font-size:12px; }
+
+/* 부모 컨테이너 전체 중앙 정렬 */
+.page-container {
+  display: flex;
+  justify-content: right;  /* 수평 중앙 정렬 */
+  align-items: center;      /* 수직 중앙 정렬 */
+  height: 80px;            /* 화면 전체 높이 */
+  width: 100%;              /* 전체 너비 */
+  box-sizing: border-box;
+}
+
+/* 버튼 그룹 스타일 */
+.button-container {
+  display: flex;
+  align-items: center;
+}
+
+.ui-datepicker { width:200px; font-size:12px; }
+.ui-datepicker td { padding:0 !important; }
+.ui-datepicker td a,
+.ui-datepicker td span,
+.ui-datepicker td a.ui-state-default,
+.ui-datepicker td a.ui-state-hover,
+.ui-datepicker td a.ui-state-active,
+.ui-datepicker td a.ui-state-highlight {
+  border:1px solid #BBB !important;
+}
+.ui-datepicker td + td a,
+.ui-datepicker td + td span { margin-left:3px !important; }
+.ui-datepicker tr + tr td a,
+.ui-datepicker tr + tr td span { margin-top:3px !important; }
+
+/* 반응형 조정: 화면 크기가 줄어도 th 크기 유지 */
+@media (max-width: 900px) {
+    body {
+	width: 100%;
+    }
+    #sc_wform th {
+	width: 110px !important; /* 고정 크기 유지 */
+    }
+    #sc_wform td {
+	width: auto; /* 가변적으로 줄어듦 */
+    }
+}
+
+td .sc_view-textarea {
+    width: 95%;
+    height: 40px;
+    padding: 8px;
+    border: 1px solid #bbb;
+    border-radius: 0;
+    font-size: 12px;
+    box-sizing: border-box;
+    resize: none; /* 사용자가 크기 조정 가능 */
+        background-color:#e4ffef;
+}
+
+td .sc_view-textarea:focus {
+        border:1px solid #0076bd;
+        outline:none;
+}
+
+</style>
+<style>
+.tooltip-box {
+  background: #333;
+  color: #fff;
+  padding: 6px 10px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight:normal;
+  z-index: 9999;
+  white-space: nowrap;
+  word-break: keep-all;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+  display: none;
+}
+
+.tooltip-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.custom-tooltip {
+    position: absolute;
+    background-color: #333;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    z-index: 9999;
+    display: none;
+    max-width: 800px;
+    white-space: pre-wrap;  /* ← pre-line에서 pre-wrap으로 변경 */
+    line-height: 1.5;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    word-break: break-word;  /* 긴 단어 줄바꿈 */
+}
+
+#itemTable tbody tr input.inp_array {
+	width:99%;
+	background-color:#f3fdff;
+	padding-right:5px;
+}
+#itemTable tbody tr input.inp_array1 {
+	width:93%;
+	text-align:left;
+	background-color:#f3fdff;
+	padding-left:10px;
+}
+#itemTable tbody tr input.inp_array2 {
+	background-color:#f3fdff;
+	padding-right:20px;
+	width:86%;
+    font-size: 12px;
+	color:#000;
+}
+#itemTable tbody tr input.inp_array:focus,
+#itemTable tbody tr input.inp_array1:focus {
+    border: 1px solid #0076bd !important;
+    outline: none; /* 브라우저 기본 파란 테두리 제거 */
+}
+#itemTable tbody tr input.inp_array1:focus {
+	text-align:left;
+	padding-left:10px;
+}
+
+#itemTable input[type="checkbox"] {
+    transform: scale(0.8); /* 크기를 1.5배로 확대 */
+    margin: 3px; /* 위치 조정 필요 시 */
+    appearance: none;          /* 브라우저 기본 모양 제거 */
+    -webkit-appearance: none;  /* 크롬, 사파리용 */
+    -moz-appearance: none;     /* 파이어폭스용 */
+    border: 1px solid #aaa;
+    border-radius: 0;          /* 둥근 모서리 제거 */
+    width: 13px;
+    height: 13px;
+    cursor: pointer;
+}
+
+#itemTable input[type="checkbox"]:checked {
+    background-color: #259ce0;
+    content: "?";
+}
+
+.qty-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 70px;
+}
+
+.qty-wrapper input {
+  width: 100%;
+  text-align: right;
+  padding-right: 26px;
+  box-sizing: border-box;
+  font-size: 14px;
+  height: 26px;
+  line-height: 26px;
+  border: 1px solid #ccc;
+  background-color: white;
+}
+
+.qty-arrows {
+  position: absolute;
+  top: 0px;
+  right: 5px;
+  width: 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 10;
+  background: transparent;
+  color:#999;
+}
+
+.qty-arrows div {
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* 기본 브라우저 화살표 제거 */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+</style>
+<script language="JavaScript" type="text/JavaScript">
+
+	function itemModBOX(ref, event) {
+	   var popupWidth = 600;
+	   var popupHeight = 450;
+	   var window_left = event.screenX + 50;
+	   var window_top = event.screenY - (popupHeight / 2);
+
+	   // 화면 위를 벗어나지 않도록 보정
+	   if (window_top < 0) window_top = 0;
+	   window.open(ref, "itemModBOXWin", 'width=' + popupWidth + ',height=' + popupHeight + ',scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left);
+	}
+
+		let activeRowIndex = null;
+
+        function itemAddBOX(index, event) {
+          activeRowIndex = index;
+
+          const tr = document.querySelector(`tr[data-row-index="${index}"]`);
+          const inputs = tr.querySelectorAll(".inp_array, .inp_array1, .inp_array2");
+
+          const itemNameInput = tr.querySelector("input[name='item_name[]']");
+          const keyword = itemNameInput ? encodeURIComponent(itemNameInput.value.trim()) : "";
+
+          inputs.forEach(input => {
+            input.style.backgroundColor = "#cbf8ff";
+          });
+
+          const popupWidth = 1100;
+          const popupHeight = 800;
+
+          // ?? 팝업 위치 계산 (event가 키보드 or 마우스 이벤트인지 감지)
+          let left = 200;
+          let top = 100;
+
+          if (event && typeof event.screenX === "number" && event.screenX > 0) {
+            // 마우스 이벤트일 경우
+            left = event.screenX + 50;
+          } else {
+            // 키보드 이벤트 (엔터)일 경우 → 마지막 마우스 위치 사용
+            left = lastMouseX + 50;
+          }
+
+          // 화면 위쪽 벗어나는 경우 방지
+          if (top < 0) top = 0;
+
+          const url = `insert_items.php?index=${index}&sel_opt=itemnm&keyword=${keyword}`;
+
+          const popup = window.open(url, "itemAddBOXWin",
+            `width=${popupWidth},height=${popupHeight},left=${left},top=${top},scrollbars=yes`);
+
+          const timer = setInterval(() => {
+            if (popup.closed) {
+              clearInterval(timer);
+              handlePopupClose(index);
+            }
+          }, 300);
+        }
+
+		function handlePopupClose(index) {
+		  const tr = document.querySelector(`tr[data-row-index="${index}"]`);
+		  const itemNameInput = tr.querySelector("input[name='item_name[]']");
+
+		  const inputs = tr.querySelectorAll(".inp_array, .inp_array1");
+
+		  if (!itemNameInput || itemNameInput.value.trim() === "") {
+		    // 값이 없으면 배경 원래대로
+		    inputs.forEach(input => {
+		      input.style.backgroundColor = "";
+		    });
+		  } else {
+		    // 값이 있으면 고정 색상 유지
+		    inputs.forEach(input => {
+		      input.style.backgroundColor = "#cbf8ff";
+		    });
+		  }
+		}
+
+		function applyInputHighlight(inputs) {
+		  inputs.forEach(input => {
+		    input.style.backgroundColor = "#cbf8ff";
+		    input.style.border = "1px solid #7fc9e7";
+		  });
+		}
+
+
+		function formatNumber(value) {
+		  value = String(value).replace(/[^\d]/g, '');
+		  if (value === '') return '';
+		  return value.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+		}
+
+		function parseNumber(str) {
+		  return parseInt(str.replace(/,/g, '')) || 0;
+		}
+
+
+		document.addEventListener("input", function(e) {
+		  const input = e.target;
+		  const name = input.name;
+
+		  if (name === "item_price[]" || name === "item_qty[]") {
+		    const row = input.closest("tr");
+
+		    const priceInput = row.querySelector("input[name='item_price[]']");
+		    const qtyInput   = row.querySelector("input[name='item_qty[]']");
+		    const totalInput = row.querySelector("input[name='item_total[]']");
+
+		    const price = parseNumber(priceInput.value);
+		    const qty   = parseNumber(qtyInput.value);
+
+		    const total = price * qty;
+
+		    priceInput.value = formatNumber(price);
+		    qtyInput.value   = formatNumber(qty);
+		    totalInput.value = formatNumber(total);
+		  }
+
+		  // VAT, 금액도 천단위 콤마 적용
+		  if (["item_total[]"].includes(name)) {
+		    input.value = formatNumber(input.value);
+		  }
+		});
+
+//-->
+</script>
+
+<body>
+<div id="headtitle">
+	<ul>
+		<li class="left">영업기회 신규등록</li>
+		<li class="right">
+		</li>
+	</ul>
+</div>
+    <form method='post' name='bbsForm' action='#' enctype='multipart/form-data'>
+	<input type="hidden" name="regist_return_url" value="/its/newcrm/sc_regist.php">
+	<input type="hidden" name="Salesman" value="정두빈">
+      <table id="sc_wform" border="0" cellpadding="0" cellspacing="0">
+	    <colgroup>
+		<col width="150px"></col>
+		<col>
+		<col width="150px"></col>
+		<col>
+	    </colgroup>
+
+		<tr>
+			<th>영업기회명 <font color="#DD3300">＊</font></th>
+			<td colspan="3">
+			    <input type="text"
+				   name="sc_Title"
+				   id="sc_Title"
+				   class="sc_view-input sc_view-title-input greenbg inp_700 greenbg"
+				   value=""
+				   data-tooltip-id="tooltip1" autocomplete="off">
+			</td>
+		</tr>
+                <tr>
+                        <th>영업기회 발생경로 <font color="#DD3300">＊</font></th>
+                        <td>
+                                <select class="sel greenbg" name="sc_From" id="sc_From" style="width:250px;">
+                                        <option value="">선택</option>
+                                        <option value="기존고객">기존고객</option>
+                                        <option value="-------">--- 아래는 신규고객 ---</option>
+                                        <option value="협력채널">협력채널</option>
+                                        <option value="온라인문의">온라인문의</option>
+                                        <option value="전화문의">전화문의</option>
+                                        <option value="이메일문의">이메일문의</option>
+                                        <option value="채팅상담">채팅상담</option>
+                                        <option value="지인소개">지인소개</option>
+                                        <option value="직접발굴">직접발굴</option>
+                                        <option value="기타">기타</option>
+                                </select>
+                        </td>
+                        <th>영업기회단계  <font color="#DD3300">＊</font></th>
+                        <td>
+                                <select class="sel greenbg" name="sc_Step" id="sc_Step" style="width:250px;">
+                                        <option value="">선택</option>
+                                        <option value="기회인지">기회인지</option>
+                                        <option value="견적">견적</option>
+                                        <option value="수주">수주</option>
+                                        <!-- <option value="납품">납품</option> -->
+                                        <!-- <option value="계산서발행">계산서발행</option> -->
+                                </select>
+                        </td>
+                </tr>
+                <tr>
+                        <th>견적금액</th>
+                        <td><div class="won-wrapper"><div class="won-box">&#x20A9;</div> <!-- \ 기호 박스 추가 --><input type="text" name="contract_Money" id="contract_Money" class="inp_150 won greenbg" autocomplete="off"> &nbsp; <span class="desc">(VAT별도)</span></div></td>
+                        <th>이익률</th>
+                        <td>
+                          <div class="ratio-wrapper"><input type="text" name="margin_Rate" id="margin_Rate" class="inp_80 ratio greenbg" autocomplete="off"><div class="ratio-box">%</div></div>
+                          <span class="possible-label">※ 거래가능성</span>
+                          <select name="possible" id="possible" class="sel greenbg" style="width:80px;">
+                            <option value="">선택</option>
+                            <option value="100">거래확정</option>
+                            <option value="75">높음</option>
+                            <option value="50">반반</option>
+                            <option value="25">낮음</option>
+                          </select>
+                        </td>
+                </tr>
+                <tr>
+                        <th class="dark">마진금액</th>
+                        <td class="dark"><div class="won-wrapper"><div class="won-box">&#x20A9;</div> <!-- \ 기호 박스 추가 --><input type="text" name="Profit" id="Profit" class="inp_150 won greenbg" autocomplete="off"> &nbsp; <span class="desc">견적금액 * 이익률 (VAT별도)</span></div></td>
+                        <th class="dark">매출발생 예정월</th>
+			            <td class="dark"><input type="month" name="sales_month" id="sales_month" class="inp_270 greenbg" placeholder="날짜선택입력" style="cursor:pointer">
+                        </td>
+                </tr>
+		<tr>
+			<th>고객사 <font color="#DD3300">＊</font></th>
+			<td><input type="text" name="Customer" id="Customer" class="inp_270 pinkbg" autocomplete="off" readonly style="cursor:pointer"> &nbsp; <span class="magnifier">&#128269;</span><span class="customer-hint" style="display:block;margin-top:5px;font-size:11px;color:#666;white-space:nowrap;">세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다</span>
+				<!--<input type="hidden" name="added_from" id="added_from">--></td>
+            <th>구매담당자 <font color="#DD3300">＊</font></th>
+            <td>
+                <input type="text" name="cDamdang" id="cDamdang" class="inp_270 pinkbg" autocomplete="off" readonly> &nbsp; <span class="magnifier">&#128269;</span>
+            </td>
+        </tr>
+		<tr>
+            <th>구매담당 전화 <font color="#DD3300">＊</font></th>
+                        <td><input type="text" name="cdamdang_Phone" id="cdamdang_Phone" class="inp_270 pinkbg" autocomplete="off" readonly> <span class="desc"> &nbsp; 고객사불러오면 자동입력됨</span></td>
+
+            <th>구매담당 이메일 <font color="#DD3300">＊</font></th>
+            <td>
+                <input type="text" name="cdamdang_Email" id="cdamdang_Email" class="inp_270 pinkbg" autocomplete="off">
+            </td>
+        </tr>
+		<tr>
+            <th>기존고객/신규고객 <font color="#DD3300">＊</font></th>
+            <td>
+                 <select class="sel pinkbg sel-readonly" name="NewOld" id="NewOld" tabindex="-1" onfocus="this.blur();" onmousedown="return false;" onkeydown="return false;" style="width:250px;">
+                      <option value=""></option>
+                      <option value="기존">기존</option>
+                      <option value="신규">신규</option>
+                 </select> <span class="desc"> &nbsp; 고객사불러오면 자동입력됨</span>
+           </td>
+		    <th>고객사유형 <font color="#DD3300">＊</font></th>
+			<td>
+                                <select class="sel pinkbg" name="custType" id="custType" style="width:250px;">
+                                        <option value="">선택</option>
+                                        <option value="최종고객사">최종고객사</option>
+                                        <option value="유통파트너">유통파트너</option>
+                                        <option value="솔루션파트너">솔루션파트너</option>
+                                        <option value="개인">개인</option>
+                                        <option value="기타">기타</option>
+                                </select><span id="EndUserWrap" style="display:none;margin-left:10px;vertical-align:middle;"><input type="text" name="EndUser" id="EndUser" class="inp_150 pinkbg" style="width:150px;" value="" placeholder="최종고객사명" autocomplete="off"></span>
+
+			</td>
+		</tr>
+		<tr>
+            <th>영업기회등록일</th>
+            <td colspan="3">
+                <input type="text" name="wdate" id="wdate" class="inp_150 greenbg" value="2026-12-08" autocomplete="off" placeholder="YYYY-MM-DD" title="등록일" disabled="disabled">
+                <input type="text" name="wtime" id="wtime" class="inp_100 greenbg" value="10:55:49" autocomplete="off" placeholder="HH:MM:SS" title="등록시각" style="margin-left:6px;" disabled="disabled">
+                <label style="margin-left:10px; white-space:nowrap;">
+                    <input type="checkbox" name="wdate_prev_input" id="wdate_prev_input" value="Y"> 이전날짜입력
+                </label>
+                <span class="desc" id="wdate_preview"> &nbsp; ( 체크시 : 입력날자로 등록, 미체크시: 저장싯점의 날짜로 등록)</span>
+            </td>
+		</tr>
+		<tr>
+            <th>영업기회 다음 체크일자</th>
+            <td>
+                <input type="hidden" name="next_CheckDate" id="next_CheckDate_post" value=""><input type="text" id="next_CheckDate" class="inp_150 greenbg" autocomplete="off" placeholder="YYYY-MM-DD" readonly="readonly" style="cursor:pointer" value=""><label style="margin-left:30px;font-size:12px;color:#777;white-space:nowrap;vertical-align:middle;">※ 체크일자 알람설정 : <input type="hidden" name="alarm_off" value="Y"><input type="checkbox" name="alarm_off" value="N" checked="checked" style="width:16px;height:16px;margin:0 0 0 6px;padding:0;vertical-align:middle;background:none;border:none;"></label>
+            </td>
+            <th>다음체크일자 설정이유</th>
+            <td>
+                <input type="text" name="next_CheckDate_reason" id="next_CheckDate_reason" class="inp_270" autocomplete="off" value="">
+            </td>
+		</tr>
+		</table>
+        <p style="margin:10px 0px 0px 30px; text-align:left; color:blue">※ '고객사'는 반드시 <font color=red>『검색후 선택하여』</font> 입력해야 합니다. &nbsp; 고객등록없이 저장 안됩니다.</p>
+		<script>
+function scRegistNowTimeString() {
+  var now = new Date();
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  return pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+}
+function scRegistNormalizeTimeInput(val) {
+  val = String(val || '').replace(/^\s+|\s+$/g, '');
+  if (!val) return scRegistNowTimeString();
+  var parts = val.replace(/[^0-9:]/g, '').split(':');
+  var h = parseInt(parts[0], 10); if (isNaN(h) || h < 0 || h > 23) h = new Date().getHours();
+  var m = parseInt(parts[1], 10); if (isNaN(m) || m < 0 || m > 59) m = 0;
+  var s = parseInt(parts[2], 10); if (isNaN(s) || s < 0 || s > 59) s = 0;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  return pad(h) + ':' + pad(m) + ':' + pad(s);
+}
+function scRegistToggleWdateManual() {
+  var chk = document.getElementById('wdate_prev_input');
+  var dEl = document.getElementById('wdate');
+  var tEl = document.getElementById('wtime');
+  var manual = !!(chk && chk.checked);
+  if (dEl) dEl.disabled = !manual;
+  if (tEl) tEl.disabled = !manual;
+  scRegistRefreshWdatePreview();
+}
+function scRegistRefreshWdatePreview() {
+  var dEl = document.getElementById('wdate');
+  var tEl = document.getElementById('wtime');
+  var pEl = document.getElementById('wdate_preview');
+  var chk = document.getElementById('wdate_prev_input');
+  if (!pEl) return;
+  if (!chk || !chk.checked) {
+    pEl.innerHTML = ' &nbsp; ( 체크시 : 입력날자로 등록, 미체크시: 저장싯점의 날짜로 등록)';
+    return;
+  }
+  if (!dEl || !tEl) return;
+  var d = (dEl.value || '').replace(/^\s+|\s+$/g, '');
+  var t = scRegistNormalizeTimeInput(tEl.value);
+  tEl.value = t;
+  pEl.innerHTML = ' &nbsp; ' + (d ? (d + ' ' + t) : '(날짜 미입력)');
+}
+$(function() {
+  $("#wdate").datepicker({
+    dateFormat: 'yy-mm-dd',
+    prevText: '이전 달',
+    nextText: '다음 달',
+    monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+    monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+    dayNames: ['일','월','화','수','목','금','토'],
+    dayNamesShort: ['일','월','화','수','목','금','토'],
+    dayNamesMin: ['일','월','화','수','목','금','토'],
+    showMonthAfterYear: true,
+    yearSuffix: '년',
+    onSelect: function() { scRegistRefreshWdatePreview(); }
+  });
+  $('#wdate, #wtime').on('change blur', scRegistRefreshWdatePreview);
+  $('#wdate_prev_input').on('change click', scRegistToggleWdateManual);
+  (function () {
+    var src = "#""#wdate").datepicker("option");
+    var opt = {};
+    var k;
+    for (k in src) {
+      if (src.hasOwnProperty(k) && k !== "onSelect" && k !== "disabled") opt[k] = src[k];
+    }
+    opt.dateFormat = "yy-mm-dd";
+    opt.disabled = false;
+    opt.beforeShow = function () {
+      var el = document.getElementById("next_CheckDate");
+      window.__ncheckPrev = el ? el.value : "";
+    };
+    opt.onSelect = function (dateText) {
+      var el = document.getElementById("next_CheckDate");
+      var post = document.getElementById("next_CheckDate_post");
+      if (!scRegistNextCheckDateOk(dateText)) {
+        var prev = window.__ncheckPrev || "";
+        if (el) el.value = prev;
+        if (post) post.value = prev;
+        return;
+      }
+      if (el) { el.disabled = false; el.value = dateText; }
+      if (post) post.value = dateText;
+    };
+    var ncd = document.getElementById("next_CheckDate");
+    if (ncd) ncd.disabled = false;
+    $("#next_CheckDate").prop("disabled", false).datepicker(opt);
+  })();
+  scRegistToggleWdateManual();
+});
+</script>
+		<script>
+
+document.addEventListener('DOMContentLoaded', function () {
+  const profitInput = document.querySelector("#Profit");
+  if (profitInput) {
+    // profitInput.addEventListener("keyup", updateContractMoneyByTotal);
+  }
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  const profitInput = document.querySelector("#Profit");
+
+  if (profitInput) {
+   // profitInput.addEventListener("keyup", updateContractMoneyByTotal);
+
+    // ?? 입력 후 포커스 벗어나면 콤마 형식으로 자동 포맷
+    profitInput.addEventListener("blur", function () {
+      let value = unformatNumber(profitInput.value);
+      profitInput.value = formatNumber(value);
+    });
+  }
+
+
+
+
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+  const profitInput = document.querySelector("#Profit");
+  const contractInput = document.querySelector("#contract_Money");
+  const marginRateInput = document.querySelector("#margin_Rate");
+
+
+  // 추가: contract_Money 직접 수정 시 Profit 자동계산
+  if (contractInput) {
+    contractInput.addEventListener("keyup", updateProfitByMarginRate);
+  }
+
+
+
+// Profit 입력 시 → margin 계산
+if (profitInput) {
+  profitInput.addEventListener("keyup", function () {
+    const contractValue = unformatNumber(contractInput.value);
+    const profitValue = unformatNumber(profitInput.value);
+
+    if (contractValue > 0) {
+      const margin = (profitValue / contractValue) * 100;
+      marginRateInput.value = margin.toFixed(1);
+    } else {
+      marginRateInput.value = '';
+    }
+  });
+}
+
+
+
+
+  // 추가: margin_Rate 입력 시 Profit 자동계산
+  if (marginRateInput) {
+    marginRateInput.addEventListener("keyup", updateProfitByMarginRate);
+  }
+
+});
+
+		document.addEventListener("DOMContentLoaded", function () {
+		  // 전체 선택 체크박스 클릭 시
+		  document.getElementById("selectAll").addEventListener("change", function () {
+		    const checked = this.checked;
+		    const checkboxes = document.querySelectorAll('input[name="sel[]"]');
+		    checkboxes.forEach(cb => cb.checked = checked);
+		  });
+		});
+
+		// ? 나머지 함수들은 그대로 유지
+
+		let itemIndex = 0;
+
+		function addItemRow() {
+		  const tbody = document.querySelector("#itemTable tbody");
+		  const tr = document.createElement("tr");
+		  tr.setAttribute("data-row-index", itemIndex); // 고유 index 설정
+
+		  tr.innerHTML = `
+		    <td><input type="checkbox" name="sel[]"><input type="hidden" name="added_from[]" size="9"></td>
+		    <td>
+		      <input type="text" name="item_name[]" class="inp_array1">
+		      <a href="javascript:void(0)" onclick="itemAddBOX(${itemIndex}, event)" style="text-decoration:none">
+			<span style="margin-left:5px; font-size:14px;">+</span>
+		      </a>
+		    </td>
+		    <td><input type="text" name="item_spec[]" class='inp_array1'></td>
+		    <td><input type="text" name="item_price[]" class="inp_array" style="text-align:right;" oninput="updatePriceAndVat(this)"></td>
+
+		<td>
+		  <div class="qty-wrapper">
+		    <input type="number" name="item_qty[]" class="inp_array2" value="1" min="1"
+			   oninput="updateTotalOnly(this)">
+		    <div class="qty-arrows">
+		      <div onclick="changeQty(this, 1)">▲</div>
+		      <div onclick="changeQty(this, -1)">▼</div>
+		    </div>
+		  </div>
+		</td>
+
+		    <td><input type="text" name="item_total[]" class='inp_array' style="text-align:right;" readonly></td>
+		    
+		    <td><input type="text" name="cate1[]" class='inp_array'></td>
+		    <td><input type="text" name="cate2[]" class='inp_array'></td>
+		    <td><input type="text" name="cate3[]" class='inp_array'></td>
+		    <td>
+		      <input type="text" name="item_note[]" class='inp_array'>
+		      <input type="hidden" name="item_code[]" class='inp_array'>
+		    </td>
+		  `;
+
+		  tbody.appendChild(tr);
+		  itemIndex++;
+
+		  // 새로 추가된 체크박스에 이벤트 리스너 추가
+		  const newCheckbox = tr.querySelector('input[name="sel[]"]');
+		  newCheckbox.addEventListener("change", updateSelectAllStatus);
+		}
+
+function updateContractMoneyByTotal() {
+  const totalInputs = document.querySelectorAll("input[name='item_total[]']");
+  let total = 0;
+
+  totalInputs.forEach(input => {
+    total += unformatNumber(input.value);
+  });
+
+  const contractInput = document.querySelector("#contract_Money");
+
+  // ?? 항목이 있을 때만 contract_Money 갱신
+  if (contractInput && total > 0) {
+    contractInput.value = formatNumber(total);
+  }
+
+  // Profit → margin_Rate 계산
+  const profitInput = document.querySelector("#Profit");
+  const marginRateInput = document.querySelector("#margin_Rate");
+
+  if (profitInput && marginRateInput) {
+    let profitValue = unformatNumber(profitInput.value);
+    let contractValue = unformatNumber(contractInput.value);
+
+    if (contractValue > 0) {
+      let marginRate = (profitValue / contractValue) * 100;
+      marginRateInput.value = marginRate.toFixed(1);
+    } else {
+      marginRateInput.value = '';
+    }
+  }
+}
+
+function updateProfitByMarginRate() {
+  const contractInput = document.querySelector("#contract_Money");
+  const marginRateInput = document.querySelector("#margin_Rate");
+  const profitInput = document.querySelector("#Profit");
+
+  if (contractInput && marginRateInput && profitInput) {
+    let contractValue = unformatNumber(contractInput.value);
+    let marginRate = parseFloat(marginRateInput.value);
+
+    if (contractValue > 0 && !isNaN(marginRate)) {
+      let profit = contractValue * (marginRate / 100);
+      profitInput.value = formatNumber(profit);  // ? 콤마포함 형식으로 표시
+    } else {
+      profitInput.value = '';
+    }
+  }
+}
+
+		function updatePriceAndVat(inputElem) {
+		  const tr = inputElem.closest("tr");
+		  const priceInput = tr.querySelector("input[name='item_price[]']");
+		  const qtyInput   = tr.querySelector("input[name='item_qty[]']");
+		  const totalInput = tr.querySelector("input[name='item_total[]']");
+
+		  const price = unformatNumber(priceInput.value);
+		  const qty   = unformatNumber(qtyInput.value);
+
+		  const total = price * qty;
+
+		  priceInput.value = formatNumber(price);
+		  if (totalInput)  totalInput.value = formatNumber(total);
+
+		  updateContractMoneyByTotal();
+		}
+
+		function updateTotalOnly(inputElem) {
+		  const tr = inputElem.closest("tr");
+		  const priceInput = tr.querySelector("input[name='item_price[]']");
+		  const qtyInput   = tr.querySelector("input[name='item_qty[]']");
+		  const totalInput = tr.querySelector("input[name='item_total[]']");
+
+		  // ? 반드시 콤마 제거 후 숫자로 변환
+		  const price = unformatNumber(priceInput.value);
+		  const qty   = unformatNumber(qtyInput.value);
+
+		  const total = price * qty;
+
+		  if (totalInput) totalInput.value = formatNumber(total);
+
+		  updateContractMoneyByTotal();
+		}
+
+		function changeQty(elem, delta) {
+		  const tr = elem.closest("tr");
+		  const qtyInput = tr.querySelector('input[name="item_qty[]"]');
+		  let value = parseInt(qtyInput.value) || 0;
+		  value += delta;
+		  if (value < 1) value = 1;  // ? 최소 수량은 1
+		  qtyInput.value = value;
+		  recalcRow(qtyInput);
+		}
+
+		function recalcRow(inputElem) {
+		  const tr = inputElem.closest("tr");
+		  const priceInput = tr.querySelector('input[name="item_price[]"]');
+		  const qtyInput = tr.querySelector('input[name="item_qty[]"]');
+		  const totalInput = tr.querySelector('input[name="item_total[]"]');
+
+		  if (!priceInput || !qtyInput || !totalInput) return;
+
+		  const price = unformatNumber(priceInput.value);
+		  const qty   = unformatNumber(qtyInput.value);
+
+		  const total = price * qty;
+
+		  totalInput.value = formatNumber(total);
+
+		  updateContractMoneyByTotal();
+		}
+
+
+		function updateSelectAllStatus() {
+		  const checkboxes = document.querySelectorAll('input[name="sel[]"]');
+		  const selectAll = document.getElementById("selectAll");
+
+		  const allChecked = checkboxes.length > 0 && Array.from(checkboxes).every(cb => cb.checked);
+		  selectAll.checked = allChecked;
+		}
+
+		function deleteSelectedRows() {
+		  const tbody = document.querySelector("#itemTable tbody");
+		  const rows = tbody.querySelectorAll("tr");
+
+		  rows.forEach(row => {
+		    const checkbox = row.querySelector('input[type="checkbox"]');
+		    if (checkbox && checkbox.checked) {
+		      tbody.removeChild(row);
+		    }
+		  });
+
+		  // 삭제 후 index 재정렬
+		  const remainingRows = tbody.querySelectorAll("tr");
+		  remainingRows.forEach((row, idx) => {
+		    row.setAttribute("data-row-index", idx);
+
+		    const plusBtn = row.querySelector("a");
+		    if (plusBtn) {
+		      plusBtn.setAttribute("onclick", `itemAddBOX(${idx}, event)`);
+		    }
+		  });
+
+		  // 다음 추가될 index도 현재 tr 개수 기준으로 맞춤
+		  itemIndex = remainingRows.length;
+
+		  // ? 전체 선택 상태 업데이트 (트릭 해결)
+		  updateSelectAllStatus();
+
+		  updateContractMoneyByTotal();
+		}
+
+		function openItemPopup(event) {
+		    const offsetX = 100;  // 커서 오른쪽으로 50px
+		    const offsetY = 100; // 화면 top에서 100px 고정
+
+		    const left = event.screenX + offsetX;
+		    const top = offsetY;
+
+		    const url = "item_regist.html";
+		    const options = `width=800,height=500,left=${left},top=${top},scrollbars=yes`;
+		    window.open(url, "itemPopup", options);
+		}
+
+		</script>
+
+        <div class="page-container">
+          <div class="button-container">
+            <a href="#" class="button before-button" onclick="goBackOrClose(); return false;">이전으로</a>
+            <a href="javascript:send_post()" class="button save-button">저장후 종료</a>
+            <a href="javascript:send_post_excel()" class="button save-quotexcel-button"><img src="img/excel.jpg" border="0" width="20px"> &nbsp;저장&견적서첨부</a>
+          </div>
+        </div>
+
+
+   </form>
+<script type="text/javascript">(function(){var PARTNER='\uC720\uD1B5\uD30C\uD2B8\uB108';function syncEndUser(doFocus,fromChange){var ct=document.getElementById('custType');var wrap=document.getElementById('EndUserWrap');var eu=document.getElementById('EndUser');if(!ct||!wrap||!eu)return;if(ct.value===PARTNER){wrap.style.display='inline-block';if(doFocus){try{eu.focus();if(eu.select)eu.select();}catch(e){}}}else{wrap.style.display='none';if(fromChange){eu.value='';}}}function bindEndUser(){var ct=document.getElementById('custType');if(!ct)return;if(ct.attachEvent){ct.attachEvent('onchange',function(){syncEndUser(true,true);});}else{ct.addEventListener('change',function(){syncEndUser(true,true);});}syncEndUser(false,false);}if(document.readyState==='complete'||document.readyState==='interactive'){bindEndUser();}else if(window.addEventListener){window.addEventListener('DOMContentLoaded',bindEndUser);}else{window.attachEvent('onload',bindEndUser);}})();</script>
+</body>
+<script>
+function goBackOrClose() {
+    // 1. 이전 기록(history)이 1개보다 많을 때만 back 시도
+    // (보통 첫 접속 시 history.length는 1입니다)
+    if (document.referrer && document.referrer.indexOf(location.hostname) !== -1 && window.history.length > 1) {
+        history.back();
+    } 
+    // 2. 돌아갈 곳이 없으면 창 닫기 시도
+    else {
+        window.close();
+
+        // 3. 보안 정책으로 창이 안 닫힐 경우를 대비한 처리
+        setTimeout(function() {
+            if (!window.closed) {
+                // 팝업이 아니어서 안 닫히는 경우, 사용자에게 알리거나 메인으로 이동
+                if (confirm("이전 페이지가 없습니다. 창을 닫으시겠습니까? (브라우저 설정에 따라 닫히지 않을 수 있습니다.)")) {
+                    window.close();
+                } else {
+                    location.href = "/"; // 닫기 취소 시 메인으로
+                }
+            }
+        }, 100);
+    }
+}
+</script>
+  <!-- JavaScript 기능 추가 -->
+  <script>
+    const wonInputs = document.querySelectorAll('.won');
+
+    // 천 단위 콤마 함수
+
+function unformatNumber(value) {
+  return parseFloat(String(value).replace(/,/g, '')) || 0;
+}
+
+function formatNumber(value) {
+  const num = parseFloat(String(value).replace(/,/g, ''));
+  return isNaN(num) ? '' : num.toLocaleString(undefined, {
+    maximumFractionDigits: 1
+  });
+}
+
+function formatNumberInput(el) {
+  const num = parseFloat(el.value.replace(/,/g, '')) || 0;
+  el.value = formatNumber(num);
+}
+
+    // 숫자 입력 및 실시간 포맷 적용 (견적금액/마진금액 공통)
+    wonInputs.forEach((input) => {
+      input.addEventListener('input', (e) => {
+        let inputValue = String(e.target.value || '').replace(/,/g, ''); // 기존 콤마 제거
+        // 숫자가 아닌 문자/특수문자는 입력 즉시 제거
+        inputValue = inputValue.replace(/\D/g, '');
+        // 천 단위 콤마 포맷 적용
+        e.target.value = formatNumber(inputValue);
+      });
+    });
+  </script>
+  <script>
+    const ratioInput = document.querySelector('.ratio');
+
+    // 입력 이벤트 처리
+    ratioInput.addEventListener('input', (e) => {
+      let value = e.target.value;
+
+      // 소수점과 숫자 이외의 값 제거
+      value = value.replace(/[^0-9.]/g, '');
+
+      // 소수점이 여러 개 입력된 경우 첫 번째 소수점만 유지
+      const parts = value.split('.');
+      if (parts.length > 2) {
+        value = parts[0] + '.' + parts[1];
+      }
+
+      // 정수와 소수점 이하 자리수 제한
+      if (parts.length === 1) {
+        // 소수점이 없는 경우 -> 최대 2자리 숫자 입력 제한
+        value = parts[0].slice(0, 2);
+      } else if (parts.length === 2) {
+        // 소수점이 있는 경우 -> 전체 4자리 제한 및 소수점 이하 1자리만 허용
+        parts[0] = parts[0].slice(0, 3);  // 정수 부분 최대 3자리까지 허용 (예외적으로 99.9 같은 값 입력 시)
+        parts[1] = parts[1].slice(0, 1);  // 소수점 이하 1자리만 유지
+        value = parts[0] + '.' + parts[1];
+      }
+
+      // 입력값이 100 이상일 경우 경고 메시지 표시
+      if (parseFloat(value) >= 100) {
+        alert('숫자가 너무 큽니다.');
+        value = '';  // 입력 초기화
+      }
+
+      // 최종 값 반영
+      e.target.value = value;
+    });
+document.addEventListener("DOMContentLoaded", function () {
+  const magnifiers = document.querySelectorAll(".magnifier");
+  const customerInput = document.getElementById("Customer");
+
+  function openCustomerPopup(baseEvent) {
+    // Customer name must be selected via insert_customer.php only (no free typing).
+    const companyName = (customerInput && customerInput.value) ? customerInput.value.trim() : "";
+    const popupUrl = companyName
+      ? ("#" + encodeURIComponent(companyName))
+      : "#";
+
+    const mouseX = (baseEvent && typeof baseEvent.screenX === "number") ? baseEvent.screenX : (window.screenX || 100);
+    const mouseY = (baseEvent && typeof baseEvent.screenY === "number") ? baseEvent.screenY : 100;
+    const popupX = mouseX + 100;
+    const popupY = Math.max(0, mouseY - 50);
+    const popupWidth = 1300, popupHeight = 800;
+    const opts = `width=${popupWidth},height=${popupHeight},left=${popupX},top=${popupY},resizable=no,scrollbars=yes`;
+    window.open(popupUrl, "scCustomerSearchWin", opts);
+  }
+
+  if (customerInput && !customerInput._scCustPopupBound) {
+    customerInput._scCustPopupBound = 1;
+    customerInput.addEventListener("click", function (event) {
+      openCustomerPopup(event);
+    });
+    customerInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        openCustomerPopup(event);
+        return;
+      }
+      // Block attempts to type/paste into customer name.
+      if (event.key !== "Tab" && event.key !== "Shift" && event.key !== "Escape") {
+        event.preventDefault();
+      }
+    });
+  }
+
+  magnifiers.forEach(function (magnifier) {
+    magnifier.addEventListener("click", function (event) {
+      let inputElement = this.previousElementSibling;
+
+      if (inputElement && inputElement.id === "Customer") {
+        openCustomerPopup(event);
+        return;
+      }
+
+      if (inputElement && inputElement.id === "cDamdang") {
+        let customerValue = (customerInput && customerInput.value) ? customerInput.value.trim() : "";
+        if (customerValue === "") {
+          window.alert('\uace0\uac1d\uc0ac\ub97c \uba3c\uc800 \uc120\ud0dd\ud574 \uc8fc\uc138\uc694.');
+          if (customerInput) customerInput.focus();
+          return;
+        }
+        const damdangInput = document.getElementById("cDamdang");
+        const damdangValue = damdangInput ? damdangInput.value.trim() : "";
+        const popupUrl = "#"
+                       + "&customer=" + encodeURIComponent(customerValue)
+                       + "&cDamdang=" + encodeURIComponent(damdangValue);
+
+        const mouseX = (event && typeof event.screenX === "number") ? event.screenX : (window.screenX || 100);
+        const mouseY = (event && typeof event.screenY === "number") ? event.screenY : 100;
+        const popupX = mouseX + 100;
+        const popupY = Math.max(0, mouseY - 50);
+        const opts = `width=1300,height=800,left=${popupX},top=${popupY},resizable=no,scrollbars=yes`;
+        window.open(popupUrl, "scCusManagerSearchWin", opts);
+        return;
+      }
+    });
+  });
+});
+
+  </script>
+
+
+<script>
+	let lastMouseX = 0;
+	let lastMouseY = 0;
+	let skipNextFocus = false; // ★ 추가: 다음 focus는 무시할지 여부
+
+	// 마우스 움직일 때마다 좌표 저장
+	document.addEventListener('mousemove', function(e) {
+        lastMouseX = e.screenX;
+        lastMouseY = e.screenY;
+	});
+
+document.addEventListener('DOMContentLoaded', function() {
+  const inputs = document.querySelectorAll('input[data-tooltip-id], textarea[data-tooltip-id]');
+
+  inputs.forEach(input => {
+    input.addEventListener('focus', function(e) {
+      if (skipNextFocus) {
+        skipNextFocus = false;
+        return;
+      }
+      const tooltipId = e.target.getAttribute('data-tooltip-id');
+      showTooltip(tooltipId, e.target); // ★ 여기: target 넘겨줌
+    });
+
+    input.addEventListener('blur', function(e) {
+      const tooltipId = e.target.getAttribute('data-tooltip-id');
+      hideTooltip(tooltipId);
+    });
+  });
+});
+
+function showTooltip(id, targetElement = null) {
+  const tooltip = document.getElementById(id);
+  if (!tooltip) return;
+  tooltip.style.display = 'block';
+  tooltip.style.position = 'fixed';
+
+  if (targetElement) {
+    // ★ focus로 호출될 경우: 입력칸 위치 기준으로 풍선 위치 잡기
+    const rect = targetElement.getBoundingClientRect();
+    const left = rect.left;
+    const top = rect.bottom + 30; // 입력창 아래 30px
+
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  } else {
+    // ★ 마우스 기반 호출
+    const tooltipRect = tooltip.getBoundingClientRect();
+
+    let left = lastMouseX + 10;
+    let top = lastMouseY - tooltipRect.height - 10;
+
+    if (left + tooltipRect.width > window.innerWidth) {
+      left = lastMouseX - tooltipRect.width - 10;
+    }
+    if (top < 0) {
+      top = lastMouseY + 10;
+    }
+
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+}
+
+	function hideTooltip(id) {
+	  const tooltip = document.getElementById(id);
+	  if (tooltip) {
+	    tooltip.style.display = 'none';
+	  }
+	}
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Customer free-typing disabled; click/Enter handled in magnifier block above.
+  var damdangInput = document.getElementById("cDamdang");
+  if (!damdangInput) return;
+  damdangInput.addEventListener("keydown", function (event) {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    var customerEl = document.getElementById("Customer");
+    var customerValue = customerEl ? String(customerEl.value || "").trim() : "";
+    var damdangValue = String(damdangInput.value || "").trim();
+    if (!customerValue) {
+      window.alert("\uace0\uac1d\uc0ac\ub97c \uba3c\uc800 \uc120\ud0dd\ud574 \uc8fc\uc138\uc694.");
+      if (customerEl) customerEl.focus();
+      return;
+    }
+    var popupUrl = "#"
+      + "&customer=" + encodeURIComponent(customerValue)
+      + "&cDamdang=" + encodeURIComponent(damdangValue);
+    var popupX = window.screenX + 300;
+    var popupY = 100;
+    var popupOptions = "width=1300,height=800,left=" + popupX + ",top=" + popupY + ",resizable=no,scrollbars=yes";
+    window.open(popupUrl, "scCusManagerSearchWin", popupOptions);
+  });
+});
+</script>
+<script language="JavaScript" type="text/JavaScript">
+function editQuot(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = 10;
+   var popupHeight = screen.height - 150;   // 핵심
+   window.open(ref,"EditQuotWin",'width=1200,height='+ popupHeight +',scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+</script>
+
+
+</html>

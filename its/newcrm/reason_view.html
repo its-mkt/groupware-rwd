@@ -1,0 +1,51 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>주간FORECAST 등록사유</title>
+<style type="text/css">
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+body { margin:0; background:#fff; font-family:'Noto Sans KR',sans-serif; }
+div#wrap { width:92%; margin:10px auto; }
+p.page-title { text-align:center; margin:12px auto 14px; font-size:16px; color:#333; font-weight:600; }
+#tbl2 { width:100%; border:1px solid #ccc; border-collapse:collapse; font-size:13px; table-layout:fixed; }
+#tbl2 th, #tbl2 td { border-bottom:1px solid #bbb; padding:8px 10px; vertical-align:top; }
+#tbl2 th { width:34%; text-align:center; color:#666; border-right:1px solid #ddd; font-weight:normal; white-space:nowrap; }
+#tbl2 td { text-align:left; color:#444; word-break:break-all; }
+#tbl2 tbody tr:last-child th, #tbl2 tbody tr:last-child td { border-bottom:none; }
+.btn-bar { text-align:center; margin:14px 0 8px; }
+button { border:1px solid #bbb; padding:6px 14px; font-size:13px; cursor:pointer; margin:0 4px; }
+button.btn-primary { border-color:#0076bd; background:#0076bd; color:#fff; }
+</style>
+<script type="text/javascript">
+function goEdit() {
+  var u = 'forecast_reg.html?popup=1';
+  if (!u) { return; }
+  try { window.resizeTo(560, 620); } catch (e) {}
+  location.href = u;
+}
+</script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap">
+  <p class="page-title">주간FORECAST 등록사유</p>
+  <table id="tbl2" border="0" cellpadding="0" cellspacing="0">
+    <colgroup><col width="34%" /><col width="66%" /></colgroup>
+    <tbody>
+      <tr><th>영업대표이름</th><td></td></tr>
+      <tr><th>연월주차</th><td></td></tr>
+      <tr><th>등락사유</th><td>&nbsp;</td></tr>
+    </tbody>
+  </table>
+  <div class="btn-bar">
+    <button type="button" onclick="window.close();">닫기</button>
+    <button type="button" class="btn-primary" onclick="goEdit();">수정</button>
+  </div>
+</div>
+</body>
+</html>

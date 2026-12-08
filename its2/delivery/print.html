@@ -1,0 +1,1449 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>그룹웨어</title>
+<link type="text/css" rel="stylesheet" href="../include/css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<!-- 1) Google Fonts 로딩 최적화 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- 2) 기본 CSS -->
+<link rel="stylesheet" href="../include/css/default.css" />
+
+<!-- 3) Google Fonts 통합 (Lato, Roboto, Noto Sans KR, Asap Condensed, Oswald, Lobster, Poppins) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Lato:wght@300;400;700
+        &family=Roboto:wght@300;400;500;700
+        &family=Noto+Sans+KR:wght@300;400;500;700;900
+        &family=Asap+Condensed:ital,wght@0,400;0,600;1,400
+        &family=Oswald:wght@300;500;700
+        &family=Lobster
+        &family=Poppins:ital,wght@0,300;1,200;1,300
+        &display=swap">
+
+<!-- 4) 나눔 계열 (earlyaccess → 최신 css2 방식으로 변경) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Nanum+Gothic:wght@400;700;800
+        &family=Nanum+Gothic+Coding:wght@400;700
+        &family=Nanum+Myeongjo:wght@400;700;800
+        &display=swap">
+
+<!-- 5) NanumSquare (jsDelivr 하나만 유지) -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
+
+
+<script type="text/javascript" src="../include/js/lib/jquery.min.js"></script>
+<style>
+div.quick a.jisi { color:#333 !important;}
+div.quick a.jisi:hover,active { color:#0076BD !important;}
+// 2025.01.14 정두서 추가
+        .se2_textarea {
+            tab-size: 2;
+            -moz-tab-size: 2;
+            -o-tab-size: 2;
+        }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+<script type="text/javascript">
+<!--
+/***
+function calendarBox(ref) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open(ref,"calendarWin",'width=1080,height=850,scrollbars=yes,status=yes,top=0,left=0');
+}
+***/
+
+var calendarWinCount1 = 0;
+
+function calendarBox(ref) {
+	var ua = navigator.userAgent || '';
+	var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+	var w = null;
+	if (mobile) {
+		w = window.open(ref, '_blank');
+	} else {
+		if (typeof calendarWinCount === 'undefined') calendarWinCount = 0;
+		calendarWinCount++;
+		var window_left = (screen.width - 1150) / 2;
+		var window_top = (screen.height - 950) / 2;
+		if (!window_left || window_left < 0 || isNaN(window_left)) window_left = 0;
+		if (!window_top || window_top < 0 || isNaN(window_top)) window_top = 0;
+		w = window.open(ref, 'calendarBWin_' + calendarWinCount, 'width=1150,height=950,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left);
+	}
+	if (!w) {
+		location.href = ref;
+	}
+	return false;
+}
+
+var calendarWinCount = 0;
+
+function calendarRede(today) {
+    calendarWinCount++;
+
+    var window_left = (screen.width  - 1150) / 2;
+    var window_top  = (screen.height - 900)  / 2;
+
+    var features = "width=1150,height=900,scrollbars=yes,status=no" +
+                   ",left=" + window_left +
+                   ",top=" + window_top +
+                   ",location=yes";
+
+    var url = "../../its/calendar_read.html?mydate=" + today + "&param=$para1";
+
+    window.open(url, "calendarWin_" + calendarWinCount, features);
+}
+
+
+//-->
+</script>
+<div id="wrap"><!-- 현재 2100px : 2023.02.16 -->
+	<div id="header">
+		<div class="logo"><a href="../../its/index.html"><img src="../img/common/img_logo.png" /></a></div>
+		<div class="quick">
+			<ul>
+			<li style="width:1220px;">
+							<a href="../../its/huga_list.html" class="jisi"><b>휴가결재요청 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u> &nbsp; &nbsp; | &nbsp; &nbsp;
+					<a href="../work/jisi_list.html?itsid=user043" class="jisi">업무일지 지시사항 (<font style="color:#FF0000;font-weight:bold"><blink>0</blink></font>)</a>
+		 <span>|</span> <a href="https://www.itket.com/" target="_blank">쇼핑몰 바로가기</a> <span>|</span> <a href="../../its/ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+			</li>
+			</ul>
+	</div>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function Box1000(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"Win1000",'width=1000,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+a.jej { color:#0786d3 !important; }
+a.jej:hover,active { color:#FF3300; }
+a.under_dev { color:#aaa !important; }
+</style>
+<style>
+ #side dl dt {
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    position: relative;
+    cursor: pointer;
+    padding-right: 25px;
+    font-weight:500;
+  }
+
+ #side .toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 2px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+ #side dl dd {
+    display: none;
+    padding-left: 10px;
+    border-top:1px solid #eee !important;
+    padding:7px 7px 8px 7px !important;
+    transition: background-color 0.3s ease;
+  }
+ #side dl dd:hover,active {
+    background-color:#EBEBEB !important;
+  }
+ #side dl dd:hover,active a {
+    color:#000 !important;
+  }
+
+ #side dl dd a  {
+        color:#555 !important;
+  }
+ #side dl dd a:hover,active  {
+        color:#000 !important;
+  }
+
+ #side dl.active dd {
+    display: block;
+  }
+
+#side dl#pic_dl dd {
+    display: block !important;
+}
+#side dl#pic_dl dd:hover,active a {
+    text-decoration:underline;
+    background-color:#FFF !important;
+    text-underline-offset: 4px; /* 기본값은 auto, px나 em 가능 */
+    text-decoration-thickness: 1px; /* 기본 auto */
+    text-decoration-color: #0076bd;
+}
+
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd id="name_id">
+			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
+				정두빈 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
+					</dd>
+				</dl>
+			</li>
+			<li style="padding-bottom:20px;">
+				<dl style="border:1px solid #d8dcdd;">
+					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+						
+					<dd style="border-right:none"><a href="../../its/todaywork_list.html">업무일지</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/mkt/index.html">디자인요청서</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/monthly/index.html">월례회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/sales/index.html">영업본부 주간회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/schedule.html">외부일정 및 휴가</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/huga_list.html">휴가신청</a></dd>
+						
+					<dd style="border-right:none"><a href="../quotation/quot_list2.html">ITKET 견적문의 통계</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+                                        <dd><a href="../../its/dissent_list.html" class="user019">소통합시다</a></dd>
+					<dd><a href="../../its/todaywork_list.html">업무일지</a></dd>
+					<dd><a href="../../its/newcrm/index.html">CRM</a></dd>
+					<dd><a href="../../its/purchase/index.html">물품구매요청</a></dd>
+					<dd><a href="index.html">배송요청</a></dd>
+					<dd><a href="../../its/mkt/index.html">디자인요청서</a></dd>
+					<dd><a href="../../its/setting_list.html">셋팅일지(구)</a></dd>
+					<dd><a href="../../its/setask_list.html">셋팅요청서</a></dd>
+					<dd><a href="../../its/quot/index.html">영업실적보고서</a></dd>
+					<dd><a href="../../its/form/form_list.html">업무양식</a></dd>
+					<dd><a href="../../its/docu/index.html">서류발급신청</a></dd>
+					<dd><a href="../../its/epay/epay_listn.html">전자결재</a></dd>
+					<dd><a href="../../its/phonequot/phone_log.html">전화상담접수</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dd><a href="../../its/monthly/index.html">월례회의</a></dd>
+					<dd><a href="../../its/sales/index.html">영업본부 주간회의</a></dd>
+					<dd><a href="../../its/tech/index.html">기술지원본부  주간회의</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dd><a href="../../its/car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
+					<dd><a href="../car/cardrive_daily.html">차량운행일지</a></dd>
+					<dd><a href="../../its/schedule.html">외부일정 및 휴가</a></dd>
+					<!--<dd><a href="javascript:calendarBox('/its/car_longtime.php');">차량장기일괄등록</a></dd>-->
+					<dd><a href="../work/leave.html">직원 휴가관리</a></dd>
+					<dd><a href="../../its/huga_list.html" class="user019">휴가신청</a></dd>
+					<dd><a href="../../its/salesman_sche_list.html">영업대표 외출통계</a></dd>
+					<dd><a href="../../its/engineer_schedule.html">엔지니어 외출일정</a></dd>
+					<dd><a href="../../its/engineer_sche_list.html">엔지니어 월간 외출통계</a></dd>
+					<dd><a href="../../its/schedule_list.html">주요일정 정보관리</a></dd>
+					<dd><a href="../mroom/mroom_list.html">회의실 예약</a></dd>
+				</dl>
+			</li>
+            <li>
+                <dl>
+                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+					<dd><a href="../../its/notice_list.html">사내공지</a></dd>
+					<dd><a href="../../its/free_list.html">칭찬합시다</a></dd>
+                    <dd><a href="../../its/jean_list.html">제안/아이디어</a></dd>
+					<dd><a href="../../its/board/vote_list.html">이벤트게시판</a> <img src="../../its/image/ico/n_icon22.gif" border="0" width="14px"></dd>
+                 </dl>
+            </li>
+			<li>
+				<dl>
+					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dd><a href="#">직원 비상 연락망</a></dd>
+					<dd><a href="../../its/PCinfo.html">직원 PC 사양</a></dd>
+					<dd><a href="../work/sawoo_dues.html">사우회비관리</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dd><a href="../../its/ad-insight/index.html">광고인사이트</a></dd>
+					<dd><a href="../quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
+					<dd><a href="../../its/naver/index.html">키워드광고 분석</a></dd>
+                                        <dd><a href="../../its/crm/index.html">매출정보</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dd><a href="../../its/hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
+					<dd><a href="../../its/mbr/member_list.html">직원정보관리</a></dd>
+				</dl>
+			</li>
+		</ul>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+document.addEventListener('DOMContentLoaded', function () {
+  // ?? 이 줄을 추가하면 새로고침 시 모든 메뉴 열림 상태 초기화
+  Object.keys(localStorage).forEach(function(key) {
+    if (key.startsWith('menuOpen_')) {
+      localStorage.removeItem(key);
+    }
+  });
+
+  const dls = document.querySelectorAll('dl');
+
+  dls.forEach(function(dl, index) {
+    const dt = dl.querySelector('dt');
+    const btn = dt.querySelector('.toggle-btn');
+
+    // 예외 처리
+    if (dt.id === 'picdt' || dt.id === 'qmenu') {
+      if (dt.id === 'qmenu') dl.classList.add('active');
+      return;
+    }
+
+    // ?? 아래 복원 코드는 이제 필요 없음 (초기화되었으니까)
+    // const isOpen = localStorage.getItem('menuOpen_' + index);
+    // if (isOpen === 'true') {
+    //   dl.classList.add('active');
+    //   if (btn) btn.textContent = '-';
+    // }
+
+    dt.addEventListener('click', function () {
+      dl.classList.toggle('active');
+      const isNowOpen = dl.classList.contains('active');
+      if (btn) btn.textContent = isNowOpen ? '-' : '+';
+      localStorage.setItem('menuOpen_' + index, isNowOpen);
+    });
+  });
+});
+-->
+</script>
+	</div>
+
+
+
+
+<link rel="stylesheet" href="http://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" media="all" />
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="http://code.jquery.com/ui/1.8.18/jquery-ui.min.js" type="text/javascript"></script>
+<script>
+<!--
+$(function() {
+	$( "#datepicker1, #datepicker2" ).datepicker({
+		dateFormat: 'yy-mm-dd',
+		prevText: '이전 달',
+		nextText: '다음 달',
+		monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+		monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+		dayNames: ['일','월','화','수','목','금','토'],
+		dayNamesShort: ['일','월','화','수','목','금','토'],
+		dayNamesMin: ['일','월','화','수','목','금','토'],
+		showMonthAfterYear: true,
+		yearSuffix: '년'
+	});
+});
+
+//개별선택
+function idxno_click(f)
+{
+        if(f.idxno.checked)
+        {
+                var str= document.viewForm.select_str.value;
+                str = f.idxno.value + "/" + str;
+                document.viewForm.select_str.value = str;
+        }
+        else // 체크해제시 해당 내용 제거 ( '/' 문자열 체크)
+        {
+                var str="";
+                var formno="";
+                var transnum_str="";
+                for (var i=0; i<document.forms.length; i++)
+                {
+                        var formname = document.forms[i].name;
+                        var formname_str = formname.substring(0,13);
+                        if (formname_str == "buylist_form")
+                        {
+                                for (var j=0;j<document.forms[i].elements.length -1 ;j++)
+                                {
+                                        if (document.forms[i].elements[j].name == "idxno")
+                                        {
+                                                if (document.forms[i].elements["idxno"].checked == true)
+                                                {
+                                                        str = document.forms[i].elements["idxno"].value + "/" + str;
+                                                }
+                                        }
+                                }
+                        }
+                }
+                document.viewForm.select_str.value = str;
+        }
+}
+
+//선택한 상품을 삭제
+function selectAll_mod()
+{
+     var window_left = (screen.width-640)/2;
+     var window_top = (screen.height-480)/2;
+
+        if(document.viewForm.select_str.value=="") {
+                alert("상태를 수정할 건을 선택하세요.");
+        } else {
+		window.open('buylist_mod.html?str=' + document.viewForm.select_str.value + ' ','Plan','top='+window_top+',left='+window_left+',width=300, height=200');
+        }
+}
+function reg_BOX(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = 100;
+   window.open(ref,"regWin",'width=1000,height=900,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+
+function status_BOX(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top  = (screen.height-480)/2;
+   window.open(ref,"regWin",'width=500,height=250,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+
+//-->
+</script>
+<script type="text/javascript">
+<!--
+function get_excel()
+{
+	var frm = document.frm;
+	frm.action = "#";
+
+	frm.submit();
+}
+//-->
+</script>
+<style type="text/css">
+
+div#pasing { width:100%; text-align:center; margin-top:20px; }
+div#pasing a { border:1px solid #999; padding:5px 9px; color:#333; }
+div#pasing a.on { background:#999; color:#FFF; border:1px solid #333; }
+</style>
+<div id="contents">
+
+<style type="text/css">
+table#purchase_list_tbl { width:98%; background:#CCC;margin-left:10px; }
+table#purchase_list_tbl thead tr th { font-size:12px; background:#f7e6bd; padding:10px 0; }
+table#purchase_list_tbl tbody tr td { background:#FFF; padding:7px 0; text-align:center; }
+table#purchase_list_tbl tbody tr td.title { text-align:left; text-indent:10px; }
+table#purchase_list_tbl tbody tr td a.item { color:#015cb7; font-weight:900; }
+div#purchase_btn { margin-bottom:30px; padding:30px 20px 0 10px; }
+div#purchase_btn2 { position:absolute; top:30px; right:10px; }
+div#statics_btn { position:absolute; top:80px; right:10px; }
+div#statics_btn a { padding:10px 42px; background:#F7F7F7; border:1px solid #333333; font-weight:bold; color:#000; font-size:15px}
+div#statics_btn a:hover,active { color:#FF3300;}
+div#purchase_btn a ,
+div#purchase_btn2 a { padding:10px 20px; background:#F7F7F7; border:1px solid #333333; font-weight:bold; color:#000; font-size:15px}
+div#purchase_btn select { padding:8px 0 6px 5px; }
+div#purchase_btn input.inp_txt { padding:8px 0 6px 5px; }
+div#purchase_btn input.inp200 { width:160px; }
+div#purchase_btn input.inp80 { width:80px; }
+div#purchase_btn input.inp_button { padding:8px 10px 6px 10px; cursor:pointer; }
+div#purchase_btn input.excel_btn { margin-left:10px; padding:8px 10px 6px 10px; cursor:pointer; }
+button#allbtn { border:1px solid #AAA;font-size:12px;padding:6px 10px; }
+button#allbtn:hover,active { border:1px solid #0076BD;background-color:#0078D7;color:#FFF; }
+</style>
+<div><a href="index.html"><img src="img/delivery_head.gif" border="0" width="100%"></a></div>
+<div id="purchase_btn" style="text-align:left; font-size:30px;">
+	배송자별 월간 리포트</a>
+</div>
+<div id="purchase_btn">
+
+<form name="frm" id="frm" enctype="multipart/form-data" method="get">
+<input type="hidden" name="mode" value="srch" />
+<select name="sMonth">
+	<option value="2026-12">2026년 12월</option>
+<option value='2026-12'>2026-12</option><option value='2026-11'>2026-11</option><option value='2026-10'>2026-10</option><option value='2026-09'>2026-09</option><option value='2026-08'>2026-08</option><option value='2026-07'>2026-07</option><option value='2026-06'>2026-06</option><option value='2026-05'>2026-05</option><option value='2026-04'>2026-04</option><option value='2026-03'>2026-03</option><option value='2026-02'>2026-02</option><option value='2026-01'>2026-01</option><option value='2025-12'>2025-12</option><option value='2025-11'>2025-11</option><option value='2025-10'>2025-10</option><option value='2025-09'>2025-09</option><option value='2025-08'>2025-08</option><option value='2025-07'>2025-07</option><option value='2025-06'>2025-06</option><option value='2025-05'>2025-05</option><option value='2025-04'>2025-04</option><option value='2025-03'>2025-03</option><option value='2025-02'>2025-02</option><option value='2025-01'>2025-01</option><option value='2024-12'>2024-12</option><option value='2024-11'>2024-11</option><option value='2024-10'>2024-10</option><option value='2024-09'>2024-09</option><option value='2024-08'>2024-08</option><option value='2024-07'>2024-07</option><option value='2024-06'>2024-06</option><option value='2024-05'>2024-05</option><option value='2024-04'>2024-04</option><option value='2024-03'>2024-03</option><option value='2024-02'>2024-02</option><option value='2024-01'>2024-01</option><option value='2023-12'>2023-12</option><option value='2023-11'>2023-11</option><option value='2023-10'>2023-10</option><option value='2023-09'>2023-09</option><option value='2023-08'>2023-08</option><option value='2023-07'>2023-07</option><option value='2023-06'>2023-06</option><option value='2023-05'>2023-05</option><option value='2023-04'>2023-04</option><option value='2023-03'>2023-03</option><option value='2023-02'>2023-02</option><option value='2023-01'>2023-01</option><option value='2022-12'>2022-12</option><option value='2022-11'>2022-11</option><option value='2022-10'>2022-10</option><option value='2022-09'>2022-09</option><option value='2022-08'>2022-08</option><option value='2022-07'>2022-07</option><option value='2022-06'>2022-06</option><option value='2022-05'>2022-05</option><option value='2022-04'>2022-04</option><option value='2022-03'>2022-03</option><option value='2022-02'>2022-02</option><option value='2022-01'>2022-01</option><option value='2021-12'>2021-12</option><option value='2021-11'>2021-11</option><option value='2021-10'>2021-10</option><option value='2021-09'>2021-09</option><option value='2021-08'>2021-08</option><option value='2021-07'>2021-07</option><option value='2021-06'>2021-06</option><option value='2021-05'>2021-05</option><option value='2021-04'>2021-04</option><option value='2021-03'>2021-03</option><option value='2021-02'>2021-02</option><option value='2021-01'>2021-01</option><option value='2020-12'>2020-12</option><option value='2020-11'>2020-11</option><option value='2020-10'>2020-10</option><option value='2020-09'>2020-09</option><option value='2020-08'>2020-08</option><option value='2020-07'>2020-07</option><option value='2020-06'>2020-06</option><option value='2020-05'>2020-05</option><option value='2020-04'>2020-04</option><option value='2020-03'>2020-03</option><option value='2020-02'>2020-02</option><option value='2020-01'>2020-01</option><option value='2019-12'>2019-12</option><option value='2019-11'>2019-11</option><option value='2019-10'>2019-10</option></select> &nbsp; &nbsp;
+
+<select name="baesongja">
+		<option value="">배송자</option>
+	<option value="quick">퀵배송</option>
+	<option value="gongcha">공차</option>
+	<option value="ghkang" >김가연</option>
+	<option value="gskang" >최아현</option>
+	<option value="user037" >조도하</option>
+	<option value="user011" >이보온</option>
+	<option value="user043" >정두빈</option>
+	<option value="user032" >임부은</option>
+	<option value="user007" >박다민</option>
+	<option value="user031" >장모결</option>
+	<option value="user030" >정주준</option>
+	<option value="user028" >윤바수</option>
+	<option value="user001" >조무준</option>
+	<option value="user002" >임나수</option>
+	<option value="user035" >장구현</option>
+	<option value="sykim" >정마담</option>
+	<option value="user046" >김소진</option>
+	<option value="user016" >이라린</option>
+	<option value="user025" >최추결</option>
+	<option value="jhkim" >조사은</option>
+	<option value="tskim" >장다윤</option>
+	<option value="user013" >조파하</option>
+	<option value="hskim2" >임오담</option>
+	<option value="hskim" >박무설</option>
+	<option value="khnoh" >이로온</option>
+	<option value="user005" >윤우인</option>
+	<option value="user012" >김마서</option>
+	<option value="user042" >장도린</option>
+	<option value="smpark" >이호은</option>
+	<option value="sjpark" >윤라아</option>
+	<option value="user008" >조두준</option>
+	<option value="user022" >장조현</option>
+	<option value="user017" >윤차설</option>
+	<option value="user004" >김모진</option>
+	<option value="user024" >박파진</option>
+	<option value="user015" >강오지</option>
+	<option value="user023" >장무온</option>
+	<option value="user038" >최우린</option>
+	<option value="user009" >조마은</option>
+	<option value="kcyang" >윤호솔</option>
+	<option value="ysyeom" >임보담</option>
+	<option value="online" >오픈마켓</option>
+	<option value="mkok" >정조설</option>
+	<option value="user029" >윤부진</option>
+	<option value="user003" >최로윤</option>
+	<option value="user044" >박마솔</option>
+	<option value="user040" >강타연</option>
+	<option value="sunjin" >장소준</option>
+	<option value="user041" >이루수</option>
+	<option value="ymlee" >최호하</option>
+	<option value="user026" >임라설</option>
+	<option value="user018" >박카진</option>
+	<option value="user021" >강보지</option>
+	<option value="cmlee" >최부린</option>
+	<option value="user045" >윤오결</option>
+	<option value="user010" >김무윤</option>
+	<option value="user027" >임로솔</option>
+	<option value="user006" >박구연</option>
+	<option value="user034" >정소설</option>
+	<option value="shcho" >임호인</option>
+	<option value="yjj7272" >장카린</option>
+	<option value="user036" >이보은</option>
+	<option value="user019" >정두서</option>
+	<option value="sychoi" >임부아</option>
+	<option value="user014" >정주솔</option>
+	<option value="user039" >김파현</option>
+	<option value="user047" >정마인</option>
+	<option value="user020" >윤타지</option>
+	<option value="hnhwang" >김소온</option>
+</select>
+<select name="salesman">
+        <option value="">영업자</option>
+        <option value="ghkang" >김가연</option>
+        <option value="gskang" >최아현</option>
+        <option value="user037" >조도하</option>
+        <option value="user011" >이보온</option>
+        <option value="user043" >정두빈</option>
+        <option value="user032" >임부은</option>
+        <option value="user007" >박다민</option>
+        <option value="user031" >장모결</option>
+        <option value="user030" >정주준</option>
+        <option value="user028" >윤바수</option>
+        <option value="user001" >조무준</option>
+        <option value="user002" >임나수</option>
+        <option value="user035" >장구현</option>
+        <option value="sykim" >정마담</option>
+        <option value="user046" >김소진</option>
+        <option value="user016" >이라린</option>
+        <option value="user025" >최추결</option>
+        <option value="jhkim" >조사은</option>
+        <option value="tskim" >장다윤</option>
+        <option value="user013" >조파하</option>
+        <option value="hskim2" >임오담</option>
+        <option value="hskim" >박무설</option>
+        <option value="khnoh" >이로온</option>
+        <option value="user005" >윤우인</option>
+        <option value="user012" >김마서</option>
+        <option value="user042" >장도린</option>
+        <option value="smpark" >이호은</option>
+        <option value="sjpark" >윤라아</option>
+        <option value="user008" >조두준</option>
+        <option value="user022" >장조현</option>
+        <option value="user017" >윤차설</option>
+        <option value="user004" >김모진</option>
+        <option value="user024" >박파진</option>
+        <option value="user015" >강오지</option>
+        <option value="user023" >장무온</option>
+        <option value="user038" >최우린</option>
+        <option value="user009" >조마은</option>
+        <option value="kcyang" >윤호솔</option>
+        <option value="ysyeom" >임보담</option>
+        <option value="online" >오픈마켓</option>
+        <option value="mkok" >정조설</option>
+        <option value="user029" >윤부진</option>
+        <option value="user003" >최로윤</option>
+        <option value="user044" >박마솔</option>
+        <option value="user040" >강타연</option>
+        <option value="sunjin" >장소준</option>
+        <option value="user041" >이루수</option>
+        <option value="ymlee" >최호하</option>
+        <option value="user026" >임라설</option>
+        <option value="user018" >박카진</option>
+        <option value="user021" >강보지</option>
+        <option value="cmlee" >최부린</option>
+        <option value="user045" >윤오결</option>
+        <option value="user010" >김무윤</option>
+        <option value="user027" >임로솔</option>
+        <option value="user006" >박구연</option>
+        <option value="user034" >정소설</option>
+        <option value="shcho" >임호인</option>
+        <option value="yjj7272" >장카린</option>
+        <option value="user036" >이보은</option>
+        <option value="user019" >정두서</option>
+        <option value="sychoi" >임부아</option>
+        <option value="user014" >정주솔</option>
+        <option value="user039" >김파현</option>
+        <option value="user047" >정마인</option>
+        <option value="user020" >윤타지</option>
+        <option value="hnhwang" >김소온</option>
+</select>
+<input type="submit" class="inp_button" value="조 회" /> &nbsp; &nbsp; &nbsp;
+<input type="button" class="inp_button" value="초기화" onclick="location.href='index.html'" />
+<input type="button" value="엑셀다운로드" class="excel_btn" onclick="get_excel();">
+</form>
+</div>
+
+<table id="purchase_list_tbl" border="0" cellpadding="0" cellspacing="1">
+<colgroup>
+	<col width="50px" />
+	<col width="90px" />
+	<col width="140px" />
+	<col />
+	<col width="70px" />
+	<col width="170px" />
+	<col width="90px" />
+	<col width="90px" />
+	<col width="90px" />
+	<col width="50px" />
+</colgroup>
+<thead>
+	<tr>
+		<th>No</th>
+		<th>배송요청일</th>
+		<th>고객사</th>
+		<th>대표품목</th>
+		<th>수량</th>
+		<th>배송지역</th>
+		<th>배송자</th>
+		<th>영업자</th>
+		<th>등록일</th>
+		<th>상태</th>
+	</tr>
+</thead>
+<tbody>
+	     <tr>
+		<td style="background-color:#ffffff !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10204');">50</a></td>
+		<td style="background-color:#ffffff !important">2026-12-15</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffffff !important">원익큐엔씨</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffffff !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10204');" class="item">HP EliteBook 6 G1i 16</a></td>
+		<td style="background-color:#ffffff !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10204');">23 ( 69 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffffff !important">서울특별시 샘플구 샘플로 188</td>
+		<td style="background-color:#ffffff !important">조마은</td>
+		<td style="background-color:#ffffff !important">윤차설</td>
+		<td style="background-color:#ffffff !important">2026.12.07</td>
+		<td style="background-color:#ffffff !important">
+			<a href="javascript:status_BOX('./baesong_status.php?index_no=10204');"><img src='img/btn_baesong_ask.gif' border='0'></a>
+		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ffffff !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10209');">49</a></td>
+		<td style="background-color:#ffffff !important">2026-12-09</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffffff !important">유니테스트</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffffff !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10209');" class="item">미입력</a></td>
+		<td style="background-color:#ffffff !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10209');"> (  )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffffff !important">서울특별시 샘플구 샘플로 639</td>
+		<td style="background-color:#ffffff !important">조마은</td>
+		<td style="background-color:#ffffff !important">임부은</td>
+		<td style="background-color:#ffffff !important">2026.12.08</td>
+		<td style="background-color:#ffffff !important">
+			<a href="javascript:status_BOX('./baesong_status.php?index_no=10209');"><img src='img/btn_baesong_ask.gif' border='0'></a>
+		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ffffff !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10205');">48</a></td>
+		<td style="background-color:#ffffff !important">2026-12-09</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffffff !important">주신에이브이티</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffffff !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10205');" class="item">HP Z1 Tower G1i (U7 / 32GB / 256G...</a></td>
+		<td style="background-color:#ffffff !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10205');">39 ( 39 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffffff !important">서울특별시 샘플구 샘플로 357</td>
+		<td style="background-color:#ffffff !important">강보지</td>
+		<td style="background-color:#ffffff !important">임부은</td>
+		<td style="background-color:#ffffff !important">2026.12.08</td>
+		<td style="background-color:#ffffff !important">
+			<a href="javascript:status_BOX('./baesong_status.php?index_no=10205');"><img src='img/btn_baesong_ask.gif' border='0'></a>
+		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10208');">47</a></td>
+		<td style="background-color:#ffff00 !important">2026-12-08</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">샘플병원003</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10208');" class="item">EPSON 목합기</a></td>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10208');">2 ( 2 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">서울특별시 샘플구 샘플로 621</td>
+		<td style="background-color:#ffff00 !important">강보지</td>
+		<td style="background-color:#ffff00 !important">박카진</td>
+		<td style="background-color:#ffff00 !important">2026.12.07</td>
+		<td style="background-color:#ffff00 !important">
+			<a href="javascript:status_BOX('./baesong_status.php?index_no=10208');"><img src='img/btn_baesong_ask.gif' border='0'></a>
+		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10207');">46</a></td>
+		<td style="background-color:#ffff00 !important">2026-12-08</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">아이비에스아이티</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10207');" class="item">APPLE IPAD PRO 11 M5 WIFI 256GB 스...</a></td>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10207');">9 ( 9 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">서울특별시 샘플구 샘플로 669</td>
+		<td style="background-color:#ffff00 !important">강보지</td>
+		<td style="background-color:#ffff00 !important">최로윤</td>
+		<td style="background-color:#ffff00 !important">2026.12.07</td>
+		<td style="background-color:#ffff00 !important">
+			<a href="javascript:status_BOX('./baesong_status.php?index_no=10207');"><img src='img/btn_baesong_ask.gif' border='0'></a>
+		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10206');">45</a></td>
+		<td style="background-color:#ffff00 !important">2026-12-08</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">포씨게이트</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10206');" class="item">260 G9 MINI i3, 8GB</a></td>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10206');">1 ( 1 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">서울특별시 샘플구 샘플로 496</td>
+		<td style="background-color:#ffff00 !important">강보지</td>
+		<td style="background-color:#ffff00 !important">강오지</td>
+		<td style="background-color:#ffff00 !important">2026.12.07</td>
+		<td style="background-color:#ffff00 !important">
+			<a href="javascript:status_BOX('./baesong_status.php?index_no=10206');"><img src='img/btn_baesong_ask.gif' border='0'></a>
+		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10197');">44</a></td>
+		<td style="background-color:#ffff00 !important">2026-12-08</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">(주)샘플기업058</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10197');" class="item">FTP CABLE  NMC-USF630, CAT.6, 3M</a></td>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10197');">100 ( 128 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">서울특별시 샘플구 샘플로 710</td>
+		<td style="background-color:#ffff00 !important">조마은</td>
+		<td style="background-color:#ffff00 !important">박카진</td>
+		<td style="background-color:#ffff00 !important">2026.12.07</td>
+		<td style="background-color:#ffff00 !important">
+			<a href="javascript:status_BOX('./baesong_status.php?index_no=10197');"><img src='img/btn_baesong_ask.gif' border='0'></a>
+		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10198');">43</a></td>
+		<td style="background-color:#ffff00 !important">2026-12-08</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">(주)샘플기업058</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10198');" class="item">Windows Server IoT 2022 Standard ...</a></td>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10198');">1 ( 7 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">서울특별시 샘플구 샘플로 710</td>
+		<td style="background-color:#ffff00 !important">조마은</td>
+		<td style="background-color:#ffff00 !important">박카진</td>
+		<td style="background-color:#ffff00 !important">2026.12.07</td>
+		<td style="background-color:#ffff00 !important">
+			<a href="javascript:status_BOX('./baesong_status.php?index_no=10198');"><img src='img/btn_baesong_ask.gif' border='0'></a>
+		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10199');">42</a></td>
+		<td style="background-color:#ffff00 !important">2026-12-08</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">(주)샘플기업058</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10199');" class="item">엔지니어링 콘솔 PC(HP)  HP Z2 Tower G1(U...</a></td>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10199');">3 ( 9 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">서울특별시 샘플구 샘플로 710</td>
+		<td style="background-color:#ffff00 !important">조마은</td>
+		<td style="background-color:#ffff00 !important">박카진</td>
+		<td style="background-color:#ffff00 !important">2026.12.07</td>
+		<td style="background-color:#ffff00 !important">
+			<a href="javascript:status_BOX('./baesong_status.php?index_no=10199');"><img src='img/btn_baesong_ask.gif' border='0'></a>
+		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10196');">41</a></td>
+		<td style="background-color:#ffff00 !important">2026-12-08</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">(주)샘플기업058</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10196');" class="item">KVM CABLE  ATEN 2L-5203U CABLE(3M...</a></td>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10196');">9 ( 21 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">서울특별시 샘플구 샘플로 710</td>
+		<td style="background-color:#ffff00 !important">조마은</td>
+		<td style="background-color:#ffff00 !important">박카진</td>
+		<td style="background-color:#ffff00 !important">2026.12.07</td>
+		<td style="background-color:#ffff00 !important">
+			<a href="javascript:status_BOX('./baesong_status.php?index_no=10196');"><img src='img/btn_baesong_ask.gif' border='0'></a>
+		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10190');">40</a></td>
+		<td style="background-color:#ffff00 !important">2026-12-08</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">현대백화점 본사</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10190');" class="item">HP Z4 G5 Workstation</a></td>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10190');">1 ( 1 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">서울특별시 샘플구 샘플로 529</td>
+		<td style="background-color:#ffff00 !important">강보지</td>
+		<td style="background-color:#ffff00 !important">최로윤</td>
+		<td style="background-color:#ffff00 !important">2026.12.07</td>
+		<td style="background-color:#ffff00 !important">
+			<a href="javascript:status_BOX('./baesong_status.php?index_no=10190');"><img src='img/btn_baesong_ask.gif' border='0'></a>
+		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10203');">39</a></td>
+		<td style="background-color:#ffff00 !important">2026-12-08</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">씨에이시스템</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10203');" class="item">Qotom Q11032H6 산업용 미니PC [i3-N305/...</a></td>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10203');">1 ( 1 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">서울특별시 샘플구 샘플로 516</td>
+		<td style="background-color:#ffff00 !important">조마은</td>
+		<td style="background-color:#ffff00 !important">임로솔</td>
+		<td style="background-color:#ffff00 !important">2026.12.07</td>
+		<td style="background-color:#ffff00 !important">
+			<a href="javascript:status_BOX('./baesong_status.php?index_no=10203');"><img src='img/btn_baesong_ask.gif' border='0'></a>
+		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10201');">38</a></td>
+		<td style="background-color:#ffff00 !important">2026-12-08</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">샘플기업127</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10201');" class="item">HPE DL20 G11 4SFF (6333P,16GB,480...</a></td>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10201');">1 ( 2 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">서울특별시 샘플구 샘플로 185</td>
+		<td style="background-color:#ffff00 !important">조파하</td>
+		<td style="background-color:#ffff00 !important">조파하</td>
+		<td style="background-color:#ffff00 !important">2026.12.07</td>
+		<td style="background-color:#ffff00 !important">
+			<a href="javascript:status_BOX('./baesong_status.php?index_no=10201');"><img src='img/btn_baesong_ask.gif' border='0'></a>
+		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10200');">37</a></td>
+		<td style="background-color:#ffff00 !important">2026-12-08</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">다온테크놀로지</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10200');" class="item">HP EliteDesk 8 TWR G1i (U5-235 / ...</a></td>
+		<td style="background-color:#ffff00 !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10200');">1 ( 1 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ffff00 !important">서울특별시 샘플구 샘플로 827</td>
+		<td style="background-color:#ffff00 !important">조마은</td>
+		<td style="background-color:#ffff00 !important">조파하</td>
+		<td style="background-color:#ffff00 !important">2026.12.07</td>
+		<td style="background-color:#ffff00 !important">
+			<a href="javascript:status_BOX('./baesong_status.php?index_no=10200');"><img src='img/btn_baesong_ask.gif' border='0'></a>
+		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10202');">36</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-07</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">네오프랜드</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10202');" class="item">HP Series 5 Pro 24 inch WUXGA Mon...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10202');">4 ( 4 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 960</td>
+		<td style="background-color:#ebebeb !important">강보지</td>
+		<td style="background-color:#ebebeb !important">박파진</td>
+		<td style="background-color:#ebebeb !important">2026.12.07</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10195');">35</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-07</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">지엠디소프트</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10195');" class="item">HP ZBOOK X G2i</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10195');">1 ( 2 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 194</td>
+		<td style="background-color:#ebebeb !important">조마은</td>
+		<td style="background-color:#ebebeb !important">김모진</td>
+		<td style="background-color:#ebebeb !important">2026.12.04</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10191');">34</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-07</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">샘플기업062</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10191');" class="item">HPE DL360 G11 (4514Y,128GB,960GBx...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10191');">2 ( 8 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 635</td>
+		<td style="background-color:#ebebeb !important">조마은</td>
+		<td style="background-color:#ebebeb !important">조파하</td>
+		<td style="background-color:#ebebeb !important">2026.12.03</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10189');">33</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-07</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">(주)샘플기업029</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10189');" class="item">삼성 DM501THA-UR512_U5 (16GB), M.2 ...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10189');">1 ( 2 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 699</td>
+		<td style="background-color:#ebebeb !important">조마은</td>
+		<td style="background-color:#ebebeb !important">김무윤</td>
+		<td style="background-color:#ebebeb !important">2026.12.03</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10193');">32</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-04</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">컴퓨존주문건</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10193');" class="item">260 G9 BF9Q9AT (i5-1334u 8G 512GB...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10193');">10 ( 10 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 680</td>
+		<td style="background-color:#ebebeb !important">강보지</td>
+		<td style="background-color:#ebebeb !important">임로솔</td>
+		<td style="background-color:#ebebeb !important">2026.12.04</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10192');">31</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-04</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">(주)샘플기업060</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10192');" class="item">CS70 RACK</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10192');">7 ( 69 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 952</td>
+		<td style="background-color:#ebebeb !important">박카진</td>
+		<td style="background-color:#ebebeb !important">박카진</td>
+		<td style="background-color:#ebebeb !important">2026.12.03</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10186');">30</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-04</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">더드림케어</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10186');" class="item">260 G9 BF9Q9AT (i5-1334 / 8G / 51...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10186');">1 ( 1 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 827</td>
+		<td style="background-color:#ebebeb !important">강보지</td>
+		<td style="background-color:#ebebeb !important">조도하</td>
+		<td style="background-color:#ebebeb !important">2026.12.03</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10187');">29</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-04</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">디지탈센스</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10187');" class="item">Dell R360</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10187');">1 ( 1 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 737</td>
+		<td style="background-color:#ebebeb !important">강보지</td>
+		<td style="background-color:#ebebeb !important">윤차설</td>
+		<td style="background-color:#ebebeb !important">2026.12.03</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10179');">28</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-04</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">링크텍</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10179');" class="item">HP EliteDesk 8 G1i TWR</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10179');">24 ( 46 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 408</td>
+		<td style="background-color:#ebebeb !important">조마은</td>
+		<td style="background-color:#ebebeb !important">윤차설</td>
+		<td style="background-color:#ebebeb !important">2026.12.02</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10178');">27</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-04</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">위드지피</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10178');" class="item">HP EliteDesk 8 G1i TWR</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10178');">1 ( 2 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 141</td>
+		<td style="background-color:#ebebeb !important">조마은</td>
+		<td style="background-color:#ebebeb !important">윤차설</td>
+		<td style="background-color:#ebebeb !important">2026.12.02</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10176');">26</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-04</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">(주)샘플기업061</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10176');" class="item">Synology DiskStation DS925+</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10176');">1 ( 4 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 496</td>
+		<td style="background-color:#ebebeb !important">조무준</td>
+		<td style="background-color:#ebebeb !important">김무윤</td>
+		<td style="background-color:#ebebeb !important">2026.12.02</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10188');">25</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-03</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">평화씨앤씨</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10188');" class="item">260 G9 BF9Q9AT (i5-1334u 8G 512GB...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10188');">1 ( 1 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 856</td>
+		<td style="background-color:#ebebeb !important">강보지</td>
+		<td style="background-color:#ebebeb !important">임로솔</td>
+		<td style="background-color:#ebebeb !important">2026.12.03</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10185');">24</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-03</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">엠엔제이시스템</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10185');" class="item">260 G9 BF9Q9AT (i5-1334u 8G 512GB...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10185');">1 ( 1 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 453</td>
+		<td style="background-color:#ebebeb !important">강보지</td>
+		<td style="background-color:#ebebeb !important">임로솔</td>
+		<td style="background-color:#ebebeb !important">2026.12.03</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10184');">23</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-03</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">인텍앤컴퍼니</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10184');" class="item">Nvidia RTX Pro 6000 Blackwell Ser...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10184');">1 ( 2 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 362</td>
+		<td style="background-color:#ebebeb !important">강보지</td>
+		<td style="background-color:#ebebeb !important">최로윤</td>
+		<td style="background-color:#ebebeb !important">2026.12.03</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10183');">22</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-03</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">웹와치 주식회사</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10183');" class="item">Synology DiskStation DS925neo+</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10183');">2 ( 15 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 349</td>
+		<td style="background-color:#ebebeb !important">장조현</td>
+		<td style="background-color:#ebebeb !important">김무윤</td>
+		<td style="background-color:#ebebeb !important">2026.12.03</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10182');">21</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-03</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">샘플기업089</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10182');" class="item">NVMe SSD 1TB</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10182');">32 ( 32 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 349</td>
+		<td style="background-color:#ebebeb !important">강보지</td>
+		<td style="background-color:#ebebeb !important">윤차설</td>
+		<td style="background-color:#ebebeb !important">2026.12.03</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10181');">20</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-03</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">네오프랜드</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10181');" class="item">HP 524pf</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10181');">16 ( 16 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 415</td>
+		<td style="background-color:#ebebeb !important">강보지</td>
+		<td style="background-color:#ebebeb !important">윤우인</td>
+		<td style="background-color:#ebebeb !important">2026.12.03</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10180');">19</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-03</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">지엠디소프트</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10180');" class="item">HP Z2 Mini G1a</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10180');">1 ( 1 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 194</td>
+		<td style="background-color:#ebebeb !important">조마은</td>
+		<td style="background-color:#ebebeb !important">김모진</td>
+		<td style="background-color:#ebebeb !important">2026.12.03</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10177');">18</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-03</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">(주)샘플기업143</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10177');" class="item">MS Windows Server 2025 Standard -...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10177');">1 ( 7 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 416</td>
+		<td style="background-color:#ebebeb !important">조무준</td>
+		<td style="background-color:#ebebeb !important">김무윤</td>
+		<td style="background-color:#ebebeb !important">2026.12.02</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10175');">17</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-03</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">(주)샘플기업058</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10175');" class="item">HP Z8 G5  6526Y, 32GB, SSD 1TB x ...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10175');">1 ( 1 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 710</td>
+		<td style="background-color:#ebebeb !important">조마은</td>
+		<td style="background-color:#ebebeb !important">박카진</td>
+		<td style="background-color:#ebebeb !important">2026.12.02</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10171');">16</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-03</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">엘에스케이</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10171');" class="item">HP Z2 Tower G1i (U7/32GB/512GB/RT...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10171');">1 ( 2 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 894</td>
+		<td style="background-color:#ebebeb !important">강보지</td>
+		<td style="background-color:#ebebeb !important">임부은</td>
+		<td style="background-color:#ebebeb !important">2026.12.01</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10167');">15</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-03</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">티엠에스</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10167');" class="item">삼성 NT750XGR-A51AG (16GB / 256G+1T...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10167');">8 ( 9 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 654</td>
+		<td style="background-color:#ebebeb !important">조마은</td>
+		<td style="background-color:#ebebeb !important">임로솔</td>
+		<td style="background-color:#ebebeb !important">2026.11.30</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10165');">14</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-03</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">샘플대학교008 AIBIO 연구실</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10165');" class="item">ASUS ESC8000A E13</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10165');">1 ( 1 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 552</td>
+		<td style="background-color:#ebebeb !important">임나수</td>
+		<td style="background-color:#ebebeb !important">임나수</td>
+		<td style="background-color:#ebebeb !important">2026.11.30</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10174');">13</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-02</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">샘플조합001</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10174');" class="item">DL360 Gen11 8SFF NC Gold 6530 2.1...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10174');">2 ( 2 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 642</td>
+		<td style="background-color:#ebebeb !important">김모진</td>
+		<td style="background-color:#ebebeb !important">김모진</td>
+		<td style="background-color:#ebebeb !important">2026.12.02</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10173');">12</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-02</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">위플랫</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10173');" class="item">DL360 Gen11 8SFF NC Silver 4509Y ...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10173');">1 ( 3 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 906</td>
+		<td style="background-color:#ebebeb !important">김모진</td>
+		<td style="background-color:#ebebeb !important">김모진</td>
+		<td style="background-color:#ebebeb !important">2026.12.02</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10169');">11</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-02</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">샘플대학교002</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10169');" class="item">HP ZGX NANO G1n</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10169');">1 ( 3 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 688</td>
+		<td style="background-color:#ebebeb !important">임나수</td>
+		<td style="background-color:#ebebeb !important">김모진</td>
+		<td style="background-color:#ebebeb !important">2026.12.01</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10172');">10</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-02</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">디지탈노뜨</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10172');" class="item">Z2 G1i (Ultra9-285K 16GB-NECC 512...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10172');">2 ( 5 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 164</td>
+		<td style="background-color:#ebebeb !important">조마은</td>
+		<td style="background-color:#ebebeb !important">임로솔</td>
+		<td style="background-color:#ebebeb !important">2026.12.01</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10170');">9</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-02</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">엔에스스마트</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10170');" class="item">260 G9 MINI i3, 8GB</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10170');">1 ( 2 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 298</td>
+		<td style="background-color:#ebebeb !important">강보지</td>
+		<td style="background-color:#ebebeb !important">강오지</td>
+		<td style="background-color:#ebebeb !important">2026.12.01</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10168');">8</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-02</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">(주)샘플기업038</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10168');" class="item">삼성전자 LS24HG314 모니터</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10168');">1 ( 3 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 448</td>
+		<td style="background-color:#ebebeb !important">조마은</td>
+		<td style="background-color:#ebebeb !important">김무윤</td>
+		<td style="background-color:#ebebeb !important">2026.12.01</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10166');">7</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-01</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">청심아이티</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10166');" class="item">ProDesk 4 G1i TWR [DJ8E8PT] (Ultr...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10166');">40 ( 40 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 272</td>
+		<td style="background-color:#ebebeb !important">조마은</td>
+		<td style="background-color:#ebebeb !important">임로솔</td>
+		<td style="background-color:#ebebeb !important">2026.11.30</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10164');">6</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-01</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">오케이프린터</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10164');" class="item">HP 260 G9 MINI (FD) [BF9Q9AT]</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10164');">8 ( 8 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 388</td>
+		<td style="background-color:#ebebeb !important">조마은</td>
+		<td style="background-color:#ebebeb !important">최로윤</td>
+		<td style="background-color:#ebebeb !important">2026.11.30</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10138');">5</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-01</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">브이엠솔루션</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10138');" class="item">HPE DL360 Gen11 8SFF CTO 서버 (4509...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10138');">4 ( 4 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 806</td>
+		<td style="background-color:#ebebeb !important">강보지</td>
+		<td style="background-color:#ebebeb !important">임부은</td>
+		<td style="background-color:#ebebeb !important">2026.11.30</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10163');">4</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-01</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">경보전기</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10163');" class="item">HPE DL360 G12 (Xeon 6507P / 32GB ...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10163');">1 ( 2 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 120</td>
+		<td style="background-color:#ebebeb !important">강보지</td>
+		<td style="background-color:#ebebeb !important">임부은</td>
+		<td style="background-color:#ebebeb !important">2026.11.30</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10161');">3</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-01</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">엠엔제이시스템</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10161');" class="item">[HP] Pro Mini 260 G9/i5-1334U/8GB...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10161');">18 ( 18 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 453</td>
+		<td style="background-color:#ebebeb !important">강보지</td>
+		<td style="background-color:#ebebeb !important">윤우인</td>
+		<td style="background-color:#ebebeb !important">2026.11.30</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10158');">2</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-01</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">포씨게이트</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10158');" class="item">260 G9 MINI i3, 8GB</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10158');">1 ( 1 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 677</td>
+		<td style="background-color:#ebebeb !important">조마은</td>
+		<td style="background-color:#ebebeb !important">강오지</td>
+		<td style="background-color:#ebebeb !important">2026.11.27</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+	     <tr>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesong_update.php?index_no=10137');">1</a></td>
+		<td style="background-color:#ebebeb !important">2026-12-01</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">유니씨앤씨</td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10137');" class="item">HP ZBOOK X G2i 16 [CE2X1AV_U7_PRO...</a></td>
+		<td style="background-color:#ebebeb !important"><a href="javascript:reg_BOX('./baesonginfo_read.php?index_no=10137');">1 ( 1 )</a></td>
+		<td style="text-align:left;padding-left:5px;background-color:#ebebeb !important">서울특별시 샘플구 샘플로 334</td>
+		<td style="background-color:#ebebeb !important">강보지</td>
+		<td style="background-color:#ebebeb !important">임나수</td>
+		<td style="background-color:#ebebeb !important">2026.11.25</td>
+		<td style="background-color:#ebebeb !important">
+		<img src='img/btn_baesong_end.gif' border='0'>		</td>
+	     </tr>
+	   </form>
+</tbody>
+</table>
+		<div id="pasing" style="padding-bottom:100px;">
+		</div>
+
+
+	</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../../its/image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../../its/image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../../its/image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../../its/image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="../../its/image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../../its/image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../../its/image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../../its/image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>
+</div>

@@ -1,0 +1,116 @@
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+
+html, body, div, span, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+abbr, address, cite, code,
+del, dfn, em, img, ins, kbd, q, samp,
+small, strong, sub, sup, var,
+b, i,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section, summary,
+time, mark, audio, video {
+	margin:0;
+	padding:0;
+	border:0;
+	outline:0;
+	list-style:none;
+	font-size:100%;
+	background:transparent;
+	font-family: 'nanum gothic','malgun Gothic', serif; font-weight:bold;
+	box-sizing:border-box;
+	-webkit-box-sizing:border-box;
+	-moz-box-sizing:border-box;
+}
+
+input, button, img { vertical-align:middle; margin:0 0 0 0; padding:0 0 0 0; }
+button { border:0; }
+
+body {
+	line-height:1;
+	font-size:12px;
+}
+
+article,aside,details,figcaption,figure,
+footer,header,hgroup,menu,nav,section { 
+	display:block;
+}
+
+nav ul {
+	list-style:none;
+}
+
+blockquote, q {
+	quotes:none;
+}
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content:'';
+	content:none;
+}
+
+a {
+	margin:0;
+	padding:0;
+	font-size:100%;
+	vertical-align:baseline;
+	background:transparent;
+	text-decoration:none;
+	cursor:pointer;
+	color:#333;
+}
+
+/* change colours to suit your needs */
+ins {
+	background-color:#ff9;
+	color:#000;
+	text-decoration:none;
+}
+
+/* change colours to suit your needs */
+mark {
+	background-color:#ff9;
+	color:#000; 
+	font-style:italic;
+	font-weight:bold;
+}
+
+del {
+	text-decoration: line-through;
+}
+
+abbr[title], dfn[title] {
+	border-bottom:1px dotted;
+	cursor:help;
+}
+
+/* change border colour to suit your needs */
+hr {
+	display:block;
+	height:1px;
+	border:0;   
+	border-top:1px solid #cccccc;
+	margin:1em 0;
+	padding:0;
+}
+
+input, select {
+	vertical-align:middle;
+}
+
+#both { clear:both; }
+
+body { width:100%; height:100%; background:#FFFFFF; }
+
+div#topwrap { width:100%; background:#f7f7f7;overflow:hidden; border-bottom:1px solid #ebebeb;margin-bottom:60px; }
+div#topwrap #topmenu { width:1700px; margin:0 auto; }
+div#topwrap #topmenu li#left_tm { width:600px; float:left; padding:10px 0px 10px 0px; }
+div#topwrap #topmenu li#right_tm { width:600px; float:left; padding:10px 0px 10px 0px; text-align:right}
+div#topwrap #topmenu li a { color:#4b4b4b; font-weight:normal; }
+div#topwrap #topmenu li a:hover,active { font-weight:bold;}
+div#wrap { width:1700px; overflow:hidden; margin:0 auto 50px;}
+
+div#wrap div#body_wrap { width:1700px; overflow:hidden; }

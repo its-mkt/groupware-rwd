@@ -1,0 +1,625 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>그룹웨어</title>
+<link type="text/css" rel="stylesheet" href="../../its2/include/css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<!-- 1) Google Fonts 로딩 최적화 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- 2) 기본 CSS -->
+<link rel="stylesheet" href="../../its2/include/css/default.css" />
+
+<!-- 3) Google Fonts 통합 (Lato, Roboto, Noto Sans KR, Asap Condensed, Oswald, Lobster, Poppins) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Lato:wght@300;400;700
+        &family=Roboto:wght@300;400;500;700
+        &family=Noto+Sans+KR:wght@300;400;500;700;900
+        &family=Asap+Condensed:ital,wght@0,400;0,600;1,400
+        &family=Oswald:wght@300;500;700
+        &family=Lobster
+        &family=Poppins:ital,wght@0,300;1,200;1,300
+        &display=swap">
+
+<!-- 4) 나눔 계열 (earlyaccess → 최신 css2 방식으로 변경) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Nanum+Gothic:wght@400;700;800
+        &family=Nanum+Gothic+Coding:wght@400;700
+        &family=Nanum+Myeongjo:wght@400;700;800
+        &display=swap">
+
+<!-- 5) NanumSquare (jsDelivr 하나만 유지) -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
+
+
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style>
+div.quick a.jisi { color:#333 !important;}
+div.quick a.jisi:hover,active { color:#0076BD !important;}
+// 2025.01.14 정두서 추가
+        .se2_textarea {
+            tab-size: 2;
+            -moz-tab-size: 2;
+            -o-tab-size: 2;
+        }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+<script type="text/javascript">
+<!--
+/***
+function calendarBox(ref) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open(ref,"calendarWin",'width=1080,height=850,scrollbars=yes,status=yes,top=0,left=0');
+}
+***/
+
+var calendarWinCount1 = 0;
+
+function calendarBox(ref) {
+	var ua = navigator.userAgent || '';
+	var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+	var w = null;
+	if (mobile) {
+		w = window.open(ref, '_blank');
+	} else {
+		if (typeof calendarWinCount === 'undefined') calendarWinCount = 0;
+		calendarWinCount++;
+		var window_left = (screen.width - 1150) / 2;
+		var window_top = (screen.height - 950) / 2;
+		if (!window_left || window_left < 0 || isNaN(window_left)) window_left = 0;
+		if (!window_top || window_top < 0 || isNaN(window_top)) window_top = 0;
+		w = window.open(ref, 'calendarBWin_' + calendarWinCount, 'width=1150,height=950,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left);
+	}
+	if (!w) {
+		location.href = ref;
+	}
+	return false;
+}
+
+var calendarWinCount = 0;
+
+function calendarRede(today) {
+    calendarWinCount++;
+
+    var window_left = (screen.width  - 1150) / 2;
+    var window_top  = (screen.height - 900)  / 2;
+
+    var features = "width=1150,height=900,scrollbars=yes,status=no" +
+                   ",left=" + window_left +
+                   ",top=" + window_top +
+                   ",location=yes";
+
+    var url = "../calendar_read.html?mydate=" + today + "&param=$para1";
+
+    window.open(url, "calendarWin_" + calendarWinCount, features);
+}
+
+
+//-->
+</script>
+<div id="wrap"><!-- 현재 2100px : 2023.02.16 -->
+	<div id="header">
+		<div class="logo"><a href="../index.html"><img src="../../its2/img/common/img_logo.png" /></a></div>
+		<div class="quick">
+			<ul>
+			<li style="width:1220px;">
+							<a href="../huga_list.html" class="jisi"><b>휴가결재요청 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u> &nbsp; &nbsp; | &nbsp; &nbsp;
+					<a href="../../its2/work/jisi_list.html?itsid=user043" class="jisi">업무일지 지시사항 (<font style="color:#FF0000;font-weight:bold"><blink>0</blink></font>)</a>
+		 <span>|</span> <a href="https://www.itket.com/" target="_blank">쇼핑몰 바로가기</a> <span>|</span> <a href="../ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+			</li>
+			</ul>
+	</div>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function Box1000(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"Win1000",'width=1000,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+a.jej { color:#0786d3 !important; }
+a.jej:hover,active { color:#FF3300; }
+a.under_dev { color:#aaa !important; }
+</style>
+<style>
+ #side dl dt {
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    position: relative;
+    cursor: pointer;
+    padding-right: 25px;
+    font-weight:500;
+  }
+
+ #side .toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 2px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+ #side dl dd {
+    display: none;
+    padding-left: 10px;
+    border-top:1px solid #eee !important;
+    padding:7px 7px 8px 7px !important;
+    transition: background-color 0.3s ease;
+  }
+ #side dl dd:hover,active {
+    background-color:#EBEBEB !important;
+  }
+ #side dl dd:hover,active a {
+    color:#000 !important;
+  }
+
+ #side dl dd a  {
+        color:#555 !important;
+  }
+ #side dl dd a:hover,active  {
+        color:#000 !important;
+  }
+
+ #side dl.active dd {
+    display: block;
+  }
+
+#side dl#pic_dl dd {
+    display: block !important;
+}
+#side dl#pic_dl dd:hover,active a {
+    text-decoration:underline;
+    background-color:#FFF !important;
+    text-underline-offset: 4px; /* 기본값은 auto, px나 em 가능 */
+    text-decoration-thickness: 1px; /* 기본 auto */
+    text-decoration-color: #0076bd;
+}
+
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd id="name_id">
+			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
+				정두빈 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
+					</dd>
+				</dl>
+			</li>
+			<li style="padding-bottom:20px;">
+				<dl style="border:1px solid #d8dcdd;">
+					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+						
+					<dd style="border-right:none"><a href="../todaywork_list.html">업무일지</a></dd>
+						
+					<dd style="border-right:none"><a href="../mkt/index.html">디자인요청서</a></dd>
+						
+					<dd style="border-right:none"><a href="../monthly/index.html">월례회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../sales/index.html">영업본부 주간회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../schedule.html">외부일정 및 휴가</a></dd>
+						
+					<dd style="border-right:none"><a href="../huga_list.html">휴가신청</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its2/quotation/quot_list2.html">ITKET 견적문의 통계</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+                                        <dd><a href="../dissent_list.html" class="user019">소통합시다</a></dd>
+					<dd><a href="../todaywork_list.html">업무일지</a></dd>
+					<dd><a href="../newcrm/index.html">CRM</a></dd>
+					<dd><a href="../purchase/index.html">물품구매요청</a></dd>
+					<dd><a href="../../its2/delivery/index.html">배송요청</a></dd>
+					<dd><a href="../mkt/index.html">디자인요청서</a></dd>
+					<dd><a href="../setting_list.html">셋팅일지(구)</a></dd>
+					<dd><a href="../setask_list.html">셋팅요청서</a></dd>
+					<dd><a href="../quot/index.html">영업실적보고서</a></dd>
+					<dd><a href="../form/form_list.html">업무양식</a></dd>
+					<dd><a href="../docu/index.html">서류발급신청</a></dd>
+					<dd><a href="../epay/epay_listn.html">전자결재</a></dd>
+					<dd><a href="../phonequot/phone_log.html">전화상담접수</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dd><a href="../monthly/index.html">월례회의</a></dd>
+					<dd><a href="../sales/index.html">영업본부 주간회의</a></dd>
+					<dd><a href="../tech/index.html">기술지원본부  주간회의</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dd><a href="../car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
+					<dd><a href="../../its2/car/cardrive_daily.html">차량운행일지</a></dd>
+					<dd><a href="../schedule.html">외부일정 및 휴가</a></dd>
+					<!--<dd><a href="javascript:calendarBox('/its/car_longtime.php');">차량장기일괄등록</a></dd>-->
+					<dd><a href="../../its2/work/leave.html">직원 휴가관리</a></dd>
+					<dd><a href="../huga_list.html" class="user019">휴가신청</a></dd>
+					<dd><a href="../salesman_sche_list.html">영업대표 외출통계</a></dd>
+					<dd><a href="../engineer_schedule.html">엔지니어 외출일정</a></dd>
+					<dd><a href="../engineer_sche_list.html">엔지니어 월간 외출통계</a></dd>
+					<dd><a href="../schedule_list.html">주요일정 정보관리</a></dd>
+					<dd><a href="../../its2/mroom/mroom_list.html">회의실 예약</a></dd>
+				</dl>
+			</li>
+            <li>
+                <dl>
+                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+					<dd><a href="../notice_list.html">사내공지</a></dd>
+					<dd><a href="../free_list.html">칭찬합시다</a></dd>
+                    <dd><a href="../jean_list.html">제안/아이디어</a></dd>
+					<dd><a href="vote_list.html">이벤트게시판</a> <img src="../image/ico/n_icon22.gif" border="0" width="14px"></dd>
+                 </dl>
+            </li>
+			<li>
+				<dl>
+					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dd><a href="#">직원 비상 연락망</a></dd>
+					<dd><a href="../PCinfo.html">직원 PC 사양</a></dd>
+					<dd><a href="../../its2/work/sawoo_dues.html">사우회비관리</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dd><a href="../ad-insight/index.html">광고인사이트</a></dd>
+					<dd><a href="../../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
+					<dd><a href="../naver/index.html">키워드광고 분석</a></dd>
+                                        <dd><a href="../crm/index.html">매출정보</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dd><a href="../hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
+					<dd><a href="../mbr/member_list.html">직원정보관리</a></dd>
+				</dl>
+			</li>
+		</ul>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+document.addEventListener('DOMContentLoaded', function () {
+  // ?? 이 줄을 추가하면 새로고침 시 모든 메뉴 열림 상태 초기화
+  Object.keys(localStorage).forEach(function(key) {
+    if (key.startsWith('menuOpen_')) {
+      localStorage.removeItem(key);
+    }
+  });
+
+  const dls = document.querySelectorAll('dl');
+
+  dls.forEach(function(dl, index) {
+    const dt = dl.querySelector('dt');
+    const btn = dt.querySelector('.toggle-btn');
+
+    // 예외 처리
+    if (dt.id === 'picdt' || dt.id === 'qmenu') {
+      if (dt.id === 'qmenu') dl.classList.add('active');
+      return;
+    }
+
+    // ?? 아래 복원 코드는 이제 필요 없음 (초기화되었으니까)
+    // const isOpen = localStorage.getItem('menuOpen_' + index);
+    // if (isOpen === 'true') {
+    //   dl.classList.add('active');
+    //   if (btn) btn.textContent = '-';
+    // }
+
+    dt.addEventListener('click', function () {
+      dl.classList.toggle('active');
+      const isNowOpen = dl.classList.contains('active');
+      if (btn) btn.textContent = isNowOpen ? '-' : '+';
+      localStorage.setItem('menuOpen_' + index, isNowOpen);
+    });
+  });
+});
+-->
+</script>
+	</div>
+
+
+
+
+<link href="summernote/summernote-lite.min.css" rel="stylesheet">
+<style type="text/css">
+.note-editor .note-toolbar .note-btn {
+    font-family: 'Malgun Gothic', 'Nanum Gothic', Dotum, sans-serif !important;
+    font-size: 13px !important;
+    padding: 5px 10px !important;
+    min-height: 28px;
+}
+.note-editor .note-toolbar .vote-sn-btn {
+    font-family: 'Malgun Gothic', 'Nanum Gothic', Dotum, sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.2;
+}
+.note-editor .note-dropzone .note-dropzone-message {
+    font-family: 'Malgun Gothic', 'Nanum Gothic', sans-serif !important;
+    font-size: 20px !important;
+}
+</style>
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<script type="text/javascript" charset="utf-8" src="summernote/summernote-lite.min.js"></script>
+<script type="text/javascript" charset="utf-8">
+function vote_sn_btn(label, tip, clickFn) {
+    return function(context) {
+        var ui = jQuery.summernote.ui;
+        return ui.button({
+            contents: '<span class="vote-sn-btn">' + label + '</span>',
+            tooltip: tip,
+            click: clickFn
+        }).render();
+    };
+}
+
+function vote_custom_buttons() {
+    var B = vote_sn_btn;
+    return {
+        voteBold: B('\uAD75\uAC8C', '\uAD75\uAC8C', function(ctx) { ctx.invoke('editor.bold'); }),
+        voteUnderline: B('\uBC11\uC904', '\uBC11\uC904', function(ctx) { ctx.invoke('editor.underline'); }),
+        voteClear: B('\uC9C0\uC6B0\uAE30', '\uC11C\uC2DD \uC9C0\uC6B0\uAE30', function(ctx) { ctx.invoke('editor.removeFormat'); }),
+        voteUl: B('\uBAA8\uB9AC', '\uAE00\uBABB\uD130', function(ctx) { ctx.invoke('editor.insertUnorderedList'); }),
+        voteOl: B('\uBC88\uD638', '\uBC88\uD638 \uBAA9\uB85D', function(ctx) { ctx.invoke('editor.insertOrderedList'); }),
+        votePicture: B('\uC0AC\uC9C4', '\uC0AC\uC9C4 \uC0BD\uC785', function(ctx) { ctx.invoke('imageDialog.show'); }),
+        voteLink: B('\uB9C1\uD06C', '\uB9C1\uD06C \uC0BD\uC785', function(ctx) { ctx.invoke('linkDialog.show'); }),
+        voteFullscreen: B('\uC804\uCCB4', '\uC804\uCCB4 \uD654\uBA74', function(ctx) { ctx.invoke('fullscreen.toggle'); }),
+        voteCodeview: B('HTML', 'HTML \uBCF4\uAE30', function(ctx) { ctx.invoke('codeview.toggle'); })
+    };
+}
+
+function vote_upload_image(file) {
+    var data = new FormData();
+    data.append('file', file);
+    jQuery.ajax({
+        url: '#',
+        type: 'POST',
+        data: data,
+        cache: false,
+        contentType: false,
+        processData: false,
+        dataType: 'json',
+        success: function(res) {
+            if (res && res.url) {
+                jQuery('#vote_content').summernote('insertImage', res.url);
+            } else if (res && res.error === 'login') {
+                alert('\uB85C\uADF8\uC778 \uD6C4 \uC774\uBBF8\uC9C0\uB97C \uC5C5\uB85C\uB4DC\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4.');
+            } else {
+                alert('\uC774\uBBF8\uC9C0 \uC5C5\uB85C\uB4DC\uC5D0 \uC2E4\uD328\uD588\uC2B5\uB2C8\uB2E4.');
+            }
+        },
+        error: function(xhr) {
+            alert('\uC774\uBBF8\uC9C0 \uC5C5\uB85C\uB4DC \uC624\uB958 (' + (xhr ? xhr.status : '') + ')');
+        }
+    });
+}
+
+function vote_init_summernote(initialHtml) {
+    jQuery('#vote_content').summernote({
+        height: 380,
+        disableDragAndDrop: false,
+        buttons: vote_custom_buttons(),
+        toolbar: [
+            ['font', ['voteBold', 'voteUnderline', 'voteClear']],
+            ['para', ['voteUl', 'voteOl']],
+            ['insert', ['votePicture', 'voteLink']],
+            ['view', ['voteFullscreen', 'voteCodeview']]
+        ],
+        popover: {
+            image: [],
+            link: [],
+            air: []
+        },
+        callbacks: {
+            onImageUpload: function(files) {
+                for (var i = 0; i < files.length; i++) {
+                    vote_upload_image(files[i]);
+                }
+            }
+        }
+    });
+    if (initialHtml) {
+        jQuery('#vote_content').summernote('code', initialHtml);
+    }
+}
+
+function vote_send_post() {
+    var form = document.bbsForm;
+    var html = jQuery('#vote_content').summernote('code');
+    form.content.value = html;
+    if (!form.title.value) {
+        alert('제목을 입력하세요!');
+        form.title.focus();
+        return false;
+    }
+    if (!html || html === '<p><br></p>' || html === '<p></p>' || html === '<br>') {
+        alert('내용을 입력하세요!');
+        return false;
+    }
+    var imgCnt = (html.match(/<img/gi) || []).length;
+    if (imgCnt > 50) {
+        alert('사진은 최대 50장까지 등록할 수 있습니다.');
+        return false;
+    }
+    form.submit();
+    return false;
+}
+
+jQuery(document).on('dragover drop', function(e) {
+    if (!jQuery(e.target).closest('.note-editable, .note-editor').length) {
+        e.preventDefault();
+    }
+});
+
+function vote_init_datepicker() {
+    if (!jQuery.fn.datepicker) {
+        return;
+    }
+    jQuery('#vote_date_start, #vote_date_end').datepicker({
+        dateFormat: 'yy-mm-dd',
+        changeMonth: true,
+        changeYear: true,
+        showOn: 'focus'
+    });
+}
+</script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script type="text/javascript" src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<style type="text/css">
+.ui-datepicker { z-index: 10000 !important; }
+.vote_date_inp {
+    width: 110px;
+    height: 27px;
+    padding-left: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+</style>
+<style>
+table#tbl1 { border:1px solid #BBB; }
+table#tbl1 th { height:40px; background-color:#F4F4F4; border-bottom:1px solid #DDD;border-right:1px solid #DDD; font-size:14px; }
+table#tbl1 td { border-bottom:1px solid #DDD; font-size:14px; padding-left:10px;}
+.vote_no_event_msg { margin-left:12px; color:#888; font-size:14px; }
+.vote_content_tip { display:block; margin-top:8px; color:#888; font-size:12px; }
+</style>
+<div id="contents" style="background:#FFF; border-right:1px solid #CCC;width:1175px">
+      <table width="100%" border="0" cellpadding="0" cellspacing="0">
+            <tr><td><img src="#" border="0"></td></tr>
+            <tr><td style="padding:20px;font-size:22px">사진자랑 등록</td></tr>
+            <form method="post" name="bbsForm" action="#">
+            <input type="hidden" name="board_code" value="vote_tb">
+            <input type="hidden" name="content" value="">
+            <input type="hidden" name="notice_chk" value="N">
+            <input type="hidden" name="vote_start" value="2026-09-01">
+            <input type="hidden" name="vote_end" value="2026-09-30">
+            <tr><td align="center">
+                <table id="tbl1" width="96%" border="0" cellspacing="0" cellpadding="0">
+                    <colgroup><col width="15%" /><col /></colgroup>
+                    <tr>
+                        <th>이벤트 기간</th>
+                        <td style="font-size:15px;color:#333">
+                            2026-09-01 ~ 2026-09-30                        </td>
+                    </tr>
+                    <tr>
+                        <th>제목</th>
+                        <td><input type="text" name="title" size="100" style="width:95%;height:27px;padding-left:10px;font-size:14px;"></td>
+                    </tr>
+                    <tr>
+                        <th>내용</th>
+                        <td style="padding:10px">
+                            <div id="vote_content"></div>
+                            <span class="vote_content_tip">(사진크기는 1장당 2MB)</span>
+                        </td>
+                    </tr>
+                </table>
+            </td></tr>
+            <tr><td height="20"></td></tr>
+            <tr>
+                <td align="center">
+                    <a href="javascript:vote_send_post()"><img src="../image/btn/btn_save150.gif" border="0"></a>
+                    &nbsp;&nbsp;&nbsp;
+                    <a href="javascript:history.go(-1)"><img src="../image/btn/btn_cancel150.gif" border="0"></a>
+                </td>
+            </tr>
+            </form>
+            <tr><td height="30"></td></tr>
+      </table>
+</div>
+<script type="text/javascript">
+jQuery(function() {
+    vote_init_summernote('');
+});
+</script>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

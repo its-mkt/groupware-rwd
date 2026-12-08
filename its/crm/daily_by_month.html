@@ -1,0 +1,315 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>CRM</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<!--<script type="text/javascript" src="../naver/js/jquery.min.js"></script>-->
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" media="all" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://code.jquery.com/ui/1.8.18/jquery-ui.min.js" type="text/javascript"></script>
+<script>
+<!--
+$(function() {
+        $( "#datepicker1, #datepicker2" ).datepicker({
+                dateFormat: 'yy.mm.dd',
+                prevText: '이전 달',
+                nextText: '다음 달',
+                monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                dayNames: ['일','월','화','수','목','금','토'],
+                dayNamesShort: ['일','월','화','수','목','금','토'],
+                dayNamesMin: ['일','월','화','수','목','금','토'],
+                showMonthAfterYear: true,
+                yearSuffix: '년'
+        });
+});
+//-->
+</script>
+
+<style>
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
+#topwrap { }
+#topwrap #topmenu { }
+#wrap { }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function openWin(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"openWin",'width=1500,height=1000,scrollbars=yes,status=no,top=10,left=' + window_left + '');
+}
+function SmallBox(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"SmallWin",'width=600,height=700,scrollbars=yes,status=no,top=10,left=' + window_left + '');
+}
+//-->
+</script>
+<script>
+    function highlightRow(row) {
+        row.classList.add('highlighted');
+    }
+
+    function unhighlightRow(row) {
+        row.classList.remove('highlighted');
+    }
+</script>
+<style>
+
+#notice_tbl { margin:0px 0px 0px 0px; font-family:'malgun Gothic',sans-serif; font-weight:normal; color:#000; }
+#notice_tbl thead th { text-align:center; font-family:'Noto Sans KR',sans-serif; font-weight:bold; color:#333; border-top:2px solid #0076bd; border-bottom:1px solid #bbb; border-left:1px solid #ccc; background:#F4F4F4; font-size:13px; }
+#notice_tbl thead th:last-child { border-right:1px solid #ccc; }
+#notice_tbl thead th a { text-decoration:underline; color:#333333; text-underline-position: under; }
+#notice_tbl thead td { text-align:center;border-bottom:1px solid #ddd; border-left:1px solid #ddd; font-weight:bold;}
+#notice_tbl thead td a:hover { text-decoration:underline; color:#0076BD; }
+#notice_tbl tbody tr { height:35px;}
+#notice_tbl tbody th { padding-left:10px; border-bottom:1px solid #ddd; border-left:1px solid #ddd; color:#000; border-right:1px solid #ddd; font-weight:bold; }
+#notice_tbl tbody td { text-align:right; padding-right:10px; border-bottom:1px solid #ddd; border-right:1px solid #ddd; color:#000; font-family:'Lato',sans-serif; font-weight:700;}
+#notice_tbl tbody td.accum { background:#fff9e8; }
+#notice_tbl tbody td a { color:#555; font-size:13px; font-weight:bold; }
+#notice_tbl tbody td a:hover,active { color:#0076bd;}
+#notice_tbl tbody td a.black { color:#000;}
+#notice_tbl tbody td a.black:hover,active { text-decoration: underline; text-decoration-position:under; }
+#notice_tbl tfoot td { border-bottom:1px solid #ccc; border-left:1px solid #ccc; height:50px; background:#b4fffe; font-size:14px; font-family:'Lato',sans-serif; text-align:right; padding-right:10px; font-weight:bold;}
+#notice_tbl tfoot td:last-child { border-right:1px solid #ccc;  }
+#notice_tbl tfoot td.left { text-align:left;padding-left:10px;}
+#notice_tbl tfoot td.right { text-align:right; padding-right:7px;}
+#notice_tbl tfoot th { border-left:1px solid #ddd; border-bottom:1px solid #ddd;}
+
+#keyword_table { border:0px solid #bbb; font-family:'malgun gothic',sans-serif;font-weight:normal;color:#000; }
+#keyword_table select.sel { padding:5px 3px; border:1px solid #bbb; }
+#keyword_table input.selbtn { padding:5px 20px; border-radius:0px; background:#333333;border:1px solid #222; color:#eee;font-weight:bold;}
+#keyword_table input.selbtn:hover { background:#0076bd;color:#fff; border:1px solid #0f5985;}
+#keyword_table  a.title { font-size:32px; color:#4b4b4b; font-weight:500; }
+#keyword_table  a.seemanager { color:#0076bd; }
+#keyword_table  a.seemanager:hover { color:#000000; text-decoration:underline; text-underline-position: under; }
+#keyword_table  a.update { color:#666666; text-decoration:underline; text-underline-position:under; }
+#keyword_table  a.update:hover { color:#0076bd; }
+#keyword_table  a.rank { color:#666666; }
+#keyword_table  a.rank:hover { color:#0076bd; }
+#keyword_table  input#searchbox { height:27px; border:1px solid #bbb; padding-left:5px; }
+#keyword_table  input#searchbox:active,focus { border:1px solid #0076bd; color:#000; }
+a.round { color:#26A8E3; font-size:18px; }
+a.round:visited { color:#0076BD; }
+a.round:hover,active { color:#FF0000; font-weight:bold; }
+#keyword_table  a.ranking { display: inline-block; width:26px;height:22px;padding-top:4px; border:1px solid #0076bd; color:#fff; background:#26a8e3; border-radius:14px;  }
+a.pagenation { display:inline-block;border:1px solid #bbb;width:26px;height:22px; color:#888; padding-top:5px;}
+a.pagenation:hover,active { border:1px solid #bbb;color:#333; background:#EBEBEB;}
+a.pagenation_cur { display:inline-block;border:1px solid #bbb;width:26px;height:22px; color:#ff0000; padding-top:5px; }
+button#allbtn { border:1px solid #bbb; padding:3px 10px; font-family:'malgun gothic',sans-serif; font-size:12px;}
+button#allbtn:hover,active { color:#000; padding:3px 10px; }
+select.s_box { width:100px; border:1px solid #bbb; height:27px; }
+span#salesdata { border:1px solid #bbb; padding:3px 10px;  font-family:'malgun gothic',sans-serif; font-size:12px; background:#f0f0f0;}
+span#salesdata:hover,active { color:#000; font-weight:bold;}
+div.gocust { width:1700px; overflow:hidden; text-align:right; margin:5px auto; }
+div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5px 10px; }
+table#keyword_table input.inp_txt { padding:5px 0 5px 5px; border:1px solid #bebebe; }
+table#keyword_table input.inp120 { width:120px; color:#999; }
+table#keyword_table input.inp90  { width:90px; color:#999;}
+.highlighted { background-color: #fffd4d !important; }
+span.mon { display:inline-block; margin:5px 5px 5px 0px; width:100px; }
+button.btn { display:inline-block; margin:5px; width:80px; padding:7px 10px; border:1px solid #ccc; text-align:center; background:#f0f0f0; cursor:pointer;}
+button.on { display:inline-block; margin:5px; width:80px; padding:7px 10px; border:1px solid #000; text-align:center; background:#333333; color:#fff; cursor:pointer;}
+button.onon { display:inline-block; margin:5px; width:80px; padding:7px 10px; border:1px solid #000; text-align:center; background:#333333; color:#fff; cursor:pointer;}
+button.btn:hover,active { border:1px solid #000; background:#333333; color:#fff;  cursor:pointer;}
+</style>
+
+<body style="padding-left:20px">
+<div id="topwrap">
+        <div id="topmenu">
+                <ul>
+                <li style="width:70%; float:left; padding:8px 0px 8px 20px;">
+                        &bull; <a href="../index.html">그룹웨어홈</a>
+                </li>
+                <li style="width:30%; float:right; text-align:right; padding:8px 10px 8px 0px">
+                                        정두빈님 &nbsp; &nbsp;
+                        <a href="#">로그아웃</a>
+                                </li>
+                </ul>
+        </div>
+</div>
+<div class="gocust">
+	<ul>
+	   <li style="width:49%;text-align:left;float:left;padding-top:9px">
+		<span>거래업체수 : 총 1,274개</span>
+	   </li>
+	   <li style="width:50%; text-align:right;float:right">
+                <a href="index.html" class="gocustomer">고객사</a>
+                <a href="sale_list.html" class="gocustomer">매출현황</a>
+                <a href="customer_sale_list.html" class="gocustomer">고객사별 매출정보</a>
+                <a href="#" class="gocustomer">고객사별 연간매출</a>
+                <a href="#" class="gocustomer">연도별 거래고객정보 <span style="color:red;font-weight:bold">&#9733;</span></a>
+                <a href="salesman_yearly.html" class="gocustomer">영업대표별 연간매출</a>
+	   </li>
+	</ul>
+</div>
+<div id="wrap">
+		    <table id="keyword_table" width="100%" border="0" cellpadding="0" cellspacing="0">
+                        <tr><td style="padding:0px 0px 20px 0px; text-align:center;font-size:32px; font-weight:700;color:#0076bd;"> <a href="daily_by_month.html" class="title"><span style="font-weight:500;color:#000000">12월 전체 </span> 날짜별 매출</a></td></tr>
+			<tr>
+			<td><span class="mon">영업대표</span>
+								<button type="button" class="btn on" onClick="location.href='daily_by_month.html?s_mon=12&sman=';">전체</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%A1%B0%EB%8F%84%ED%95%98';">조도하</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%9D%B4%EB%B3%B4%EC%98%A8';">이보온</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%A0%95%EB%91%90%EB%B9%88';">정두빈</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%9E%84%EB%B6%80%EC%9D%80';">임부은</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%9E%84%EB%82%98%EC%88%98';">임나수</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%9E%A5%EA%B5%AC%ED%98%84';">장구현</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%A1%B0%ED%8C%8C%ED%95%98';">조파하</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%9C%A4%EC%9A%B0%EC%9D%B8';">윤우인</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%9C%A4%EC%B0%A8%EC%84%A4';">윤차설</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EA%B9%80%EB%AA%A8%EC%A7%84';">김모진</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EB%B0%95%ED%8C%8C%EC%A7%84';">박파진</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EA%B0%95%EC%98%A4%EC%A7%80';">강오지</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%98%A4%ED%94%88%EB%A7%88%EC%BC%93';">오픈마켓</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%B5%9C%EB%A1%9C%EC%9C%A4';">최로윤</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%9E%A5%EC%86%8C%EC%A4%80';">장소준</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EB%B0%95%EC%B9%B4%EC%A7%84';">박카진</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%9C%A4%EC%98%A4%EA%B2%B0';">윤오결</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EA%B9%80%EB%AC%B4%EC%9C%A4';">김무윤</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%9E%84%EB%A1%9C%EC%86%94';">임로솔</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%A0%95%EC%A3%BC%EC%86%94';">정주솔</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%A0%95%EB%A7%88%EC%9D%B8';">정마인</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EA%B9%80%EC%86%8C%EC%98%A8';">김소온</button>
+						</td></tr>
+			<tr>
+			<td><span class="mon">월(<a href="javascript:SmallBox('./Target_List.php');">月</a>)</span>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=1&sman=%EC%A0%84%EC%B2%B4';">1월</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=2&sman=%EC%A0%84%EC%B2%B4';">2월</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=3&sman=%EC%A0%84%EC%B2%B4';">3월</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=4&sman=%EC%A0%84%EC%B2%B4';">4월</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=5&sman=%EC%A0%84%EC%B2%B4';">5월</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=6&sman=%EC%A0%84%EC%B2%B4';">6월</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=7&sman=%EC%A0%84%EC%B2%B4';">7월</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=8&sman=%EC%A0%84%EC%B2%B4';">8월</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=9&sman=%EC%A0%84%EC%B2%B4';">9월</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=10&sman=%EC%A0%84%EC%B2%B4';">10월</button>
+								<button type="button" class="btn" onClick="location.href='daily_by_month.html?s_mon=11&sman=%EC%A0%84%EC%B2%B4';">11월</button>
+								<button type="button" class="btn onon" onClick="location.href='daily_by_month.html?s_mon=12&sman=%EC%A0%84%EC%B2%B4';">12월</button>
+								<button type="button" class="btn" onClick="location.href='month_by_salesman.html';">월별실적</button>
+					<button type="button" class="btn" style="width:175px" onClick="location.href='daily_by_accume.html';">영업일수별 누적</button>
+			</td></tr>
+			
+			<tr><td valign="top" style="padding-top:20px">
+				<table id="notice_tbl" width="1700px" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed">
+				<colgroup>
+					<col width="100px" />
+<col width='100px' /><col width='100px' /><col width='100px' /><col width='100px' /><col width='100px' /><col width='100px' /><col width='100px' />					<col width="100px" />
+					<col />
+				</colgroup>
+				<thead>
+                                   <tr height="45">
+                                        <th rowspan="2">월/일</th>
+					<th colspan="2">2020년</th>
+					<th colspan="2">2021년</th>
+					<th colspan="2">2022년</th>
+					<th colspan="2">2023년</th>
+					<th colspan="2">2024년</th>
+					<th colspan="2">2025년</th>
+					<th colspan="2">2026년</th>
+                                        <th rowspan="2" style="line-height:1.8">
+							2026년 12월<br>전체 진도율
+					</th>
+                                        <th rowspan="2">비고</th>
+                                   </tr>
+                                   <tr height="45">
+					<td>일매출</td>
+					<td>매출누적</td>
+					<td>일매출</td>
+					<td>매출누적</td>
+					<td>일매출</td>
+					<td>매출누적</td>
+					<td>일매출</td>
+					<td>매출누적</td>
+					<td>일매출</td>
+					<td>매출누적</td>
+					<td>일매출</td>
+					<td>매출누적</td>
+					<td>일매출</td>
+					<td>매출누적</td>
+                                   </tr>
+				</thead>
+				<tbody>
+<tr><th>12월 1일</th><td><a href='sale_list.html?sdate=2020.12.01&edate=2020.12.01'>997,477,972</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.01&edate=2020.12.01'>997,477,972</a></td><td><a href='sale_list.html?sdate=2021.12.01&edate=2021.12.01'>435,987,192</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.01&edate=2021.12.01'>435,987,192</a></td><td><a href='sale_list.html?sdate=2022.12.01&edate=2022.12.01'>932,827,226</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.01&edate=2022.12.01'>932,827,226</a></td><td><a href='sale_list.html?sdate=2023.12.01&edate=2023.12.01'>426,950,712</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.01&edate=2023.12.01'>426,950,712</a></td><td><a href='sale_list.html?sdate=2024.12.01&edate=2024.12.01'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.01&edate=2024.12.01'>0</a></td><td><a href='sale_list.html?sdate=2025.12.01&edate=2025.12.01'>908,528,754</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.01&edate=2025.12.01'>908,528,754</a></td><td><a href='sale_list.html?sdate=2026.12.01&edate=2026.12.01'>530,963,529</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.01&edate=2026.12.01'>530,963,529</a></td><td> - </td><td></td></tr><tr><th>12월 2일</th><td><a href='sale_list.html?sdate=2020.12.02&edate=2020.12.02'>19,597,128</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.02&edate=2020.12.02'>695,448,619</a></td><td><a href='sale_list.html?sdate=2021.12.02&edate=2021.12.02'>259,134,127</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.02&edate=2021.12.02'>239,593,166</a></td><td><a href='sale_list.html?sdate=2022.12.02&edate=2022.12.02'>90,265,248</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.02&edate=2022.12.02'>244,795,626</a></td><td><a href='sale_list.html?sdate=2023.12.02&edate=2023.12.02'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.02&edate=2023.12.02'>426,950,712</a></td><td><a href='sale_list.html?sdate=2024.12.02&edate=2024.12.02'>35,160,845</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.02&edate=2024.12.02'>35,160,845</a></td><td><a href='sale_list.html?sdate=2025.12.02&edate=2025.12.02'>79,280,570</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.02&edate=2025.12.02'>250,456,483</a></td><td><a href='sale_list.html?sdate=2026.12.02&edate=2026.12.02'>44,358,287</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.02&edate=2026.12.02'>646,407,374</a></td><td> - </td><td></td></tr><tr><th>12월 3일</th><td><a href='sale_list.html?sdate=2020.12.03&edate=2020.12.03'>94,338,730</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.03&edate=2020.12.03'>960,823,380</a></td><td><a href='sale_list.html?sdate=2021.12.03&edate=2021.12.03'>33,655,462</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.03&edate=2021.12.03'>668,777,252</a></td><td><a href='sale_list.html?sdate=2022.12.03&edate=2022.12.03'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.03&edate=2022.12.03'>244,795,626</a></td><td><a href='sale_list.html?sdate=2023.12.03&edate=2023.12.03'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.03&edate=2023.12.03'>426,950,712</a></td><td><a href='sale_list.html?sdate=2024.12.03&edate=2024.12.03'>67,018,383</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.03&edate=2024.12.03'>503,370,440</a></td><td><a href='sale_list.html?sdate=2025.12.03&edate=2025.12.03'>866,754,979</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.03&edate=2025.12.03'>667,333,105</a></td><td><a href='sale_list.html?sdate=2026.12.03&edate=2026.12.03'>641,824,903</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.03&edate=2026.12.03'>249,230,403</a></td><td> - </td><td></td></tr><tr><th>12월 4일</th><td><a href='sale_list.html?sdate=2020.12.04&edate=2020.12.04'>63,789,165</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.04&edate=2020.12.04'>330,144,806</a></td><td><a href='sale_list.html?sdate=2021.12.04&edate=2021.12.04'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.04&edate=2021.12.04'>668,777,252</a></td><td><a href='sale_list.html?sdate=2022.12.04&edate=2022.12.04'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.04&edate=2022.12.04'>244,795,626</a></td><td><a href='sale_list.html?sdate=2023.12.04&edate=2023.12.04'>77,715,453</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.04&edate=2023.12.04'>609,852,465</a></td><td><a href='sale_list.html?sdate=2024.12.04&edate=2024.12.04'>537,724,315</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.04&edate=2024.12.04'>273,955,496</a></td><td><a href='sale_list.html?sdate=2025.12.04&edate=2025.12.04'>224,054,553</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.04&edate=2025.12.04'>666,455,273</a></td><td><a href='sale_list.html?sdate=2026.12.04&edate=2026.12.04'>93,098,400</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.04&edate=2026.12.04'>442,197,323</a></td><td> - </td><td></td></tr><tr><th>12월 5일</th><td><a href='sale_list.html?sdate=2020.12.05&edate=2020.12.05'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.05&edate=2020.12.05'>330,144,806</a></td><td><a href='sale_list.html?sdate=2021.12.05&edate=2021.12.05'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.05&edate=2021.12.05'>668,777,252</a></td><td><a href='sale_list.html?sdate=2022.12.05&edate=2022.12.05'>92,071,284</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.05&edate=2022.12.05'>621,861,682</a></td><td><a href='sale_list.html?sdate=2023.12.05&edate=2023.12.05'>975,306,975</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.05&edate=2023.12.05'>287,120,374</a></td><td><a href='sale_list.html?sdate=2024.12.05&edate=2024.12.05'>47,983,368</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.05&edate=2024.12.05'>552,465,863</a></td><td><a href='sale_list.html?sdate=2025.12.05&edate=2025.12.05'>71,068,352</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.05&edate=2025.12.05'>116,824,552</a></td><td><a href='sale_list.html?sdate=2026.12.05&edate=2026.12.05'>465,389</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.05&edate=2026.12.05'>692,619,541</a></td><td> - </td><td></td></tr><tr><th>12월 6일</th><td><a href='sale_list.html?sdate=2020.12.06&edate=2020.12.06'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.06&edate=2020.12.06'>330,144,806</a></td><td><a href='sale_list.html?sdate=2021.12.06&edate=2021.12.06'>24,379,562</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.06&edate=2021.12.06'>548,131,082</a></td><td><a href='sale_list.html?sdate=2022.12.06&edate=2022.12.06'>54,763,500</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.06&edate=2022.12.06'>819,712,334</a></td><td><a href='sale_list.html?sdate=2023.12.06&edate=2023.12.06'>81,792,982</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.06&edate=2023.12.06'>742,888,396</a></td><td><a href='sale_list.html?sdate=2024.12.06&edate=2024.12.06'>67,192,412</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.06&edate=2024.12.06'>259,502,018</a></td><td><a href='sale_list.html?sdate=2025.12.06&edate=2025.12.06'>48,296,414</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.06&edate=2025.12.06'>544,828,051</a></td><td><a href='sale_list.html?sdate=2026.12.06&edate=2026.12.06'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.06&edate=2026.12.06'>692,619,541</a></td><td> - </td><td></td></tr><tr><th>12월 7일</th><td><a href='sale_list.html?sdate=2020.12.07&edate=2020.12.07'>70,188,440</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.07&edate=2020.12.07'>997,604,693</a></td><td><a href='sale_list.html?sdate=2021.12.07&edate=2021.12.07'>38,319,065</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.07&edate=2021.12.07'>245,867,624</a></td><td><a href='sale_list.html?sdate=2022.12.07&edate=2022.12.07'>55,307,876</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.07&edate=2022.12.07'>615,584,137</a></td><td><a href='sale_list.html?sdate=2023.12.07&edate=2023.12.07'>87,318,676</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.07&edate=2023.12.07'>468,334,336</a></td><td><a href='sale_list.html?sdate=2024.12.07&edate=2024.12.07'>2,168,380</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.07&edate=2024.12.07'>855,239,066</a></td><td><a href='sale_list.html?sdate=2025.12.07&edate=2025.12.07'>81,458,313</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.07&edate=2025.12.07'>821,136,836</a></td><td><a href='sale_list.html?sdate=2026.12.07&edate=2026.12.07'>283,618,352</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.07&edate=2026.12.07'>790,967,032</a></td><td> - </td><td></td></tr><tr><th style='background:#ffff4d'>12월 8일</th><td style='background:#ffff4d'><a href='sale_list.html?sdate=2020.12.08&edate=2020.12.08'>733,298,163</a></td><td style='background:#ffff4d'><a href='sale_list.html?sdate=2020.12.01&edate=2020.12.08'>530,883,712</a></td><td style='background:#ffff4d'><a href='sale_list.html?sdate=2021.12.08&edate=2021.12.08'>48,778,858</a></td><td style='background:#ffff4d'><a href='sale_list.html?sdate=2021.12.01&edate=2021.12.08'>324,663,681</a></td><td style='background:#ffff4d'><a href='sale_list.html?sdate=2022.12.08&edate=2022.12.08'>56,931,656</a></td><td style='background:#ffff4d'><a href='sale_list.html?sdate=2022.12.01&edate=2022.12.08'>849,224,277</a></td><td style='background:#ffff4d'><a href='sale_list.html?sdate=2023.12.08&edate=2023.12.08'>695,830,246</a></td><td style='background:#ffff4d'><a href='sale_list.html?sdate=2023.12.01&edate=2023.12.08'>795,963,093</a></td><td style='background:#ffff4d'><a href='sale_list.html?sdate=2024.12.08&edate=2024.12.08'>0</a></td><td style='background:#ffff4d'><a href='sale_list.html?sdate=2024.12.01&edate=2024.12.08'>855,239,066</a></td><td style='background:#ffff4d'><a href='sale_list.html?sdate=2025.12.08&edate=2025.12.08'>39,707,669</a></td><td style='background:#ffff4d'><a href='sale_list.html?sdate=2025.12.01&edate=2025.12.08'>549,017,307</a></td><td style='background:#ffff4d'><a href='sale_list.html?sdate=2026.12.08&edate=2026.12.08'>0</a></td><td style='background:#ffff4d'><a href='sale_list.html?sdate=2026.12.01&edate=2026.12.08'>790,967,032</a></td><td style='background:#ffff4d'> - </td><td style='background:#ffff4d'></td></tr><tr><th>12월 9일</th><td><a href='sale_list.html?sdate=2020.12.09&edate=2020.12.09'>88,830,455</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.09&edate=2020.12.09'>554,347,043</a></td><td><a href='sale_list.html?sdate=2021.12.09&edate=2021.12.09'>81,633,702</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.09&edate=2021.12.09'>365,143,729</a></td><td><a href='sale_list.html?sdate=2022.12.09&edate=2022.12.09'>737,437,124</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.09&edate=2022.12.09'>942,502,820</a></td><td><a href='sale_list.html?sdate=2023.12.09&edate=2023.12.09'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.09&edate=2023.12.09'>795,963,093</a></td><td><a href='sale_list.html?sdate=2024.12.09&edate=2024.12.09'>13,249,141</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.09&edate=2024.12.09'>271,472,696</a></td><td><a href='sale_list.html?sdate=2025.12.09&edate=2025.12.09'>300,602,441</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.09&edate=2025.12.09'>640,649,760</a></td><td><a href='sale_list.html?sdate=2026.12.09&edate=2026.12.09'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.09&edate=2026.12.09'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 10일</th><td><a href='sale_list.html?sdate=2020.12.10&edate=2020.12.10'>88,176,495</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.10&edate=2020.12.10'>253,503,242</a></td><td><a href='sale_list.html?sdate=2021.12.10&edate=2021.12.10'>880,133,645</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.10&edate=2021.12.10'>995,527,449</a></td><td><a href='sale_list.html?sdate=2022.12.10&edate=2022.12.10'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.10&edate=2022.12.10'>942,502,820</a></td><td><a href='sale_list.html?sdate=2023.12.10&edate=2023.12.10'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.10&edate=2023.12.10'>795,963,093</a></td><td><a href='sale_list.html?sdate=2024.12.10&edate=2024.12.10'>92,923,498</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.10&edate=2024.12.10'>319,307,661</a></td><td><a href='sale_list.html?sdate=2025.12.10&edate=2025.12.10'>49,039,276</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.10&edate=2025.12.10'>7,116,362,006</a></td><td><a href='sale_list.html?sdate=2026.12.10&edate=2026.12.10'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.10&edate=2026.12.10'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 11일</th><td><a href='sale_list.html?sdate=2020.12.11&edate=2020.12.11'>87,260,827</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.11&edate=2020.12.11'>169,339,775</a></td><td><a href='sale_list.html?sdate=2021.12.11&edate=2021.12.11'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.11&edate=2021.12.11'>995,527,449</a></td><td><a href='sale_list.html?sdate=2022.12.11&edate=2022.12.11'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.11&edate=2022.12.11'>942,502,820</a></td><td><a href='sale_list.html?sdate=2023.12.11&edate=2023.12.11'>92,822,837</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.11&edate=2023.12.11'>246,246,580</a></td><td><a href='sale_list.html?sdate=2024.12.11&edate=2024.12.11'>234,145,284</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.11&edate=2024.12.11'>525,562,909</a></td><td><a href='sale_list.html?sdate=2025.12.11&edate=2025.12.11'>63,154,478</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.11&edate=2025.12.11'>5,776,307,304</a></td><td><a href='sale_list.html?sdate=2026.12.11&edate=2026.12.11'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.11&edate=2026.12.11'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 12일</th><td><a href='sale_list.html?sdate=2020.12.12&edate=2020.12.12'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.12&edate=2020.12.12'>169,339,775</a></td><td><a href='sale_list.html?sdate=2021.12.12&edate=2021.12.12'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.12&edate=2021.12.12'>995,527,449</a></td><td><a href='sale_list.html?sdate=2022.12.12&edate=2022.12.12'>21,090,010</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.12&edate=2022.12.12'>806,479,839</a></td><td><a href='sale_list.html?sdate=2023.12.12&edate=2023.12.12'>13,320,257</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.12&edate=2023.12.12'>372,356,034</a></td><td><a href='sale_list.html?sdate=2024.12.12&edate=2024.12.12'>663,443,293</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.12&edate=2024.12.12'>9,733,788,794</a></td><td><a href='sale_list.html?sdate=2025.12.12&edate=2025.12.12'>584,009,874</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.12&edate=2025.12.12'>7,003,267,832</a></td><td><a href='sale_list.html?sdate=2026.12.12&edate=2026.12.12'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.12&edate=2026.12.12'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 13일</th><td><a href='sale_list.html?sdate=2020.12.13&edate=2020.12.13'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.13&edate=2020.12.13'>169,339,775</a></td><td><a href='sale_list.html?sdate=2021.12.13&edate=2021.12.13'>303,532,683</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.13&edate=2021.12.13'>211,405,456</a></td><td><a href='sale_list.html?sdate=2022.12.13&edate=2022.12.13'>72,260,638</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.13&edate=2022.12.13'>373,559,756</a></td><td><a href='sale_list.html?sdate=2023.12.13&edate=2023.12.13'>538,036,879</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.13&edate=2023.12.13'>5,909,504,912</a></td><td><a href='sale_list.html?sdate=2024.12.13&edate=2024.12.13'>12,660,264</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.13&edate=2024.12.13'>8,382,125,770</a></td><td><a href='sale_list.html?sdate=2025.12.13&edate=2025.12.13'>5,493,284</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.13&edate=2025.12.13'>6,791,176,498</a></td><td><a href='sale_list.html?sdate=2026.12.13&edate=2026.12.13'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.13&edate=2026.12.13'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 14일</th><td><a href='sale_list.html?sdate=2020.12.14&edate=2020.12.14'>71,019,894</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.14&edate=2020.12.14'>484,941,874</a></td><td><a href='sale_list.html?sdate=2021.12.14&edate=2021.12.14'>42,443,209</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.14&edate=2021.12.14'>652,242,489</a></td><td><a href='sale_list.html?sdate=2022.12.14&edate=2022.12.14'>73,374,630</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.14&edate=2022.12.14'>259,645,125</a></td><td><a href='sale_list.html?sdate=2023.12.14&edate=2023.12.14'>763,985,087</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.14&edate=2023.12.14'>5,803,787,744</a></td><td><a href='sale_list.html?sdate=2024.12.14&edate=2024.12.14'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.14&edate=2024.12.14'>8,382,125,770</a></td><td><a href='sale_list.html?sdate=2025.12.14&edate=2025.12.14'>29,012,618</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.14&edate=2025.12.14'>4,824,072,465</a></td><td><a href='sale_list.html?sdate=2026.12.14&edate=2026.12.14'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.14&edate=2026.12.14'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 15일</th><td><a href='sale_list.html?sdate=2020.12.15&edate=2020.12.15'>97,500,918</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.15&edate=2020.12.15'>588,742,129</a></td><td><a href='sale_list.html?sdate=2021.12.15&edate=2021.12.15'>60,920,002</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.15&edate=2021.12.15'>623,369,586</a></td><td><a href='sale_list.html?sdate=2022.12.15&edate=2022.12.15'>44,434,784</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.15&edate=2022.12.15'>387,603,491</a></td><td><a href='sale_list.html?sdate=2023.12.15&edate=2023.12.15'>90,198,854</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.15&edate=2023.12.15'>3,393,931,279</a></td><td><a href='sale_list.html?sdate=2024.12.15&edate=2024.12.15'>3,854,739</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.15&edate=2024.12.15'>5,181,707,971</a></td><td><a href='sale_list.html?sdate=2025.12.15&edate=2025.12.15'>48,781,035</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.15&edate=2025.12.15'>4,549,127,504</a></td><td><a href='sale_list.html?sdate=2026.12.15&edate=2026.12.15'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.15&edate=2026.12.15'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 16일</th><td><a href='sale_list.html?sdate=2020.12.16&edate=2020.12.16'>90,589,561</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.16&edate=2020.12.16'>936,833,205</a></td><td><a href='sale_list.html?sdate=2021.12.16&edate=2021.12.16'>32,674,603</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.16&edate=2021.12.16'>7,510,628,894</a></td><td><a href='sale_list.html?sdate=2022.12.16&edate=2022.12.16'>38,912,638</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.16&edate=2022.12.16'>457,281,230</a></td><td><a href='sale_list.html?sdate=2023.12.16&edate=2023.12.16'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.16&edate=2023.12.16'>3,393,931,279</a></td><td><a href='sale_list.html?sdate=2024.12.16&edate=2024.12.16'>62,979,772</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.16&edate=2024.12.16'>6,014,521,528</a></td><td><a href='sale_list.html?sdate=2025.12.16&edate=2025.12.16'>26,914,995</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.16&edate=2025.12.16'>8,759,417,487</a></td><td><a href='sale_list.html?sdate=2026.12.16&edate=2026.12.16'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.16&edate=2026.12.16'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 17일</th><td><a href='sale_list.html?sdate=2020.12.17&edate=2020.12.17'>24,591,901</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.17&edate=2020.12.17'>357,382,502</a></td><td><a href='sale_list.html?sdate=2021.12.17&edate=2021.12.17'>62,181,424</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.17&edate=2021.12.17'>1,521,479,126</a></td><td><a href='sale_list.html?sdate=2022.12.17&edate=2022.12.17'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.17&edate=2022.12.17'>457,281,230</a></td><td><a href='sale_list.html?sdate=2023.12.17&edate=2023.12.17'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.17&edate=2023.12.17'>3,393,931,279</a></td><td><a href='sale_list.html?sdate=2024.12.17&edate=2024.12.17'>52,749,949</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.17&edate=2024.12.17'>3,264,721,866</a></td><td><a href='sale_list.html?sdate=2025.12.17&edate=2025.12.17'>923,706,887</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.17&edate=2025.12.17'>4,374,740,906</a></td><td><a href='sale_list.html?sdate=2026.12.17&edate=2026.12.17'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.17&edate=2026.12.17'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 18일</th><td><a href='sale_list.html?sdate=2020.12.18&edate=2020.12.18'>294,667,840</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.18&edate=2020.12.18'>430,606,735</a></td><td><a href='sale_list.html?sdate=2021.12.18&edate=2021.12.18'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.18&edate=2021.12.18'>1,521,479,126</a></td><td><a href='sale_list.html?sdate=2022.12.18&edate=2022.12.18'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.18&edate=2022.12.18'>457,281,230</a></td><td><a href='sale_list.html?sdate=2023.12.18&edate=2023.12.18'>89,499,279</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.18&edate=2023.12.18'>2,196,007,201</a></td><td><a href='sale_list.html?sdate=2024.12.18&edate=2024.12.18'>645,787,269</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.18&edate=2024.12.18'>5,476,286,035</a></td><td><a href='sale_list.html?sdate=2025.12.18&edate=2025.12.18'>29,562,492</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.18&edate=2025.12.18'>8,391,944,467</a></td><td><a href='sale_list.html?sdate=2026.12.18&edate=2026.12.18'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.18&edate=2026.12.18'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 19일</th><td><a href='sale_list.html?sdate=2020.12.19&edate=2020.12.19'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.19&edate=2020.12.19'>430,606,735</a></td><td><a href='sale_list.html?sdate=2021.12.19&edate=2021.12.19'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.19&edate=2021.12.19'>1,521,479,126</a></td><td><a href='sale_list.html?sdate=2022.12.19&edate=2022.12.19'>73,446,784</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.19&edate=2022.12.19'>426,540,941</a></td><td><a href='sale_list.html?sdate=2023.12.19&edate=2023.12.19'>730,909,860</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.19&edate=2023.12.19'>3,044,835,689</a></td><td><a href='sale_list.html?sdate=2024.12.19&edate=2024.12.19'>52,504,495</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.19&edate=2024.12.19'>1,338,641,100</a></td><td><a href='sale_list.html?sdate=2025.12.19&edate=2025.12.19'>851,476,356</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.19&edate=2025.12.19'>6,335,124,632</a></td><td><a href='sale_list.html?sdate=2026.12.19&edate=2026.12.19'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.19&edate=2026.12.19'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 20일</th><td><a href='sale_list.html?sdate=2020.12.20&edate=2020.12.20'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.20&edate=2020.12.20'>430,606,735</a></td><td><a href='sale_list.html?sdate=2021.12.20&edate=2021.12.20'>37,445,235</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.20&edate=2021.12.20'>6,863,324,402</a></td><td><a href='sale_list.html?sdate=2022.12.20&edate=2022.12.20'>75,173,933</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.20&edate=2022.12.20'>536,384,244</a></td><td><a href='sale_list.html?sdate=2023.12.20&edate=2023.12.20'>219,982,163</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.20&edate=2023.12.20'>4,900,782,123</a></td><td><a href='sale_list.html?sdate=2024.12.20&edate=2024.12.20'>96,485,969</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.20&edate=2024.12.20'>6,310,687,672</a></td><td><a href='sale_list.html?sdate=2025.12.20&edate=2025.12.20'>6,038,526</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.20&edate=2025.12.20'>1,322,409,421</a></td><td><a href='sale_list.html?sdate=2026.12.20&edate=2026.12.20'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.20&edate=2026.12.20'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 21일</th><td><a href='sale_list.html?sdate=2020.12.21&edate=2020.12.21'>90,841,519</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.21&edate=2020.12.21'>3,578,588,921</a></td><td><a href='sale_list.html?sdate=2021.12.21&edate=2021.12.21'>43,805,868</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.21&edate=2021.12.21'>1,369,394,637</a></td><td><a href='sale_list.html?sdate=2022.12.21&edate=2022.12.21'>262,740,301</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.21&edate=2022.12.21'>4,306,993,939</a></td><td><a href='sale_list.html?sdate=2023.12.21&edate=2023.12.21'>28,752,434</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.21&edate=2023.12.21'>5,325,014,684</a></td><td><a href='sale_list.html?sdate=2024.12.21&edate=2024.12.21'>9,463,302</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.21&edate=2024.12.21'>5,035,994,279</a></td><td><a href='sale_list.html?sdate=2025.12.21&edate=2025.12.21'>9,997,981</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.21&edate=2025.12.21'>3,887,268,226</a></td><td><a href='sale_list.html?sdate=2026.12.21&edate=2026.12.21'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.21&edate=2026.12.21'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 22일</th><td><a href='sale_list.html?sdate=2020.12.22&edate=2020.12.22'>73,420,283</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.22&edate=2020.12.22'>8,101,678,444</a></td><td><a href='sale_list.html?sdate=2021.12.22&edate=2021.12.22'>13,004,638</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.22&edate=2021.12.22'>7,141,738,617</a></td><td><a href='sale_list.html?sdate=2022.12.22&edate=2022.12.22'>89,658,596</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.22&edate=2022.12.22'>7,125,386,750</a></td><td><a href='sale_list.html?sdate=2023.12.22&edate=2023.12.22'>46,586,420</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.22&edate=2023.12.22'>7,928,188,244</a></td><td><a href='sale_list.html?sdate=2024.12.22&edate=2024.12.22'>4,759,058</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.22&edate=2024.12.22'>5,331,949,562</a></td><td><a href='sale_list.html?sdate=2025.12.22&edate=2025.12.22'>21,494,814</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.22&edate=2025.12.22'>7,450,179,990</a></td><td><a href='sale_list.html?sdate=2026.12.22&edate=2026.12.22'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.22&edate=2026.12.22'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 23일</th><td><a href='sale_list.html?sdate=2020.12.23&edate=2020.12.23'>942,806,259</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.23&edate=2020.12.23'>7,948,178,023</a></td><td><a href='sale_list.html?sdate=2021.12.23&edate=2021.12.23'>553,428,978</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.23&edate=2021.12.23'>4,346,949,999</a></td><td><a href='sale_list.html?sdate=2022.12.23&edate=2022.12.23'>42,172,111</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.23&edate=2022.12.23'>5,660,596,767</a></td><td><a href='sale_list.html?sdate=2023.12.23&edate=2023.12.23'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.23&edate=2023.12.23'>7,928,188,244</a></td><td><a href='sale_list.html?sdate=2024.12.23&edate=2024.12.23'>39,016,677</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.23&edate=2024.12.23'>8,102,431,182</a></td><td><a href='sale_list.html?sdate=2025.12.23&edate=2025.12.23'>77,141,728</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.23&edate=2025.12.23'>8,519,956,032</a></td><td><a href='sale_list.html?sdate=2026.12.23&edate=2026.12.23'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.23&edate=2026.12.23'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 24일</th><td><a href='sale_list.html?sdate=2020.12.24&edate=2020.12.24'>495,444,510</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.24&edate=2020.12.24'>9,141,504,429</a></td><td><a href='sale_list.html?sdate=2021.12.24&edate=2021.12.24'>78,869,057</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.24&edate=2021.12.24'>8,901,132,493</a></td><td><a href='sale_list.html?sdate=2022.12.24&edate=2022.12.24'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.24&edate=2022.12.24'>5,660,596,767</a></td><td><a href='sale_list.html?sdate=2023.12.24&edate=2023.12.24'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.24&edate=2023.12.24'>7,928,188,244</a></td><td><a href='sale_list.html?sdate=2024.12.24&edate=2024.12.24'>737,800,628</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.24&edate=2024.12.24'>3,760,523,217</a></td><td><a href='sale_list.html?sdate=2025.12.24&edate=2025.12.24'>79,890,789</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.24&edate=2025.12.24'>2,653,812,787</a></td><td><a href='sale_list.html?sdate=2026.12.24&edate=2026.12.24'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.24&edate=2026.12.24'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 25일</th><td><a href='sale_list.html?sdate=2020.12.25&edate=2020.12.25'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.25&edate=2020.12.25'>9,141,504,429</a></td><td><a href='sale_list.html?sdate=2021.12.25&edate=2021.12.25'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.25&edate=2021.12.25'>8,901,132,493</a></td><td><a href='sale_list.html?sdate=2022.12.25&edate=2022.12.25'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.25&edate=2022.12.25'>5,660,596,767</a></td><td><a href='sale_list.html?sdate=2023.12.25&edate=2023.12.25'>6,446,308</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.25&edate=2023.12.25'>2,508,879,590</a></td><td><a href='sale_list.html?sdate=2024.12.25&edate=2024.12.25'>211,792</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.25&edate=2024.12.25'>9,696,722,319</a></td><td><a href='sale_list.html?sdate=2025.12.25&edate=2025.12.25'>51,996,299</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.25&edate=2025.12.25'>9,941,180,448</a></td><td><a href='sale_list.html?sdate=2026.12.25&edate=2026.12.25'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.25&edate=2026.12.25'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 26일</th><td><a href='sale_list.html?sdate=2020.12.26&edate=2020.12.26'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.26&edate=2020.12.26'>9,141,504,429</a></td><td><a href='sale_list.html?sdate=2021.12.26&edate=2021.12.26'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.26&edate=2021.12.26'>8,901,132,493</a></td><td><a href='sale_list.html?sdate=2022.12.26&edate=2022.12.26'>87,158,699</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.26&edate=2022.12.26'>9,619,064,111</a></td><td><a href='sale_list.html?sdate=2023.12.26&edate=2023.12.26'>576,151,574</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.26&edate=2023.12.26'>6,716,834,088</a></td><td><a href='sale_list.html?sdate=2024.12.26&edate=2024.12.26'>83,853,311</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.26&edate=2024.12.26'>5,130,156,225</a></td><td><a href='sale_list.html?sdate=2025.12.26&edate=2025.12.26'>41,688,026</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.26&edate=2025.12.26'>7,069,841,897</a></td><td><a href='sale_list.html?sdate=2026.12.26&edate=2026.12.26'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.26&edate=2026.12.26'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 27일</th><td><a href='sale_list.html?sdate=2020.12.27&edate=2020.12.27'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.27&edate=2020.12.27'>9,141,504,429</a></td><td><a href='sale_list.html?sdate=2021.12.27&edate=2021.12.27'>53,575,089</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.27&edate=2021.12.27'>8,845,077,460</a></td><td><a href='sale_list.html?sdate=2022.12.27&edate=2022.12.27'>62,402,350</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.27&edate=2022.12.27'>3,090,711,158</a></td><td><a href='sale_list.html?sdate=2023.12.27&edate=2023.12.27'>42,841,583</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.27&edate=2023.12.27'>3,917,477,084</a></td><td><a href='sale_list.html?sdate=2024.12.27&edate=2024.12.27'>896,090,109</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.27&edate=2024.12.27'>9,909,353,279</a></td><td><a href='sale_list.html?sdate=2025.12.27&edate=2025.12.27'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.27&edate=2025.12.27'>7,069,841,897</a></td><td><a href='sale_list.html?sdate=2026.12.27&edate=2026.12.27'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.27&edate=2026.12.27'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 28일</th><td><a href='sale_list.html?sdate=2020.12.28&edate=2020.12.28'>89,882,922</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.28&edate=2020.12.28'>6,655,421,051</a></td><td><a href='sale_list.html?sdate=2021.12.28&edate=2021.12.28'>10,413,588</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.28&edate=2021.12.28'>1,003,668,625</a></td><td><a href='sale_list.html?sdate=2022.12.28&edate=2022.12.28'>65,027,443</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.28&edate=2022.12.28'>8,134,396,318</a></td><td><a href='sale_list.html?sdate=2023.12.28&edate=2023.12.28'>75,886,329</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.28&edate=2023.12.28'>1,903,910,087</a></td><td><a href='sale_list.html?sdate=2024.12.28&edate=2024.12.28'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.28&edate=2024.12.28'>9,909,353,279</a></td><td><a href='sale_list.html?sdate=2025.12.28&edate=2025.12.28'>7,159,470</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.28&edate=2025.12.28'>8,939,619,269</a></td><td><a href='sale_list.html?sdate=2026.12.28&edate=2026.12.28'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.28&edate=2026.12.28'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 29일</th><td><a href='sale_list.html?sdate=2020.12.29&edate=2020.12.29'>18,864,340</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.29&edate=2020.12.29'>3,682,523,417</a></td><td><a href='sale_list.html?sdate=2021.12.29&edate=2021.12.29'>14,044,299</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.29&edate=2021.12.29'>5,770,455,726</a></td><td><a href='sale_list.html?sdate=2022.12.29&edate=2022.12.29'>20,998,845</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.29&edate=2022.12.29'>8,195,652,214</a></td><td><a href='sale_list.html?sdate=2023.12.29&edate=2023.12.29'>80,623,455</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.29&edate=2023.12.29'>8,188,873,281</a></td><td><a href='sale_list.html?sdate=2024.12.29&edate=2024.12.29'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.29&edate=2024.12.29'>9,909,353,279</a></td><td><a href='sale_list.html?sdate=2025.12.29&edate=2025.12.29'>819,944,209</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.29&edate=2025.12.29'>8,832,312,724</a></td><td><a href='sale_list.html?sdate=2026.12.29&edate=2026.12.29'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.29&edate=2026.12.29'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 30일</th><td><a href='sale_list.html?sdate=2020.12.30&edate=2020.12.30'>86,927,713</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.30&edate=2020.12.30'>3,274,632,962</a></td><td><a href='sale_list.html?sdate=2021.12.30&edate=2021.12.30'>98,560,909</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.30&edate=2021.12.30'>6,364,929,789</a></td><td><a href='sale_list.html?sdate=2022.12.30&edate=2022.12.30'>762,129,635</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.30&edate=2022.12.30'>9,879,335,812</a></td><td><a href='sale_list.html?sdate=2023.12.30&edate=2023.12.30'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.30&edate=2023.12.30'>8,188,873,281</a></td><td><a href='sale_list.html?sdate=2024.12.30&edate=2024.12.30'>33,661,195</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.30&edate=2024.12.30'>4,277,464,624</a></td><td><a href='sale_list.html?sdate=2025.12.30&edate=2025.12.30'>765,560,923</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.30&edate=2025.12.30'>6,250,151,850</a></td><td><a href='sale_list.html?sdate=2026.12.30&edate=2026.12.30'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.30&edate=2026.12.30'>790,967,032</a></td><td> - </td><td></td></tr><tr><th>12월 31일</th><td><a href='sale_list.html?sdate=2020.12.31&edate=2020.12.31'>24,164,290</a></td><td class='accum'><a href='sale_list.html?sdate=2020.12.31&edate=2020.12.31'>6,260,348,709</a></td><td><a href='sale_list.html?sdate=2021.12.31&edate=2021.12.31'>87,530,818</a></td><td class='accum'><a href='sale_list.html?sdate=2021.12.31&edate=2021.12.31'>1,849,445,157</a></td><td><a href='sale_list.html?sdate=2022.12.31&edate=2022.12.31'>1,740,897</a></td><td class='accum'><a href='sale_list.html?sdate=2022.12.31&edate=2022.12.31'>7,336,092,368</a></td><td><a href='sale_list.html?sdate=2023.12.31&edate=2023.12.31'>-84,578,685</a></td><td class='accum'><a href='sale_list.html?sdate=2023.12.31&edate=2023.12.31'>1,295,793,961</a></td><td><a href='sale_list.html?sdate=2024.12.31&edate=2024.12.31'>18,874,496</a></td><td class='accum'><a href='sale_list.html?sdate=2024.12.31&edate=2024.12.31'>1,367,472,058</a></td><td><a href='sale_list.html?sdate=2025.12.31&edate=2025.12.31'>576,237,571</a></td><td class='accum'><a href='sale_list.html?sdate=2025.12.31&edate=2025.12.31'>7,582,727,447</a></td><td><a href='sale_list.html?sdate=2026.12.31&edate=2026.12.31'>0</a></td><td class='accum'><a href='sale_list.html?sdate=2026.12.31&edate=2026.12.31'>790,967,032</a></td><td> - </td><td></td></tr>				</tbody>
+                                </table>
+                            </td></tr>
+                        <tr><td colspan="2" height="15"></td></tr>
+		</table>
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:1px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:center">
+	<table width="100%"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:center">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="100%">
+		<table width="100%" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="30%" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
+				<td width="70%" valign="top" align="center">
+					<table width="100%" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

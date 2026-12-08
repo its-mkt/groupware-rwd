@@ -1,0 +1,2424 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>New CRM</title>
+<link type="text/css" rel="stylesheet" href="css/quot_style.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/pretendard.css">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@300..800&family=Bebas+Neue&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Noto+Sans+KR:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<script>
+<!--
+$(function() {
+    $("#datepicker1, #datepicker2, #datepicker3").datepicker({
+        dateFormat: "yyyy-mm-dd",
+        dayNamesMin: ["일", "월", "화", "수", "목", "금", "토"], // 한글 한 글자 요일 설정
+        monthNames: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"], // 월 이름
+        showMonthAfterYear: true, // "2024년 3월" 형태로 표시
+        yearSuffix: "년", // 년도 뒤에 "년" 붙이기
+        beforeShow: function(input, inst) {
+            setTimeout(function() {
+                inst.dpDiv.css({
+                    "font-size": "11px",
+                    "width": "180px",
+                    "left": (inst.dpDiv.offset().left - 10) + "px"
+                });
+            }, 0);
+        },
+        onSelect: function() {
+            var daysOfWeek = ["일", "월", "화", "수", "목", "금", "토"];
+            var date = $(this).datepicker("getDate");
+
+            var year = date.getFullYear(); // '2025' 형식
+            var month = (date.getMonth() + 1).toString().padStart(2, '0');
+            var day = date.getDate().toString().padStart(2, '0');
+            var dayName = daysOfWeek[date.getDay()]; // 한글 한 글자 요일
+
+            var formattedDate = year + "-" + month + "-" + day;
+            $(this).val(formattedDate);
+        }
+    });
+});
+
+-->
+</script>
+<style>
+/* 전체 달력 크기 조절 */
+.ui-datepicker {
+    width: 180px; /* 달력 전체 크기 조절 */
+    font-size: 11px; /* 폰트 크기 조절 */
+}
+
+.ui-datepicker table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* 각 테두리에서 겹치는 부분을 제거 */
+.ui-datepicker td:first-child {
+    border-left: none !important;
+}
+
+.ui-datepicker td:last-child {
+    border-right: none !important;
+}
+
+.ui-datepicker tr:first-child td {
+    border-top: none !important;
+}
+
+.ui-datepicker tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* 날짜 칸 크기 조절 */
+.ui-datepicker table tbody tr td {
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 15px !important;
+    padding: 1 !important;
+}
+
+/* 헤더(이전/다음 버튼 영역) 크기 조절 */
+.ui-datepicker-header {
+    font-size: 11px;
+    padding: 2px 0;
+}
+/* 날짜 폰트 크기 */
+.ui-datepicker {
+    font-size: 11px;
+}
+
+/* 네비게이션(월/연도 선택) 폰트 크기 */
+.ui-datepicker-title {
+    font-size: 12px;
+}
+
+/* 요일(일~토) 폰트 크기 */
+.ui-datepicker th {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 날짜 숫자 크기 */
+.ui-datepicker td span,
+.ui-datepicker td a {
+    font-size: 11px;
+    padding: 2px;
+}
+
+
+#side-menu { transform: translateX(-100%); transition: transform .25s; }
+#side-menu.is-open { transform: translateX(0); }
+
+#content { margin-left: 0; transition: margin-left .25s; }
+#content.is-shifted { margin-left: 200px; }
+
+
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+
+
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function edit_move(str)
+{
+  var str;
+  document.location = str;
+}
+
+/* 브라우저 기본 drop 동작 차단 */
+/* [수정] 드래그 앤 드롭 이미지 처리 로직 */
+
+// 1. 드래그해서 지나갈 때 브라우저가 파일을 열지 못하도록 방지
+/* [개선] 이미지 드롭, 삭제, 드래그 이동 로직 */
+
+// 1. 브라우저 기본 동작 방지
+document.addEventListener("dragover", function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+}, false);
+
+
+// 2. 드롭 처리 단일 통합
+document.addEventListener("drop", function(e) {
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        const target = e.target;
+        const td = target.closest('td.no-right-line');
+
+        if (!td) return;
+
+        const targetTr = td.closest('tr');
+        const targetTextarea = td.querySelector('textarea.desc');
+
+        if (!targetTextarea) return;
+
+
+        // 행 선택 효과
+        document.querySelectorAll('#quot_form_body tr').forEach(tr => tr.classList.remove('row-selected'));
+        targetTr.classList.add('row-selected');
+
+        const files = e.dataTransfer.files;
+        const url = e.dataTransfer.getData("text/uri-list");
+
+        if (files && files.length > 0) {
+
+            const file = files[0];
+
+            if (!file.type.match(/^image\//)) {
+                alert("이미지 파일만 드롭 가능합니다.");
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function(event){
+                insertDroppedImage(td, targetTextarea, event.target.result);
+            };
+
+            reader.readAsDataurl(#);
+
+        }
+        else if (url) {
+
+            insertDroppedImage(td, targetTextarea, url);
+
+        }
+
+}, false);
+
+// imgBox 생성 헬퍼
+function createImgBox(td) {
+
+    const box = document.createElement('div');
+    box.className = 'desc-img-box';
+
+    const ta = td.querySelector('textarea.desc');
+
+    if (ta) {
+        if (ta.nextSibling) {
+            td.insertBefore(box, ta.nextSibling);
+        } else {
+            td.appendChild(box);
+        }
+    } else {
+        td.appendChild(box);
+    }
+
+    return box;
+}
+
+
+function insertDroppedImage(td, textarea, src){
+
+    let imgBox = td.querySelector('.desc-img-box') || createImgBox(td);
+
+    const newImgWrapper = document.createElement('div');
+    newImgWrapper.className = 'draggable-img-wrapper';
+    newImgWrapper.style.marginTop = "0px"; // <--- marginTop으로 변경!
+
+    const newImg = document.createElement('img');
+    newImg.src = src;
+
+    newImg.onload = function(){
+
+        let initWidth = this.naturalWidth;
+
+        if (initWidth > 500) initWidth = 500;
+
+        newImg.style.width = initWidth + "px";
+        newImg.style.height = "auto";
+
+        if (typeof makeResizable === 'function') {
+            makeResizable(newImgWrapper, newImg, textarea);
+        }
+
+        autoResizeTextarea(textarea);
+
+    };
+
+    newImgWrapper.appendChild(newImg);
+    imgBox.appendChild(newImgWrapper);
+
+    newImgWrapper.oncontextmenu = function(ev){
+        ev.preventDefault();
+
+        if(confirm("이미지를 삭제하시겠습니까?")){
+            this.remove();
+            autoResizeTextarea(textarea);
+        }
+    };
+}
+
+
+
+
+
+
+function price_MOD(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"SrchSupWin",'width=450,height=300,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+
+function childSendit()
+{
+        var form=document.childForm;
+
+        if(form.name.value ==""){
+                alert("카테고리명을 입력해 주십시오.");
+                form.name.focus();
+                return false;
+        }else{
+                return true;
+        }
+}
+//-->
+</script>
+
+<script>
+/* =========================================================
+   (완벽버전) 공통 숫자/합계 유틸 + 계산 + 이벤트(충돌없음)
+   - focus: 콤마 제거
+   - blur : 콤마 재적용
+   - 입력중엔 콤마 끼어들지 않음(수정 편함)
+   - calcRow()가 recalcTotal()을 직접 호출(핵심)
+   - DOMContentLoaded 시 초기 recalcTotal() 강제 실행(엑셀/초기값 대응)
+========================================================= */
+
+/* VAT 옵션: ROUND(반올림) / FLOOR(절사) */
+const VAT_MODE = 'ROUND';   // 'ROUND' | 'FLOOR'
+
+function stripNonDigits(s){
+  return (s||'').toString().replace(/[^0-9]/g,'');
+}
+function numVal(v){
+  return parseInt((v||'').toString().replace(/,/g,''), 10) || 0;
+}
+function comma(v){
+  v = parseInt(v, 10) || 0;
+  return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function numberToKorean(num){
+  num = parseInt(num, 10) || 0;
+  if (num === 0) return '영';
+
+  const units = ['', '만', '억', '조'];
+  const nums  = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+  const tens  = ['', '십', '백', '천'];
+
+  let result = '';
+  let unitIdx = 0;
+
+  while (num > 0) {
+    let part = num % 10000;
+    let partStr = '';
+
+    for (let i = 0; i < 4; i++) {
+      const digit = part % 10;
+      if (digit > 0) partStr = nums[digit] + tens[i] + partStr;
+      part = Math.floor(part / 10);
+    }
+
+    if (partStr) result = partStr + units[unitIdx] + ' ' + result;
+
+    num = Math.floor(num / 10000);
+    unitIdx++;
+  }
+
+  return result.trim();
+}
+function calcVAT(amount){
+  const raw = (parseInt(amount, 10) || 0) * 0.1;
+  return (VAT_MODE === 'ROUND') ? Math.round(raw) : Math.floor(raw);
+}
+
+/* --------- 핵심1: 행 합계 계산 --------- */
+function calcRow(tr){
+  if(!tr) return;
+
+  var qEl = tr.querySelector('[name="Qty[]"]');
+  var uEl = tr.querySelector('[name="UnitPrice[]"]');
+  var tEl = tr.querySelector('[name="TotalPrice[]"]');
+  if(!qEl || !uEl || !tEl) return;
+
+  var q = numVal(qEl.value);
+  var u = numVal(uEl.value);
+
+  var total = q * u;
+
+  // ? (추가) UnitPrice도 계산 시 콤마로 정리해두기 (원하면)
+  uEl.value = u ? comma(u) : '';
+
+  // TotalPrice는 계산 결과이므로 항상 콤마 표시
+  tEl.value = total ? comma(total) : '';
+
+  // ? 추가: 이 행의 금액칸들을 콤마 형태로 정리
+  formatRowMoney(tr);
+
+  // ★★★ 핵심: TotalPrice가 프로그램으로 변경돼도 합계가 즉시 갱신되도록 직접 호출
+  recalcTotal();
+}
+
+function formatRowMoney(tr){
+  if(!tr) return;
+
+  // 이 행의 3개 금액칸만 콤마 적용
+  ['ListPrice[]','UnitPrice[]','TotalPrice[]'].forEach(function(name){
+    var el = tr.querySelector('[name="'+name+'"]');
+    if(!el) return;
+    var n = numVal(el.value);
+    el.value = n ? comma(n) : '';
+  });
+}
+
+function formatAllMoneyInputs(){
+  document.querySelectorAll(
+    'input[name="ListPrice[]"],input[name="UnitPrice[]"],input[name="TotalPrice[]"]'
+  ).forEach(function(el){
+    var n = numVal(el.value);
+    el.value = n ? comma(n) : '';
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  formatAllMoneyInputs(); // ? 이게 “처음부터 콤마” 핵심
+  recalcTotal();
+});
+
+/* --------- 핵심2: 전체 합계 계산 --------- */
+function recalcTotal(){
+  var jeanEl  = document.getElementById('jean_price');
+  var taxEl   = document.getElementById('buga_tax');
+  var grandEl = document.getElementById('grand_total');
+  var topSpan = document.querySelector('.final_jean_price');
+
+  if(!jeanEl || !taxEl || !grandEl || !topSpan) return;
+
+  var sum = 0;
+  document.querySelectorAll('input[name="TotalPrice[]"]').forEach(function(el){
+    sum += numVal(el.value);
+  });
+
+  var jean = sum;
+  var tax  = calcVAT(jean);
+  var grand = jean + tax;
+
+  // 출력 필드들(항상 콤마 표시)
+  jeanEl.value  = jean ? comma(jean) : '';
+  taxEl.value   = tax ? comma(tax) : '';
+  grandEl.value = grand ? comma(grand) : '';
+
+  // 상단 문구 동기화
+  var hangul = numberToKorean(grand);
+  topSpan.innerHTML = hangul + ' 원 정 (￦' + comma(grand) + ' / 부가세포함)';
+}
+
+/* --------- 숫자 입력 UX ---------
+   - input 중: 숫자만 남김(콤마는 blur에서만)
+   - focusin : 콤마 제거
+   - focusout: 콤마 재적용 + 합계 재계산(안전)
+--------------------------------- */
+document.addEventListener('input', function(e){
+  if (!e.target.classList.contains('num')) return;
+
+  // 입력 중에는 콤마를 끼워넣지 않고 "숫자만" 유지 (요구사항: focus시 콤마 제거 상태 유지)
+  var digits = stripNonDigits(e.target.value);
+  e.target.value = digits;
+
+  // TotalPrice를 수동 수정하는 경우도 즉시 합계 반영
+  recalcTotal();
+});
+
+document.addEventListener('focusin', function(e){
+  if (!e.target.classList.contains('num')) return;
+  e.target.value = e.target.value.replace(/,/g,'');
+});
+
+document.addEventListener('focusout', function(e){
+  if (!e.target.classList.contains('num')) return;
+
+  var digits = stripNonDigits(e.target.value);
+  if (digits === '') {
+    e.target.value = '';
+  } else {
+    e.target.value = comma(digits);
+  }
+
+  // blur 때도 한번 더 안전하게 반영
+  recalcTotal();
+});
+
+// 붙여넣기: 숫자만 남기고 blur에서 콤마
+document.addEventListener('paste', function(e){
+  if (!e.target.classList.contains('num')) return;
+  setTimeout(function(){
+    var digits = stripNonDigits(e.target.value);
+    e.target.value = digits;
+    recalcTotal();
+  }, 0);
+});
+
+// 최초 로드시(엑셀/초기값) 강제 계산
+document.addEventListener('DOMContentLoaded', function(){
+  recalcTotal();
+});
+</script>
+
+<script>
+/* textarea 자동 리사이즈 */
+
+function autoResizeTextarea(el){
+
+  if(!el) return;
+
+  el.style.height = "auto";
+  el.style.height = el.scrollHeight + "px";
+
+  toggleDescResize(el);
+
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+
+  document.querySelectorAll('textarea.desc').forEach(function (ta) {
+
+    autoResizeTextarea(ta);
+
+    ta.addEventListener('input', function () {
+      autoResizeTextarea(this);
+    });
+
+  });
+
+});
+
+window.addEventListener('load', function () {
+  document.querySelectorAll('textarea.desc').forEach(function (ta) {
+    autoResizeTextarea(ta);
+  });
+});
+
+
+
+</script>
+
+<style>
+body { font-family:'Noto Sans KR',sans-serif !important; font-size:12px; }
+
+/* 기본 테두리(평소) */
+input, textarea {
+  border: 1px solid #ccc;
+  border-radius: 0px;
+}
+
+/* 클릭/입력 상태(포커스) 테두리 */
+input:focus, textarea:focus {
+  border: 1px solid #009ccc;
+  border-radius: 0px;
+  background-color:#FFFF00;
+  outline: none;
+  box-shadow: none;
+  font-family:'malgun gothic',sans-serif;
+}
+
+#quot_form_head { width:1100px; }
+#quot_form_head thead tr th,
+#quot_form_head thead tr td { border-bottom:5px solid #3068FF !important; }
+#quot_form_head, #quot_form_head th, #quot_form_head td { border:none; }
+#quot_form_head thead td.title {
+  text-align:center; color:#222;
+  font-family:'Lato','Pretandard','Noto Sans KR',sans-serif;
+  font-size:42px; font-weight:700; letter-spacing:3px;
+}
+#quot_form_head thead td.logo  { border-left:none; text-align:center; }
+
+#quot_info { width:100%; }
+#quot_info th.quot_desc { height:33px !important; line-height:33px !important; text-align:center; }
+#quot_info th { letter-spacing: .4em; }
+#quot_info td.left { text-align:left !important; padding-left:10px !important; }
+#quot_info td.dot  { width:10px !important; min-width:5px !important; }
+#quot_info td input.inp_text_100 { width:100px; border:none; font-family:'Lato','Noto Sans KR',sans-serif; }
+#quot_info td input.inp_text_150 { width:150px; border:none; font-family:'Lato','Noto Sans KR',sans-serif; }
+#quot_info td input.inp_text_200 { width:200px; border:none; font-family:'Lato','Noto Sans KR',sans-serif; }
+#quot_info td input.inp_text_250 { width:250px; border:none; font-family:'Lato','Noto Sans KR',sans-serif; }
+#quot_info td input.inp_text_300 { width:300px; border:none; font-family:'Lato','Noto Sans KR',sans-serif; }
+#quot_info td input.inp_text_400 { width:400px; border:none; font-family:'Lato','Noto Sans KR',sans-serif; }
+#quot_info td input.inp_text_500 { width:500px; border:none; font-family:'Lato','Noto Sans KR',sans-serif; }
+#quot_info tr th,
+#quot_info tr td {
+  height:28px; line-height:28px; padding:0px !important;
+  border-bottom:1px solid #333; color:#000; font-size:14px; font-weight:500;
+}
+
+#quot_form_body { width:1100px; border-collapse: collapse; border-spacing:0; table-layout:fixed; margin-left:10px; }
+#quot_form_body thead th { text-align:center; padding:2px 0px; background-color:#DCEAF1; color:#000; font-weight:500; border:1px solid #333; }
+#quot_form_body tbody td { text-align:center; padding:0px !important; border-right:1px solid #333; border-bottom:none !important; }
+#quot_form_body tbody td:first-child { border-left:1px solid #333; }
+#quot_form_body tbody td input { font-size:12px; border:none; }
+#quot_form_body tbody td input.product { width:90%; text-align:center; border:none; }
+#quot_form_body tbody td input.inp_cate { width:90%; text-align:left; border:none; padding-left:5px; }
+#quot_form_body tbody td input.no { width:22px; text-align:center; border:none; }
+#quot_form_body tbody td input.num,
+#quot_form_body tfoot td input.num {
+  text-align:right; padding-right:5px;
+  font-family:'Lato',sans-serif;
+  box-sizing: border-box;
+  letter-spacing:0px !important;
+}
+
+#quot_form_body tbody td.no-left-line { border-left:none !important; }
+#quot_form_body tbody td.no-right-line { border-right:none !important; }
+#quot_form_body tbody td.no-right-line{
+  position: relative;
+}
+#quot_form_body tbody td a.btn_color { font-size:12px; color: transparent; }
+#quot_form_body tbody td a.btn_color:hover,
+#quot_form_body tbody td a.btn_color:active { color:#009CCC; text-decoration:none; }
+
+#quot_form_body tfoot td.bigo { padding:4px 0px 5px !important; background-color:#DCEAF1; text-align:center; color:#000; font-size:13px; font-weight:500; border-top:1px solid #333; border-bottom:1px solid #333 !important; border-left:1px solid #333; }
+#quot_form_body tfoot td.bigodesc { color:#000; font-weight:500; padding:5px !important; border-top:1px solid #333; border-bottom:1px solid #333 !important; border-left:1px solid #333;}
+#quot_form_body tfoot td.bigodesc textarea#bigo_desc { width:95% !important; color:#000; font-weight:500; padding:10px; height:65px; border:none !important; }
+#quot_form_body tfoot td.final_price { text-align:center; color:#000; font-size:13px; font-weight:500; letter-spacing:5px; border:1px solid #333; }
+#quot_form_body tfoot td.price_zone { text-align:center; color:#000; font-size:13px; font-weight:500; letter-spacing:5px; background-color:#DCEAF1; padding:1px 0px 2px !important; border:1px solid #333 !important; }
+#quot_form_body tbody td textarea.desc {
+  width:97%;
+  font-family:'malgun gothic',sans-serif;
+  font-weight:500;
+  line-height:20px;
+  min-height:20px;
+  padding:0 5px;   /* 좌우만 */
+  border:0;
+  resize:vertical;
+  overflow:hidden;
+  box-sizing:border-box;
+  display:block;
+  height:auto;
+  white-space:pre-wrap;
+}
+#quot_form_body tbody td textarea.desc.is-multiline {
+  padding-top: 3px !important;
+  padding-bottom: 6px !important;
+}
+#quot_form_body tbody tr:first-child td input,
+#quot_form_body tbody tr:first-child td textarea {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:-.5px;
+}
+#quot_form_body tbody tr:first-child td { padding-top:5px !important; }
+
+div#quot_total { width:1100px; }
+div#quot_total p { margin:10px 0px 7px 20px; padding:0px; font-size:16px; font-weight:700; color:#000; }
+div#quot_total p span.final_jean_price { margin-left:10px; padding:0px; font-size:22px; font-weight:700; color:#000; font-family:'Lato','Pretendard',sans-serif;}
+
+p.effect { width:1100px; margin:0 !important; padding:0 !important; text-align:center; color:blue; font-size:16px; }
+
+#quot_salesman_body { margin:10px; width:1100px; border-collapse: collapse; border-spacing:0; table-layout:fixed; }
+#quot_salesman_body thead th { text-align:center; padding:5px 0px; background-color:#DCEAF1; color:#000; font-size:14px; font-weight:500; border:1px solid #333; letter-spacing:5px; }
+#quot_salesman_body tbody th { letter-spacing:3px; }
+#quot_salesman_body tbody td { text-align:left; padding-left:10px !important; }
+#quot_salesman_body tbody th,
+#quot_salesman_body tbody td { border:1px solid #333; padding:2px 0px 3px 0px !important; font-size:13px; font-weight:500; }
+#quot_salesman_body tbody tr:last-child th,
+#quot_salesman_body tbody tr:last-child td { border:1px solid #333; padding:5px 0px 7px 10px !important; font-size:15px; }
+#quot_salesman_body tbody td input { font-size:13px; border:none; box-sizing:border-box; }
+#quot_salesman_body tbody td input.num { font-family:'Lato',sans-serif; text-align:right; padding-right:10px; box-sizing:border-box; }
+#quot_salesman_body tbody td input.left { text-align:left; padding-left:20px; box-sizing:border-box; }
+#quot_salesman_body tbody td input.inp_text_200 { width:200px; height:20px; font-family:'Lato','Pretendard',sans-serif; }
+#quot_salesman_body tbody td input.inp_text_300 { width:300px; height:20px; font-family:'Lato','Pretendard',sans-serif; }
+
+#quot_form_body tbody tr:hover td { background: #F0F0F0; }
+
+/* 입력칸/textarea는 투명하게 해서 td 배경색이 그대로 보이게 */
+#quot_form_body tbody tr td input,
+#quot_form_body tbody tr td textarea { background: transparent; }
+#quot_form_body tbody td input,
+#quot_form_body tbody td textarea { background: transparent; }
+
+#quot_form_body tbody td input:focus,
+#quot_form_body tbody td textarea:focus {
+  background-color: #FFFF00;
+  border:1px solid #009ccc;
+}
+
+#quot_form_body tfoot td.bottom-line { padding-right:15px !important; text-align:right; border:1px solid #333; }
+#quot_form_body tfoot td input.inp_text_150 { width:150px; border:none; font-family:'Lato','Pretendard',sans-serif; font-weight:700; }
+
+div#quot_total button { 
+  border:1px solid #bbb;
+  font-size:12px;
+  padding:3px 7px;
+  line-height:16px;          /* ★ 핵심 */
+  vertical-align:middle;     /* ★ 핵심 */
+  box-sizing:border-box;     /* ★ 핵심 */
+  margin-left:10px;
+
+}
+div#quot_total button:hover,
+div#quot_total button:active { border:1px solid #333; background-color:#444; color:#FFF;}
+
+/* notice 전체 */
+#notice{
+  width:1100px;
+  margin:15px 0 5px 0;
+  padding:0;
+}
+
+/* wrap을 한 줄 flex 구조로 */
+#notice .notice-wrap{
+  display:flex;
+  align-items:flex-start;
+  gap:15px;
+}
+
+/* 왼쪽 textarea 영역 */
+#notice ul{
+  flex:1 1 auto;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+
+/* textarea 스타일 */
+#notice textarea.contract_desc {
+  width: 90%;              /* flex 안에서 가득 */
+  min-height: 100px;        /* 기본 높이 */
+  padding: 5px 5px 0px 10px;
+  box-sizing: border-box;
+  line-height: 20px;
+
+  /* 핵심 부분 */
+  resize: none;             /* 사용자가 크기조절 불가 */
+  overflow: hidden;         /* 스크롤 절대 안 생기게 */
+  white-space: pre-wrap;    /* 자동 줄바꿈 */
+  word-wrap: break-word;    /* 긴 단어도 줄바꿈 */
+
+  font-family:'Pretendard','Noto Sans KR',sans-serif;
+  font-size:13px;
+  border:none !important;
+}
+
+/* 오른쪽 버튼 영역 */
+#notice .notice-actions{
+  flex:0 0 auto;
+  padding-top:3px;
+}
+
+/* 버튼 디자인 */
+#notice .btn-callexcel {
+  padding:7px 12px 8px 10px;
+  border:1px solid #316EAD;
+  background:#3477BC;
+  color:#FFF;
+  font-family:'Pretendard','Noto Sans KR',sans-serif;
+  font-size:14px;
+  font-weight:500 !important;
+  cursor:pointer;
+  letter-spacing:.5px;
+  border-radius:5px;
+}
+
+#notice .btn-callexcel:hover,
+#notice .btn-callexcel:active{
+  border:1px solid #222;
+  background:#444;
+  font-weight:bold;
+  color:#fff;
+}
+
+.btn-callexcel::before {
+content: "\f067"; /* FontAwesome 체크 아이콘 */
+font-family: "Font Awesome 5 Free";
+font-weight: 600;
+font-size: 13px;
+margin-right: 5px;
+color: #eee;
+}
+.btn-callexcel:hover:before {
+color: #fff;
+}
+
+/* 버튼 디자인 */
+#notice .btn-copypaste {
+  padding:7px 12px 8px 10px;
+  border:1px solid #378822;
+  background:#419C28;
+  color:#FFF;
+  font-family:'Pretendard','Noto Sans KR',sans-serif;
+  font-size:14px;
+  font-weight:500 !important;
+  cursor:pointer;
+  letter-spacing:.5px;
+  border-radius:5px;
+}
+
+#notice .btn-copypaste:hover,
+#notice .btn-copypaste:active{
+  border:1px solid #222;
+  background:#444;
+  font-weight:bold;
+  color:#fff;
+}
+
+.btn-copypaste::before {
+content: "\f067"; /* FontAwesome 체크 아이콘 */
+font-family: "Font Awesome 5 Free";
+font-weight: 600;
+font-size: 13px;
+margin-right: 5px;
+color: #eee;
+}
+.btn-copypaste:hover:before {
+color: #fff;
+}
+
+
+#notice .btn-save{
+  width:110px; height:33px;
+  border:1px solid #999;
+  background:#F0F0F0;
+  color:#222;
+  font-family:'Pretendard','Noto Sans KR',sans-serif;
+  font-size:14px;
+  cursor:pointer;
+  letter-spacing:.5px;
+  border-radius:5px;
+}
+#notice .btn-save:hover,
+#notice .btn-save:active{
+  border:1px solid #222;
+  background:#444;
+  font-weight:bold;
+  color:#fff;
+}
+
+
+/* 천단위절삭 버튼 */
+#btn_round_thousand{
+  border:1px solid #bbb;
+  font-size:12px;
+  padding:3px 7px 3px 4px;   /* 행추가/삭제와 동일 */
+  margin-left:10px;
+  background:#f0f0f0;
+  color:#222;
+  cursor:pointer;
+  vertical-align:middle;   /* ★ 핵심 */
+}
+
+#btn_round_thousand:hover{
+  background:#444;
+  color:#fff;
+  border-color:#222;
+}
+
+#btn_round_thousand.is-applied{
+  border:1px solid #DD3300 !important;
+  background-color:#FF2200 !important;
+  color:#FFF !important;
+}
+
+/* 천단위 절삭 표시용 */
+.adjust-row textarea.desc,
+.adjust-row input.num {
+  color:#D60000;
+  font-weight:700;
+}
+.adjust-row textarea.desc {
+  color:#D60000 !important;
+  font-weight:700 !important;
+}
+/* 선택된 행 표시 */
+#quot_form_body tbody tr.row-selected td {
+  background-color:#FFFF00 !important;
+}
+
+#colorPopup {
+  position: absolute;
+  cursor: move;
+  z-index: 9999;
+}
+
+div.quot-save {
+    width:1100px;
+    margin:10px 10px 50px 10px !important;
+    clear:both;
+    text-align:right;
+}
+div.quot-save button.btn-quotsave {
+    width:150px;
+    padding:9px 15px 11px;
+    font-size:16px;
+    font-weight:500;
+    border:1px solid #222;
+    background-color:#333;
+    color:#eee;
+    border-radius:7px;
+    cursor:pointer;
+}
+div.quot-save button.btn-quotsave:hover {
+    border:1px solid #0197C5;
+    background-color:#009ccc;
+    color:#eee;
+    
+}
+
+.btn-quotsave::before {
+    content: "\f0c7";                 /* 저장 아이콘 */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 600;                 /* Solid 아이콘 필수 */
+    font-size: 16px;
+    margin-right: 7px;
+    color: #eee;
+}
+.btn-quotsave:hover:before {
+    color: #fff;
+}
+
+div.quot-save button.btn-close {
+    width:100px;
+    padding:6px 15px 8px;
+    font-size:14px;
+    font-weight:500;
+    border:1px solid #BBB;
+    background-color:#F0F0F0;
+    color:#555;
+    border-radius:3px;
+    cursor:pointer;
+}
+div.quot-save button.btn-close:hover {
+    border:1px solid #BB2200;
+    background-color:#DD3300;
+    color:#eee;
+
+}
+
+.btn-close::before {
+    content: "\f00d";                 /* 저장 아이콘 */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 600;                 /* Solid 아이콘 필수 */
+    font-size: 14px;
+    margin-right: 7px;
+    color: #444;
+}
+.btn-close:hover:before {
+    color: #FFF;
+}
+
+
+#quot_form_body tbody td:first-child {
+  user-select: none;
+}
+
+.desc-img-box img{
+  max-width:500px;
+  height:auto;
+  display:block;
+  margin:10px auto;
+}
+
+/* 리사이즈 핸들 스타일 */
+/* 이미지 핸들 및 래퍼 */
+.resizer {
+    width: 10px;
+    height: 10px;
+    background: #009ccc;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    cursor: se-resize;
+    z-index: 10;
+}
+
+.draggable-img-wrapper {
+    display: inline-block;
+    position: relative;
+    line-height: 0;
+    cursor: move; /* 이동 가능 아이콘 */
+}
+
+.desc-img-box {
+    display: block;
+    text-align: center; /* 또는 center */
+    padding-bottom: 5px;
+}
+
+/* 선택된 행 강조 (강력하게 적용) */
+#quot_form_body tbody tr.row-selected > td {
+    background-color: #FFFF00 !important;
+}
+
+/* 이미지 자체가 행을 뚫고 나가지 않도록 */
+.draggable-img-wrapper img {
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* 선택된 행(TR) 강조 스타일 유지 */
+#quot_form_body tbody tr.row-selected td {
+  background-color: #FFFF00 !important;
+}
+
+#quotWrap{
+  position:relative;
+}
+
+.resize-handle{
+  width:12px;
+  height:12px;
+  background:#0076bd;
+  position:absolute;
+  right:0;
+  bottom:0;
+  cursor:se-resize;
+}
+
+.resize-handle{
+  width:14px;
+  height:14px;
+  background:#0076bd;
+  position:absolute;
+  right:0;
+  bottom:0;
+  cursor:se-resize;
+}
+
+/* 드래그 가능한 이미지 래퍼 스타일 */
+.draggable-img-wrapper {
+  display: inline-block;
+  position: relative;
+  transition: opacity 0.2s;
+}
+.draggable-img-wrapper:hover {
+  opacity: 0.8;
+  outline: 2px dashed #009ccc;
+}
+.draggable-img-wrapper img {
+  pointer-events: none; /* 클릭 이벤트가 래퍼에 걸리도록 설정 */
+}
+</style>
+
+
+<div id="quotWrap" style="margin:10px; position:relative;">
+<form name="qForm" action="#" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="sc_ixno" value="0">
+    <input type="hidden" name="act_ixno" value="0">
+    <input type="hidden" name="from" value="">
+    <input type="hidden" name="type1" value="">
+    <input type="hidden" name="save_mode" id="save_mode" value="">
+    <input type="hidden" name="send_mail" id="send_mail" value="n">
+    <input type="hidden" name="img_items" id="img_items" value="">
+    
+  <table id="quot_form_head" border="0" cellpadding="0" cellspacing="0">
+    <colgroup>
+      <col width="25px"></col>
+      <col width="225px"></col>
+      <col width="225px"></col>
+      <col width="130px"></col>
+      <col width="245px"></col>
+      <col width="250px"></col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th colspan="2" class="blank"></th>
+        <td colspan="3" class="title">견 적 서 (Quotation)</td>
+        <td class="logo"><img src="image/itket_logo.png" class="img" border="0"></td>
+      </tr> </thead> 
+    <tbody> 
+        <tr><td colspan="6" style="height:7px;"></td></tr> 
+        <tr>
+        <th></th>
+        <td colspan="2">
+          <table id="quot_info" border="0" cellpadding="0" cellspacing="0">
+            <colgroup>
+              <col width="120px"></col>
+              <col width="10px"></col>
+              <col></col>
+            </colgroup>
+            <tr>
+              <th>견 적 일 자</th>
+              <td class="dot">:</td>
+              <td class="left"><input type="text" name="quot_date" id="quot_date" class="inp_text_200" value="2026-12-08"></td>
+            </tr>
+            <tr>
+              <th>견 적 수 신</th>
+              <td class="dot">:</td>
+              <td class="left"><input type="text" name="quot_receiver" id="quot_receiver" class="inp_text_250" value=""> 귀하</td>
+            </tr>
+            <tr>
+              <th style="letter-spacing:4.7px">견적유효기간</th>
+              <td class="dot">:</td>
+              <td class="left"><input type="text" name="quot_validperiod" id="quot_validperiod" class="inp_text_250" value="2026-12-22"></td>
+            </tr>
+            <tr>
+              <th style="letter-spacing:4.7px">납품예정일자</th>
+              <td class="dot">:</td>
+              <td class="left"><input type="text" name="delivery_plandate" id="delivery_plandate" class="inp_text_250" value="발주후 4주 이내"></td>
+            </tr>
+            <tr>
+              <th>결 재 조 건</th>
+              <td class="dot">:</td>
+              <td class="left"><input type="text" name="pay_cond" id="pay_cond" class="inp_text_250" value="현금결재 조건"></td>
+            </tr>
+            <tr>
+              <th colspan="3" class="quot_desc">아래와 같이 견적합니다.</th>
+            </tr>
+          </table>
+        </td>
+        <td></td>
+        <td colspan="2" style="text-align:right"><img src="image/company_stamp_w.png" border="0"></td>
+      </tr>
+    </tbody>
+  </table>
+
+<div id="quot_total">
+  <p style="position:relative;">
+    견 적 금 액 :
+    <span class="final_jean_price">영 원 정 (￦0 / 부가세포함)</span>
+
+    <!-- ▶ 천단위절삭 버튼 -->
+    <span style="float:right;padding-top:1px">
+      <button type="button" id="btn_round_thousand">&#9986; 천단위 절삭</button>
+      <button type="button" id="btn_row_add">＋ 이래 행추가</button>
+      <button type="button" id="btn_row_del">－ 선택행 삭제</button>
+    </span>
+  </p>
+</div>
+<div id="loadingMsg" style="
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.65);
+    z-index:99999;
+    text-align:center;
+">
+  <div style="
+      position:absolute;
+      top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      background:#fff;
+      padding:25px 40px;
+      border-radius:8px;
+      font-size:18px;
+      font-weight:bold;
+      color:#333;
+      box-shadow:0 0 20px rgba(0,0,0,.3);
+  ">
+
+    <!-- ? 여기 추가 -->
+    <div style="margin-bottom:12px;">
+      <img src="image/ico/excel_loading.gif" alt="loading" style="width:200px;height:auto;">
+    </div>
+
+    견적파일을 읽는 중입니다.<br>
+    잠시만 기다려 주세요...
+  </div>
+</div>
+  <table id="quot_form_body" border="0" cellpadding="0" cellspacing="0">
+    <colgroup>
+      <col width="28px"></col>
+      <col width="103px"></col>
+      <col width="540px"></col>
+      <col width="22px"></col>
+      <col width="80px"></col>
+      <col width="115px"></col>
+      <col width="95px"></col>
+      <col width="112px"></col>
+      <col width="150px"></col>
+      <col width="150px"></col>
+      <col width="150px"></col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>품목<br>Product</th>
+        <th colspan="2">품명<br>Description</th>
+        <th>수량<br>Qty</th>
+        <th>소비자가<br>List Price</th>
+        <th>단가<br>Unit Price</th>
+        <th>합계<br>Total Price</th>
+        <th>CATE1</th>
+        <th>CATE2</th>
+        <th>CATE3</th>
+      </tr>
+    </thead>
+    <tbody>
+          </tbody>
+
+    <tfoot>
+      <tr>
+        <td colspan="5" class="bigo">비 고 ( 별도 요청사항 및 셋팅정보 )</td>
+        <td colspan="3" class="final_price">최종금액</td>
+        <td colspan="3" class="noline" style="border-top:1px solid #000;"></td>
+      </tr>
+      <tr>
+        <td colspan="5" rowspan="4" class="bigodesc"><textarea name="bigo_desc" id="bigo_desc"></textarea></td>
+      </tr>
+      <tr>
+        <td class="price_zone">제안가</td>
+        <td class="bottom-line" colspan="2"><input type="text" name="jean_price" id="jean_price" class="inp_text_150 noline num"></td>
+        <td colspan="3"></td>
+      </tr>
+      <tr>
+        <td class="price_zone">부가세</td>
+        <td class="bottom-line" colspan="2"><input type="text" name="buga_tax" id="buga_tax" class="inp_text_150 noline num"></td>
+        <td colspan="3"></td>
+      </tr>
+      <tr>
+        <td class="price_zone">총 &nbsp;계</td>
+        <td colspan="2" class="bottom-line"><input type="text" name="grand_total" id="grand_total" class="inp_text_150 noline num"></td>
+        <td colspan="3"></td>
+      </tr>
+    </tfoot>
+  </table>
+  <!-- ? 드롭존은 테이블 밖(overlay) -->
+<div id="notice">
+  <div class="notice-wrap">
+    <ul>
+      <li>
+        <textarea name="contract_desc" class="contract_desc">
+더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스</textarea>
+      </li>
+    </ul>
+
+    <div class="notice-actions">
+      <button type="button" class="btn-callexcel" onclick="openExcelList();">엑셀폼 불러오기</button> &nbsp; &nbsp;
+      <button type="button" class="btn-copypaste" onclick="openCopyPaste();">견적서 붙여넣기</button>
+    </div>
+  </div>
+</div>
+
+  <p class="effect"> 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 </p>
+
+  <table id="quot_salesman_body" border="0" cellpadding="0" cellspacing="0">
+    <colgroup>
+      <col width="130px"></col>
+      <col width="338px"></col>
+      <col width="222px"></col>
+      <col width="400px"></col>
+    </colgroup>
+    <thead>
+      <tr>
+        <th colspan="2">견적담당자</th>
+        <th colspan="2" style="background-color:#EBEBEB">구매자확인란</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>담당자</th>
+        <td><input type="text" name="salesman" class="inp_text_300 left" value="마케팅팀 정두빈 대리"></td>
+        <th>회사명</th>
+        <td><input type="text" name="companyname" class="inp_text_300 left" value=""></td>
+      </tr>
+      <tr>
+        <th rowspan="2">연락처</th>
+        <td rowspan="2"><input type="text" name="salesman_phone" class="inp_text_200 left" value="010-0000-0065"></td>
+        <th>담당자</th>
+        <td><input type="text" name="damdangja" class="inp_text_200 left" value=""></td>
+      </tr>
+      <tr>
+        <th>연락처</th>
+        <td><input type="text" name="damdang_phone" class="inp_text_200 left" value=""></td>
+      </tr>
+      <tr>
+        <th>이메일</th>
+        <td><input type="text" name="salesman_email" class="inp_text_300 left" value="user051@example.com"></td>
+        <th>이메일</th>
+        <td><input type="text" name="damdang_email" class="inp_text_300 left" value=""></td>
+      </tr>
+      <tr>
+        <th>입금계좌</th>
+        <td> &nbsp; KB국민은행 269101-04-052520</td>
+        <th>구매고객 서명</th>
+        <td><span style="padding-left:300px">(인)</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="quot-save">
+          <button type="button" class="btn-close" onclick="window.close();">창닫기</button>
+                    &nbsp; &nbsp; 
+            <button type="button" class="btn-quotsave" onclick="submitSave();">견적서 저장</button>
+  </div>
+
+</form>
+</div>
+
+<div id="colorPopup" style="
+  display:none;
+  position:absolute;
+  width:350px;
+  height:250px;
+  background:#fff;
+  border:1px solid #999;
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+  z-index:9999;
+"></div>
+
+<script>
+/* 색상 팝업: 원본 로직 유지 */
+var currentRow = null;
+
+document.addEventListener('click', function(e){
+
+  if (e.target.classList.contains('btn_color')) {
+    e.preventDefault();
+
+    currentRow = e.target.closest('tr');
+
+    var colorInput  = currentRow.querySelector('input[name="Description_color[]"]');
+    var weightInput = currentRow.querySelector('input[name="Description_weight[]"]');
+    var bgInput = currentRow.querySelector('input[name="Description_bg[]"]');
+
+    var color  = colorInput.value || '';
+    var weight = weightInput.value || '';
+    var bg     = bgInput.value || '';
+
+    var popup = document.getElementById('colorPopup');
+
+    var isDragging = false;
+    var offsetX = 0;
+    var offsetY = 0;
+
+    var rect = e.target.getBoundingClientRect();
+    popup.style.left = window.scrollX + rect.left + 'px';
+    popup.style.top  = window.scrollY + rect.top - 210 + 'px';
+    popup.style.display = 'block';
+
+
+    // 마우스 누를 때
+var header = popup.querySelector('.popup-header');
+
+if (header) {
+  header.addEventListener('mousedown', function(e){
+    isDragging = true;
+    offsetX = e.clientX - popup.offsetLeft;
+    offsetY = e.clientY - popup.offsetTop;
+    e.preventDefault(); // 여기서는 OK (드래그만)
+  });
+}
+
+    // 마우스 이동
+    document.addEventListener('mousemove', function(e){
+      if (!isDragging) return;
+
+      popup.style.left = (e.clientX - offsetX) + 'px';
+      popup.style.top  = (e.clientY - offsetY) + 'px';
+    });
+
+    // 마우스 놓을 때
+    document.addEventListener('mouseup', function(){
+      isDragging = false;
+    });
+
+    var tr_bg_val = currentRow.querySelector('input[name="tr_bg[]"]').value || '';
+
+    fetch(
+      'quot_color_assign.html?color=' + encodeURIComponent(color) +
+      '&weight=' + encodeURIComponent(weight) +
+      '&bg=' + encodeURIComponent(bg) +
+      '&tr_bg=' + encodeURIComponent(tr_bg_val)
+    )
+
+    .then(function(res){
+      return res.arrayBuffer();
+    })
+    .then(function(buf){
+      var decoder = new TextDecoder('euc-kr');
+      var html = decoder.decode(buf);
+
+      popup.innerHTML = html;
+      popup.style.display = 'block';
+    });
+
+    return;
+  }
+
+  if (!e.target.closest('#colorPopup')) {
+    document.getElementById('colorPopup').style.display = 'none';
+  }
+});
+
+document.addEventListener('click', function(e){
+
+  if (e.target.id === 'popup_cancel') {
+    document.getElementById('colorPopup').style.display = 'none';
+  }
+
+
+    if (e.target.id === 'popup_apply') {
+
+      var color  = document.getElementById('popup_color').value;
+      var weight = document.getElementById('popup_weight').value;
+      var bg     = document.getElementById('popup_tdcolor').value;
+      var tr_bg  = document.getElementById('popup_trcolor').value;
+
+      if (!currentRow) return;
+
+      /* ===== hidden 값 저장 ===== */
+      var colorInput  = currentRow.querySelector('input[name="Description_color[]"]');
+      var weightInput = currentRow.querySelector('input[name="Description_weight[]"]');
+      var bgInput = currentRow.querySelector('input[name="Description_bg[]"]');
+      var trbgInput = currentRow.querySelector('input[name="tr_bg[]"]');
+
+      colorInput.value  = color;
+      weightInput.value = weight;
+      bgInput.value = bg;
+      trbgInput.value = tr_bg;
+
+      /* ===== 실제 DOM 요소 ===== */
+      var descTd  = currentRow.querySelector('td.no-right-line');
+      var textarea = currentRow.querySelector('textarea.desc');
+      var btn = currentRow.querySelector('.btn_color');
+
+      /* ===== 초기화 ===== */
+      textarea.style.color = '';
+      textarea.style.fontWeight = '';
+      descTd.style.backgroundColor = '';
+      descTd.style.backgroundColor = bg ? bg : '';
+
+    /* ===== 행 전체 배경 ===== */
+    currentRow.style.backgroundColor = '';
+    if (tr_bg) {
+      currentRow.style.backgroundColor = tr_bg;
+    }
+
+    /* ===== TD 배경 ===== */
+    descTd.style.backgroundColor = '';
+    if (bg) {
+      descTd.style.backgroundColor = bg;
+    }
+
+
+
+
+      /* ===== 글자색 ===== */
+        if (textarea && color) {
+          textarea.style.color = color;
+        }
+
+      /* ===== 글자 굵기 ===== */
+      if (weight === 'bold') {
+        textarea.style.fontWeight = '700';
+      }
+
+      /* ===== 버튼 색상 표시 ===== */
+        if (bg && !color && !weight) {
+          btn.style.color = '#7A3DB8';   // 보라색
+        }
+        else if (color || weight) {
+          btn.style.color = '#FF2200';   // 빨강
+        }
+        else {
+          btn.style.color = '';
+        }
+
+      // 버튼 색상 표시
+      var btn = currentRow.querySelector('.btn_color');
+      btn.style.color = (color || weight || bg) ? '#FF2200' : '';
+
+      document.getElementById('colorPopup').style.display = 'none';
+    }
+});
+</script>
+
+<script>
+/* -------------------------------
+   행추가/삭제 템플릿 (완벽 적용)
+   - num 클래스 포함
+   - Qty/UnitPrice: onkeyup calcRow
+   - TotalPrice: num 클래스 포함(수동 수정도 합계 반영됨)
+-------------------------------- */
+var rowTemplate = `
+<tr>
+  <td><input type="text" name="No[]" class="no"></td>
+
+  <td>
+    <input type="text" name="Product[]" class="product">
+  </td>
+
+  <td class="no-right-line">
+    <textarea name="Description[]" class="desc" rows="1"
+    style="resize:vertical"
+    oninput="autoResizeTextarea(this)"></textarea>
+
+    <input type="hidden" name="Description_color[]" value="">
+    <input type="hidden" name="Description_weight[]" value="">
+    <input type="hidden" name="Description_bg[]" value="">
+    <input type="hidden" name="tr_bg[]" value="">
+  </td>
+
+  <td class="no-left-line">
+    <a href="javascript:void(0);" class="btn_color">◑</a>
+  </td>
+
+  <td>
+    <input type="text" name="Qty[]" class="num" style="width:90%"
+           onkeyup="calcRow(this.closest('tr'))">
+  </td>
+
+  <td><input type="text" name="ListPrice[]" class="num" style="width:90%"></td>
+
+  <td>
+    <input type="text" name="UnitPrice[]" class="num" style="width:90%"
+           onkeyup="calcRow(this.closest('tr'))">
+  </td>
+
+  <td><input type="text" name="TotalPrice[]" class="num" style="width:90%"></td>
+
+  <td><input type="text" name="cate1[]" class="inp_cate"></td>
+  <td><input type="text" name="cate2[]" class="inp_cate"></td>
+  <td><input type="text" name="cate3[]" class="inp_cate"></td>
+</tr>
+`;
+</script>
+
+<script>
+/* ▶ 행 추가 */
+document.getElementById('btn_row_add').addEventListener('click', function () {
+
+  var tbody = document.querySelector('#quot_form_body tbody');
+
+  // ★ 선택된 행이 있으면 그 바로 아래에 추가
+  var selected = tbody.querySelector('tr.row-selected');
+
+  if (selected) {
+     selected.insertAdjacentHTML('afterend', rowTemplate);
+     var newRow = selected.nextElementSibling;
+  } else {
+      // 선택된 행이 없으면 기존처럼 맨 아래에 추가
+     tbody.insertAdjacentHTML('beforeend', rowTemplate);
+     var newRow = tbody.lastElementChild;
+  }
+
+  // textarea 자동 리사이즈 연결
+  var ta = newRow.querySelector('textarea.desc');
+
+    if (ta) {
+        autoResizeTextarea(ta);
+        toggleDescResize(ta);   // ★ 이 줄 추가
+
+        ta.addEventListener('input', function () {
+          autoResizeTextarea(this);
+        });
+    }
+
+  // 새 행 추가 후 합계 재계산(안전)
+  recalcTotal();
+});
+</script>
+
+<script>
+/* ▶ 행 삭제 (맨 아래부터) */
+document.getElementById('btn_row_del').addEventListener('click', function () {
+
+  var tbody = document.querySelector('#quot_form_body tbody');
+  var selected = tbody.querySelectorAll('tr.row-selected');
+
+  if (selected.length === 0) {
+    alert('선택된 행이 없습니다.');
+    return;
+  }
+
+  // 선택행 삭제
+  selected.forEach(function(tr){
+    tr.parentNode.removeChild(tr);
+  });
+
+  // tbody가 완전 비는 것 방지(원하면)
+  if (tbody.rows.length === 0) {
+    tbody.insertAdjacentHTML('beforeend', rowTemplate);
+  }
+
+  recalcTotal();
+});
+</script>
+
+<script>
+/* ======================================
+   천단위 절삭 토글 처리
+====================================== */
+
+const ROUND_LABEL = '천단위절삭';
+const APPLIED_LABEL = '천단위절삭됨';
+
+document.getElementById('btn_round_thousand').addEventListener('click', function(){
+
+  var btn = this;
+
+  var labelOn  = '\u2702 천단위절삭됨';
+  var labelOff = '\u2702 천단위절삭';
+
+  btn.innerHTML = labelOn;
+
+  var rows = document.querySelectorAll('#quot_form_body tbody tr');
+  var appliedRow = null;
+
+  /* 이미 적용된 행 찾기 */
+  rows.forEach(function(tr){
+    var desc = tr.querySelector('textarea[name="Description[]"]');
+    if (desc && desc.value.indexOf('천단위 절삭을 위한 금액조정') !== -1) {
+      appliedRow = tr;
+    }
+  });
+
+  /* ======================
+     해제 (원상복구)
+  ====================== */
+  if (appliedRow) {
+    appliedRow.classList.remove('adjust-row');
+
+    appliedRow.querySelector('textarea[name="Description[]"]').value = '';
+    appliedRow.querySelector('input[name="Qty[]"]').value = '';
+    appliedRow.querySelector('input[name="UnitPrice[]"]').value = '';
+    appliedRow.querySelector('input[name="TotalPrice[]"]').value = '';
+
+    appliedRow.querySelector('input[name="Description_color[]"]').value = '';
+    appliedRow.querySelector('input[name="Description_weight[]"]').value = '';
+
+    btn.classList.remove('is-applied');
+    btn.textContent = labelOff;
+    recalcTotal();
+    return;
+
+  }
+
+  /* ======================
+     적용
+  ====================== */
+  var jean = numVal(document.getElementById('jean_price').value);
+  if (jean <= 0) {
+    alert('조정할 금액이 없습니다.');
+    return;
+  }
+
+  var target = Math.floor(jean / 1000) * 1000;
+  var diff = jean - target;
+  if (diff === 0) {
+    alert('이미 천단위로 정리되어 있습니다.');
+    return;
+  }
+
+  var row = findSecondEmptyRow();
+
+
+    /* 빈 행이 부족하면 자동 추가 */
+    if (!row) {
+
+      var tbody = document.querySelector('#quot_form_body tbody');
+
+      // 부족한 만큼 최소 2줄 보장
+      for (var i = 0; i < 2; i++) {
+        tbody.insertAdjacentHTML('beforeend', rowTemplate);
+
+        // textarea 자동리사이즈 연결
+        var newRow = tbody.lastElementChild;
+        var ta = newRow.querySelector('textarea.desc');
+        if (ta) {
+          autoResizeTextarea(ta);
+          ta.addEventListener('input', function () {
+            autoResizeTextarea(this);
+          });
+        }
+      }
+
+      // 새로 추가한 후 다시 빈행 찾기
+      row = findSecondEmptyRow();
+
+      // 그래도 못 찾으면(거의 발생 안 함)
+      if (!row) {
+        alert('빈 행 자동추가 후에도 처리할 행을 찾지 못했습니다.');
+        return;
+      }
+    }
+
+
+  /* 값 주입 */
+  row.classList.add('adjust-row');
+
+  row.querySelector('input[name="No[]"]').value = getNextNoValue();
+
+  row.querySelector('textarea[name="Description[]"]').value =
+    '천단위 절삭을 위한 금액조정';
+
+  row.querySelector('input[name="Qty[]"]').value = '1';
+  row.querySelector('input[name="UnitPrice[]"]').value = comma(-diff);
+  row.querySelector('input[name="TotalPrice[]"]').value = comma(-diff);
+
+  /* hidden 정보 기록 */
+  row.querySelector('input[name="Description_color[]"]').value = 'red';
+  row.querySelector('input[name="Description_weight[]"]').value = 'bold';
+
+  autoResizeTextarea(row.querySelector('textarea.desc'));
+
+  btn.classList.add('is-applied');
+  btn.textContent = labelOn;
+  recalcTotal();
+});
+
+
+function findSecondEmptyRow(){
+  var rows = document.querySelectorAll('#quot_form_body tbody tr');
+  var emptyCount = 0;
+
+  for (var i = 0; i < rows.length; i++) {
+    var desc = rows[i].querySelector('textarea[name="Description[]"]');
+    var qty  = rows[i].querySelector('input[name="Qty[]"]');
+
+    if (desc && desc.value.trim() === '' && qty && qty.value.trim() === '') {
+      emptyCount++;
+      if (emptyCount === 2) {
+        return rows[i];
+      }
+    }
+  }
+  return null;
+}
+
+
+</script>
+
+<script>
+/* ======================================
+   행 선택 / 해제 토글
+   - No 컬럼 클릭 시 선택
+   - 다시 클릭하면 해제
+====================================== */
+
+document.addEventListener('click', function(e){
+
+  // No 컬럼(td 또는 input.no)을 클릭했을 때만
+  // No 컬럼(td 또는 input.no)을 클릭했을 때만
+  var noCell =
+    e.target.closest('#quot_form_body tbody td:first-child') ||
+    e.target.closest('#quot_form_body tbody input.no');
+
+  if (!noCell) return;
+
+  var tr = noCell.closest('tr');
+  if (!tr) return;
+
+  // 선택 토글
+  tr.classList.toggle('row-selected');
+});
+
+/* ======================================
+   드래그로 행 다중 선택
+====================================== */
+/* ======================================
+   행 드래그 선택
+====================================== */
+
+let dragSelecting = false;
+let startRow = null;
+
+document.addEventListener('mousedown', function(e){
+
+  var noCell =
+    e.target.closest('#quot_form_body tbody td:first-child') ||
+    e.target.closest('#quot_form_body tbody input.no');
+
+  if (!noCell) return;
+
+  startRow = noCell.closest('tr');
+  dragSelecting = true;
+
+});
+
+document.addEventListener('mousemove', function(e){
+
+  if(!dragSelecting || !startRow) return;
+
+  var overRow = e.target.closest('#quot_form_body tbody tr');
+  if(!overRow) return;
+
+  var rows = Array.from(document.querySelectorAll('#quot_form_body tbody tr'));
+
+  var startIndex = rows.indexOf(startRow);
+
+  var overIndex  = rows.indexOf(overRow);
+
+  var min = Math.min(startIndex, overIndex);
+  var max = Math.max(startIndex, overIndex);
+
+  rows.forEach(function(tr,i){
+
+    if(i >= min && i <= max){
+      tr.classList.add('row-selected');
+    } else {
+      tr.classList.remove('row-selected');
+    }
+
+  });
+
+});
+
+document.addEventListener('mouseup', function(){
+  dragSelecting = false;
+});
+
+</script>
+<script>
+/* ======================================
+   드래그로 행 다중 선택 (안정버전)
+   - mouseover 대신 mousemove 사용
+   - textarea/input 위에서도 끊김 최소화
+====================================== */
+
+var isDragging = false;
+
+var tbody = document.querySelector('#quot_form_body tbody');
+if (tbody) {
+
+  // 드래그 시작: No 컬럼(td:first-child)에서만 시작
+  tbody.addEventListener('mousedown', function(e){
+
+    var td = e.target.closest('#quot_form_body tbody td:first-child');
+    if (!td) return;
+
+    // ★ No input 자체를 클릭하면 (번호 입력하려는 것) 드래그 시작 안 함
+    if (e.target && e.target.tagName === 'INPUT') return;
+
+    isDragging = true;
+
+    var tr = td.closest('tr');
+    if (tr) tr.classList.add('row-selected');
+
+    e.preventDefault(); // 텍스트 선택 방지
+  });
+
+  // 드래그 중: mousemove로 처리(가장 안정적)
+  document.addEventListener('mousemove', function(e){
+    if (!isDragging) return;
+
+    var tr = e.target.closest('#quot_form_body tbody tr');
+    if (!tr) return;
+
+    tr.classList.add('row-selected');
+  });
+
+  // 드래그 종료
+  document.addEventListener('mouseup', function(){
+    isDragging = false;
+  });
+
+}
+</script>
+<script>
+document.querySelectorAll('#quot_form_body tbody tr').forEach(function(tr){
+
+  var trbgInput   = tr.querySelector('input[name="tr_bg[]"]');
+  var bgInput     = tr.querySelector('input[name="Description_bg[]"]');
+  var colorInput  = tr.querySelector('input[name="Description_color[]"]');
+  var weightInput = tr.querySelector('input[name="Description_weight[]"]');
+  var btn         = tr.querySelector('.btn_color');
+  var td          = tr.querySelector('td.no-right-line');
+
+  if (!bgInput || !btn || !td) return;
+
+  var tr_bg     = trbgInput.value || '';
+  var bg     = bgInput.value || '';
+  var color  = colorInput ? colorInput.value : '';
+  var weight = weightInput ? weightInput.value : '';
+
+  /* ★ 이 줄이 빠져 있음 */
+  if (tr_bg) {
+    tr.style.backgroundColor = tr_bg;
+  }
+
+  /* td 배경 복원 */
+  if (bg !== '') {
+    td.style.backgroundColor = bg;
+  }
+
+  /* 버튼 색상 규칙 */
+  if (bg && !color && !weight) {
+    btn.style.color = '#7A3DB8';   // 보라색
+  }
+  else if (color || weight) {
+    btn.style.color = '#FF2200';   // 빨강
+  }
+  else {
+    btn.style.color = '';
+  }
+});
+</script>
+<script>
+function stripCommasBeforeSubmit(){
+  document.querySelectorAll('#quot_form_body input.num, #quot_form_body tfoot input.num')
+    .forEach(function(el){
+      el.value = (el.value || '').toString().replace(/,/g,'');
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  var form = document.forms['qForm'];
+  if (!form) return;
+
+  form.addEventListener('submit', function(){
+    stripCommasBeforeSubmit();
+  });
+});
+</script>
+<script>
+function validateForm() {
+    var f = document.qForm;
+
+
+    /* =========================
+       정규식 정의
+    ========================= */
+    var regDate  = /^\d{4}-\d{2}-\d{2}$/;
+    var regHex   = /^#[0-9A-Fa-f]{6}$/;
+    var regInt = /^-?[0-9,]+$/;
+    var regPhone = /^[0-9\-]+$/;
+    var regEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    /* =========================
+       1~5 기본 필드
+    ========================= */
+    if (!regDate.test(f.quot_date.value.trim())) {
+        alert('견적일자는 YYYY-mm-dd 형식으로 입력하세요.');
+        f.quot_date.focus();
+        return false;
+    }
+
+    if (!f.quot_receiver.value.trim()) {
+        alert('견적서 수신자를 입력하세요.');
+        f.quot_receiver.focus();
+        return false;
+    }
+
+    if (!f.quot_validperiod.value.trim()) {
+        alert('견적 유효기간을 입력하세요.');
+        f.quot_validperiod.focus();
+        return false;
+    }
+
+    if (!f.delivery_plandate.value.trim()) {
+        alert('납품 예정일자를 입력하세요.');
+        f.delivery_plandate.focus();
+        return false;
+    }
+
+    if (!f.pay_cond.value.trim()) {
+        alert('결재조건을 입력하세요.');
+        f.pay_cond.focus();
+        return false;
+    }
+
+    /* =========================
+       6. 배열 데이터 검사
+       (존재하면 형식만 검사 / 필수 없음)
+    ========================= */
+    function checkArray(name, checker, msg) {
+        var els = f.querySelectorAll('[name="'+name+'[]"]');
+        for (var i = 0; i < els.length; i++) {
+            var v = els[i].value.trim();
+            if (v && !checker(v)) {
+                alert(msg);
+                els[i].focus();
+                return false;
+            }
+        }
+        return true;
+    }
+
+    if (!checkArray('No', function(v){ return /^\d+$/.test(v); }, 'No는 정수만 입력 가능합니다.')) return false;
+
+    if (!checkArray('Qty', function(v){ return regInt.test(v); }, '수량은 숫자(콤마 포함)만 가능합니다.')) return false;
+    if (!checkArray('ListPrice', function(v){ return regInt.test(v); }, '소비자가격은 숫자(콤마 포함)만 가능합니다.')) return false;
+    if (!checkArray('UnitPrice', function(v){ return regInt.test(v); }, '단가는 숫자(콤마 포함)만 가능합니다.')) return false;
+    if (!checkArray('TotalPrice', function(v){ return regInt.test(v); }, '금액은 숫자(콤마 포함)만 가능합니다.')) return false;
+
+    /* =========================
+       7~9 금액 필수
+    ========================= */
+    if (!f.jean_price.value.trim() || !regInt.test(f.jean_price.value)) {
+        alert('공급가액을 정확히 입력하세요.');
+        f.jean_price.focus();
+        return false;
+    }
+
+    if (!f.buga_tax.value.trim() || !regInt.test(f.buga_tax.value)) {
+        alert('부가세를 정확히 입력하세요.');
+        f.buga_tax.focus();
+        return false;
+    }
+
+    if (!f.grand_total.value.trim() || !regInt.test(f.grand_total.value)) {
+        alert('총합계를 정확히 입력하세요.');
+        f.grand_total.focus();
+        return false;
+    }
+
+    /* =========================
+       10~14 담당자 정보
+    ========================= */
+    if (!f.salesman.value.trim()) {
+        alert('견적 담당자를 입력하세요.');
+        f.salesman.focus();
+        return false;
+    }
+
+    if (!f.companyname.value.trim()) {
+        alert('회사명을 입력하세요.');
+        f.companyname.focus();
+        return false;
+    }
+
+    if (!f.salesman_phone.value.trim() || !regPhone.test(f.salesman_phone.value)) {
+        alert('담당자 연락처를 정확히 입력하세요.');
+        f.salesman_phone.focus();
+        return false;
+    }
+
+    if (!regEmail.test(f.salesman_email.value.trim())) {
+        alert('담당자 이메일 형식이 올바르지 않습니다.');
+        f.salesman_email.focus();
+        return false;
+    }
+
+    if (!regEmail.test(f.damdang_email.value.trim())) {
+        alert('수신자 이메일 형식이 올바르지 않습니다.');
+        f.damdang_email.focus();
+        return false;
+    }
+
+    /* =========================
+       추가 검증: No가 있으면 cate1/2/3 중 하나 필수
+       단, Description이 '천단위 절삭을 위한 금액조정'이면 예외
+    ========================= */
+    var nos   = f.querySelectorAll('[name="No[]"]');
+    var descs = f.querySelectorAll('[name="Description[]"]');
+    var c1Arr = f.querySelectorAll('[name="cate1[]"]');
+    var c2Arr = f.querySelectorAll('[name="cate2[]"]');
+    var c3Arr = f.querySelectorAll('[name="cate3[]"]');
+
+    for (var i = 0; i < nos.length; i++) {
+
+        var noVal = nos[i].value.trim();
+
+        // 번호가 있을 때만 검사
+        if (noVal !== '') {
+
+            var descVal = descs[i].value.trim();
+
+            // ★ 예외 조건 : 천단위 절삭 행은 검사 제외
+            if (descVal === '천단위 절삭을 위한 금액조정') {
+                continue;
+            }
+
+            var v1 = c1Arr[i].value.trim();
+            var v2 = c2Arr[i].value.trim();
+            var v3 = c3Arr[i].value.trim();
+
+            // 세 개 모두 비어 있으면 오류
+            if (v1 === '' && v2 === '' && v3 === '') {
+                alert('No가 입력된 항목은 CATE1, CATE2, CATE3 중 하나 이상을 반드시 입력해야 합니다.');
+
+                c1Arr[i].focus();
+                return false;
+            }
+        }
+    }
+
+
+    return true;
+}
+// 리사이즈 및 이동 기능을 부여하는 핵심 함수
+function makeResizable(wrapper, img, textarea) {
+    const resizer = document.createElement('div');
+    resizer.className = 'resizer';
+    wrapper.appendChild(resizer);
+
+    let isResizing = false;
+    let isMoving = false;
+    let startY, startHeight, startWidth;
+    let ratio = 1;
+
+let startX;
+
+resizer.addEventListener('mousedown', function(e) {
+
+    e.stopPropagation();
+    e.preventDefault();
+
+    isResizing = true;
+
+    startX = e.clientX;
+    startWidth = img.offsetWidth;
+    startHeight = img.offsetHeight;
+
+    ratio = startHeight / startWidth;
+
+    document.addEventListener('mousemove', handleResize);
+    document.addEventListener('mouseup', stopActions);
+});
+
+function handleResize(e) {
+
+    if (!isResizing) return;
+
+    let newWidth = startWidth + (e.clientX - startX);
+
+    if (newWidth > 500) newWidth = 500;
+    if (newWidth < 50) newWidth = 50;
+
+    img.style.width = newWidth + "px";
+    img.style.height = (newWidth * ratio) + "px";
+
+    autoResizeTextarea(textarea);
+}
+
+    // 2. 이동 로직 (이미지 안쪽 클릭)
+    wrapper.addEventListener('mousedown', function(e) {
+        if (e.target === resizer) return; // 리사이즈 핸들이면 무시
+        e.preventDefault();
+        isMoving = true;
+        startY = e.clientY;
+        
+        document.addEventListener('mousemove', handleMove);
+        document.addEventListener('mouseup', stopActions);
+    });
+
+    function handleMove(e) {
+        if (!isMoving) return;
+        const deltaY = e.clientY - startY;
+        const step = 20; // TR 단위 (20px)
+        
+        if (Math.abs(deltaY) >= step) {
+            const moveStep = Math.round(deltaY / step) * step;
+            let currentMargin = parseInt(wrapper.style.marginTop || 0); // <--- marginTop으로 변경
+            wrapper.style.marginTop = (currentMargin + moveStep) + "px"; // <--- marginTop으로 변경
+            
+            startY = e.clientY; // 기준점 갱신
+            autoResizeTextarea(textarea);
+        }
+    }
+
+
+
+    function stopActions() {
+        isResizing = false;
+        isMoving = false;
+        document.removeEventListener('mousemove', handleResize);
+        document.removeEventListener('mousemove', handleMove);
+        document.removeEventListener('mouseup', stopActions);
+    }
+}
+
+/* 저장 */
+function submitSave() {
+    var f = document.qForm;
+
+    if (!validateForm()) return false;
+
+    document.getElementById('save_mode').value = 'insert'; // or modify
+    document.getElementById('send_mail').value = 'n';
+
+    collectImagesToHidden();   // ★ 추가
+
+    f.submit();
+}
+
+/* 저장 + 메일발송 */
+function submitSaveAndMail() {
+    var f = document.qForm;
+
+    if (!validateForm()) return false;
+
+    document.getElementById('save_mode').value = 'insert'; // or modify
+    document.getElementById('send_mail').value = 'y';
+
+    collectImagesToHidden();   // ★ 추가
+
+    f.submit();
+}
+
+function getNextNoValue() {
+  var maxNo = 0;
+
+  document.querySelectorAll('input[name="No[]"]').forEach(function(el){
+    var v = parseInt(el.value, 10);
+    if (!isNaN(v) && v > maxNo) {
+      maxNo = v;
+    }
+  });
+
+  return maxNo + 1;
+}
+</script>
+<script>
+(function(){
+  var ta = document.querySelector('#notice textarea.contract_desc');
+  if(!ta) return;
+
+  function autoGrow(){
+    ta.style.height = 'auto';
+    ta.style.height = ta.scrollHeight + 'px';
+  }
+  ta.addEventListener('input', autoGrow);
+  autoGrow(); // 초기 1회
+})();
+</script>
+
+<script>
+function openExcelList() {
+
+    var w = 1100;
+    var h = 900;
+
+    var left = (screen.width - w) / 2;
+    var top  = (screen.height - h) / 2;
+
+    // 현재 페이지 값
+    var sc_ixno  = "0";
+    var act_ixno = "0";
+    var from     = "";
+    var type1    = "";
+
+    // ★ 핵심: 엑셀 리스트 팝업을 여는 URL
+    var url = "#" +
+        "?sc_ixno=" + encodeURIComponent(sc_ixno) +
+        "&act_ixno=" + encodeURIComponent(act_ixno) +
+        "&from=" + encodeURIComponent(from) +
+        "&type1=" + encodeURIComponent(type1) +
+        "&parent=quot_template_excel.php";
+
+    window.open(
+        url,
+        "ExcelListWin",
+        "width=" + w +
+        ",height=" + h +
+        ",scrollbars=yes" +
+        ",status=no" +
+        ",top=" + top +
+        ",left=" + left
+    );
+}
+
+// 로딩 메시지 보이기
+function showLoading() {
+    document.getElementById('loadingMsg').style.display = 'block';
+}
+
+// 페이지 로드 완료되면 자동으로 숨김
+window.onload = function() {
+    document.getElementById('loadingMsg').style.display = 'none';
+};
+
+
+function openCopyPaste() {
+
+    var w = 1000;
+    var h = 800;
+
+    var left = (screen.width - w) / 2;
+    var top  = (screen.height - h) / 2;
+
+    window.open(
+        "quot_generator.html",
+        "QuotGeneratorWin",
+        "width=" + w +
+        ",height=" + h +
+        ",scrollbars=yes" +
+        ",status=no" +
+        ",top=" + top +
+        ",left=" + left
+    );
+}
+
+// quot_template.php 내 스크립트 부분
+
+/* =========================================================
+   카테고리 엔터키 감지 및 팝업 호출 (수정본)
+   - _copy.php와 동일하게 keyword 파라미터 사용
+   - 한글 깨짐 방지를 위해 encodeURIComponent 적용
+========================================================= */
+document.addEventListener("keydown", function(e) {
+    // 엔터키(13) 감지
+    if (e.keyCode == 13) {
+        var t = e.target;
+
+        // 대상이 cate1[], cate2[], cate3[] 배열 필드인지 확인
+        if (t && t.name && (
+            t.name == "cate1[]" || 
+            t.name == "cate2[]" || 
+            t.name == "cate3[]"
+        )) {
+            e.preventDefault(); // 폼 전송(새로고침) 방지
+
+            // 현재 행(tr)의 인덱스 계산
+            var row = t.closest("tr");
+            var rows = document.querySelectorAll("#quot_form_body tbody tr");
+            var index = Array.prototype.indexOf.call(rows, row);
+
+            // 입력된 검색어 가져오기
+            var keyword = t.value.trim();
+
+            // [핵심 수정] 
+            // 1. 변수명을 val -> keyword로 변경 (수신측 insert_cate.php 일치)
+            // 2. 캐시 방지용 timestamp 추가
+            var timestamp = new Date().getTime();
+            var url = "#" + index + 
+                      "&keyword=" + encodeURIComponent(keyword) + 
+                      "&v=" + timestamp;
+
+            console.log("카테고리 검색 호출: " + url);
+
+            // 팝업 창 열기
+            window.open(
+                url, 
+                "catepop", 
+                "width=900,height=900,scrollbars=yes,resizable=yes"
+            );
+
+            return false;
+        }
+    }
+});
+
+
+
+function autoResizeDesc(ta){
+
+    if(!ta) return;
+
+    var lines = ta.value.split("\n").length;
+
+    if(lines < 1) lines = 1;
+
+    ta.rows = lines;
+}
+
+function collectImagesToHidden(){
+
+  document.querySelectorAll('.img-hidden-pack').forEach(function(el){
+    el.remove();
+  });
+
+  var rows = document.querySelectorAll("#quot_form_body tbody tr");
+
+  rows.forEach(function(tr, index){
+
+    var imgs = tr.querySelectorAll(".draggable-img-wrapper img");
+
+    imgs.forEach(function(img, imgIndex){
+
+      appendHidden("img_loc_rowno[]", index + 1);
+      appendHidden("img_sort[]", imgIndex + 1);
+      appendHidden("img_src[]", img.src);
+
+      appendHidden("img_w[]", img.offsetWidth);
+      appendHidden("img_h[]", img.offsetHeight);
+
+    });
+
+  });
+
+}
+
+function resizeDescTextarea(ta){
+
+    if(!ta) return;
+
+    var lines = ta.value.split("\n").length;
+
+    if(lines < 1) lines = 1;
+
+    ta.rows = lines;
+}
+
+function appendHidden(name, value){
+
+  var input = document.createElement("input");
+  input.type = "hidden";
+  input.name = name;
+  input.value = value;
+  input.className = "img-hidden-pack";
+
+  document.forms['qForm'].appendChild(input);
+}
+
+function insertImage(td, src){
+
+  var box = document.createElement("div");
+  box.className = "desc-img-box";
+
+  var img = document.createElement("img");
+  img.src = src;
+
+  img.style.maxWidth = "500px";
+  img.style.display = "block";
+  img.style.margin = "10px auto";
+
+  box.appendChild(img);
+  td.appendChild(box);
+}
+
+function applyDescAlign(tr){
+
+    var ta = tr.querySelector('textarea[name="Description[]"]');
+    if(!ta) return;
+
+    var txt = ta.value;
+
+    // 공백 제거 후 비교
+    var chk = txt.replace(/\s+/g,'');
+
+    if(chk.indexOf("이하여백") !== -1){
+        ta.style.textAlign = "center";
+        ta.style.fontWeight = "bold";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    document.querySelectorAll('textarea[name="Description[]"]').forEach(function(ta){
+        resizeDescTextarea(ta);
+    });
+
+});
+
+function toggleDescResize(ta){
+    if(!ta) return;
+
+    var lines = ta.value.split(/\r\n|\r|\n/).length;
+
+    if(lines > 1){
+        ta.style.resize = "vertical";  // 2줄 이상이면 높이 조절 가능
+    }else{
+        ta.style.resize = "vertical";      // 1줄이면 고정
+    }
+}
+
+
+</script>
+</body>
+</html>
+

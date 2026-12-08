@@ -1,0 +1,273 @@
+/* 레이아웃 전용 ? 외부 폰트 @import 제거 (Noto Sans KR은 index/inner_header head에서 로드) */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Noto Sans KR', 'Malgun Gothic', '맑은 고딕', Dotum, '돋움', sans-serif;
+}
+/* 공통 select 리셋 */
+.sel,
+.inp_txt120{
+    height:29px;
+    line-height:29px;
+    font-size:12px;
+    border:1px solid #bbb;
+    padding:2px 6px;
+    box-sizing:border-box;
+    vertical-align:middle;
+
+    /* ↓ 모서리 둥근 것 제거 (iOS 포함) */
+    border-radius:0 !important;
+    -webkit-border-radius:0 !important;
+
+    /* ↓ 브라우저 기본 UI 제거 (iOS에서 특히 중요) */
+    -webkit-appearance:none !important;
+    -moz-appearance:none !important;
+    appearance:none !important;
+
+    background-color:#fff;
+}
+
+#sc_wrap {
+  transition: transform 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  body.menu-open #sc_wrap {
+    transform: translateX(130px);  /* 사이드메뉴 폭에 맞게 조절 (130px 등) */
+  }
+}
+/* =========================
+ *    1. PC용 헤더
+ *       ========================= */
+#header-pc {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 50px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    background-color: #fff;
+}
+
+#header-left {
+    width: 200px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+#logo {
+    max-width: 150px;
+}
+
+#header-right {
+    width: calc(100% - 200px);
+    height: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    position: relative;
+    padding-top: 10px;
+}
+
+.header-links {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    padding: 0;
+    margin: 0;
+}
+
+.header-links li {
+    display: inline;
+    color: #888;
+}
+
+.header-links a {
+    text-decoration: none;
+    color: #666;
+    font-size: 12px;
+}
+
+.header-links a:hover {
+    text-decoration: underline;
+}
+
+/* 햄버거 메뉴 버튼 (모바일용) */
+#menu-toggle {
+    display: none;
+    font-size: 12px;
+    font-weight:bold;
+    cursor: pointer;
+    color: #333;
+    background: #F7F7F7;
+    border: 1px solid #bbb;
+    padding:5px 10px;
+    margin-left: auto;
+}
+
+/* =========================
+ *    2. 메인 영역 (사이드바 + 콘텐츠)
+ *       ========================= */
+#main-container {
+    display: flex;
+    width: 100%;
+    min-height: calc(100vh - 50px);
+}
+
+/* 사이드 메뉴 */
+#side-menu {
+    width: 200px;
+    background-color: #3a3633;
+    color: white;
+    height: calc(100vh - 50px);
+    position: fixed;
+    top: 50px;
+    left: 0;
+    box-sizing: border-box;
+    overflow-y: auto;
+    transition: transform 0.3s ease-in-out;
+    padding: 0;
+}
+
+/* 콘텐츠 */
+#content {
+    margin-left: 200px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 50px);
+    overflow: hidden;
+    transition: margin-left 0.3s ease-in-out;
+}
+
+/* 제목 영역 */
+#content-header {
+    background-color: #3A3633;
+    font-family: 'Noto Sans KR', 'Malgun Gothic', '맑은 고딕', Dotum, '돋움', sans-serif;
+    color: white;
+    padding: 15px 0px 12px 5px;
+    font-size: 18px;
+    font-weight: 500;
+    position: sticky;
+    letter-spacing:2px;
+    top: 0;
+    z-index: 1000;
+}
+#content-header .hdr-en {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 1.12em;
+    letter-spacing: 0.08em;
+}
+
+/* 본문 영역 */
+#content-body {
+    flex-grow: 1;
+    overflow: auto;
+}
+
+iframe {
+    border: none;
+    outline: none;
+}
+
+/* ★ 여기 주석 수정이 핵심! ★ */
+#content-frame {
+    width: 100%;
+    height: calc(100% - 50px); /* 이걸 안주면 frame 높이가 낮아짐. 50을 안주면 스크롤 생김 */
+    display: block;
+}
+
+/* =========================
+ *    3. 푸터
+ *       ========================= */
+#footer {
+    width: 100%;
+    height: 50px;
+    background-color: #3a3633;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+}
+
+/* 공통 dd 초기화 */
+dd {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* =========================
+ *    4. 모바일용 헤더 기본값
+ *       ========================= */
+#header-mobile {
+    display: none;   /* PC에서는 숨김 */
+}
+
+/* =========================
+ *    5. 반응형 (모바일)
+ *       ========================= */
+@media (max-width: 768px) {
+
+    /* PC 헤더 숨기고, 모바일 헤더 보이기 */
+    #header-pc {
+        display: none;
+    }
+
+    #header-mobile {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 50px;
+        padding: 0 10px;
+        box-sizing: border-box;
+        background-color: #fff;
+    }
+
+    .m-logo {
+        max-height: 32px;
+        height: auto;
+    }
+
+    /* 햄버거 버튼 노출 */
+    #menu-toggle {
+        display: block;
+    }
+
+    /* 모바일에선 사이드메뉴 기본 숨김 (왼쪽 밖) */
+    #side-menu {
+        transform: translateX(-100%);
+        position: fixed;
+        top: 37px;
+        left: 0;
+        width:130px;
+        height: calc(100vh - 30px);
+        z-index: 1000;
+    }
+
+    /* JS에서 .is-open 붙으면 메뉴 보이게 */
+    #side-menu.is-open {
+        transform: translateX(0);
+    }
+
+    /* 콘텐츠는 전체 폭 사용 */
+    #content {
+        margin-left: 0;
+    }
+
+    /* 필요하면 메뉴 열렸을 때 살짝 오른쪽으로 밀기 */
+    #content.is-shifted {
+        transform: translateX(130px);
+        transition: transform 0.3s ease-in-out;
+    }
+}
+

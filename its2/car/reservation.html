@@ -1,0 +1,1396 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>그룹웨어</title>
+<!-- 1) Google Fonts 로딩 최적화 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- 2) 기본 CSS -->
+<link rel="stylesheet" href="../include/css/default.css" />
+
+<!-- 3) Google Fonts 통합 (Lato, Roboto, Noto Sans KR, Asap Condensed, Oswald, Lobster, Poppins) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Lato:wght@300;400;700
+        &family=Roboto:wght@300;400;500;700
+        &family=Noto+Sans+KR:wght@300;400;500;700;900
+        &family=Asap+Condensed:ital,wght@0,400;0,600;1,400
+        &family=Oswald:wght@300;500;700
+        &family=Lobster
+        &family=Poppins:ital,wght@0,300;1,200;1,300
+        &display=swap">
+
+<!-- 4) 나눔 계열 (earlyaccess → 최신 css2 방식으로 변경) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Nanum+Gothic:wght@400;700;800
+        &family=Nanum+Gothic+Coding:wght@400;700
+        &family=Nanum+Myeongjo:wght@400;700;800
+        &display=swap">
+
+<!-- 5) NanumSquare (jsDelivr 하나만 유지) -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
+
+<!-- Digital-7: 이 URL은 실제로는 폰트가 안 나올 가능성이 큼 (Google Fonts에 없음) -->
+<!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Digital-7&display=swap"> -->
+
+<script type="text/javascript" src="../include/js/lib/jquery.min.js"></script>
+<style>
+div.quick a.jisi {
+    color: #333 !important;
+}
+div.quick a.jisi:hover,
+div.quick a.jisi:active {
+    color: #0076BD !important;
+}
+.gw-mobile-banner {
+    display:inline-block;
+    width:500px;
+    height:60px;
+    border:1px solid #000;
+    background-color:#fdec31;
+    margin:0px 0px 10px 60px;
+    line-height:60px;       /* 글자 세로 가운데 정렬 */
+    font-family:'Noto Sans KR',sans-serif;
+    font-size:40px;
+    text-align:center;      /* 가로 가운데 정렬 */
+    vertical-align:middle;  /* 로고와 수직 정렬 맞추기 */
+    cursor:pointer;         /* 마우스 올리면 손가락 커서 */
+}
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<script type="text/javascript">
+function signCheckBOX(ref, event) {
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+    var options = 'width=550,height=400,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+    window.open(ref, "signCheckBoxWin", options);
+}
+function signCheckBOXB(ref, event) {
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+    var options = 'width=550,height=390,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+    window.open(ref, "signCheckBoxWin", options);
+}
+</script>
+<script type="text/javascript">
+<!--
+function calendarBox(ref) {
+	var ua = navigator.userAgent || '';
+	var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+	var w = null;
+	if (mobile) {
+		w = window.open(ref, '_blank');
+	} else {
+		if (typeof calendarWinCount === 'undefined') calendarWinCount = 0;
+		calendarWinCount++;
+		var window_left = (screen.width - 1150) / 2;
+		var window_top = (screen.height - 950) / 2;
+		if (!window_left || window_left < 0 || isNaN(window_left)) window_left = 0;
+		if (!window_top || window_top < 0 || isNaN(window_top)) window_top = 0;
+		w = window.open(ref, 'calendarWin_' + calendarWinCount, 'width=1150,height=950,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left);
+	}
+	if (!w) {
+		location.href = ref;
+	}
+	return false;
+}
+function calendarRede(today) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open("../../its/calendar_read.html?mydate="+today+"&param=$para1","calendarWin",'width=1150,height=900,scrollbars=yes,status=no,top=0,left=0,location=yes');
+}
+
+//-->
+</script>
+<div id="wrap"><!-- 현재 1820px : 2023.02.08 -->
+	<div id="header" style="width:1320px">
+		<div class="gw-santa" data-duration="10" data-size="170" style="position:absolute;left:200px;top:8px;width:672px;height:64px;z-index:5"></div>
+		<script type="text/javascript" src="../include/js/gw-santa.js?v=261207c" defer></script>
+		<div class="logo">
+                <a href="../../its/index.html"><img src="../img/common/img_logo.png" /></a>
+        </div>
+		<div class="quick">
+			<ul><li>
+					<a href="javascript:void(0);" class="jisi" onclick="signCheckBOX('../../its/epay/signCheck.html?tot_lamp=0', event);"><b>전자결재 미결재건 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u><span><a href="javascript:void(0);" class="jisi" onclick="signCheckBOXB('../../its/epay/signCheckn.html?tot_lamp=0', event);">|</a></span>
+				 <a href="https://www.itket.com/" target="_blank">ITKET 바로가기</a> <span>|</span> <a href="../../its/ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+			</li></ul>
+	</div>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function Box1000(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"Win1000",'width=1000,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+a.jej { color:#0786d3 !important; }
+a.jej:hover,active { color:#FF3300; }
+a.under_dev { color:#aaa !important; }
+</style>
+<style>
+ #side dl dt {
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    position: relative;
+    cursor: pointer;
+    padding-right: 25px;
+    font-weight:500;
+  }
+
+ #side .toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 2px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+ #side dl dd {
+    display: none;
+    padding-left: 10px;
+    border-top:1px solid #eee !important;
+    padding:7px 7px 8px 7px !important;
+    transition: background-color 0.3s ease;
+  }
+ #side dl dd:hover,active {
+    background-color:#EBEBEB !important;
+  }
+ #side dl dd:hover,active a {
+    color:#000 !important;
+  }
+
+ #side dl dd a  {
+        color:#555 !important;
+  }
+ #side dl dd a:hover,active  {
+        color:#000 !important;
+  }
+
+ #side dl.active dd {
+    display: block;
+  }
+
+#side dl#pic_dl dd {
+    display: block !important;
+}
+#side dl#pic_dl dd:hover,active a {
+    text-decoration:underline;
+    background-color:#FFF !important;
+    text-underline-offset: 4px; /* 기본값은 auto, px나 em 가능 */
+    text-decoration-thickness: 1px; /* 기본 auto */
+    text-decoration-color: #0076bd;
+}
+
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd id="name_id">
+			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
+				정두빈 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
+					</dd>
+				</dl>
+			</li>
+			<li style="padding-bottom:20px;">
+				<dl style="border:1px solid #d8dcdd;">
+					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+						
+					<dd style="border-right:none"><a href="../../its/todaywork_list.html">업무일지</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/mkt/index.html">디자인요청서</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/monthly/index.html">월례회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/sales/index.html">영업본부 주간회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/schedule.html">외부일정 및 휴가</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/huga_list.html">휴가신청</a></dd>
+						
+					<dd style="border-right:none"><a href="../quotation/quot_list2.html">ITKET 견적문의 통계</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+                                        <dd><a href="../../its/dissent_list.html" class="user019">소통합시다</a></dd>
+					<dd><a href="../../its/todaywork_list.html">업무일지</a></dd>
+					<dd><a href="../../its/newcrm/index.html">CRM</a></dd>
+					<dd><a href="../../its/purchase/index.html">물품구매요청</a></dd>
+					<dd><a href="../delivery/index.html">배송요청</a></dd>
+					<dd><a href="../../its/mkt/index.html">디자인요청서</a></dd>
+					<dd><a href="../../its/setting_list.html">셋팅일지(구)</a></dd>
+					<dd><a href="../../its/setask_list.html">셋팅요청서</a></dd>
+					<dd><a href="../../its/quot/index.html">영업실적보고서</a></dd>
+					<dd><a href="../../its/form/form_list.html">업무양식</a></dd>
+					<dd><a href="../../its/docu/index.html">서류발급신청</a></dd>
+					<dd><a href="../../its/epay/epay_listn.html">전자결재</a></dd>
+					<dd><a href="../../its/phonequot/phone_log.html">전화상담접수</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dd><a href="../../its/monthly/index.html">월례회의</a></dd>
+					<dd><a href="../../its/sales/index.html">영업본부 주간회의</a></dd>
+					<dd><a href="../../its/tech/index.html">기술지원본부  주간회의</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dd><a href="../../its/car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
+					<dd><a href="cardrive_daily.html">차량운행일지</a></dd>
+					<dd><a href="../../its/schedule.html">외부일정 및 휴가</a></dd>
+					<!--<dd><a href="javascript:calendarBox('/its/car_longtime.php');">차량장기일괄등록</a></dd>-->
+					<dd><a href="../work/leave.html">직원 휴가관리</a></dd>
+					<dd><a href="../../its/huga_list.html" class="user019">휴가신청</a></dd>
+					<dd><a href="../../its/salesman_sche_list.html">영업대표 외출통계</a></dd>
+					<dd><a href="../../its/engineer_schedule.html">엔지니어 외출일정</a></dd>
+					<dd><a href="../../its/engineer_sche_list.html">엔지니어 월간 외출통계</a></dd>
+					<dd><a href="../../its/schedule_list.html">주요일정 정보관리</a></dd>
+					<dd><a href="../mroom/mroom_list.html">회의실 예약</a></dd>
+				</dl>
+			</li>
+            <li>
+                <dl>
+                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+					<dd><a href="../../its/notice_list.html">사내공지</a></dd>
+					<dd><a href="../../its/free_list.html">칭찬합시다</a></dd>
+                    <dd><a href="../../its/jean_list.html">제안/아이디어</a></dd>
+					<dd><a href="../../its/board/vote_list.html">이벤트게시판</a> <img src="../../its/image/ico/n_icon22.gif" border="0" width="14px"></dd>
+                 </dl>
+            </li>
+			<li>
+				<dl>
+					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dd><a href="#">직원 비상 연락망</a></dd>
+					<dd><a href="../../its/PCinfo.html">직원 PC 사양</a></dd>
+					<dd><a href="../work/sawoo_dues.html">사우회비관리</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dd><a href="../../its/ad-insight/index.html">광고인사이트</a></dd>
+					<dd><a href="../quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
+					<dd><a href="../../its/naver/index.html">키워드광고 분석</a></dd>
+                                        <dd><a href="../../its/crm/index.html">매출정보</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dd><a href="../../its/hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
+					<dd><a href="../../its/mbr/member_list.html">직원정보관리</a></dd>
+				</dl>
+			</li>
+		</ul>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+document.addEventListener('DOMContentLoaded', function () {
+  // ?? 이 줄을 추가하면 새로고침 시 모든 메뉴 열림 상태 초기화
+  Object.keys(localStorage).forEach(function(key) {
+    if (key.startsWith('menuOpen_')) {
+      localStorage.removeItem(key);
+    }
+  });
+
+  const dls = document.querySelectorAll('dl');
+
+  dls.forEach(function(dl, index) {
+    const dt = dl.querySelector('dt');
+    const btn = dt.querySelector('.toggle-btn');
+
+    // 예외 처리
+    if (dt.id === 'picdt' || dt.id === 'qmenu') {
+      if (dt.id === 'qmenu') dl.classList.add('active');
+      return;
+    }
+
+    // ?? 아래 복원 코드는 이제 필요 없음 (초기화되었으니까)
+    // const isOpen = localStorage.getItem('menuOpen_' + index);
+    // if (isOpen === 'true') {
+    //   dl.classList.add('active');
+    //   if (btn) btn.textContent = '-';
+    // }
+
+    dt.addEventListener('click', function () {
+      dl.classList.toggle('active');
+      const isNowOpen = dl.classList.contains('active');
+      if (btn) btn.textContent = isNowOpen ? '-' : '+';
+      localStorage.setItem('menuOpen_' + index, isNowOpen);
+    });
+  });
+});
+-->
+</script>
+	</div>
+
+
+
+
+<style>
+li.search {
+    padding-bottom:10px;
+}
+li.search input.inp_txt_100 {
+    height:28px; border:1px solid #bbb; padding:0px 10px;
+    font-family:'Lato','Pretendard','nanum Gothic',sans-serif;
+}
+li.search select.sel {
+    height:28px; border:1px solid #bbb; padding:0px 10px;
+}
+
+input.submit_btn {
+    border:1px solid #bbb;
+    padding:4px 10px;
+    color:#444;
+}
+input.submit_btn:hover,active {
+    border:1px solid #222;
+    background-color:#444;
+    COLOR:#fff;
+}
+
+/* 공통 스타일 */
+.btn-write{
+    width:24px;
+    transition:opacity .15s;
+}
+
+/* 등록 버튼(아직 운행일지 없음) → 진하게 */
+.btn-write.reg{
+    opacity:0.7;
+}
+.btn-write.reg:hover{
+    opacity:1;
+}
+
+/* 읽기 버튼(이미 운행일지 있음) → 아주 연하게 */
+.btn-write.read{
+    opacity:0.2;
+}
+.btn-write.read:hover{
+    opacity:1.0;
+}
+a.read { color:#999; }
+a.read:hover,active { color:#000; }
+</style>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function carRegBOX(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/4;
+   window.open(ref,"carRegBOXWin",'width=700,height=700,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function openMemoBOX(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/4;
+   window.open(ref,"openMemoBOXWin",'width=700,height=700,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+
+//-->
+</script>
+<script type="text/javascript">
+function openCalendarWin(url) {
+    var w = window.innerWidth  || document.documentElement.clientWidth  || screen.width;
+    var h = window.innerHeight || document.documentElement.clientHeight || screen.height;
+    var left = window.screenX || window.screenLeft || 10;
+    var top  = window.screenY || window.screenTop  || 10;
+
+    window.open(
+        url,
+        '_blank',
+        'width=' + w +
+        ',height=' + h +
+        ',left=' + left +
+        ',top=' + top +
+        ',resizable=yes,scrollbars=yes'
+    );
+
+    return false;
+}
+</script>
+<div id="contents" style="padding:15px;border-right">
+
+
+<div style="width:100%; padding:20px 20px; line-height:150%;">
+	<h3 style="font-size:40px;font-family:'Lato','Pretendard','NanumSquare',sans-serif;text-align:center "><font color='#009CCC'>2026년 12월</font> &nbsp; 외근 일정</h3><br />
+	<h2 style="color:#777777; font-size:14px;">※&nbsp; 같은 방향이고, 외출 시간대가 비슷하면 가능한 합승합시다.</h2>
+	<h2 style="color:#777777; font-size:14px;">※&nbsp; 같은 방향이고, 외출 시간대가 다르면 외출시간을 조정해 봅시다.</h2>
+</div>
+<div style="width:100%">
+<ul>
+<li style="width:8%;float:left;padding:9px; border:1px solid #BBB">
+11월 <a href="reservation.html?month=2026-11&param=2" class="date_move"><img src="../../its/image/month_pre.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;<a href="reservation.html?month=2027-01&param=2" class="date_move"><img src="../../its/image/month_next.gif" border="0" align="absmiddle"></a>
+01월
+</li>
+<li style="width:92%;float:right;text-align:right" class="search">
+    <form name="searchForm" method="get" action="reservation.html" style="display:inline; margin:0; padding:0;">
+        검색기간
+        <input type="month" id="smonth" name="smonth" pattern="\d{4}-\d{2}" 
+               value="2026-12" class="inp_txt_100"> ~
+        <input type="month" id="emonth" name="emonth" pattern="\d{4}-\d{2}" 
+               value="2026-12" class="inp_txt_100">
+        <input type="submit" value="검색" class="submit_btn">
+        &nbsp; &nbsp;
+        
+        <select name="name1" class="sel" onchange="this.form.submit();">
+            <option value="">직원선택</option>
+            <option value='조도하' >조도하 주임</option><option value='이보온' >이보온 팀장</option><option value='정두빈' >정두빈 대리</option><option value='임부은' >임부은 과장</option><option value='박다민' >박다민 주임</option><option value='장모결' >장모결 부사장</option><option value='정주준' >정주준 팀장</option><option value='윤바수' >윤바수 대리</option><option value='조무준' >조무준 대리</option><option value='임나수' >임나수 차장</option><option value='장구현' >장구현 이사</option><option value='김소진' >김소진 프로</option><option value='이라린' >이라린 주임</option><option value='최추결' >최추결 대리</option><option value='조파하' >조파하 대리</option><option value='윤우인' >윤우인 차장</option><option value='김마서' >김마서 대리</option><option value='강아율' >강아율 대표이사</option><option value='장도린' >장도린 대리</option><option value='조두준' >조두준 팀장</option><option value='장조현' >장조현 과장</option><option value='윤차설' >윤차설 차장</option><option value='김모진' >김모진 대리</option><option value='박파진' >박파진 팀장</option><option value='강오지' >강오지 본부장</option><option value='장무온' >장무온 대리</option><option value='최우린' >최우린 팀장</option><option value='조마은' >조마은 차장</option><option value='윤부진' >윤부진 대표이사</option><option value='최로윤' >최로윤 팀장</option><option value='박마솔' >박마솔 대리</option><option value='이루수' >이루수 주임</option><option value='임라설' >임라설 주임</option><option value='박카진' >박카진 부장</option><option value='강보지' >강보지 과장</option><option value='윤오결' >윤오결 본부장</option><option value='김무윤' >김무윤 부장</option><option value='임로솔' >임로솔 팀장</option><option value='박구연' >박구연 대리</option><option value='정소설' >정소설 이사</option><option value='이보은' >이보은 대리</option><option value='정두서' >정두서 본부장</option><option value='정주솔' >정주솔 프로</option><option value='정마인' >정마인 주임</option><option value='윤타지' >윤타지 주임</option>        </select>
+        &nbsp; &nbsp;
+            </form>
+</li>
+</ul>
+</div>
+<style type="text/css">
+table#reservition_tbl { width:100%; background:#CCC; }
+table#reservition_tbl thead tr th { background:#EBEBEB; padding:15px 0; }
+table#reservition_tbl tbody tr td { background:#DEFFFF; padding:10px 0; text-align:center; }
+table#reservition_tbl tbody tr.to_day td { background:#CCFFBB; }
+table#reservition_tbl tbody tr.pre_day td { background:#F6F6F6 }
+table#reservition_tbl tbody td a { font-size:11px; }
+table#reservition_tbl tfoot tr td { background:lightgreen; padding:10px 0; }
+table#reservition_tbl tfoot tr.lightyellow td { background:lightyellow; }
+</style>
+
+<table id="reservition_tbl" border="0" cellpadding="0" cellspacing="1">
+<colgroup>
+	<col width="80px" />
+	<col width="110px" />
+	<col width="110px" />
+	<col width="200px" />
+	<col width="120px" />
+	<col width="120px" />
+	<col width="140px" />
+	<col width="100px" />
+	<col width="100px" />
+	<col width="" />
+	<col width="100px" />
+</colgroup>
+<thead>
+	<tr>
+		<th>No.</th>
+		<th>날짜</th>
+		<th>운행자</th>
+		<th>동행직원</th>
+		<th>차량</th>
+		<th>운행시간</th>
+		<th>운행일지</th>
+		<th>주유</th>
+		<th>메모</th>
+		<th>목적지(경유)</th>
+		<th>카드기지참</th>
+	</tr>
+</thead>
+<tbody>
+    <tr >
+        <td>50</td>
+        <td>2026-12-17</td>
+        <td>장조현 과장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">레이 11나1001</td>
+        <td>15:00~18:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30433&mydate=&param=2&cname=레이 11나1001');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30433&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                강남            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr >
+        <td>49</td>
+        <td>2026-12-16</td>
+        <td>최로윤 팀장</td>
+        <td style="text-align:left;padding-left:10px">장조현,임라설</td>
+        <td style="text-align:left;padding-left:10px">PV5 15거1005</td>
+        <td>09:00~18:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30402&mydate=&param=2&cname=PV5 15거1005');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30402&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                성남            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr >
+        <td>48</td>
+        <td>2026-12-15</td>
+        <td>조무준 대리</td>
+        <td style="text-align:left;padding-left:10px"><font color=red>기술지원 요청상태</font></td>
+        <td style="text-align:left;padding-left:10px">레이 11나1001</td>
+        <td>10:00~17:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30432&mydate=&param=2&cname=레이 11나1001');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30432&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                이천            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr >
+        <td>47</td>
+        <td>2026-12-11</td>
+        <td>강보지 과장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">PV5 15거1005</td>
+        <td>09:30~15:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30423&mydate=&param=2&cname=PV5 15거1005');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30423&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                용산,            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr >
+        <td>46</td>
+        <td>2026-12-11</td>
+        <td>김무윤 부장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">레이 11나1001</td>
+        <td>09:00~15:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30387&mydate=&param=2&cname=레이 11나1001');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30387&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                부천            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr >
+        <td>45</td>
+        <td>2026-12-11</td>
+        <td>박카진 부장</td>
+        <td style="text-align:left;padding-left:10px"><font color=red>기술지원 요청상태</font></td>
+        <td style="text-align:left;padding-left:10px">레이 13라1003</td>
+        <td>09:00~18:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30418&mydate=&param=2&cname=레이 13라1003');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30418&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                과천            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr >
+        <td>44</td>
+        <td>2026-12-10</td>
+        <td>최로윤 팀장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">K5 14마1004</td>
+        <td>09:00~13:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30431&mydate=&param=2&cname=K5 14마1004');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30431&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                신촌            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr >
+        <td>43</td>
+        <td>2026-12-10</td>
+        <td>강보지 과장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">PV5 15거1005</td>
+        <td>10:00~17:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30422&mydate=&param=2&cname=PV5 15거1005');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30422&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                용산,            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr >
+        <td>42</td>
+        <td>2026-12-10</td>
+        <td>박카진 부장</td>
+        <td style="text-align:left;padding-left:10px">조무준</td>
+        <td style="text-align:left;padding-left:10px">레이 11나1001</td>
+        <td>10:00~17:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30353&mydate=&param=2&cname=레이 11나1001');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30353&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                필동            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr >
+        <td>41</td>
+        <td>2026-12-10</td>
+        <td>윤타지 주임</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">레이 13라1003</td>
+        <td>13:00~16:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30403&mydate=&param=2&cname=레이 13라1003');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30403&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                서울특별시 샘플구 샘플로 779            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr >
+        <td>40</td>
+        <td>2026-12-09</td>
+        <td>이보은 대리</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">K5 14마1004</td>
+        <td>11:00~17:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30368&mydate=&param=2&cname=K5 14마1004');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30368&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                일산            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr >
+        <td>39</td>
+        <td>2026-12-09</td>
+        <td>강보지 과장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">PV5 15거1005</td>
+        <td>10:00~17:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30421&mydate=&param=2&cname=PV5 15거1005');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30421&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                용산,            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr >
+        <td>38</td>
+        <td>2026-12-09</td>
+        <td>박카진 부장</td>
+        <td style="text-align:left;padding-left:10px">조무준,정주솔</td>
+        <td style="text-align:left;padding-left:10px">레이 11나1001</td>
+        <td>13:10~17:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30352&mydate=&param=2&cname=레이 11나1001');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30352&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                가양동            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr >
+        <td>37</td>
+        <td>2026-12-09</td>
+        <td>정주준 팀장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">레이 13라1003</td>
+        <td>09:00~13:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30365&mydate=&param=2&cname=레이 13라1003');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30365&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                서울특별시 샘플구 샘플로 630            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr >
+        <td>36</td>
+        <td>2026-12-09</td>
+        <td>윤차설 차장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">레이 13라1003</td>
+        <td>13:00~16:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30430&mydate=&param=2&cname=레이 13라1003');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30430&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                가산            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='to_day'>
+        <td>35</td>
+        <td>2026-12-08</td>
+        <td>장조현 과장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">K5 14마1004</td>
+        <td>09:00~10:08</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1224');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30407&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                양천구            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='to_day'>
+        <td>34</td>
+        <td>2026-12-08</td>
+        <td>조파하 대리</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">K5 14마1004</td>
+        <td>13:00~17:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30415&mydate=&param=2&cname=K5 14마1004');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30415&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                서울특별시 샘플구 샘플로 235            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='to_day'>
+        <td>33</td>
+        <td>2026-12-08</td>
+        <td>강보지 과장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">PV5 15거1005</td>
+        <td>09:00~17:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30420&mydate=&param=2&cname=PV5 15거1005');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30420&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                대치동,가산동,송파,목동,신도림            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='to_day'>
+        <td>32</td>
+        <td>2026-12-08</td>
+        <td>조파하 대리</td>
+        <td style="text-align:left;padding-left:10px">김소진</td>
+        <td style="text-align:left;padding-left:10px">레이 11나1001</td>
+        <td>10:30~12:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30367&mydate=&param=2&cname=레이 11나1001');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30367&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                서울특별시 샘플구 샘플로 765            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='to_day'>
+        <td>31</td>
+        <td>2026-12-08</td>
+        <td>김무윤 부장</td>
+        <td style="text-align:left;padding-left:10px">장조현</td>
+        <td style="text-align:left;padding-left:10px">레이 11나1001</td>
+        <td>13:00~16:30</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30320&mydate=&param=2&cname=레이 11나1001');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30320&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                종로            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='to_day'>
+        <td>30</td>
+        <td>2026-12-08</td>
+        <td>정주준 팀장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">레이 13라1003</td>
+        <td>09:00~13:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30391&mydate=&param=2&cname=레이 13라1003');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30391&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                서울특별시 샘플구 샘플로 765            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='to_day'>
+        <td>29</td>
+        <td>2026-12-08</td>
+        <td>조마은 차장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">스타리아 12다1002</td>
+        <td>10:00~17:00</td>
+        <td style="background-color:#"><a href="#" onclick="return openCalendarWin('/its2/car/cardrivelog_regist.php?num=30350&mydate=&param=2&cname=스타리아 12다1002');"><img src='../../its/image/btn/btn_write.gif' alt='운행기록 작성' class='btn-write reg'> 운행일지 미작성</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30350&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                고양시,양주시,시흥시            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>28</td>
+        <td>2026-12-07</td>
+        <td>임부은 과장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">K5 14마1004</td>
+        <td>11:00~15:23</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1220');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#F1F5C2; font-family:'Lato',sans-serif">86,805원</td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30426&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                평택공장            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>27</td>
+        <td>2026-12-07</td>
+        <td>강보지 과장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">PV5 15거1005</td>
+        <td>10:00~17:00</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1222');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30419&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                용산,            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>26</td>
+        <td>2026-12-07</td>
+        <td>김모진 대리</td>
+        <td style="text-align:left;padding-left:10px">조도하</td>
+        <td style="text-align:left;padding-left:10px">대중교통 *</td>
+        <td>08:00~18:00</td>
+        <td style="background-color:#FFFFFF"></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30410&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                창원            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>25</td>
+        <td>2026-12-07</td>
+        <td>윤타지 주임</td>
+        <td style="text-align:left;padding-left:10px">김소진</td>
+        <td style="text-align:left;padding-left:10px">대중교통 *</td>
+        <td>09:00~18:00</td>
+        <td style="background-color:#FFFFFF"></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30396&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                당산            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>24</td>
+        <td>2026-12-07</td>
+        <td>정주준 팀장</td>
+        <td style="text-align:left;padding-left:10px">장조현</td>
+        <td style="text-align:left;padding-left:10px">레이 13라1003</td>
+        <td>09:00~18:00</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1223');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30390&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                샘플기업146            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>23</td>
+        <td>2026-12-07</td>
+        <td>조마은 차장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">스타리아 12다1002</td>
+        <td>10:00~16:06</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1221');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30425&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                인천,안양,판교            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>22</td>
+        <td>2026-12-04</td>
+        <td>강보지 과장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">PV5 15거1005</td>
+        <td>09:10~15:00</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1218');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30414&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                가산동,향동동,용산,청파동            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>21</td>
+        <td>2026-12-04</td>
+        <td>윤타지 주임</td>
+        <td style="text-align:left;padding-left:10px">김소진</td>
+        <td style="text-align:left;padding-left:10px">대중교통 *</td>
+        <td>09:00~16:00</td>
+        <td style="background-color:#FFFFFF"></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30313&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                당산            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>20</td>
+        <td>2026-12-04</td>
+        <td>박카진 부장</td>
+        <td style="text-align:left;padding-left:10px">정주솔</td>
+        <td style="text-align:left;padding-left:10px">레이 11나1001</td>
+        <td>09:00~18:00</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1219');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#F1F5C2; font-family:'Lato',sans-serif">72,710원</td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30294&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                과천            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>19</td>
+        <td>2026-12-04</td>
+        <td>장조현 과장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">레이 13라1003</td>
+        <td>09:00~11:16</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1215');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30417&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                당산            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>18</td>
+        <td>2026-12-04</td>
+        <td>조무준 대리</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">레이 13라1003</td>
+        <td>14:00~15:17</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1216');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30400&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                가산동            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>17</td>
+        <td>2026-12-04</td>
+        <td>조마은 차장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">스타리아 12다1002</td>
+        <td>09:00~16:00</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1217');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30405&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                정남면,팔탄면            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>16</td>
+        <td>2026-12-04</td>
+        <td>윤오결 본부장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">자가 *</td>
+        <td>10:00~13:00</td>
+        <td style="background-color:#FFFFFF"></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30413&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                당산            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>15</td>
+        <td>2026-12-03</td>
+        <td>장조현 과장</td>
+        <td style="text-align:left;padding-left:10px">김소진</td>
+        <td style="text-align:left;padding-left:10px">K5 14마1004</td>
+        <td>15:00~18:00</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1213');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30371&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                영등포            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>14</td>
+        <td>2026-12-03</td>
+        <td>강보지 과장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">PV5 15거1005</td>
+        <td>09:40~17:00</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1210');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30394&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                문래동,영등포,논현동, 용산(2),마포,            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>13</td>
+        <td>2026-12-03</td>
+        <td>김무윤 부장</td>
+        <td style="text-align:left;padding-left:10px">조무준,임라설</td>
+        <td style="text-align:left;padding-left:10px">레이 11나1001</td>
+        <td>09:00~18:00</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1212');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30333&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                대전            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>12</td>
+        <td>2026-12-03</td>
+        <td>박카진 부장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">레이 13라1003</td>
+        <td>08:30~18:00</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1214');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30293&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                과천            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>11</td>
+        <td>2026-12-03</td>
+        <td>조마은 차장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">스타리아 12다1002</td>
+        <td>09:30~17:00</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1211');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30351&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                문정동,분당,양주            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>10</td>
+        <td>2026-12-02</td>
+        <td>강보지 과장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">PV5 15거1005</td>
+        <td>10:00~17:00</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1209');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30393&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                가산동,용산,            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>9</td>
+        <td>2026-12-02</td>
+        <td>박카진 부장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">레이 11나1001</td>
+        <td>14:30~16:38</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1207');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30349&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                인천            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>8</td>
+        <td>2026-12-02</td>
+        <td>조마은 차장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">레이 13라1003</td>
+        <td>10:00~15:30</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1206');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#F1F5C2; font-family:'Lato',sans-serif">61,032원</td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30379&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                인천,서초동            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>7</td>
+        <td>2026-12-02</td>
+        <td>김모진 대리</td>
+        <td style="text-align:left;padding-left:10px">임라설</td>
+        <td style="text-align:left;padding-left:10px">스타리아 12다1002</td>
+        <td>09:00~17:23</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1208');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#F1F5C2; font-family:'Lato',sans-serif">548,471원</td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30385&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                수원, 대전            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>6</td>
+        <td>2026-12-01</td>
+        <td>박카진 부장</td>
+        <td style="text-align:left;padding-left:10px">정주준,장구현</td>
+        <td style="text-align:left;padding-left:10px">K5 14마1004</td>
+        <td>08:40~16:27</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1202');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30238&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                과천            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>5</td>
+        <td>2026-12-01</td>
+        <td>강보지 과장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">PV5 15거1005</td>
+        <td>09:20~17:00</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1205');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#F1F5C2; font-family:'Lato',sans-serif">10,354원</td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30382&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                동자동,성수동,삼성동,마포,가산동,용산            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>4</td>
+        <td>2026-12-01</td>
+        <td>조무준 대리</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">대중교통 *</td>
+        <td>10:00~11:30</td>
+        <td style="background-color:#FFFFFF"></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30384&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                마포            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>3</td>
+        <td>2026-12-01</td>
+        <td>이보은 대리</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">레이 11나1001</td>
+        <td>09:00~16:00</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1201');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#F1F5C2; font-family:'Lato',sans-serif">43,597원</td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30378&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                인천            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>2</td>
+        <td>2026-12-01</td>
+        <td>장조현 과장</td>
+        <td style="text-align:left;padding-left:10px">윤타지</td>
+        <td style="text-align:left;padding-left:10px">레이 13라1003</td>
+        <td>09:00~17:08</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1203');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30383&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                가산            </span>
+        </td>
+        <td></td>
+    </tr>
+    <tr class='pre_day'>
+        <td>1</td>
+        <td>2026-12-01</td>
+        <td>조마은 차장</td>
+        <td style="text-align:left;padding-left:10px"></td>
+        <td style="text-align:left;padding-left:10px">스타리아 12다1002</td>
+        <td>09:00~17:00</td>
+        <td style="background-color:#FFFFFF"><a href="#" onclick="return openCalendarWin('cardrivelog_view.html?ixno=1204');" class='read'><img src='../../its/image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'> 운행일지작성완료</a></td>
+        <td style="background-color:#; font-family:'Lato',sans-serif"></td>
+        <td style="background-color:#"></td>
+        <td style='text-align:left; padding:10px 10px;'>
+            <span onclick="window.open('../../its/calendar_view.html?num=30380&param=2','window','width=1000, height=850, left=0, top=0, scrollbars=yes')" style="color:#007AD0; cursor:pointer">
+                가평,동탄,인천항            </span>
+        </td>
+        <td></td>
+    </tr>
+</tbody>
+<tfoot>
+	<tr>
+		<td align="center" colspan="3"><b>회사차 이용건수</b></td>
+		<td colspan="8">&nbsp;&nbsp;<b>45</b> 회</td>
+	</tr>
+	<tr>
+		<td align="center" colspan="3"><b>자가용 이용건수</b></td>
+		<td colspan="8">&nbsp;&nbsp;<b>1</b> 회</td>
+	</tr>
+	<tr>
+		<td align="center" colspan="3"><b>대중교통 이용수</b></td>
+		<td colspan="8">&nbsp;&nbsp;<b>4</b> 회</td>
+	</tr>
+	<tr class="lightyellow">
+		<td align="center" colspan="4"><b>12월 총 외근건수</b></td>
+		<td colspan="8">&nbsp;&nbsp;<b>50</b> 회</td>
+	</tr>
+</tfoot>
+</table>
+
+
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../../its/image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../../its/image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../../its/image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../../its/image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="../../its/image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../../its/image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../../its/image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../../its/image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

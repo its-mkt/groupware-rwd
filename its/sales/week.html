@@ -1,0 +1,628 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>그룹웨어</title>
+<link type="text/css" rel="stylesheet" href="../../its2/include/css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<!-- 1) Google Fonts 로딩 최적화 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- 2) 기본 CSS -->
+<link rel="stylesheet" href="../../its2/include/css/default.css" />
+
+<!-- 3) Google Fonts 통합 (Lato, Roboto, Noto Sans KR, Asap Condensed, Oswald, Lobster, Poppins) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Lato:wght@300;400;700
+        &family=Roboto:wght@300;400;500;700
+        &family=Noto+Sans+KR:wght@300;400;500;700;900
+        &family=Asap+Condensed:ital,wght@0,400;0,600;1,400
+        &family=Oswald:wght@300;500;700
+        &family=Lobster
+        &family=Poppins:ital,wght@0,300;1,200;1,300
+        &display=swap">
+
+<!-- 4) 나눔 계열 (earlyaccess → 최신 css2 방식으로 변경) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Nanum+Gothic:wght@400;700;800
+        &family=Nanum+Gothic+Coding:wght@400;700
+        &family=Nanum+Myeongjo:wght@400;700;800
+        &display=swap">
+
+<!-- 5) NanumSquare (jsDelivr 하나만 유지) -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
+
+
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style>
+div.quick a.jisi { color:#333 !important;}
+div.quick a.jisi:hover,active { color:#0076BD !important;}
+// 2025.01.14 정두서 추가
+        .se2_textarea {
+            tab-size: 2;
+            -moz-tab-size: 2;
+            -o-tab-size: 2;
+        }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+<script type="text/javascript">
+<!--
+/***
+function calendarBox(ref) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open(ref,"calendarWin",'width=1080,height=850,scrollbars=yes,status=yes,top=0,left=0');
+}
+***/
+
+var calendarWinCount1 = 0;
+
+function calendarBox(ref) {
+	var ua = navigator.userAgent || '';
+	var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+	var w = null;
+	if (mobile) {
+		w = window.open(ref, '_blank');
+	} else {
+		if (typeof calendarWinCount === 'undefined') calendarWinCount = 0;
+		calendarWinCount++;
+		var window_left = (screen.width - 1150) / 2;
+		var window_top = (screen.height - 950) / 2;
+		if (!window_left || window_left < 0 || isNaN(window_left)) window_left = 0;
+		if (!window_top || window_top < 0 || isNaN(window_top)) window_top = 0;
+		w = window.open(ref, 'calendarBWin_' + calendarWinCount, 'width=1150,height=950,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left);
+	}
+	if (!w) {
+		location.href = ref;
+	}
+	return false;
+}
+
+var calendarWinCount = 0;
+
+function calendarRede(today) {
+    calendarWinCount++;
+
+    var window_left = (screen.width  - 1150) / 2;
+    var window_top  = (screen.height - 900)  / 2;
+
+    var features = "width=1150,height=900,scrollbars=yes,status=no" +
+                   ",left=" + window_left +
+                   ",top=" + window_top +
+                   ",location=yes";
+
+    var url = "../calendar_read.html?mydate=" + today + "&param=$para1";
+
+    window.open(url, "calendarWin_" + calendarWinCount, features);
+}
+
+
+//-->
+</script>
+<div id="wrap"><!-- 현재 2100px : 2023.02.16 -->
+	<div id="header">
+		<div class="logo"><a href="../index.html"><img src="../../its2/img/common/img_logo.png" /></a></div>
+		<div class="quick">
+			<ul>
+			<li style="width:1220px;">
+							<a href="../huga_list.html" class="jisi"><b>휴가결재요청 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u> &nbsp; &nbsp; | &nbsp; &nbsp;
+					<a href="../../its2/work/jisi_list.html?itsid=user043" class="jisi">업무일지 지시사항 (<font style="color:#FF0000;font-weight:bold"><blink>0</blink></font>)</a>
+		 <span>|</span> <a href="https://www.itket.com/" target="_blank">쇼핑몰 바로가기</a> <span>|</span> <a href="../ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+			</li>
+			</ul>
+	</div>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function Box1000(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"Win1000",'width=1000,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+a.jej { color:#0786d3 !important; }
+a.jej:hover,active { color:#FF3300; }
+a.under_dev { color:#aaa !important; }
+</style>
+<style>
+ #side dl dt {
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    position: relative;
+    cursor: pointer;
+    padding-right: 25px;
+    font-weight:500;
+  }
+
+ #side .toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 2px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+ #side dl dd {
+    display: none;
+    padding-left: 10px;
+    border-top:1px solid #eee !important;
+    padding:7px 7px 8px 7px !important;
+    transition: background-color 0.3s ease;
+  }
+ #side dl dd:hover,active {
+    background-color:#EBEBEB !important;
+  }
+ #side dl dd:hover,active a {
+    color:#000 !important;
+  }
+
+ #side dl dd a  {
+        color:#555 !important;
+  }
+ #side dl dd a:hover,active  {
+        color:#000 !important;
+  }
+
+ #side dl.active dd {
+    display: block;
+  }
+
+#side dl#pic_dl dd {
+    display: block !important;
+}
+#side dl#pic_dl dd:hover,active a {
+    text-decoration:underline;
+    background-color:#FFF !important;
+    text-underline-offset: 4px; /* 기본값은 auto, px나 em 가능 */
+    text-decoration-thickness: 1px; /* 기본 auto */
+    text-decoration-color: #0076bd;
+}
+
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd id="name_id">
+			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
+				정두빈 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
+					</dd>
+				</dl>
+			</li>
+			<li style="padding-bottom:20px;">
+				<dl style="border:1px solid #d8dcdd;">
+					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+						
+					<dd style="border-right:none"><a href="../todaywork_list.html">업무일지</a></dd>
+						
+					<dd style="border-right:none"><a href="../mkt/index.html">디자인요청서</a></dd>
+						
+					<dd style="border-right:none"><a href="../monthly/index.html">월례회의</a></dd>
+						
+					<dd style="border-right:none"><a href="index.html">영업본부 주간회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../schedule.html">외부일정 및 휴가</a></dd>
+						
+					<dd style="border-right:none"><a href="../huga_list.html">휴가신청</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its2/quotation/quot_list2.html">ITKET 견적문의 통계</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+                                        <dd><a href="../dissent_list.html" class="user019">소통합시다</a></dd>
+					<dd><a href="../todaywork_list.html">업무일지</a></dd>
+					<dd><a href="../newcrm/index.html">CRM</a></dd>
+					<dd><a href="../purchase/index.html">물품구매요청</a></dd>
+					<dd><a href="../../its2/delivery/index.html">배송요청</a></dd>
+					<dd><a href="../mkt/index.html">디자인요청서</a></dd>
+					<dd><a href="../setting_list.html">셋팅일지(구)</a></dd>
+					<dd><a href="../setask_list.html">셋팅요청서</a></dd>
+					<dd><a href="../quot/index.html">영업실적보고서</a></dd>
+					<dd><a href="../form/form_list.html">업무양식</a></dd>
+					<dd><a href="../docu/index.html">서류발급신청</a></dd>
+					<dd><a href="../epay/epay_listn.html">전자결재</a></dd>
+					<dd><a href="../phonequot/phone_log.html">전화상담접수</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dd><a href="../monthly/index.html">월례회의</a></dd>
+					<dd><a href="index.html">영업본부 주간회의</a></dd>
+					<dd><a href="../tech/index.html">기술지원본부  주간회의</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dd><a href="../car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
+					<dd><a href="../../its2/car/cardrive_daily.html">차량운행일지</a></dd>
+					<dd><a href="../schedule.html">외부일정 및 휴가</a></dd>
+					<!--<dd><a href="javascript:calendarBox('/its/car_longtime.php');">차량장기일괄등록</a></dd>-->
+					<dd><a href="../../its2/work/leave.html">직원 휴가관리</a></dd>
+					<dd><a href="../huga_list.html" class="user019">휴가신청</a></dd>
+					<dd><a href="../salesman_sche_list.html">영업대표 외출통계</a></dd>
+					<dd><a href="../engineer_schedule.html">엔지니어 외출일정</a></dd>
+					<dd><a href="../engineer_sche_list.html">엔지니어 월간 외출통계</a></dd>
+					<dd><a href="../schedule_list.html">주요일정 정보관리</a></dd>
+					<dd><a href="../../its2/mroom/mroom_list.html">회의실 예약</a></dd>
+				</dl>
+			</li>
+            <li>
+                <dl>
+                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+					<dd><a href="../notice_list.html">사내공지</a></dd>
+					<dd><a href="../free_list.html">칭찬합시다</a></dd>
+                    <dd><a href="../jean_list.html">제안/아이디어</a></dd>
+					<dd><a href="../board/vote_list.html">이벤트게시판</a> <img src="../image/ico/n_icon22.gif" border="0" width="14px"></dd>
+                 </dl>
+            </li>
+			<li>
+				<dl>
+					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dd><a href="#">직원 비상 연락망</a></dd>
+					<dd><a href="../PCinfo.html">직원 PC 사양</a></dd>
+					<dd><a href="../../its2/work/sawoo_dues.html">사우회비관리</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dd><a href="../ad-insight/index.html">광고인사이트</a></dd>
+					<dd><a href="../../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
+					<dd><a href="../naver/index.html">키워드광고 분석</a></dd>
+                                        <dd><a href="../crm/index.html">매출정보</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dd><a href="../hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
+					<dd><a href="../mbr/member_list.html">직원정보관리</a></dd>
+				</dl>
+			</li>
+		</ul>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+document.addEventListener('DOMContentLoaded', function () {
+  // ?? 이 줄을 추가하면 새로고침 시 모든 메뉴 열림 상태 초기화
+  Object.keys(localStorage).forEach(function(key) {
+    if (key.startsWith('menuOpen_')) {
+      localStorage.removeItem(key);
+    }
+  });
+
+  const dls = document.querySelectorAll('dl');
+
+  dls.forEach(function(dl, index) {
+    const dt = dl.querySelector('dt');
+    const btn = dt.querySelector('.toggle-btn');
+
+    // 예외 처리
+    if (dt.id === 'picdt' || dt.id === 'qmenu') {
+      if (dt.id === 'qmenu') dl.classList.add('active');
+      return;
+    }
+
+    // ?? 아래 복원 코드는 이제 필요 없음 (초기화되었으니까)
+    // const isOpen = localStorage.getItem('menuOpen_' + index);
+    // if (isOpen === 'true') {
+    //   dl.classList.add('active');
+    //   if (btn) btn.textContent = '-';
+    // }
+
+    dt.addEventListener('click', function () {
+      dl.classList.toggle('active');
+      const isNowOpen = dl.classList.contains('active');
+      if (btn) btn.textContent = isNowOpen ? '-' : '+';
+      localStorage.setItem('menuOpen_' + index, isNowOpen);
+    });
+  });
+});
+-->
+</script>
+	</div>
+
+
+
+
+<link rel="stylesheet" href="http://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" media="all" />
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="http://code.jquery.com/ui/1.8.18/jquery-ui.min.js" type="text/javascript"></script>
+<script>
+function pad2(n){
+	n = parseInt(n, 10);
+	return (n < 10 ? '0' : '') + n;
+}
+
+function parseKorDate(dateText){
+	var found = dateText.match(/(\d+)\s*년\s*(\d+)\s*월\s*(\d+)\s*일/);
+	if(!found) return null;
+	return {
+		y: parseInt(found[1], 10),
+		m: parseInt(found[2], 10),
+		d: parseInt(found[3], 10)
+	};
+}
+
+function getMonday(dt){
+	var day = dt.getDay();
+	var monOffset = (day === 0) ? -6 : (1 - day);
+	var monday = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + monOffset);
+	return monday;
+}
+
+function setWeekByMeetingDate(dateText){
+	var p = parseKorDate(dateText);
+	if(!p) return;
+
+	var selected = new Date(p.y, p.m - 1, p.d);
+	var monday = getMonday(selected);
+	var tuesday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 1);
+	var friday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 4);
+
+	var first = new Date(tuesday.getFullYear(), tuesday.getMonth(), 1);
+	var firstDow = first.getDay();
+	var daysToTue = (2 - firstDow + 7) % 7;
+	var firstTue = new Date(tuesday.getFullYear(), tuesday.getMonth(), 1 + daysToTue);
+	var week = Math.floor((tuesday.getTime() - firstTue.getTime()) / (7 * 24 * 60 * 60 * 1000)) + 1;
+	if(week < 1) week = 1;
+	if(week > 5) week = 5;
+
+	var sweek = document.getElementById("sweek");
+	if(sweek){
+		sweek.value = String(week);
+	}
+
+	var title = document.getElementById("title");
+	if(title){
+		title.value = tuesday.getFullYear() + "년 " + (tuesday.getMonth() + 1) + "월 " + week + "주차 영업회의";
+	}
+
+	var sc = document.getElementById("datepicker1");
+	var ec = document.getElementById("datepicker2");
+	if(sc){
+		sc.value = tuesday.getFullYear() + "-" + pad2(monday.getMonth() + 1) + "-" + pad2(monday.getDate());
+	}
+	if(ec){
+		ec.value = friday.getFullYear() + "-" + pad2(friday.getMonth() + 1) + "-" + pad2(friday.getDate());
+	}
+}
+
+$(function() {
+	$("#sdate_picker").datepicker({
+		dateFormat: 'yy년 mm월 dd일',
+		prevText: '이전 달',
+		nextText: '다음 달',
+		monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+		monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+		dayNames: ['일','월','화','수','목','금','토'],
+		dayNamesShort: ['일','월','화','수','목','금','토'],
+		dayNamesMin: ['일','월','화','수','목','금','토'],
+		showMonthAfterYear: true,
+		yearSuffix: '년',
+		onSelect: function(dateText) {
+			setWeekByMeetingDate(dateText);
+		}
+	});
+
+	$("#datepicker1, #datepicker2").datepicker({
+		dateFormat: 'yy-mm-dd',
+		prevText: '이전 달',
+		nextText: '다음 달',
+		monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+		monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+		dayNames: ['일','월','화','수','목','금','토'],
+		dayNamesShort: ['일','월','화','수','목','금','토'],
+		dayNamesMin: ['일','월','화','수','목','금','토'],
+		showMonthAfterYear: true,
+		yearSuffix: '년'
+	});
+});
+</script>
+
+
+<style type="text/css">
+div#its_wrap { width:930px; margin:20px auto 0 auto; }
+div#its_side { margin-right:20px; width:160px; float:left; }
+div#its_contents { width:97%; text-align:center; font-size:12px; float:left; position:relative; margin:10px 0px 10px 20px;}
+
+table#sales_tbl { width:1159px; background:#CCC; }
+table#sales_tbl tbody tr th { font-size:12px; background:#F7F7F7; padding:10px 0; }
+table#sales_tbl tbody tr td { background:#FFF; padding:10px 10px; text-align:left; }
+table#sales_tbl tbody tr td input.inp_txt { padding:8px 0 6px 10px; }
+table#sales_tbl tbody tr td input.inp500 { width:500px; border:1px solid #bbb; }
+table#sales_tbl tbody tr td input.inp200 { width:200px; border:1px solid #bbb; }
+table#sales_tbl tbody tr td input.inp100 { width:100px; border:1px solid #bbb; }
+div#btn { width:100%; height:60px; overflow:hidden; text-align:center;}
+div#btn a.btn1 { display:block; width:80px;border:1px solid #505050; padding:10px 0px 10px; margin:0 auto; color:#fff; background-color:#555555;}
+div#btn a.btn1:hover { border:1px solid #222; background-color:#333; color:#fff; padding:10px 0px 10px; margin:0 auto;}
+select.sel { height:35px; padding:5px 10px; border:1px solid #bbb; }
+</style>
+<div id="contents" style="background:#FFF; border-right:0px solid #CCC;width:1175px">
+
+	<div id="its_contents">
+
+
+<form name="frm" id="frm" enctype="multipart/form-data" method="post" action="week_pro.html">
+<input type="hidden" name="mode" value="write" />
+<input type="hidden" name="num" value="" />
+<fieldset>
+<table id="sales_tbl" border="0" cellpadding="0" cellspacing="1" style="table-layout:fixed">
+<colgroup>
+	<col width="150px" />
+	<col width="100px" />
+	<col />
+</colgroup>
+<tbody>
+	<tr>
+		<th>직전회의</th>
+		<td colspan="2">
+			<select name="sales_tb" class="sel">
+<option value='591' selected >2026년 12월 2주차 영업회의</option><option value='590' >2026년 12월 1주차 영업회의</option><option value='589' >2026년 11월 4주차 영업회의</option><option value='588' >2026년 11월 3주차 영업회의</option><option value='587' >2026년 11월 2주차 영업회의</option><option value='586' >2026년 11월 1주차 영업회의</option><option value='585' >2026년 10월 4주차 영업회의</option><option value='584' >2026년 10월 3주차 영업회의</option><option value='583' >2026년 10월 2주차 영업회의</option><option value='582' >2026년 10월 1주차 영업회의</option><option value='581' >2026년 9월 5주차 영업회의</option><option value='580' >2026년 9월 4주차 영업회의</option><option value='579' >2026년 9월 3주차 영업회의</option><option value='578' >2026년 9월 2주차 영업회의</option><option value='577' >2026년 9월 1주차 영업회의</option><option value='576' >2026년 8월 4주차 영업회의</option><option value='575' >2026년 8월 3주차 영업회의</option><option value='574' >2026년 8월 2주차 영업회의</option><option value='573' >2026년 8월 1주차 영업회의</option><option value='572' >2026년 7월 4주차 영업회의</option><option value='571' >2026년 7월 3주차 영업회의</option><option value='570' >2026년 7월 2주차 영업회의</option><option value='569' >2026년 7월 1주차 영업회의</option><option value='568' >2026년 6월 5주차 영업회의</option><option value='567' >2026년 6월 4주차 영업회의</option><option value='566' >2026년 6월 3주차 영업회의</option><option value='565' >2026년 6월 2주차 영업회의</option><option value='564' >2026년 6월 1주차 영업회의</option><option value='563' >2026년 5월 4주차 영업회의</option><option value='562' >2026년 5월 3주차 영업회의</option><option value='561' >2026년 5월 2주차 영업회의</option><option value='560' >2026년 5월 1주차 영업회의</option><option value='559' >2026년 4월 4주차 영업회의</option><option value='558' >2026년 4월 3주차 영업회의</option><option value='557' >2026년 4월 2주차 영업회의</option><option value='556' >2026년 4월 1주차 영업회의</option><option value='555' >2026년 3월 5주차 영업회의</option><option value='554' >2026년 3월 4주차 영업회의</option><option value='553' >2026년 3월 3주차 영업회의</option><option value='552' >2026년 3월 2주차 영업회의</option><option value='551' >2026년 3월 1주차 영업회의</option><option value='550' >2026년 2월 4주차 영업회의</option><option value='549' >2026년 2월 3주차 영업회의</option><option value='548' >2026년 2월 2주차 영업회의</option><option value='547' >2026년 2월 1주차 영업회의</option><option value='546' >2026년 1월 4주차 영업회의</option><option value='545' >2026년 1월 3주차 영업회의</option><option value='544' >2026년 1월 2주차 영업회의</option><option value='543' >2026년 1월 1주차 영업회의</option><option value='542' >2025년 12월5주차 영업회의</option><option value='541' >2025년 12월4주차 영업회의</option><option value='540' >2025년 12월3주차 영업회의</option><option value='539' >2025년 12월2주차 영업회의</option><option value='538' >2025년 12월1주차 영업회의</option><option value='537' >2025년 11월4주차 영업회의</option><option value='536' >2025년 11월3주차 영업회의</option><option value='535' >2025년 11월2주차 영업회의</option><option value='534' >2025년 11월1주차 영업회의</option><option value='533' >2025년 10월4주차 영업회의</option><option value='532' >2025년 10월3주차 영업회의</option><option value='531' >2025년 10월2주차 영업회의</option><option value='530' >2025년 9월5주차 영업회의</option><option value='529' >2025년 9월4주차 영업회의</option><option value='528' >2025년 9월3주차 영업회의</option><option value='527' >2025년 9월2주차 영업회의</option><option value='526' >2025년 9월1주차 영업회의</option><option value='525' >2025년 8월4주차 영업회의</option><option value='524' >2025년 8월3주차 영업회의</option><option value='523' >2025년 8월2주차 영업회의</option><option value='522' >2025년 8월1주차 영업회의</option><option value='521' >2025년 7월5주차 영업회의</option><option value='520' >2025년 7월4주차 영업회의</option><option value='519' >2025년 7월3주차 영업회의</option><option value='518' >2025년 7월2주차 영업회의</option><option value='517' >2025년 7월1주차 영업회의</option><option value='516' >2025년 6월4주차 영업회의</option><option value='515' >2025년 6월3주차 영업회의</option><option value='514' >2025년 6월2주차 영업회의</option><option value='513' >2025년 6월1주차 영업회의</option><option value='512' >2025년 5월4주차 영업회의</option><option value='511' >2025년 5월3주차 영업회의</option><option value='510' >2025년 5월2주차 영업회의</option><option value='509' >2025년 5월1주차 영업회의</option><option value='508' >2025년 4월5주차 영업회의</option><option value='507' >2025년 4월4주차 영업회의</option><option value='506' >2025년 4월3주차 영업회의</option><option value='505' >2025년 4월2주차 영업회의</option><option value='504' >2025년 4월1주차 영업회의</option><option value='503' >2025년 3월4주차 영업회의</option><option value='502' >2025년 3월3주차 영업회의</option><option value='501' >2025년 3월2주차 영업회의</option><option value='500' >2025년 3월1주차 영업회의</option><option value='499' >2025년 2월4주차 영업회의</option><option value='498' >2025년 2월3주차 영업회의</option><option value='497' >2025년 2월2주차 영업회의</option><option value='496' >2025년 2월1주차 영업회의</option><option value='495' >2025년 1월3주차 영업회의</option><option value='494' >2025년 1월2주차 영업회의</option><option value='493' >2025년 1월1주차 영업회의</option><option value='492' >2024년 12월5주차 영업회의</option><option value='491' >2024년 12월4주차 영업회의</option><option value='490' >2024년 12월3주차 영업회의</option><option value='489' >2024년 12월2주차 영업회의</option><option value='488' >2024년 12월1주차 영업회의</option><option value='487' >2024년 11월4주차 영업회의</option><option value='486' >2024년 11월3주차 영업회의</option><option value='485' >2024년 11월2주차 영업회의</option><option value='484' >2024년 11월1주차 영업회의</option><option value='483' >2024년 10월5주차 영업회의</option><option value='482' >2024년 10월4주차 영업회의</option><option value='481' >2024년 10월3주차 영업회의</option><option value='480' >2024년 10월2주차 영업회의</option><option value='479' >2024년 10월1주차 영업회의</option><option value='478' >2024년 9월4주차 영업회의</option><option value='477' >2024년 9월2주차 영업회의</option><option value='476' >2024년 9월1주차 영업회의</option><option value='475' >2024년 8월4주차 영업회의</option><option value='474' >2024년 8월3주차 영업회의</option><option value='473' >2024년 8월2주차 영업회의</option><option value='472' >2024년 8월1주차 영업회의</option><option value='471' >2024년 7월5주차 영업회의</option><option value='470' >2024년 7월4주차 영업회의</option><option value='469' >2024년 7월3주차 영업회의</option><option value='468' >2024년 7월2주차 영업회의</option><option value='467' >2024년 7월1주차 영업회의</option><option value='466' >2024년 6월4주차 영업회의</option><option value='465' >2024년 6월3주차 영업회의</option><option value='464' >2024년 6월2주차 영업회의</option><option value='463' >2024년 6월1주차 영업회의</option><option value='462' >2024년 5월4주차 영업회의</option><option value='461' >2024년 5월3주차 영업회의</option><option value='460' >2024년 5월2주차 영업회의</option><option value='459' >2024년 5월1주차 영업회의</option><option value='458' >2024년 4월5주차 영업회의</option><option value='457' >2024년 4월4주차 영업회의</option><option value='456' >2024년 4월3주차 영업회의</option><option value='455' >2024년 4월2주차 영업회의</option><option value='454' >2024년 4월1주차 영업회의</option><option value='453' >2024년 3월4주차 영업회의</option><option value='452' >2024년 3월3주차 영업회의</option><option value='451' >2024년 3월2주차 영업회의</option><option value='450' >2024년 3월1주차 영업회의</option><option value='449' >2024년 2월4주차 영업회의</option><option value='448' >2024년 2월3주차 영업회의</option><option value='447' >2024년 2월2주차 영업회의</option><option value='446' >2024년 2월1주차 영업회의</option><option value='445' >2024년 1월5주차 영업회의</option><option value='444' >2024년 1월4주차 영업회의</option><option value='443' >2024년 1월3주차 영업회의</option><option value='442' >2024년 1월2주차 영업회의</option><option value='441' >2024년 1월1주차 영업회의</option><option value='440' >2023년 12월4주차 영업회의</option><option value='439' >2023년 12월3주차 영업회의</option><option value='438' >2023년 12월2주차 영업회의</option><option value='437' >2023년 12월1주차 영업회의</option><option value='436' >2023년 11월4주차 영업회의</option><option value='435' >2023년 11월3주차 영업회의</option><option value='434' >2023년 11월2주차 영업회의</option><option value='433' >2023년 11월1주차 영업회의</option><option value='432' >2023년 10월5주차 영업회의</option><option value='431' >2023년 10월4주차 영업회의</option><option value='430' >2023년 10월3주차 영업회의</option><option value='429' >2023년 10월2주차 영업회의</option><option value='428' >2023년 10월1주차 영업회의</option><option value='426' >2023년 9월4주차 영업회의</option><option value='425' >2023년 9월3주차 영업회의</option><option value='424' >2023년 9월2주차 영업회의</option><option value='423' >2023년 9월1주차 영업회의</option><option value='422' >2023년 8월5주차 영업회의</option><option value='421' >2023년 8월4주차 영업회의</option><option value='420' >2023년 8월3주차 영업회의</option><option value='419' >2023년 8월2주차 영업회의</option><option value='418' >2023년 8월1주차 영업회의</option><option value='417' >2023년 7월4주차 영업회의</option><option value='416' >2023년 7월3주차 영업회의</option><option value='415' >2023년 7월2주차 영업회의</option><option value='414' >2023년 7월1주차 영업회의</option><option value='413' >2023년 6월4주차 영업회의</option><option value='412' >2023년 6월3주차 영업회의</option><option value='411' >2023년 6월2주차 영업회의</option><option value='410' >2023년 6월1주차 영업회의</option><option value='409' >2023년 5월5주차 영업회의</option><option value='408' >2023년 5월4주차 영업회의</option><option value='407' >2023년 5월3주차 영업회의</option><option value='406' >2023년 5월2주차 영업회의</option><option value='405' >2023년 5월1주차 영업회의</option><option value='404' >2023년 4월4주차 영업회의</option><option value='403' >2023년 4월3주차 영업회의</option><option value='402' >2023년 4월2주차 영업회의</option><option value='401' >2023년 4월1주차 영업회의</option><option value='400' >2023년 3월4주차 영업회의</option><option value='399' >2023년 3월3주차 영업회의</option><option value='398' >2023년 3월2주차 영업회의</option><option value='397' >2023년 3월1주차 영업회의</option><option value='396' >2023년 2월4주차 영업회의</option><option value='395' >2023년 2월3주차 영업회의</option><option value='394' >2023년 2월2주차 영업회의</option><option value='393' >2023년 2월1주차 영업회의</option><option value='392' >2023년 1월5주차 영업회의</option><option value='391' >2023년 1월3주차 영업회의</option><option value='390' >2023년 1월2주차 영업회의</option><option value='389' >2023년 1월1주차 영업회의</option><option value='388' >2022년 12월4주차 영업회의</option><option value='387' >2022년 12월3주차 영업회의</option><option value='386' >2022년 12월2주차 영업회의</option><option value='385' >2022년 12월1주차 영업회의</option><option value='384' >2022년 11월5주차 영업회의</option><option value='383' >2022년 11월4주차 영업회의</option><option value='382' >2022년 11월3주차 영업회의</option><option value='381' >2022년 11월2주차 영업회의</option><option value='380' >2022년 11월1주차 영업회의</option><option value='379' >2022년 10월4주차 영업회의</option><option value='378' >2022년 10월3주차 영업회의</option><option value='377' >2022년 10월2주차 영업회의</option><option value='375' >2022년 10월1주차 영업회의</option><option value='374' >2022년 9월4주차 영업회의</option><option value='373' >2022년 9월3주차 영업회의</option><option value='372' >2022년 9월2주차 영업회의</option><option value='371' >2022년 9월1주차 영업회의</option><option value='370' >2022년 8월5주차 영업회의</option><option value='369' >2022년 8월4주차 영업회의</option><option value='368' >2022년 8월3주차 영업회의</option><option value='367' >2022년 8월2주차 영업회의</option><option value='366' >2022년 8월1주차 영업회의</option><option value='365' >2022년 7월4주차 영업회의</option><option value='364' >2022년 7월3주차 영업회의</option><option value='363' >2022년 7월2주차 영업회의</option><option value='362' >2022년 7월1주차 영업회의</option><option value='361' >2022년 6월4주차 영업회의</option><option value='360' >2022년 6월3주차 영업회의</option><option value='359' >2022년 6월2주차 영업회의</option><option value='358' >2022년 6월1주차 영업회의</option><option value='357' >2022년 5월 5주차 영업회의</option><option value='356' >2022년 5월 4주차 영업회의</option><option value='355' >2022년 5월 3주차 영업회의</option><option value='354' >2022년 5월 2주차 영업회의</option><option value='353' >2022년 5월 1주차 영업회의</option><option value='352' >2022년 4월 4주차 영업회의</option><option value='351' >2022년 4월 3주차 영업회의</option><option value='350' >2022년 4월 2주차 영업회의</option><option value='349' >2022년 4월 1주차 영업회의</option><option value='348' >2022년 3월 5주차 영업회의</option><option value='347' >2022년 3월 4주차 영업회의</option><option value='346' >2022년 3월 3주차 영업회의</option><option value='345' >2022년 3월 2주차 영업회의</option><option value='344' >2022년 3월 1주차 영업회의</option><option value='343' >2022년 2월 4주차 영업회의</option><option value='342' >2022년 2월 3주차 영업회의</option><option value='341' >2022년 2월 2주차 영업회의</option><option value='340' >2022년 1월 5주차 영업회의</option><option value='339' >2022년 1월 4주차 영업회의</option><option value='338' >2022년 1월 3주차 영업회의</option><option value='337' >2022년 1월 2주차 영업회의</option><option value='336' >2021년 12월 5주차 영업회의</option><option value='335' >2021년 12월 4주차 영업회의</option><option value='334' >2021년 12월 3주차 영업회의</option><option value='333' >2021년 12월 2주차 영업회의</option><option value='332' >2021년 11월 5주차 영업회의</option><option value='331' >2021년 11월 4주차 영업회의</option><option value='330' >2021년 11월 3주차 영업회의</option><option value='329' >2021년 11월 2주차 영업회의</option><option value='328' >2021년 11월 1주차 영업회의</option><option value='327' >2021년 10월 5주차 영업회의</option><option value='326' >2021년 10월 4주차 영업회의</option><option value='325' >2021년 10월 3주차 영업회의</option><option value='324' >2021년 10월 2주차 영업회의</option><option value='323' >2021년 9월 4주차 영업회의</option><option value='322' >2021년 9월 3주차 영업회의</option><option value='321' >2021년 9월 2주차 영업회의</option><option value='320' >2021년 8월 5주차 영업회의</option><option value='319' >2021년 8월 4주차 영업회의</option><option value='318' >2021년 8월 3주차 영업회의</option><option value='317' >2021년 8월 2주차 영업회의</option><option value='316' >2021년 8월 1주차 영업회의</option><option value='315' >2021년 7월 5주차 영업회의</option><option value='314' >2021년 7월 4주차 영업회의</option><option value='313' >2021년 7월 3주차 영업회의</option><option value='312' >2021년 7월 2주차 영업회의</option><option value='311' >2021년 6월 5주차 영업회의</option><option value='310' >2021년 6월 4주차 영업회의</option><option value='309' >2021년 6월 3주차 영업회의</option><option value='308' >2021년 6월 2주차 영업회의</option><option value='307' >2021년 6월 1주차 영업회의</option><option value='306' >2021년 5월 5주차 영업회의</option><option value='305' >2021년 5월 4주차 영업회의</option><option value='304' >2021년 5월 3주차 영업회의</option><option value='303' >2021년 5월 2주차 영업회의</option><option value='302' >2021년 4월 5주차 영업회의</option><option value='301' >2021년 4월 4주차 영업회의</option><option value='300' >2021년 4월 3주차 영업회의</option><option value='299' >2021년 4월 2주차 영업회의</option><option value='298' >2021년 3월 5주차 영업회의</option><option value='297' >2021년 3월 4주차 영업회의</option><option value='296' >2021년 3월 3주차 영업회의</option><option value='295' >2021년 3월 2주차 영업회의</option><option value='294' >2021년 3월 1주차 영업회의</option><option value='293' >2021년 2월 4주차 영업회의</option><option value='292' >2021년 2월 3주차 영업회의</option><option value='291' >2021년 2월 2주차 영업회의</option><option value='290' >2021년 2월 1주차 영업회의</option><option value='289' >2021년 1월 5주차 영업회의</option><option value='288' >2021년 1월 4주차 영업회의</option><option value='287' >2021년 1월 3주차 영업회의</option><option value='286' >2021년 1월 2주차 영업회의</option><option value='285' >2020년 12월 5주차 영업회의</option><option value='284' >2020년 12월 4주차 영업회의</option><option value='283' >2020년 12월 3주차 영업회의</option><option value='282' >2020년 12월 2주차 영업회의</option><option value='281' >2020년 12월 1주차 영업회의</option><option value='280' >2020년 11월 4주차 영업회의</option><option value='279' >2020년 11월 3주차 영업회의</option><option value='278' >2020년 11월 2주차 영업회의</option><option value='277' >2020년 11월 1주차 영업회의</option><option value='276' >2020년 10월 5주차 영업회의</option><option value='275' >2020년 10월 4주차 영업회의</option><option value='274' >2020년 10월 3주차 영업회의</option><option value='273' >2020년 10월 2주차 영업회의</option><option value='272' >2020년 9월 5주차 영업회의</option><option value='271' >2020년 9월 4주차 영업회의</option><option value='270' >2020년 9월 3주차 영업회의</option><option value='269' >2020년 9월 2주차 영업회의</option><option value='268' >2020년 9월 1주차 영업회의</option><option value='267' >2020년 8월 5주차 영업회의</option><option value='265' >2020년 8월 4주차 영업회의</option><option value='264' >2020년 8월 3주차 영업회의</option><option value='263' >2020년 8월 2주차 영업회의</option><option value='262' >2020년 7월 5주차 영업회의</option><option value='261' >2020년 7월 4주차 영업회의</option><option value='260' >2020년 7월 3주차 영업회의</option><option value='259' >2020년 7월 2주차 영업회의</option><option value='258' >2020년 6월 5주차 영업회의</option><option value='257' >2020년 6월 4주차 영업회의</option><option value='256' >2020년 6월 3주차 영업회의</option><option value='255' >2020년 6월 2주차 영업회의</option><option value='254' >2020년 6월 1주차 영업회의</option><option value='253' >2020년 5월 5주차 영업회의</option><option value='252' >2020년 5월 4주차 영업회의</option><option value='251' >2020년 5월 3주차 영업회의</option><option value='250' >2020년 5월 2주차 영업회의</option><option value='249' >2020년 4월 5주차 영업회의</option><option value='248' >2020년 4월 4주차 영업회의</option><option value='247' >2020년 4월 3주차 영업회의</option><option value='246' >2020년 4월 2주차 영업회의</option><option value='245' >2020년 3월 5주차 영업회의</option><option value='244' >2020년 3월 4주차 영업회의</option><option value='243' >2020년 3월 3주차 영업회의</option><option value='242' >2020년 3월 2주차 영업회의</option><option value='241' >2020년 3월 1주차 영업회의</option><option value='240' >2020년 2월 5주차 영업회의</option><option value='239' >2020년 2월 4주차 영업회의</option><option value='238' >2020년 2월 3주차 영업회의</option><option value='237' >2020년 2월 2주차 영업회의</option><option value='236' >2020년 1월 5주차 영업회의</option><option value='235' >2020년 1월 4주차 영업회의</option><option value='234' >2020년 1월 3주차 영업회의</option><option value='233' >2020년 1월 2주차 영업회의</option><option value='232' >2019년 12월 5주차 영업회의</option><option value='231' >2019년 12월 4주차 영업회의</option><option value='230' >2019년 12월 3주차 영업회의</option><option value='229' >2019년 12월 2주차 영업회의</option><option value='228' >2019년 12월 1주차 영업회의</option><option value='227' >2019년 11월 5주차 영업회의</option><option value='226' >2019년 11월 4주차 영업회의</option><option value='225' >2019년 11월 3주차 영업회의</option><option value='224' >2019년 11월 2주차 영업회의</option><option value='223' >2019년 10월 5주차 영업회의</option><option value='222' >2019년 10월 4주차 영업회의</option><option value='221' >2019년 10월 3주차 영업회의</option><option value='220' >2019년 10월 2주차 영업회의</option><option value='219' >2019년 10월 1주차 영업회의</option><option value='218' >2019년 9월 4주차 영업회의</option><option value='217' >2019년 9월 3주차 영업회의</option><option value='216' >2019년 9월 2주차 영업회의</option><option value='215' >2019년 9월 1주차 영업회의</option><option value='214' >2019년 8월 5주차 영업회의</option><option value='213' >2019년 8월 4주차 영업회의</option><option value='212' >2019년 8월 3주차 영업회의</option><option value='211' >2019년 8월 2주차 영업회의</option><option value='210' >2019년 7월 5주차 영업회의</option><option value='209' >2019년 7월 4주차 영업회의</option><option value='208' >2019년 7월 3주차 영업회의</option><option value='207' >2019년 7월 2주차 영업회의</option><option value='206' >2019년 7월 1주차 영업회의</option><option value='205' >2019년 6월 5주차 영업회의</option><option value='204' >2019년 6월 4주차 영업회의</option><option value='203' >2019년 6월 3주차 영업회의</option><option value='202' >2019년 6월 2주차 영업회의</option><option value='201' >2019년 5월 5주차 영업회의</option><option value='200' >2019년 5월 4주차 영업회의</option><option value='198' >2019년 5월 3주차 영업회의</option><option value='197' >2019년 5월 2주차 영업회의</option><option value='196' >2019년 4월 5주차 영업회의</option><option value='195' >2019년 4월 4주차 영업회의</option><option value='194' >2019년 4월 3주차 영업회의</option><option value='193' >2019년 4월 2주차 영업회의</option><option value='192' >2019년 4월 1주차 영업회의</option><option value='191' >2019년 3월 5주차 영업회의</option><option value='190' >2019년 3월 4주차 영업회의</option><option value='189' >2019년 3월 3주차 영업회의</option><option value='188' >2019년 3월 2주차 영업회의</option><option value='187' >2019년 2월 5주차 영업회의</option><option value='186' >2019년 2월 4주차 영업회의</option><option value='185' >2019년 2월 3주차 영업회의</option><option value='184' >2019년 1월 5주차 영업회의</option><option value='183' >2019년  1월 4주차 영업회의</option><option value='182' >2019년 1월 3주차 영업회의</option><option value='181' >2019년 1월 2주차 영업회의</option><option value='180' >2019년 1월 1주차 영업회의</option><option value='179' >2018년 12월 4주차 영업회의</option><option value='178' >2018년 12월 3주차 영업회의</option><option value='177' >2018년 12월 2주차 영업회의</option><option value='176' >2018년 12월 1주차 영업회의</option><option value='175' >2018년 11월 4주차 영업회의</option><option value='174' >2018년 11월 3주차 영업회의</option><option value='173' >2018년 11월 2주차 영업회의</option><option value='172' >2018년 11월 1주차 영업회의</option><option value='171' >2018년 10월 5주차 영업회의</option><option value='170' >2018년 10월 4주차 영업회의</option><option value='169' >2018년 10월 3주차 영업회의</option><option value='168' >2018년 10월 2주차 영업회의</option><option value='167' >2018년 10월 1주차 영업회의</option><option value='166' >2018년 9월 3주차 영업회의</option><option value='165' >2018년 9월 2주차 영업회의</option><option value='164' >2018년 9월 1주차 영업회의</option><option value='163' >2018년 8월 4주차 영업회의</option><option value='162' >2018년 8월 3주차 영업회의</option><option value='161' >2018년 8월 2주차 영업회의</option><option value='160' >2018년 8월 1주차 영업회의</option><option value='159' >2018년 7월 5주차 영업회의</option><option value='157' >2018년 7월 4주차 영업회의</option><option value='156' >2018년 7월 3주차 영업회의</option><option value='155' >2018년 7월 2주차 영업회의</option><option value='154' >2018년 7월 1주차 영업회의</option><option value='153' >2018년 6월 4주차 영업회의</option><option value='152' >2018년 6월 3주차 영업회의</option><option value='151' >2018년 6월 2주차 영업회의</option><option value='150' >2018년 6월 1주차 영업회의</option><option value='149' >2018년 5월 5주차 영업회의</option><option value='148' >2018년 5월 4주차 영업회의</option><option value='147' >2018년 5월 3주차 영업회의</option><option value='146' >2018년 5월 2주차 영업회의</option><option value='145' >2018년 5월 1주차 영업회의</option><option value='144' >2018년 4월 4주차 영업회의</option><option value='143' >2018년 4월 3주차 영업회의</option><option value='142' >2018년 4월 2주차 영업회의</option><option value='141' >2018년 4월 1주차 영업회의</option><option value='140' >2018년 3월 4주차 영업회의</option><option value='139' >2018년 3월 3주차 영업회의</option><option value='138' >2018년 3월 2주차 영업회의</option><option value='137' >2018년 3월 1주차 영업회의</option><option value='136' >2018년 2월 4주차 영업회의</option><option value='135' >2018년 2월 3주차 영업회의</option><option value='134' >2018년 2월 2주차 영업회의</option><option value='133' >2018년 2월 1주차 영업회의</option><option value='132' >2018년 1월 5주차 영업회의</option><option value='131' >2018년 1월 4주차 영업회의</option><option value='130' >2018년 1월 3주차 영업회의</option><option value='128' >2018년 1월 2주차 영업회의</option><option value='127' >2018년 1월 1주차 영업회의</option><option value='126' >2017년 12월 4주차 영업회의</option><option value='125' >2017년 12월 3주차 영업회의</option><option value='124' >2017년 12월 2주차 영업회의</option><option value='123' >2017년 12월 1주차 영업회의</option><option value='122' >2017년 11월 4주차 영업회의</option><option value='121' >2017년 11월 3주차 영업회의</option><option value='120' >2017년 11월 2주차 영업회의</option><option value='119' >2017년 11월 1주차 영업회의</option><option value='118' >2017년 10월 5주차 영업회의</option><option value='117' >2017년 10월 4주차 영업회의</option><option value='116' >2017년 10월 3주차 영업회의</option><option value='115' >2017년 10월 2주차 영업회의</option><option value='114' >2017년 9월 4주차 영업회의</option><option value='113' >2017년 9월 3주차 영업회의</option><option value='112' >2017년 9월 2주차 영업회의</option><option value='111' >2017년 9월 1주차 영업회의</option><option value='110' >2017년 8월 5주차 영업회의</option><option value='109' >2017년 8월 4주차 영업회의</option><option value='108' >2017년 8월 3주차 영업회의</option><option value='107' >2017년 8월 2주차 영업회의</option><option value='106' >2017년 8월 1주차 영업회의</option><option value='105' >2017년 7월 4주차 영업회의</option><option value='104' >2017년 7월 3주차 영업회의</option><option value='103' >2017년 7월 2주차 영업회의</option><option value='102' >2017년 7월 1주차 영업회의</option><option value='101' >2017년 6월 4주차 영업회의</option><option value='100' >2017년 6월 3주차 영업회의</option><option value='99' >2017년 6월 2주차 영업회의</option><option value='98' >2017년 6월 1주차 영업회의</option><option value='95' >2017년 5월 5주차 영업회의</option><option value='94' >2017년 5월 4주차 영업회의</option><option value='93' >2017년 5월 3주차 영업회의</option><option value='92' >2017년 5월 1~2주차 영업회의</option><option value='91' >2017년 4월 4주차 영업회의</option><option value='90' >2017년 4월 3주차 영업회의</option><option value='89' >2017년 4월 2주차 영업회의</option><option value='88' >2017년 4월 1주차 영업회의</option><option value='87' >2017년 3월 4주차 영업회의</option><option value='86' >2017년 3월 3주차 영업회의</option><option value='85' >2017년 3월 2주차 영업회의</option><option value='84' >2017년 3월 1주차 영업회의</option><option value='83' >2017년 2월 4주차 영업회의</option><option value='82' >2017년 2월 3주차 영업회의</option><option value='81' >2017년 2월 2주차 영업회의</option><option value='80' >2017년 2월 1주차 영업회의</option><option value='79' >2017년 1월 5주차 영업회의</option><option value='78' >2017년 1월 4주 영업회의</option><option value='77' >2017년 1월 3주 영업회의</option><option value='76' >2017년 1월 2주 영업회의</option><option value='75' >2017년 1월 1주 영업회의</option><option value='74' >2016년 12월 4주 영업회의</option><option value='73' >2016년 12월 3주 영업회의</option><option value='72' >2016년 12월 2주 영업회의</option><option value='71' >2016년 12월 1주 영업회의</option><option value='70' >2016년 11월 5주 영업회의</option><option value='69' >2016년 11월 4주 영업회의</option><option value='68' >2016년 11월 3주 영업회의</option><option value='67' >2016년 11월 2주 영업회의</option><option value='66' >2016년 11월 1주 영업회의</option><option value='58' >2016년 10월 4주 영업회의</option><option value='56' >2016년 10월 3주 영업회의</option><option value='51' >2016년 10월 2주 영업회의</option><option value='50' >2016년 10월 1주 영업회의</option><option value='49' >2016년 9월 4주 영업회의</option><option value='46' >2016년 9월 3주 영업회의</option><option value='45' >2016년 9월 2주 영엽회의</option><option value='44' >2016년 9월 1주 영업회의</option><option value='43' >2016년 8월 5주 영업회의</option><option value='42' >2016년 8월 4주 영업회의</option><option value='41' >2016년  8월  3주  영업회의</option><option value='40' >2016년 8월 2주 영업회의</option><option value='38' >2016년 8월 1주 영업회의</option><option value='37' >2016년 7월 4주 영업회의</option><option value='36' >2016년 7월 3주 영업회의</option><option value='35' >2016년 7월 2주 영업회의</option><option value='34' >2016년 7월 1주 영업회의</option><option value='33' >2016년 6월 4주 영업회의</option><option value='32' >2016년 6월 3주 영업회의</option><option value='31' >2016년 6월 2주 영업회의</option><option value='30' >2016년 6월 1주 영업회의</option><option value='29' >2016년 5월 5주 영업회의</option><option value='28' >2016년 5월 4주 영업회의</option><option value='27' >2016년 5월 3주 영업회의</option><option value='26' >2016년 5월 2주 영업회의</option><option value='25' >2016년 5월 1주 영업회의</option><option value='24' >2016년 4월 4주 영업회의</option><option value='23' >2016년 4월 3주 영업회의</option><option value='22' >2016년 4월 2주 영업회의</option><option value='21' >2016년 4월 1주 영업회의</option><option value='20' >2016년 3월 5주 영업회의</option><option value='19' >2016년 3월 4주 영업회희</option><option value='18' >2016년 3월 3주 영업회의</option><option value='17' >2016년 3월 2주 영업회의</option><option value='16' >2016년 3월 1주 영업회의</option><option value='15' >2016년 2월 4주 영업회의</option><option value='14' >2106년 2월 3주 영업회의</option><option value='13' >2016년 2월 1주 영업회의</option><option value='12' >2016년 1월 4주 영업회의</option><option value='11' >2016년 1월 3주 영업회의</option><option value='10' >2016년 1월 2주 영업회의</option><option value='9' >2016년 1월 1주 영업회의</option><option value='7' >2015년 12월 5주 영업회의</option>			</select>
+		</td>
+	</tr>
+	<tr>
+		<th>회의날짜</th>
+		<td colspan="2"><input type="text" id="sdate_picker" name="sdate" class="inp_txt inp200" value="2026년 12월 15일" readonly> ※ 클릭하면 달력나옴</td>
+	</tr>
+	<tr>
+		<th>주 회차</th>
+		<td colspan="2">
+			<select name="sweek" id="sweek" class="sel">
+			<option value='1'>1번째주</option><option value='2'>2번째주</option><option value='3' selected >3번째주</option><option value='4'>4번째주</option><option value='5'>5번째주</option>			</select>
+		</td>
+	</tr>
+	<tr>
+		<th>금주 회의</th>
+		<td colspan="2"><input type="text" name="title" id="title" class="inp_txt inp500" value="2026년 12월 3주차 영업회의" /></td>
+	</tr>
+	<tr>
+		<th>회의 주관</th>
+		<td colspan="2">
+			<select name="stitle" class="sel">
+<option value='강오지 본부장'>강오지 본부장</option><option value='장구현 이사'>장구현 이사</option><option value='최우린 팀장'>최우린 팀장</option><option value='최추결 대리'>최추결 대리</option><option value='정두빈 대리'>정두빈 대리</option><option value='이루수 주임'>이루수 주임</option><option value='이보온 팀장'>이보온 팀장</option><option value='장도린 대리'>장도린 대리</option><option value='이라린 주임'>이라린 주임</option><option value='임로솔 팀장'>임로솔 팀장</option><option value='윤우인 차장'>윤우인 차장</option><option value='박마솔 대리'>박마솔 대리</option><option value='김마서 대리'>김마서 대리</option><option value='박파진 팀장'>박파진 팀장</option><option value='윤차설 차장'>윤차설 차장</option><option value='임부은 과장'>임부은 과장</option><option value='조파하 대리'>조파하 대리</option><option value='김모진 대리'>김모진 대리</option><option value='조도하 주임'>조도하 주임</option><option value='정마인 주임'>정마인 주임</option><option value='최로윤 팀장'>최로윤 팀장</option><option value='김무윤 부장'>김무윤 부장</option><option value='박카진 부장'>박카진 부장</option><option value='임나수 차장'>임나수 차장</option>			</select>
+		</td>
+	</tr>
+	<tr>
+		<th>회의주간 날짜</th>
+		<td colspan="2"><input type="text" id="datepicker1" class="inp_txt inp100" name="sc_date" value="2026-12-14"> ~ <input type="text" id="datepicker2" class="inp_txt inp100" name="ec_date" value="2026-12-18" > 날짜선택</td>
+	</tr>
+</tbody>
+</table><br><br>
+<div id="btn">
+	<a href ="javascript:write();" class="btn1">등록</a>
+</div>
+</fieldset>
+</form>
+
+
+
+<script type="text/javascript">
+<!--
+function write(){
+	var frm = document.frm;
+
+	if( !frm.title.value ){
+		alert("금주 일지명을 입력하세요!");
+		frm.title.focus();
+		return false;
+	}
+
+	if(frm.title.value.indexOf("YYYY") >= 0 || frm.title.value.indexOf("M") >= 0 || frm.title.value.indexOf("X") >= 0){
+		alert("금주일자정보를 정확하게 입력하세요");
+		frm.title.focus();
+		return false;
+	}
+
+	if(confirm('등록하시겠습니까?')){
+		frm.submit();
+	}
+}
+
+function modify(){
+	var frm = document.frm;
+
+	if( !frm.title.value ){
+		alert("금주 일지명을 입력하세요!");
+		frm.title.focus();
+		return false;
+	}
+
+	if(confirm('수정하시겠습니까?')){
+		frm.submit();
+	}
+}
+//-->
+</script>
+
+	</div>
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

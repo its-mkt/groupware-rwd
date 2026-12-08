@@ -1,0 +1,109 @@
+<html>
+<head><title>회의실 예약내용 보기</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../../css/style.css" type="text/css">
+<link rel="stylesheet" href="../../css/wisenut.css" type="text/css">
+<style type="text/css">
+<!--
+
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url(https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css);
+@import url(https://cdn.rawgit.com/moonspam/NanumSquare/master/nanumsquare.css);
+@import url(//spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css);
+
+a  {text-decoration:none; color:#000080; font-size: 9pt;}
+a:link {color:#202020;text-decoration:none;}
+a:visited {color:#202020; text-decoration:none;}
+a:hover {color:#CE0202; text-decoration:underline;}
+.data1 {padding:7 0 5 10;font-family:dotum;font-size:12px;color: #5E5E5E}
+.data2 {padding:7 0 5 0;font-family:dotum;font-size:12px;color:#FF5500;font-weight:bold}
+.subm {padding:10 0 8 10;font-family:dotum;font-size:12px;color:#888888;font-weight:bold;background-color:#F2F4F7}
+.subm1 {padding:10 0 8 7;font-family:dotum;font-size:11px;color:#333333;font-weight:bold;background-color:#F2F4F7}
+.subd {padding:8 0 8 10;font-family:dotum;font-size:11px;color:#333333;background-color:#FFFFFF}
+
+td { color:#3B3B3B; font-family: "돋움"; font-size: 9pt;}
+Body {scrollbar-face-color: #FFFFFF; scrollbar-shadow-color: #999999;
+scrollbar-highlight-color: #FFFFFF; scrollbar-3dlight-color: #BBBBBB;
+scrollbar-darkshadow-color: #FFFFFF; scrollbar-track-color: #FFFFFF;
+scrollbar-arrow-color: #333333;}
+
+#meet_tbl { border-bottom:1px solid #bbbbbb; font-family:'Noto Sans KR',sans-serif; }
+#meet_tbl tbody th  { height:50px; border-left:1px solid #bbb; border-top:1px solid #bbb; background:#F0F0F0; font-size:13px;  }
+#meet_tbl tbody td  { border-left:1px solid #bbb; border-top:1px solid #bbb; padding-left:10px; border-right:1px solid #bbb; font-weight:bold; }
+
+input.txt_120 { width:150px; height:30px; border:1px solid #ccc; font-family: 'Noto Sans KR', 'sans-serif'; font-size:14px; font-weight:600;;color:#222; padding-left:15px; }
+input#stime { width:80px; height:26px; border:1px solid #bbb; }
+input#etime { width:80px; height:26px; border:1px solid #bbb; }
+#mroom { width:170px; height:26px; border:1px solid #bbb; }
+
+#reserv_tbl {width:100%; font-family:'Noto Sans KR',sans-serif; font-size:12px; }
+#reserv_tbl thead { font-family:'Noto Sans KR',sans-serif; font-size:12px; }
+#reserv_tbl thead th { height:30px; border-top:1px solid #bbb; border-bottom:1px solid #ccc; border-left:1px solid #ccc; border-right:1px solid #ccc; font-family:'Noto Sans KR',sans-serif; font-size:12px; background:#EBEBEB; color:#666; }
+#reserv_tbl thead td { height:30px; border-top:1px solid #bbb; border-bottom:1px solid #ccc; border-right:1px solid #ccc; text-align:center; font-family:'Noto Sans KR',sans-serif; font-size:12px; font-weight:600; color:#666; background:#EBEBEB;}
+#reserv_tbl tbody th { height:30px; border-bottom:1px solid #ccc; border-right:1px solid #ccc; text-align:center; font-size:12px; font-weight:normal;  border-left:1px solid #ccc;}
+#reserv_tbl tbody td { height:30px; border-bottom:1px solid #ccc; border-right:1px solid #ccc; text-align:center; font-size:12px; font-weight:normal; }
+-->
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body  marginwidth="0" marginheight="0" leftmargin="0" topmargin="0" style="background-color:#FAFAFA">
+<center>
+<table border="0" cellpadding="0" cellspacing="0" style="width:95%;">
+    <tr><td height="30"></td></tr>
+    <tr><td align="center" style="font-family:malgun gothic,dotum;font-size:22px;font-weight:bold">회의실 예약내용 확인</td></tr>
+    <tr><td height="20"></td></tr>
+    <tr><td height="7"></td></tr>
+    <tr><td width="100%" valign="top" align="center">
+	    <table width="100%" id="meet_tbl" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="15%" />
+			<col />
+		</colgroup>
+		<tbody>
+		<tr>
+			<th>회의실</th>
+			<td>210호 대회의실</td>
+		</tr>
+		<tr>
+			<th>회의 일시</th>
+			<td>2026-12-08 10:30 ~ 12:00			</td>
+		</tr>
+		<tr>
+			<th>회의제목</th>
+			<td>HP 최나준 부장 방문 미팅			</td>
+		</tr>
+		<tr>
+			<th>회의참석자</th>
+			<td>강오지BBJ, 최로윤 T, 박파진 T, 이보온 T, 임나수 C			</td>
+		</tr>
+		<tr>
+			<th>예약자</th>
+			<td>장모결</td>
+		</tr>
+		<tr>
+			<th>예약일시</th>
+			<td>2026-12-01 16:13:13</td>
+		</tr>
+	    </table>
+	</td></tr>
+    <tr><td height="30"></td></tr>
+	<tr><td height="20" align="center">
+               	<a href="javascript:window.close();"><img src="../../its/image/btn/btn_winclose.gif" border="0"></a> &nbsp; &nbsp;
+               	<a href="mroom_modify.html?num=1158"><img src="../../its/image/btn/btn_mod.gif" border="0"></a> &nbsp; &nbsp;
+               	<a href="#" onClick="return confirm('정말 삭제하시겠습니까?');";><img src="../../its/image/btn/btn_delete.gif" border="0"></a>
+	</td></tr>
+	<tr><td height="20"></td></tr>
+	<tr><td style="text-align:center"></td></tr>
+	<tr><td height="20"></td></tr>
+</table>
+</center>
+</body>
+</html>

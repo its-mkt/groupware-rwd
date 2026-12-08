@@ -1,0 +1,318 @@
+<html>
+<head>
+<title>아이티스정보통신(주) 그룹웨어</title>
+<link rel="shortcut icon" href="http://www.itket.com/image/2011/itket.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="STYLESHEET" type="text/css" href="../../css/style.css">
+<link rel="STYLESHEET" type="text/css" href="../../css/wisenut.css" />
+<style type="text/css">
+<!--
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+a:link {text-decoration: none; color:#333333;}
+a:visited {text-decoration: none; color:#333333;}
+a:active {text-decoration: none; color:#FF6600;}
+a:hover {ext-decoration: underline; color:#FF6600;}
+a.today:link {text-decoration: none; color:#FFFFFF;}
+a.today:visited {text-decoration: none; color:#FFFFFF;}
+a.today:active {text-decoration: none; color:#FF6600;}
+a.today:hover {ext-decoration: underline; color:#FF6600;}
+td {font-size:12px; color:#333333; }
+.input{ border-color:CCCCCC; border-width:1px; font-family:dotum; font-size:12px}
+.txt {font-size:12px; color:#000000;}
+-->
+</style>
+<style type="text/css">
+<!--
+  select,option {background-color:#F8F8F8;border-width:1pt;border-style:solid;border-color:#AAAAAA;font-family:dotum;font-size:12px;color:#333333}
+-->
+</style>
+<style>
+td {text-decoration:none; }
+A:link,A:active,A:visited{text-decoration:none;color:'#333333';}
+A:hover {text-decoration:none; color:'ff3300'}
+</style>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body bgcolor="#FFFFFF" onLoad="document.LoginCheck1.ID.focus();">
+<!--메뉴상단시작 -->
+<div style="background:url(../../image/2011/topbgxxx.gif) repeat-x;width:100%" align="center">
+    <table width="100%" border="0" cellpadding="0" cellspacing="0">
+      <tr><td height="10"></td></tr>
+      <tr><td><a href="../../its/index.html"><img src="../../its/image/title/monthly_title.jpg" width="100%"/></a></td></tr>
+      <tr><td height="30"></td></tr>
+    </table>
+</div>
+<style type="text/css">
+div#its_wrap { width:1400px; margin:20px auto 0 auto; }
+div#its_contents { width:1400px; margin:0 auto; text-align:left; font-size:12px; }
+div#purchase_btn { margin:30px; text-align:right }
+div#purchase_btn a { padding:10px 50px; background:#F7F7F7; border:1px solid #CCC; }
+div#purchase_btn a:hover,active { padding:10px 50px; background:#0076BD; border:1px solid #003B84;color:#FFF }
+</style>
+<div id="its_wrap">
+	<div id="its_contents">
+<script type="text/javascript" src="http://code.jquery.com/jquery-latest.min.js"></script>
+
+
+<style type="text/css">
+fieldset { padding:0 0 0 0; margin:0 0 0 0; }
+table#purchase_add_tbl { width:100%; background:#CCC; }
+table#purchase_add_tbl tr th { background:#F7F7F7; font-size:12px; padding:10px 0; }
+table#purchase_add_tbl tr td { background:#FFF; text-align:left; padding:0 0; }
+table#purchase_add_tbl tr td textarea { width:100%; }
+
+table#purchase_add_tbl input.inp_txt { padding:12px 0 10px 5px; border:0; text-align:center; font-size:12px; color:#666;}
+table#purchase_add_tbl input.inp100 { width:100px; }
+table#purchase_add_tbl input.inp150 { width:168px; }
+table#purchase_add_tbl input.inp500 { width:500px; }
+</style>
+
+<h3>물품구매요청서 작성</h3>
+
+<form name="frm" id="frm" enctype="multipart/form-data" method="post" action="../../its/purchase/pro.html">
+<input type="hidden" name="mode" value="write" />
+<fieldset>
+<table id="purchase_add_tbl" border="0" cellpadding="0" cellspacing="1">
+<colgroup>
+	<col width="190px" />
+	<col width="90px" />
+	<col width="40px" />
+	<col width="90px" />
+	<col width="80px" />
+	<col width="90px" />
+	<col width="90px" />
+	<col width="100px" />
+	<col width="70px" />
+	<col width="80px" />
+	<col width="115px" />
+	<col width="115px" />
+	<col width="115px" />
+	<col width="50px" />
+</colgroup>
+<thead>
+	<tr>
+		<th>*품명</th>
+		<th>매입단가</th>
+		<th>*수량</th>
+		<th>총매입가</th>
+		<th>구매요청일</th>
+		<th>구매처</th>
+		<th>*고객사</th>
+		<th>*총납품가</th>
+		<th>*결제조건</th>
+		<th>*납기일</th>
+		<th>URL</th>
+		<th>배송주소</th>
+		<th>비고</th>
+		<th><input type="button" value="추가" id="itemAdd" style="font-weight:bold;color:#333;width:43px;font-size:11px"/></th>
+	</tr>
+</thead>
+<tbody id="AddOption">
+	<tr>
+		<td><input type="text" name="name[]" class="inp_txt" style="width:190px;color:#003B84" value="[삼성전자] 공식인증 990 Series M.2 2280 NVMe 1TB MZ-V9V1T0BW" placeholder="품명" /></td>
+		<td><input type="text" name="buy_amount[]" class="inp_txt onlynum" style="width:90px" placeholder="매입단가" onkeyup="onlyNum(this);this.value=this.value.comma();" /></td>
+		<td><input type="text" name="buy_qry[]" class="inp_txt onlynum" style="width:40px" placeholder="수량" /></td>
+		<td><input type="text" name="buy_tamount[]" class="inp_txt onlynum" style="width:90px" placeholder="총매입가" onkeyup="onlyNum(this);this.value=this.value.comma();" /></td>
+		<td><input type="text" name="buy_date[]" class="inp_txt" style="width:80px;color:#003B84" value="2026-12-08" /></td>
+		<td><input type="text" name="buy_client[]" class="inp_txt" style="width:90px" placeholder="구매처" /></td>
+		<td><input type="text" name="sale_client[]" class="inp_txt" style="width:90px;color:#003B84" value="온코어(컴퓨존)" placeholder="고객사" /></td>
+		<td><input type="text" name="sale_amount[]" class="inp_txt onlynum" style="width:100px" placeholder="납품가" onkeyup="onlyNum(this);this.value=this.value.comma();" /></td>
+		<td><input type="text" name="sale_type[]" class="inp_txt" style="width:70px;color:#003B84" value="계산서발행후 4주이내" placeholder="결제조건" /></td>
+		<td><input type="text" name="sale_date[]" class="inp_txt" style="width:80px" placeholder="0000-00-00" /></td>
+		<td><input type="text" name="u_link[]" class="inp_txt" style="width:80px" /></td>
+		<td><input type="text" name="delivery_addr[]" class="inp_txt" style="width:150px" /></td>
+		<td><input type="text" name="bigo[]" class="inp_txt" style="width:150px" /></td>
+		<td></td>
+	</tr>
+</tbody>
+</table>
+<div id="purchase_btn">
+<a href="javascript:frmCheck();"><b>저 장</b></a>
+</a>
+</fieldset>
+</form>
+
+
+
+<script type="text/javascript">
+$('#itemAdd').click(function(){
+	//alert("aa");
+	var contents = '';
+	
+contents += '<tr>';
+contents += '<td><input type="text" name="name[]" class="inp_txt" style="width:190px" placeholder="품명" /></td>';
+contents += '<td><input type="text" name="buy_amount[]" class="inp_txt onlynum" style="width:90px" placeholder="매입단가" onkeyup="onlyNum(this);this.value=this.value.comma();" /></td>';
+contents += '<td><input type="text" name="buy_qry[]" class="inp_txt onlynum" style="width:40px" placeholder="수량" /></td>';
+contents += '<td><input type="text" name="buy_tamount[]" class="inp_txt onlynum" style="width:90px" placeholder="총매입가" onkeyup="onlyNum(this);this.value=this.value.comma();" /></td>';
+contents += '<td><input type="text" name="buy_date[]" class="inp_txt" style="width:80px" value="2026-12-08" /></td>';
+contents += '<td><input type="text" name="buy_client[]" class="inp_txt" style="width:90px" placeholder="구매처" /></td>';
+contents += '<td><input type="text" name="sale_client[]" class="inp_txt" style="width:90px" placeholder="고객사" /></td>';
+contents += '<td><input type="text" name="sale_amount[]" class="inp_txt onlynum" style="width:100px" placeholder="납품가" onkeyup="onlyNum(this);this.value=this.value.comma();" /></td>';
+contents += '<td><input type="text" name="sale_type[]" class="inp_txt" style="width:70px" placeholder="결제조건" /></td>';
+contents += '<td><input type="text" name="sale_date[]" class="inp_txt" style="width:80px" placeholder="0000-00-00" /></td>';
+contents += '<td><input type="text" name="u_link[]" class="inp_txt" style="width:80px" /></td>';
+contents += '<td><input type="text" name="delivery_addr[]" class="inp_txt" style="width:150px" /></td>';
+contents += '<td><input type="text" name="bigo[]" class="inp_txt" style="width:150px" /></td>';
+contents += '<td style="text-align:center"><input type="button" name="delRow" class="delRow" value=" X " /></td>';
+contents += '</tr>';
+
+	$('#AddOption').append(contents); // 추가기능
+
+	$('.delRow').click(function(){ // 삭제기능
+		$(this).parent().parent().remove(); 
+		//alert("aaa");
+	});
+
+	$('.price, .qty, .sumPrice').keyup(function(){          
+		$(this).val( $(this).val().replace(/[^0-9]/gi,"") ); //숫자만 입력가능
+	});
+
+});
+String.prototype.comma = function() {
+	tmp = this.split('.');
+	var str = new Array();
+	var v = tmp[0].replace(/,/gi,'');
+	for(var i=0; i<=v.length; i++) {
+		str[str.length] = v.charAt(v.length-i);
+		if(i%3==0 && i!=0 && i!=v.length) {
+			str[str.length] = '.';
+		}
+	}
+	str = str.reverse().join('').replace(/\./gi,',');
+
+
+	return (tmp.length==2) ? str + '.' + tmp[1] : str;
+}
+
+function onlyNum(obj) {
+	var val = obj.value;
+	var re = /[^0-9\.\,\-]/gi;
+	obj.value = val.replace(re, '');
+}
+
+function frmCheck(){
+	var frm = document.frm;
+
+	for( var i = 0; i <= frm.elements.length - 1; i++ ){
+		if( frm.elements[i].name == "name[]" ){
+			if( !frm.elements[i].value ){
+				alert("품명을 입력하세요!");
+				frm.elements[i].focus();
+				return;
+			}
+		}
+	}
+
+	for( var i = 0; i <= frm.elements.length - 1; i++ ){
+		if( frm.elements[i].name == "buy_qry[]" ){
+			if( !frm.elements[i].value ){
+				alert("수량을 입력하세요!");
+				frm.elements[i].focus();
+				return;
+			}
+		}
+	}
+
+	for( var i = 0; i <= frm.elements.length - 1; i++ ){
+		if( frm.elements[i].name == "sale_client[]" ){
+			if( !frm.elements[i].value ){
+				alert("고객사를 입력하세요!");
+				frm.elements[i].focus();
+				return;
+			}
+		}
+	}
+
+	for( var i = 0; i <= frm.elements.length - 1; i++ ){
+		if( frm.elements[i].name == "sale_amount[]" ){
+			if( !frm.elements[i].value ){
+				alert("납품가를 입력하세요!");
+				frm.elements[i].focus();
+				return;
+			}
+		}
+	}
+
+	for( var i = 0; i <= frm.elements.length - 1; i++ ){
+		if( frm.elements[i].name == "sale_type[]" ){
+			if( !frm.elements[i].value ){
+				alert("결제조건을 입력하세요!");
+				frm.elements[i].focus();
+				return;
+			}
+		}
+	}
+
+	for( var i = 0; i <= frm.elements.length - 1; i++ ){
+		if( frm.elements[i].name == "sale_date[]" ){
+			if( !frm.elements[i].value ){
+				alert("납기일을 입력하세요!");
+				frm.elements[i].focus();
+				return;
+			}
+		}
+	}
+
+	frm.submit();
+}
+
+</script>
+
+	</div>
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../../its/image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../../its/image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../../its/image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../../its/image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="../../its/image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../../its/image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../../its/image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../../its/image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

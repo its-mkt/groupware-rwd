@@ -1,0 +1,108 @@
+<html>
+<head>
+<title>아이티스정보통신(주) 그룹웨어</title>
+<link rel="shortcut icon" href="http://itketweb.cafe24.com/image/2011/itket.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 추가 : 2023.01.11 by 정두서 -->
+<link rel="STYLESHEET" type="text/css" href="../../css/default.css">
+<link rel="STYLESHEET" type="text/css" href="../../css/style.css">
+<style type="text/css">
+<!--
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+a:link {text-decoration: none; color:#333333;}
+a:visited {text-decoration: none; color:#333333;}
+a:active {text-decoration: none; color:#FF6600;}
+a:hover {ext-decoration: underline; color:#FF6600;}
+a.today:link {text-decoration: none; color:#FFFFFF;}
+a.today:visited {text-decoration: none; color:#FFFFFF;}
+a.today:active {text-decoration: none; color:#FF6600;}
+a.today:hover {ext-decoration: underline; color:#FF6600;}
+td {font-size:12px; color:#333333; }
+.input{ border-color:CCCCCC; border-width:1px; font-family:dotum; font-size:12px}
+.txt {font-size:12px; color:#000000;}
+-->
+</style>
+<style type="text/css">
+<!--
+  select,option {background-color:#F8F8F8;border-width:1pt;border-style:solid;border-color:#AAAAAA;font-family:dotum;font-size:12px;color:#333333}
+-->
+</style>
+<style>
+td {text-decoration:none; }
+A:link,A:active,A:visited{text-decoration:none;color:'#333333';}
+A:hover {text-decoration:none; color:'ff3300'}
+</style>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body bgcolor="#FFFFFF" style="margin:0; padding:0;text-align:left;" onLoad="document.LoginCheck1.ID.focus();">
+<script>
+<!--
+function frmCheck(){
+        var frm = document.frm;
+
+        if( !frm.status.value ){
+              alert("상태변경을 선택해주세요!");
+              frm.status.focus();
+              return;
+        }
+
+        frm.submit();
+}
+-->
+</script>
+
+<style type="text/css">
+div#purchase_btn { margin:30px; text-align:center; font-size:10pt;}
+div#purchase_btn a { padding:6px 20px; background:#F7F7F7; border:1px solid #CCC; }
+div#purchase_btn a:hover,active { padding:6px 20px; background:#0076BD; border:1px solid #003B84;color:#FFF }
+</style>
+<style type="text/css">
+table#status_tbl { margin:0 auto; width:96%; background:#CCC; border:1px solid #999;}
+table#status_tbl tr th { background:#F7F7F7; font-size:12px; padding:5px 10px; }
+table#status_tbl tr td { background:#FFF; text-align:left; padding:5px 10px; }
+</style>
+
+<p style="padding:10px 0px;font-size:12pt;font-weight:bold">배송상태 변경</p>
+
+<form name="frm" id="frm" enctype="multipart/form-data" method="post" action="#">
+<input type="hidden" name="index_no" value="10204" />
+<table id="status_tbl" border="0" cellpadding="0" cellspacing="1">
+<colgroup>
+	<col width="120px" />
+	<col width="175px" />
+</colgroup>
+<tbody>
+	<tr>
+		<th>고객사</th>
+		<td><font style="color:#0076BD;font-weight:bold;font-size:10pt">원익큐엔씨</font></td>
+	</tr>
+	<tr>
+		<th>현재상태</th>
+		<td><font style="color:#0076BD;font-weight:bold;font-size:10pt">요청</font></td>
+	</tr>
+	<tr>
+		<th>변경후 상태</th>
+		<td>
+			<select name="status" style="padding:5px; font-weight:bold; color:#0076bd;width:100px">
+				<option value="">선택</option>
+				<option value="1">요청</option>
+				<option value="2">보류</option>
+				<option value="3">완료</option>
+			</select>
+		</td>
+	</tr>
+</tbody>
+</table>
+<div id="purchase_btn">
+<a href="javascript:window.close();"><b>창닫기</b></a> &nbsp; &nbsp; &nbsp;
+<a href="javascript:frmCheck();"><b>수정내용저장</b></a>
+</a>
+</form>
+</div>
+</body>
+</html>

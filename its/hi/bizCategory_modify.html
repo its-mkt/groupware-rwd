@@ -1,0 +1,60 @@
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+<style type="text/css">
+body,
+fieldset,
+table,
+tr,
+td { padding:0 0 0 0; margin:0 0 0 0; list-style:none; font-size:12px; border:0; }
+table#bizCategory_tbl { width:100%; }
+table#bizCategory_tbl thead tr th { background:#EBEBEB; border-bottom:1px solid #CCC; padding:10px 0; }
+table#bizCategory_tbl tbody tr th { background:#F7F7F7; border-bottom:1px solid #CCC; border-right:1px solid #CCC; }
+table#bizCategory_tbl tbody tr td { border-bottom:1px solid #CCC; padding:5px 10px; }
+table#bizCategory_tbl tbody tr td input.inp_txt { padding:8px 0 6px 10px; }
+table#bizCategory_tbl tbody tr td input.inp300 { width:300px; }
+table#bizCategory_tbl tfoot tr th { padding:10px 0; }
+</style>
+<form name="frm" id="frm" enctype="multipart/form-data" method="post" action="bizCategory_pro.html">
+<fieldset>
+<table id="bizCategory_tbl" border="0" cellpadding="0" cellspacing="0">
+<input type="hidden" name="num" value="1" />
+<colgroup>
+	<col width="150px" />
+	<col />
+</colgroup>
+<thead>
+	<tr>
+		<th colspan="2">카테고리 수정</th>
+	</tr>
+</thead>
+<tbody>
+	<tr>
+		<th>이름</th>
+		<td><input type="text" name="name" class="inp_txt inp300" value="샘플병원003" /></td>
+	</tr>
+	<tr>
+		<th>단가</th>
+		<td><input type="text" name="unitprice" class="inp_txt inp300" value="0" /></td>
+	</tr>
+	<tr>
+		<th>ITS 가격</th>
+		<td><input type="text" name="itsprice" class="inp_txt inp300" value="0" /></td>
+	</tr>
+	<tr>
+		<th>소비자가격</th>
+		<td><input type="text" name="userprice" class="inp_txt inp300" value="0" /></td>
+	</tr>
+</tbody>
+<tfoot>
+	<tr>
+		<th colspan="2"><input type="submit" value="수 정" /></th>
+	</tr>
+</tfoot>
+</table>
+</fieldset>
+</form>
+
+

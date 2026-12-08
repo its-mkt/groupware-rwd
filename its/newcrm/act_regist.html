@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<link type="text/css" rel="stylesheet" href="css/style.css" />
+<link type="text/css" rel="stylesheet" href="css/inner_style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/pretendard.css">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@300..800&family=Bebas+Neue&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Noto+Sans+KR:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/earlyaccess/nanumgothic.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+<!-- jQuery UI Timepicker Addon 추가 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.js"></script>
+<script>
+$(function() {
+    $("#datepicker1, #datepicker2").datepicker({
+        dateFormat: 'yy-mm-dd',
+        controlType: 'select', // 드롭다운으로 시간 선택
+        oneLine: true, // 한 줄로 표시
+        prevText: '이전 달',
+        nextText: '다음 달',
+        monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        dayNames: ['일','월','화','수','목','금','토'],
+        dayNamesShort: ['일','월','화','수','목','금','토'],
+        dayNamesMin: ['일','월','화','수','목','금','토'],
+        showMonthAfterYear: true,
+        yearSuffix: '년'
+    });
+});
+</script>
+<style>
+/* 전체 달력 크기 조절 */
+.ui-datepicker {
+    width: 180px; /* 달력 전체 크기 조절 */
+    font-size: 11px; /* 폰트 크기 조절 */
+}
+
+.ui-datepicker table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* 각 테두리에서 겹치는 부분을 제거 */
+.ui-datepicker td:first-child {
+    border-left: none !important;
+}
+
+.ui-datepicker td:last-child {
+    border-right: none !important;
+}
+
+.ui-datepicker tr:first-child td {
+    border-top: none !important;
+}
+
+.ui-datepicker tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* 날짜 칸 크기 조절 */
+.ui-datepicker table tbody tr td {
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 15px !important;
+    padding: 1 !important;
+}
+
+/* 헤더(이전/다음 버튼 영역) 크기 조절 */
+.ui-datepicker-header {
+    font-size: 11px;
+    padding: 2px 0;
+}
+/* 날짜 폰트 크기 */
+.ui-datepicker {
+    font-size: 11px;
+}
+
+/* 네비게이션(월/연도 선택) 폰트 크기 */
+.ui-datepicker-title {
+    font-size: 12px;
+}
+
+/* 요일(일~토) 폰트 크기 */
+.ui-datepicker th {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 날짜 숫자 크기 */
+.ui-datepicker td span,
+.ui-datepicker td a {
+    font-size: 11px;
+    padding: 2px;
+}
+
+</style>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+}
+</style>
+<body>
+<style>
+    body {
+        font-family: 'Noto Sans KR', sans-serif;
+        background-color: #FFFFFF;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+#headtitle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;  /* 기존 설정 유지 */
+    margin: 0px;
+    padding: 0px 0px 0px 10px;
+    font-family: 'Noto Sans KR', sans-serif !important;
+    font-size: 18px;
+    font-weight: 500;
+    outline: none;
+    background: #1B6EA3;
+    border-bottom: 1px solid #196493;
+}
+
+#headtitle ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;  /* ?? 세로 중앙 정렬 추가 */
+    width: 100%;
+}
+
+#headtitle li {
+    display: flex;  /* ?? Flex 추가 */
+    align-items: center;  /* ?? 세로 중앙 정렬 */
+    padding: 0px 5px 5px;
+}
+
+#headtitle li.left {
+    justify-content: flex-start;
+	color:#fff;
+}
+
+#headtitle li.right {
+    margin-left: auto;
+    display: flex;   /* ?? Flex 추가 */
+    align-items: center;  /* ?? 세로 중앙 정렬 */
+}
+
+/* 부모 컨테이너 전체 중앙 정렬 */
+.page-container {
+  display: flex;
+  justify-content: center;  /* 수평 중앙 정렬 */
+  align-items: center;      /* 수직 중앙 정렬 */
+  width: 100%;              /* 전체 너비 */
+  padding:0px 0px 3px;
+  box-sizing: border-box;
+}
+
+/* select 기본 스타일 수정 */
+.custom-select {
+    appearance: none; /* 기본 UI 제거 */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: white;
+    border: 1px solid #d0d0d0;
+    //border-radius: 3px;
+    padding: 2px 30px 2px 10px;
+    font-size: 13px;
+    cursor: pointer;
+    width: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 5"><polygon fill="gray" points="2,0 4,2 0,2"/><polygon fill="gray" points="2,5 0,3 4,3"/></svg>'); /* 양쪽 화살표 */
+    background-repeat: no-repeat;
+    background-position: right 10px center; /* 위치 조정 */
+    background-size: 7px;
+	line-height:1.1;
+	height:18px;
+}
+
+/* select 옵션 줄 간격 조정 */
+.custom-select option {
+    padding: 2px 10px; /* ? 옵션 내부 여백 조정 */
+    line-height: 1.2; /* ? 옵션 줄 간격 줄이기 */
+    font-size: 13px; /* ? 폰트 크기 조정 (선택 사항) */
+}
+
+/* select focus 시 스타일 */
+.custom-select:focus {
+    border-color: #0076bd;
+    outline: none;
+	line-height:13px;
+}
+
+/* 버튼 그룹 스타일 */
+.button-container {
+    margin-top:40px !important;
+  display: flex;
+  align-items: center;
+  gap: 2px;  /* 버튼 간 간격 */
+}
+
+   .button-container .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100px;
+      height: 30px;
+      color: #000;
+      font-size: 12px;
+      font-weight: normal;
+      cursor: pointer;
+      text-decoration: none;
+      margin: 0px 5px 3px; /* 버튼 간 간격 */
+      transition: background-color 0.3s, color 0.3s;
+      border: 1px solid transparent;
+        border-radius:none;
+    }
+
+    /* 저장 버튼 스타일 */
+    .button-container .save-button {
+      background-color: #EBEBEB;
+      border-color: #258de4;
+        border-radius:0;
+    }
+
+    .button-container .save-button:hover {
+      background-color: #FFFFFF;
+        border-color:#0F62A8;
+	font-weight:bold;
+    }
+
+    .button-container .save-button::before {
+      content: "\2714"; /* 체크 마크 */
+      font-size: 13px;
+      margin-right: 5px;
+    }
+
+    /* 저장 버튼 스타일 */
+    .button-container .save-buttonb {
+      width: 100px;
+      background-color: #EBEBEB;
+      border-color: #BBBBBB;
+        border-radius:0;
+	    color:#444;
+	    font-weight:normal;
+    }
+
+    .button-container .save-buttonb:hover {
+      background-color: #333333;
+        border-color:#222222;
+	    font-weight:bold;
+        color:#EEE;
+    }
+
+    .button-container .save-buttonb::before {
+      content: "\f0c7"; /* 체크 마크 */
+      font-family: "Font Awesome 5 Free";
+      font-size: 13px;
+      margin-right: 5px;
+    }
+
+
+    /* 저장 버튼 스타일 */
+    .button-container .save-quot-button {
+      width:150px; 
+      background-color: #EBEBEB;
+      border-color: #BBBBBB;
+        border-radius:0;
+    color:#444;
+    font-weight:normal;
+    }
+
+    .button-container .save-quot-button:hover {
+      background-color: #333333;
+        border-color:#222222;
+        color:#FFF;
+    font-weight:bold;
+    }
+
+    .button-container .save-quot-button::before {
+      content: "\f303"; /* FontAwesome 체크 아이콘 */
+      font-family: "Font Awesome 5 Free";
+      font-weight: 600;
+      font-size: 13px;
+      margin-right: 5px;
+    }
+
+
+
+
+
+    /* 취소 버튼 스타일 */
+    .button-container .close-button {
+      background-color: #EBEBEB; /* 기본 밝은 회색 */
+      color: #555; /* 기본 글자 색상 */
+      border: 1px solid #bbb;
+        border-radius:0;
+    }
+
+    .button-container .close-button:hover {
+      background-color: #FAFAFA; /* 마우스 오버 시 어두운 회색 */
+      border: 1px solid #FFF;
+      color: #000; /* 마우스 오버 시 글자 색상 흰색 */
+    }
+
+    .button-container .close-button::before {
+      content: "\2716"; /* X 마크 (유니코드) */
+      font-size: 13px;
+      margin-right: 5px;
+    }
+
+
+    /* 취소 버튼 스타일 */
+    .button-container .close-buttonb {
+      background-color: #EBEBEB; /* 기본 밝은 회색 */
+      color: #555; /* 기본 글자 색상 */
+      border: 1px solid #bbb;
+        border-radius:0;
+    }
+
+    .button-container .close-buttonb:hover {
+      background-color: #FFFFFF; /* 마우스 오버 시 어두운 회색 */
+      border: 1px solid #bbb;
+      color: #000; /* 마우스 오버 시 글자 색상 흰색 */
+    }
+
+    .button-container .close-buttonb::before {
+      content: "\2716"; /* X 마크 (유니코드) */
+      font-size: 13px;
+      margin-right: 5px;
+    }
+
+    /* 취소 버튼 스타일 */
+    .button-container .back-buttonb {
+      background-color: #EBEBEB; /* 기본 밝은 회색 */
+      color: #555; /* 기본 글자 색상 */
+      border: 1px solid #bbb;
+        border-radius:0;
+    }
+
+    .button-container .back-buttonb:hover {
+      background-color: #333333; /* 마우스 오버 시 어두운 회색 */
+      border: 1px solid #222;
+      color: #EEE; /* 마우스 오버 시 글자 색상 흰색 */
+    }
+
+    .button-container .back-buttonb::before {
+      content: "\2b05"; /* X 마크 (유니코드) */
+      font-size: 13px;
+      margin-right: 5px;
+    }
+
+
+    #act_wForm {
+        width: 99%;
+        max-width: 1500px;
+        min-width: 600px;
+        margin: 10px auto;
+        background: #fff;
+        padding: 0px 15px 10px;
+    }
+
+    /* 한 줄 최대 4개 아이템, 20px 간격 */
+    .form-row {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 15px;
+        margin-bottom: 10px;
+    }
+
+    div.line { width:100%; border-top:5px solid #dddddd; margin:25px auto 0px; both:clear; overflow:hidden;}
+
+/* input-group: input과 아이콘을 함께 정렬 */
+.input-group {
+    display: flex;
+    align-items: center;
+    width: 100%;
+	position: relative;
+}
+
+/* input 스타일 (너비 자동 조정) */
+.input-group input {
+    flex: 1;
+    border: 1px solid #bbb;
+    padding-right: 35px; /* 아이콘과 겹치지 않도록 오른쪽 여백 추가 */
+	background-color:#FFFAF2;
+}
+
+input.form-control {
+    border-radius: 0px;
+    box-shadow: none; /* 기본적으로 그림자 제거 */
+}
+
+input:focus.form-control {
+    border: 1px solid #2992eb;
+    outline: none;
+    box-shadow: none !important; /* 클릭 시 그림자 제거 */
+}
+
+input.blue {
+    box-shadow: none; /* 기본적으로 그림자 제거 */
+	background-color:#e2fdff !important;
+}
+
+input:focus.blue {
+    border: 1px solid #0076bd;
+    outline: none;
+    box-shadow: none !important; /* 클릭 시 그림자 제거 */
+}
+
+select.blue {
+    box-shadow: none; /* 기본적으로 그림자 제거 */
+	background-color:#e2fdff !important;
+}
+
+select:focus.blue {
+    border: 1px solid #0076bd;
+    outline: none;
+    box-shadow: none !important; /* 클릭 시 그림자 제거 */
+}
+
+/* 아이콘 버튼 스타일 */
+.icon-btn {
+    width: 36px;
+    height: 32px;
+	font-size:12px;
+    background: #e1e3e1;
+    border: 1px solid #bbb;
+    border-left: none; /* 왼쪽 경계선 제거하여 자연스러운 연결 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.icon-btn i {
+    color: #555;
+}
+
+    /* 기본 form-group 스타일 */
+    .form-group {
+        flex: 1;
+        min-width: calc(25% - (3 * 15px / 4));  /* 4개 항목 */
+    }
+
+    /* 비율 설정 */
+    .form-group.small { flex: 0.25; min-width: calc(25% - (3 * 15px / 4));  }  /* 25% */
+    .form-group.three { flex: 0.75; min-width: calc(33.33% - (2 * 15px / 3)); }  /* 75% */
+    .sc-no-fkey-note {
+        display: flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 4px 0 0 6px;
+        font-size: 14px;
+        line-height: 1.35;
+        color: #1b6ea3;
+        font-weight: 500;
+        letter-spacing: -0.2px;
+    }
+    .form-group.half { flex: 0.5; min-width: calc(50% - (1 * 15px / 2));  }  /* 50% */
+    #next_CheckDate::placeholder { color:#bbb; opacity:1; }
+    #next_CheckDate { color:#333; cursor:pointer; }
+    #next_CheckDate:disabled,
+    #next_CheckDate_reason:disabled {
+        background-color:#eee !important;
+        color:#aaa !important;
+        cursor:default;
+    }
+    .form-group.is-inactive label { color:#aaa; }
+    .next-checkdate-dp .next-checkdate-clear {
+        display:block;
+        width:calc(100% - 8px);
+        margin:2px 4px 4px;
+        height:22px;
+        font-size:11px;
+        line-height:20px;
+        cursor:pointer;
+        border:1px solid #ccc;
+        background:#f7f7f7;
+        color:#333;
+    }
+    .next-checkdate-dp table.ui-datepicker-calendar {
+        border-collapse:separate !important;
+        border-spacing:2px 0 !important;
+    }
+    .next-checkdate-dp table.ui-datepicker-calendar td {
+        padding:4px 0px 5px !important;
+        min-width:0 !important;
+    }
+    .form-group.full { flex: 1; width: 100%; max-width: 100%; overflow:hidden; }  /* 100% */
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        height: 32px;
+        padding: 5px;
+        border: 1px solid #d0d0d0;
+        font-size: 13px;
+	background-color:#FFFAF2;
+    }
+
+    .form-group input:focus, 
+    .form-group select:focus {
+        border: 1px solid #2992eb;
+        outline: none;
+    }
+
+    .form-group input.greenbg,
+    .form-group select.greenbg {
+	background-color:#e8fef1 !important;
+	border:1px solid #dddddd !important;
+    }
+
+
+
+    .form-group.activity-step-only-group {
+        text-align:left;
+    }
+    .form-group.activity-step-only-group label {
+        color:#0000ff;
+        text-align:left;
+    }
+    .form-group.activity-step-only-group input[type="checkbox"] {
+        display:block;
+        float:left;
+        width:18px !important;
+        height:18px !important;
+        margin:8px 10px 0 0 !important;
+        padding:0;
+        cursor:pointer;
+    }
+    .form-group.activity-step-only-group .activity-step-only-note {
+        display:inline-block;
+        margin-top:10px;
+        font-size:12px;
+        color:#999;
+        line-height:1.3;
+    }
+
+    .form-group label {
+        font-weight: 500;
+        color: #333;
+        font-size: 14px;
+        display: block;
+        margin-bottom: 5px;
+        text-align:left;
+    }
+    .form-group label.black {
+        font-weight: 500;
+        color: #333;
+        font-size: 14px;
+        display: block;
+        margin-bottom: 5px;
+    }
+    .form-group label.blue {
+        font-weight: 500;
+        color: #2992eb;
+    }
+
+label a { text-decoration: none; font-size:11px; }
+    /* 활동 내용 (100% 너비 유지) */
+.editor-box {
+    width: 100%;  /* 부모 요소의 전체 너비 */
+    max-width: 1000px;  /* 최대 너비 제한 */
+    min-width: 400px;  /* 최소 너비 제한 */
+    height: 50px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-top: 5px;
+    resize: horizontal; /* 너비 조정 가능 */
+}
+
+/* 활동 내용 영역 (100% 너비 유지, 부모 요소를 초과하지 않도록 설정) */
+#detail {
+    width: calc(100% - 2px);  /* 844px 는 괜찮음. 부모 요소의 전체 너비에 맞춤 */
+    max-width: 1500px; /* 부모 요소보다 커지지 않도록 제한 */
+    min-width: 200px;  /* 최소 너비 설정 */
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-top: 5px;
+    font-size:12px;
+    line-height: 1.5;
+    resize: none;  /* 크기 조정 비활성화 */
+    overflow: hidden;  /* 초과 내용 숨김 */
+    box-sizing: border-box; /* padding 포함한 너비 조절 */
+}
+#detail:active,
+#detail:focus {
+    border:1px solid #0076bd;
+    outline:none;
+}
+
+    .button-container {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 10px;
+    }
+
+    .button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 80px;
+        height: 36px;
+        color: #fff;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 3px;
+        transition: background 0.3s;
+        margin-left: 10px;
+    }
+
+    .save-button {
+        background-color: #2992eb;
+        border: 1px solid #258de4;
+    }
+
+    .save-button:hover {
+        background-color: #126ebc;
+    }
+
+    .close-button {
+        background-color: #888;
+        border: 1px solid #666;
+    }
+
+    .close-button:hover {
+        background-color: #666;
+    }
+
+    /* 반응형 설정 */
+    @media (max-width: 768px) {
+        .form-row {
+            flex-direction: column;
+        }
+        .form-group {
+            margin-right: 0;
+            margin-bottom: 10px;
+        }
+        /* 영업기회단계 + DROP 은 항상 같은 줄 유지 */
+        .form-row.sc-step-row {
+            flex-direction: row;
+            flex-wrap: nowrap;
+        }
+        .form-row.sc-step-row .form-group {
+            margin-bottom: 0;
+        }
+    }
+
+  .inline-label {
+    display: inline-block;
+    font-weight: normal;
+    vertical-align: middle;
+  }
+  .inline-checkbox {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 5px;
+  }
+  input[type="checkbox"] {
+    display: inline-block !important;
+    width: auto !important;
+    vertical-align: middle;
+  }
+
+  /* (removed) 영업기회 단계 변경 표시 */
+
+</style>
+
+<script language="JavaScript" type="text/JavaScript">
+//-->
+</script>
+  <script>
+    const inputField = document.querySelector('.won');
+
+    // 천 단위 콤마 함수
+
+    function unformatNumber(value) {
+      return parseFloat(String(value).replace(/,/g, '')) || 0;
+    }
+
+    function formatNumber(value) {
+      const num = parseFloat(String(value).replace(/,/g, ''));
+      return isNaN(num) ? '' : num.toLocaleString(undefined, {
+        maximumFractionDigits: 1
+      });
+    }
+
+    function formatNumberInput(el) {
+      const num = parseFloat(el.value.replace(/,/g, '')) || 0;
+      el.value = formatNumber(num);
+    }
+
+    // 숫자 입력 및 실시간 포맷 적용
+    if (inputField) {
+      inputField.addEventListener('input', (e) => {
+        let inputValue = e.target.value.replace(/,/g, ''); // 기존 콤마 제거
+
+        if (!/^\d*$/.test(inputValue)) {
+          // 숫자가 아닌 값이 들어오면 경고 메시지 표시
+          alert('숫자만 입력해야 합니다.');
+          // 숫자 이외의 문자 제거
+          inputValue = inputValue.replace(/\D/g, '');
+        }
+
+        // 천 단위 콤마 포맷 적용
+        e.target.value = formatNumber(inputValue);
+      });
+    }
+  </script>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="headtitle"> <ul><li class="left" style="letter-spacing:1px;"> &nbsp; 신규 활동정보등록</li>
+        <li class="right">
+                <div class="page-container">
+                  <div class="button-container">
+                    <!-- 저장 버튼
+			<button type="button" class="button close-button" onclick="window.close();">창닫기</button>
+			<button type="button" class="button save-button" onclick="validateAndSubmit();">저장</button>
+			-->
+                  </div>
+                </div>
+        </li>
+        </ul>
+</div>
+<form name="actForm" method="post" action="#" enctype="multipart/form-data">
+	<input type="hidden" name="regist_return_url" value="/its/newcrm/act_regist.php">
+	<input type="hidden" name="sc_fkey" id="sc_fkey" value="">
+	<input type="hidden" name="NewOld" id="NewOld" value="">
+	<input type="hidden" name="cdamdang_Phone" id="cdamdang_Phone" value="">
+	<input type="hidden" name="cdamdang_Email" id="cdamdang_Email" value="">
+	<input type="hidden" id="__baseline_sc_step" value="">
+	<input type="hidden" name="save_mode" id="save_mode" value="">
+    <div id="act_wForm">
+        <!-- 첫 번째 줄 -->
+        <div class="form-row">
+            <div class="form-group small">
+                <label>활동일자 <font color="#DD3300">＊</font></label>
+                <input type="date" name="actdate" id="actdate"  class="greenbg" value="2026-12-08">
+            </div>
+
+            <div class="form-group small">
+                <label>활동유형 <font color="#DD3300">＊</font></label>
+                <select class="custom-select greenbg" name="acttype" id="acttype">
+                    <option value="">선택</option>
+                    <option value="이메일">이메일</option>
+                    <option value="전화">전화</option>
+                    <option value="SNS">SNS</option>
+                    <option value="방문">방문</option>
+                    <option value="배송">배송</option>
+                    <option value="기타">기타</option>
+                </select>
+            </div>
+
+            <div class="form-group small">
+                <label>등록자 <font color="#DD3300">＊</font></label>
+                <select class="custom-select greenbg" name="writer" id="writere">
+<option value='정두빈'>정두빈</option><option value=''>선택</option>                    <option value='장모결'>장모결 부사장</option>
+                    <option value='강아율'>강아율 대표</option>
+                    <option value='정두서'>정두서 본부장</option>
+                </select>
+            </div>
+
+            <div class="form-group small">
+                <label class="black">참여자/동행인(작성자 外)</label>
+                <div class="input-group">
+                    <input type="text" name="attendants" id="attendants" class="form-control greenbg" autocomplete="off">
+                    <div class="icon-btn" onclick="openMemberPopup()">
+                        <i class="fas fa-search"></i> <!-- 돋보기 아이콘 -->
+                    </div>
+                </div>
+            </div>
+                <script>
+
+                function openMemberPopup() {
+                    var button = document.querySelector("#attendants").parentElement.querySelector(".icon-btn");
+
+                    if (!button) {
+                        alert("검색 버튼을 찾을 수 없습니다.");
+                        return;
+
+                    }
+
+                    var rect = button.getBoundingClientRect(); // 돋보기 버튼 위치 정보 가져오기
+                    var popupWidth = 400;
+                    var popupHeight = 500;
+
+                    // 돋보기 버튼의 위치를 기준으로 팝업 위치 설정
+                    var left = window.screenX + rect.right + 10; // 버튼 오른쪽 +10px
+                    var top = window.screenY + 100; // 창의 위에서 100px 아래
+
+                    // 팝업 창 열기
+                    var popup = window.open("#", "memberPopup",
+                        "width=" + popupWidth + ", height=" + popupHeight +
+                        ", top=" + top + ", left=" + left +
+                        ", resizable=no, scrollbars=yes");
+
+                    // 포커스 이동 (일부 브라우저에서 차단될 수 있음)
+                    if (popup) {
+                        popup.focus();
+                    } else {
+                        alert("팝업 차단이 활성화되어 있습니다. 팝업을 허용해주세요.");
+                    }
+                }
+
+
+                </script>
+
+
+        </div>
+        <div class="form-row">
+            <div class="form-group large">
+                <label>활동정보 제목 <font color="#DD3300">＊</font></label>
+                <input type="text"
+			name="act_title" 
+			id="act_title" 
+			class="act_view-input act_view-title-input greenbg"
+			data-tooltip-id="tooltip1"
+			autocomplete="off"
+			value="">
+			
+            </div>
+        </div>
+
+        <div class="form-group full" style="margin-top:10px;">
+            <label>활동정보 상세입력</label>
+            <textarea id="detail" class="editor-box" name="detail"></textarea>
+        </div>
+
+        <div class="form-row" style="margin-top:10px">
+            <div class="form-group three">
+                <label class="black">영업기회명</label>
+                <div class="input-group">
+                    <input type="text" name="sc_title" id="sc_title"
+                           class="form-control blue"
+                           autocomplete="off" value="">
+                    <div class="icon-btn" onclick="openSalesChancePopup()">
+                        <i class="fas fa-search"></i> <!-- 돋보기 아이콘 -->
+                    </div>
+                </div>
+            </div>
+            <div class="form-group small">
+                <label class="black">&nbsp;</label>
+                                <div class="sc-no-fkey-note">※ 영업기회 없이 활동정보를 등록하는 경우입니다.</div>
+                            </div>
+        </div>
+
+        <div class="form-row sc-step-row">
+            <div class="form-group small">
+                <label class="black">영업기회 단계</label>
+                <select name="sc_Step" id="sc_Step" class="custom-select blue">
+                                        <option value="">선택</option>
+<option value="기타" data-step-rank="6">기타</option>                </select>
+            </div>
+
+            <div class="form-group small activity-step-only-group">
+                <label for="activity_step_only">활동정보의 영업단계만 변경</label>
+                <input type="checkbox" name="activity_step_only" id="activity_step_only" value="Y">
+                <span class="activity-step-only-note">( ※ 미체크시 영업기회의 영업단계도 변경됨. 단, 기타는 제외 )</span>
+            </div>
+
+            <div class="form-group half">
+                <label>DROP이유</label>
+                <input type="text"
+                       name="sc_end_reason"
+                       id="sc_end_reason"
+                       class="act_view-input act_view-title-input blue"
+                       data-tooltip-id="tooltip1"
+                       autocomplete="off">
+            </div>
+
+        </div>
+
+        <div class="form-row" style="margin-top:20px;">
+                <div class="form-group small">
+                    <label>영업기회변경사유</label>
+                    <input type="text"
+                           name="etc_reason"
+                           id="etc_reason"
+                           class="act_view-input act_view-title-input blue"
+                           data-tooltip-id="tooltip1"
+                           autocomplete="off">
+                </div>
+                <div class="form-group small">
+                    <label>이 영업기회 다음 체크일자 설정</label>
+                    <input type="text" name="next_CheckDate" id="next_CheckDate" class="form-control blue" placeholder="YYYY-MM-DD" autocomplete="off" readonly="readonly">
+                </div>
+                <div class="form-group half">
+                    <label>이 영업기회 다음 체크일자 설정 이유</label>
+                    <input type="text" name="next_CheckDate_reason" id="next_CheckDate_reason" class="form-control blue" autocomplete="off">
+                </div>
+        </div>
+        <div class="form-row" style="margin-top:10px;">
+<script>
+jQuery(function () {
+  window.syncNextCheckDateFields = function () {
+    var fkeyEl = document.getElementById('sc_fkey');
+    var fkey = fkeyEl ? String(fkeyEl.value || '').replace(/^\s+|\s+$/g, '') : '';
+    var has = (fkey !== '' && fkey !== '0');
+    var dateEl = document.getElementById('next_CheckDate');
+    var reasonEl = document.getElementById('next_CheckDate_reason');
+    function markGroup(el) {
+      var box = el;
+      while (box && String(box.className || '').indexOf('form-group') < 0) {
+        box = box.parentNode;
+      }
+      if (!box) return;
+      var cls = String(box.className || '');
+      if (!has) {
+        if (cls.indexOf('is-inactive') < 0) box.className = cls + ' is-inactive';
+      } else {
+        box.className = cls.replace(/\s*is-inactive/g, '');
+      }
+    }
+    if (dateEl) {
+      dateEl.disabled = !has;
+      markGroup(dateEl);
+      if (!has) {
+        dateEl.value = '';
+        try { jQuery(dateEl).datepicker('hide'); } catch (eHideDp) {}
+      }
+    }
+    if (reasonEl) {
+      reasonEl.disabled = !has;
+      markGroup(reasonEl);
+      if (!has) reasonEl.value = '';
+    }
+  };
+  window.syncNextCheckDateFields();
+  var $d = jQuery('#next_CheckDate');
+  if (!$d.length || !jQuery.fn.datepicker) return;
+  $d.datepicker({
+    dateFormat: 'yy-mm-dd',
+    changeMonth: true,
+    changeYear: true,
+    showMonthAfterYear: true,
+    monthNames: ['1\uC6D4','2\uC6D4','3\uC6D4','4\uC6D4','5\uC6D4','6\uC6D4','7\uC6D4','8\uC6D4','9\uC6D4','10\uC6D4','11\uC6D4','12\uC6D4'],
+    monthNamesShort: ['1\uC6D4','2\uC6D4','3\uC6D4','4\uC6D4','5\uC6D4','6\uC6D4','7\uC6D4','8\uC6D4','9\uC6D4','10\uC6D4','11\uC6D4','12\uC6D4'],
+    dayNamesMin: ['\uC77C','\uC6D4','\uD654','\uC218','\uBAA9','\uAE08','\uD1A0'],
+    beforeShow: function (input, inst) {
+      if (input && input.disabled) return false;
+      setTimeout(function () {
+        var dp = inst.dpDiv;
+        dp.addClass('next-checkdate-dp');
+        if (!dp.find('.next-checkdate-clear').length) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'next-checkdate-clear';
+          btn.appendChild(document.createTextNode('\uC785\uB825\uB0A0\uC9DC \uCDE8\uC18C'));
+          btn.onmousedown = function (ev) {
+            if (ev.preventDefault) ev.preventDefault();
+            if (ev.stopPropagation) ev.stopPropagation();
+          };
+          btn.onclick = function (ev) {
+            if (ev.preventDefault) ev.preventDefault();
+            if (ev.stopPropagation) ev.stopPropagation();
+            var el = document.getElementById('next_CheckDate');
+            if (el) el.value = '';
+            try { jQuery('#next_CheckDate').datepicker('hide'); } catch (eHide) {}
+            return false;
+          };
+          dp[0].appendChild(btn);
+        }
+      }, 0);
+    },
+    onClose: function () {
+      var dp = jQuery('#ui-datepicker-div');
+      dp.removeClass('next-checkdate-dp');
+      dp.find('.next-checkdate-clear').remove();
+    },
+    onSelect: function (dateText) {
+      var min = new Date();
+      min.setHours(0, 0, 0, 0);
+      min.setDate(min.getDate() + 7);
+      var m = min.getMonth() + 1;
+      var day = min.getDate();
+      var minText = min.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+      if (dateText && dateText < minText) {
+        this.value = '';
+        window.alert('\uC124\uC815\uC77C\uC740 \uCD5C\uC18C \uC624\uB298\uB85C\uBD80\uD130 \uC77C\uC8FC\uC77C \uC774\uD6C4\uBD80\uD130\uB9CC \uAC00\uB2A5\uD569\uB2C8\uB2E4.');
+        var self = this;
+        setTimeout(function () {
+          try { jQuery(self).datepicker('setDate', null); } catch (eClr) {}
+        }, 0);
+        return;
+      }
+      this.value = dateText;
+    }
+  });
+  $d.on('click', function () {
+    if (this.disabled) return;
+    $d.datepicker('show');
+  });
+});
+</script>
+
+                <div class="form-group small">
+                    <label>고객사  <font color="#DD3300">＊</font></label>
+                    <div class="input-group">
+                        <input type="text" name="Customer" id="Customer" class="form-control"
+                               value=""
+                               autocomplete="off" readonly style="cursor:pointer" onclick="openCustomerPopup()" onkeydown="handleCustomerEnter(event)">
+                        <div class="icon-btn" onclick="openCustomerPopup()">
+                            <i class="fas fa-search"></i> <!-- 돋보기 아이콘 -->
+                        </div>
+                    </div>
+                    <div class="customer-hint" style="font-size:11px;color:#666;margin-top:4px;">(직접입력 불가 · 검색/클릭으로 고객사 선택)</div>
+                </div>
+
+                <script>
+                function openCustomerPopup(searchValue = '') {
+                    var button = document.querySelector("#Customer").parentElement.querySelector(".icon-btn");
+
+                    if (!button) {
+                        alert("검색 버튼을 찾을 수 없습니다.");
+                        return;
+                    }
+
+                    var rect = button.getBoundingClientRect();
+                    var popupWidth = 1200;
+                    var popupHeight = 800;
+
+                    var left = window.screenX + rect.right + 10;
+                    var top = window.screenY + 100;
+
+                    // 검색어 파라미터 추가
+                    var url = "#";
+                    if (searchValue) {
+                        url += "?searchword=" + encodeURIComponent(searchValue);
+                    }
+
+                    var popup = window.open(url, "customerPopup",
+                        "width=" + popupWidth + ", height=" + popupHeight +
+                        ", top=" + top + ", left=" + left +
+                        ", resizable=no, scrollbars=yes");
+
+                    if (popup) {
+                        popup.focus();
+                    } else {
+                        alert("팝업 차단이 활성화되어 있습니다. 팝업을 허용해주세요.");
+                    }
+                }
+
+                function onActCustomerSelected(data) {
+                    if (!data) {
+                        return;
+                    }
+                    var newOldEl = document.getElementById('NewOld');
+                    if (newOldEl && data.NewOld) {
+                        newOldEl.value = data.NewOld;
+                    }
+                }
+
+                // 엔터 키 처리 함수
+                function handleCustomerEnter(event) {
+                    if (event.key === "Enter") {
+                        event.preventDefault();
+                        openCustomerPopup();
+                        return;
+                    }
+                    if (event.key !== "Tab" && event.key !== "Shift" && event.key !== "Escape") {
+                        event.preventDefault();
+                    }
+                }
+                </script>
+            <div class="form-group small">
+                <label>구매담당자 <font color="#DD3300">＊</font></label>
+                <div class="input-group">
+                    <input type="text" name="custManager" id="custManager" value="" class="form-control">
+                    <div class="icon-btn" onclick="openDamdangPopup()">
+                        <i class="fas fa-search"></i> <!-- 돋보기 아이콘 -->
+                    </div>
+                </div>
+            </div>
+            <div class="form-group small">
+            </div>
+        <script>
+        function openDamdangPopup() {
+            var customerInput = document.getElementById("Customer");
+            var customerValue = customerInput.value.trim();
+
+            if (customerValue === "") {
+                window.alert('\uba3c\uc800\u0020\uace0\uac1d\uc0ac\uba85\uc744\u0020\uc120\ud0dd\ud558\uc154\uc57c\u0020\ud569\ub2c8\ub2e4\u002e');
+                customerInput.focus();
+                return;
+            }
+
+            var button = document.querySelector("#custManager").parentElement.querySelector(".icon-btn");
+
+            if (!button) {
+                alert("검색 버튼을 찾을 수 없습니다.");
+                return;
+            }
+
+            var rect = button.getBoundingClientRect(); // 돋보기 버튼 위치 정보 가져오기
+            var popupWidth = 800;
+            var popupHeight = 600;
+
+            // 돋보기 버튼의 위치를 기준으로 팝업 위치 설정
+            var left = window.screenX + rect.right + 10;
+            var top = window.screenY + 100;
+
+            // URL 구성 (고객사명 파라미터 추가)
+            var popupUrl = "#" + encodeURIComponent(customerValue);
+
+            // 팝업 창 열기
+            var popup = window.open(popupUrl, "damdangPopup",
+                "width=" + popupWidth + ", height=" + popupHeight +
+                ", top=" + top + ", left=" + left +
+                ", resizable=no, scrollbars=yes");
+
+            if (popup) {
+                popup.focus();
+            } else {
+                alert("팝업 차단이 활성화되어 있습니다. 팝업을 허용해주세요.");
+            }
+        }
+        </script>
+
+	</div>
+	<div class="line"></div>
+        <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+          // 전체 선택 체크박스 클릭 시
+          const selectAll = document.getElementById("selectAll");
+          if (!selectAll) return;
+          selectAll.addEventListener("change", function () {
+            const checked = this.checked;
+            const checkboxes = document.querySelectorAll('input[name="sel[]"]');
+            checkboxes.forEach(cb => cb.checked = checked);
+          });
+        });
+
+    </script>
+
+<script type="text/javascript">
+function goBackOrClose() {
+  if (history.length > 1) {
+    history.go(-1);
+  } else {
+    window.close();
+  }
+}
+</script>
+        </table>
+        <p style="margin:10px 0px 0px 0px; text-align:left; color:blue">※ '고객사'는 반드시 <font color=red>『검색후 선택하여』</font> 입력해야 합니다. &nbsp; 고객등록없이 저장 안됩니다.</p>
+    <div class="button-container">
+  <button type="button" class="button back-buttonb" onclick="goBackOrClose()">이전으로</button>
+           <button type="button" class="button save-buttonb" onclick="validateAndSubmit();">저장</button>
+           <button type="button" id="saveQuotBtn" class="button save-quot-button" onclick="validateAndSubmitAndQuot();">저장후 견적서 업로드</button>
+    </div>
+</div>
+</form>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // '저장후 견적서 업로드' 버튼은 영업기회단계가 '견적'일 때만 표시
+    const scStepEl = document.getElementById("sc_Step");
+    const saveQuotBtn = document.getElementById("saveQuotBtn");
+    const toggleSaveQuotBtn = () => {
+      if (!saveQuotBtn) return;
+      const step = scStepEl ? (scStepEl.value || "") : "";
+      saveQuotBtn.style.display = (step === "견적") ? "" : "none";
+    };
+    toggleSaveQuotBtn();
+    if (scStepEl) scStepEl.addEventListener("change", toggleSaveQuotBtn);
+
+    const dropArea = document.getElementById("drop-area");
+    const fileInput = document.getElementById("fileInput");
+    const fileList = document.getElementById("file-list");
+    const uploadForm = document.forms["actForm"]; // form 요소 가져오기
+    const saveButton = document.querySelector(".save-button");
+
+  const inputs = document.querySelectorAll('input[data-tooltip-id], textarea[data-tooltip-id]');
+
+  inputs.forEach(input => {
+    input.addEventListener('focus', function(e) {
+      if (skipNextFocus) {
+        skipNextFocus = false;  // 무시한 후 다시 원상복구
+        return;
+      }
+      const tooltipId = e.target.getAttribute('data-tooltip-id');
+      showTooltip(tooltipId);
+    });
+
+    input.addEventListener('blur', function(e) {
+      const tooltipId = e.target.getAttribute('data-tooltip-id');
+      hideTooltip(tooltipId);
+    });
+  });
+
+
+    var acttypeSelect = document.getElementById('acttype');
+    var detailActSelect = document.getElementById('detail_act');
+
+    var detailOptions = {
+        "구매상담": ["전화상담", "이메일상담", "방문상담", "기타방법 상담"],
+        "고객관리": ["방문관리", "전화", "이메일/SNS", "기타관리"],
+        "견적관리": ["견적서작성  및 후속처리"],
+        "수주관리": ["수주 및 후속처리"],
+        "납품관리": ["납품 및 후속처리"]
+    };
+
+    // 영업기회 단계 변경 제어
+    (function bindScStepChangeGuards(){
+      const stepSelect = document.getElementById('sc_Step');
+      if (!stepSelect) return;
+
+      const reasonInput = document.getElementById('sc_end_reason');
+      const norm = (v) => (v == null ? '' : String(v)).trim();
+
+      const rankOfSelectedOption = (sel) => {
+        const opt = sel.options[sel.selectedIndex];
+        if (!opt) return -1;
+        const r = opt.getAttribute('data-step-rank');
+        if (r === null || r === '') return -1;
+        const n = parseInt(r, 10);
+        return isNaN(n) ? -1 : n;
+      };
+
+      // 서버에서 계산한 현재 단계 순번(EUC-KR 스크립트 안에 UTF-8 리터럴 넣지 않음)
+      const baselineRank = -1;
+      const baselineHidden = document.getElementById('__baseline_sc_step');
+      const baselineLabel = baselineHidden ? norm(baselineHidden.value) : '';
+
+      const hasSalesChance = () => {
+        const el = document.getElementById('sc_fkey');
+        return !!(el && norm(el.value));
+      };
+
+      const applyDropOptionState = () => {
+        const allowDrop = hasSalesChance();
+        Array.from(stepSelect.options || []).forEach(opt => {
+          if (opt.value === 'DROP') opt.disabled = !allowDrop;
+        });
+      };
+      applyDropOptionState();
+      window.applyActRegistDropOptionState = applyDropOptionState;
+
+      // 화면에 맞춰 복귀할 때 사용 (DOM value는 문서 인코딩과 일치)
+      const revertToBaseline = () => {
+        if (baselineLabel) {
+          stepSelect.value = baselineLabel;
+          if (stepSelect.value !== baselineLabel) {
+            const opt = Array.from(stepSelect.options || []).find(o => norm(o.value) === baselineLabel);
+            if (opt) stepSelect.value = opt.value;
+          }
+        }
+      };
+
+      // 사용자가 마지막으로 "유효하게" 선택한 값 (초기값 우선)
+      let prev = norm(stepSelect.value || baselineLabel || '');
+      revertToBaseline();
+      prev = norm(stepSelect.value || baselineLabel || '');
+
+      stepSelect.addEventListener('focus', function(){
+        applyDropOptionState();
+        prev = norm(stepSelect.value || prev || baselineLabel || '');
+      });
+
+      stepSelect.addEventListener('change', function(){
+        const next = norm(stepSelect.value || '');
+        const nextRank = rankOfSelectedOption(stepSelect);
+        const prevRank = (() => {
+          const o = Array.from(stepSelect.options || []).find(opt => norm(opt.value) === norm(prev));
+          if (!o) return -1;
+          const r = o.getAttribute('data-step-rank');
+          if (r === null || r === '') return -1;
+          const n = parseInt(r, 10);
+          return isNaN(n) ? -1 : n;
+        })();
+
+        // 3) 영업기회가 없는 상태에서는 DROP만 선택 불가
+        if (!hasSalesChance() && next === 'DROP') {
+          alert('영업기회가 없는 상태에서는 DROP을 선택할 수 없습니다.');
+          stepSelect.value = prev || '';
+          return;
+        }
+
+        // 1) 영업기회단계는 서버 기준 현재 단계보다 이전으로 돌아갈 수 없음
+        if (baselineRank >= 0 && next && nextRank >= 0 && nextRank < baselineRank) {
+          alert('현재상태보다 이전상태 입니다.');
+          revertToBaseline();
+          prev = norm(stepSelect.value || baselineLabel || '');
+          return;
+        }
+
+        // 4) DROP 선택 시 사유 필수 + 포커스 이동
+        if (nextRank === 5) {
+          if (reasonInput && reasonInput.value.trim() === '') {
+            alert('DROP시에는 반드시 사유를 작성해야 합니다.');
+            reasonInput.focus();
+          }
+          prev = next;
+          return;
+        }
+
+        prev = next;
+      });
+    })();
+
+    if (acttypeSelect && detailActSelect) {
+      acttypeSelect.addEventListener('change', function () {
+        var selected = this.value;
+
+        // 기존 옵션 제거
+        detailActSelect.innerHTML = '<option value="">선택</option>';
+
+        // 해당 옵션이 있으면 추가
+        if (detailOptions[selected]) {
+            detailOptions[selected].forEach(function (item) {
+                var option = document.createElement('option');
+                option.value = item;
+                option.text = item;
+                detailActSelect.appendChild(option);
+            });
+        }
+      });
+    }
+
+
+    let uploadedFiles = []; // 파일 저장 배열
+
+    // 드래그 오버 시 스타일 변경
+    if (!dropArea || !fileInput || !fileList) {
+      return;
+    }
+
+    dropArea.addEventListener("dragover", (event) => {
+        event.preventDefault();
+        dropArea.classList.add("dragover");
+    });
+
+    // 드래그 나갈 때 스타일 원래대로
+    dropArea.addEventListener("dragleave", () => {
+        dropArea.classList.remove("dragover");
+    });
+
+    // 파일 드롭 시 이벤트 처리
+    dropArea.addEventListener("drop", (event) => {
+        event.preventDefault();
+        dropArea.classList.remove("dragover");
+
+        let files = event.dataTransfer.files;
+        handleFiles(files);
+    });
+
+    // 클릭 시 파일 선택
+    dropArea.addEventListener("click", () => {
+        fileInput.click();
+    });
+
+    // 파일 선택 시 이벤트 처리
+    fileInput.addEventListener("change", () => {
+        handleFiles(fileInput.files);
+    });
+
+    // 파일 목록을 화면에 표시하는 함수 (여러 개 가능)
+    function handleFiles(files) {
+        for (let file of files) {
+            let allowedExtensions = [
+                "image/png", "image/jpeg", "image/gif", "image/bmp", "image/svg+xml", "image/webp", "image/tiff",
+                "application/pdf", "application/msword",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "application/vnd.ms-excel", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "application/vnd.ms-powerpoint", "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                "text/plain"
+            ];
+
+            // 동영상 파일 거르기 (video/* 금지)
+            if (file.type.startsWith("video/")) {
+                alert("동영상 파일은 업로드할 수 없습니다.");
+                continue;
+            }
+
+            // 허용된 파일 타입인지 확인
+            if (!allowedExtensions.includes(file.type)) {
+                alert("허용되지 않은 파일 형식입니다.");
+                continue;
+            }
+
+            // 중복 파일 방지
+            if (uploadedFiles.some(existingFile => existingFile.name === file.name && existingFile.size === file.size)) {
+                alert("이미 추가된 파일입니다: " + file.name);
+                continue;
+            }
+
+            uploadedFiles.push(file); // 파일 추가
+
+            // 파일명 표시 (스타일 적용)
+            let listItem = document.createElement("div");
+            listItem.textContent = file.name;
+            listItem.style.fontSize = "12px";
+            listItem.style.fontWeight = "normal";
+            listItem.style.color = "#444444";
+            listItem.style.padding = "5px 10px";
+            listItem.style.border = "none";
+            listItem.style.borderRadius = "0px";
+            listItem.style.backgroundColor = "#fff0c4";
+            listItem.style.display = "inline-block";
+            listItem.style.marginBottom = "2px";
+            listItem.style.marginRight = "5px";
+
+            fileList.appendChild(listItem);
+        }
+
+
+
+        // 선택한 파일들을 input 요소에 할당
+        let dataTransfer = new DataTransfer();
+        uploadedFiles.forEach(file => dataTransfer.items.add(file));
+        fileInput.files = dataTransfer.files;
+    }
+
+    // 저장 버튼 클릭 시 폼 제출
+ //   saveButton.addEventListener("click", (event) => {
+    //    event.preventDefault(); // 기본 동작 방지
+
+     //   if (uploadedFiles.length === 0) {
+     //       alert("업로드할 파일을 선택하세요.");
+    //        return;
+    //    }
+
+     //   uploadForm.submit(); // 폼 제출
+  //  });
+});
+
+</script>
+<script>
+let lastMouseX = 0;
+let lastMouseY = 0;
+let skipNextFocus = false; // ★ 추가: 다음 focus는 무시할지 여부
+
+// 마우스 움직일 때마다 좌표 저장
+document.addEventListener('mousemove', function(e) {
+  lastMouseX = e.clientX;
+  lastMouseY = e.clientY;
+});
+
+function showTooltip(id) {
+  const tooltip = document.getElementById(id);
+  if (!tooltip) return;
+
+  tooltip.style.display = 'block';
+  tooltip.style.position = 'fixed';
+
+  // trigger input or editor container
+  const inputEl = document.querySelector(`[data-tooltip-id="${id}"]`);
+  if (!inputEl) return;
+
+  const inputRect = inputEl.getBoundingClientRect();
+
+  // 기준 위치: input 영역 왼쪽 상단 기준
+  const left = inputRect.left + 10;  // 오른쪽으로 10px
+  const top = inputRect.top + inputRect.height + 10; // 아래로 70px
+
+  tooltip.style.left = left + 'px';
+  tooltip.style.top = top + 'px';
+}
+
+function hideTooltip(id) {
+  const tooltip = document.getElementById(id);
+  if (tooltip) {
+    tooltip.style.display = 'none';
+  }
+}
+</script>
+
+<script language="JavaScript">
+<!--
+// 전송 단추 클릭 시 호출
+    function close_action() {
+      if (confirm('정말로 취소하시겠습니까?')) {
+        window.close();
+        // 취소 시 실행할 로직 삽입 가능
+      }
+    }
+// submit 값 validation
+
+function isNoSalesChanceMode() {
+    var scFkeyEl = document.getElementById('sc_fkey');
+    var scTitle = document.getElementById('sc_title').value.trim();
+    return (!scFkeyEl || !scFkeyEl.value.trim()) && scTitle === '';
+}
+
+function prepareNoScTitleRegistration() {
+    if (!confirm('영업기회없이 등록하시겠습니까? (활동정보제목으로 자동등록)')) {
+        return false;
+    }
+    var actTitleEl = document.getElementById('act_title');
+    var scTitleEl = document.getElementById('sc_title');
+    var base = actTitleEl.value.trim();
+    if (base === '' || base.length <= 10) {
+        alert('활동정보 제목을 상세하게 입력해주세요');
+        actTitleEl.focus();
+        return false;
+    }
+    scTitleEl.value = base;
+    return true;
+}
+
+function buildActRegistRequiredFields(noSc) {
+    var fields = [
+        { id: 'actdate', type: 'input', message: '활동일자를 입력해주세요.' },
+        { id: 'acttype', type: 'select', message: '활동유형을 선택해주세요.' }
+    ];
+    if (!noSc) {
+        fields.push({ id: 'sc_title', type: 'input', message: '영업기회명을 입력해주세요.' });
+    }
+    fields.push(
+        { id: 'sc_Step', type: 'select', message: '영업기회단계를 선택해 주세요.' },
+        { id: 'Customer', type: 'input', message: '고객사는 검색(고객사 입력프로그램)에서 선택해주세요.' },
+        { id: 'custManager', type: 'input', message: '고객사 구매담당자를 입력해주세요.' }
+    );
+    return fields;
+}
+
+function validateActRegistCommon(saveMode) {
+    var scTitle = document.getElementById('sc_title').value.trim();
+    var scStepValue = document.getElementById('sc_Step').value;
+    var scEndReason = document.getElementById('sc_end_reason').value.trim();
+    var noSc = isNoSalesChanceMode();
+
+    if (noSc && scStepValue === '') {
+        alert('영업기회단계를 선택해 주세요.');
+        document.getElementById('sc_Step').focus();
+        return false;
+    }
+    if (!noSc && scTitle !== '' && scStepValue === '') {
+        alert('영업기회명이 입력되어 있으면 영업기회 단계를 반드시 선택해야 합니다.');
+        document.getElementById('sc_Step').focus();
+        return false;
+    }
+
+    var requiredFields = buildActRegistRequiredFields(noSc);
+    for (var i = 0; i < requiredFields.length; i++) {
+        var field = requiredFields[i];
+        var element = document.getElementById(field.id);
+        if (!element) {
+            continue;
+        }
+        if (field.type === 'select' && element.value === '') {
+            alert(field.message);
+            element.focus();
+            return false;
+        }
+        if ((field.type === 'input' || field.type === 'textarea') && element.value.trim() === '') {
+            alert(field.message);
+            element.focus();
+            return false;
+        }
+    }
+
+    var actTitleEl = document.getElementById('act_title');
+    var actTitleVal = actTitleEl ? String(actTitleEl.value || '').replace(/^\s+|\s+$/g, '') : '';
+    if (actTitleVal === '' || actTitleVal.length <= 10) {
+        alert('활동정보 제목을 상세하게 입력해주세요');
+        if (actTitleEl) { actTitleEl.focus(); }
+        return false;
+    }
+
+    /* Step allow-list: no SC => etc only; with SC => aware/quot/order */
+    if (noSc) {
+        if (scStepValue !== "기타") {
+            alert("영업기회 없이 활동정보를 등록할 때는 영업단계를 '기타'만 선택할 수 있습니다.");
+            document.getElementById('sc_Step').focus();
+            return false;
+        }
+    } else {
+        var __baseEl2 = document.getElementById('__baseline_sc_step');
+        var __base2 = __baseEl2 ? String(__baseEl2.value || '').replace(/^\s+|\s+$/g, '') : '';
+        var __allowedCore = (scStepValue === "기회인지" || scStepValue === "견적" || scStepValue === "수주" || scStepValue === "기타");
+        if (!__allowedCore && scStepValue !== __base2) {
+            alert("선택할 수 있는 영업단계는 기회인지, 견적, 수주, 기타 입니다.");
+            document.getElementById('sc_Step').focus();
+            return false;
+        }
+        if (scStepValue === "수주") {
+            var __allowOrder = false;
+            var __baseEl = document.getElementById('__baseline_sc_step');
+            var __base = __baseEl ? String(__baseEl.value || '').replace(/^\s+|\s+$/g, '') : '';
+            var __stepSel = document.getElementById('sc_Step');
+            var __baseRank = -1;
+            if (__stepSel && __base) {
+                for (var __si = 0; __si < __stepSel.options.length; __si++) {
+                    if (String(__stepSel.options[__si].value || '').replace(/^\s+|\s+$/g, '') === __base) {
+                        var __r = __stepSel.options[__si].getAttribute('data-step-rank');
+                        __baseRank = (__r === null || __r === '') ? -1 : parseInt(__r, 10);
+                        if (isNaN(__baseRank)) __baseRank = -1;
+                        break;
+                    }
+                }
+            }
+            if (__baseRank >= 1) { __allowOrder = true; }
+            if (!__allowOrder) {
+                alert("'수주' 단계를 등록하려면 반드시 '견적' 단계로 등록한후 '수주' 단계 등록이 가능합니다.");
+                document.getElementById('sc_Step').focus();
+                return false;
+            }
+        }
+    }
+
+    if (scStepValue === 'DROP' && scEndReason === '') {
+        alert('DROP시에는 반드시 사유를 작성해야 합니다.');
+        document.getElementById('sc_end_reason').focus();
+        return false;
+    }
+
+    var scFkeyEl = document.getElementById('sc_fkey');
+    if (scStepValue === 'DROP' && (!scFkeyEl || !scFkeyEl.value.trim())) {
+        alert('영업기회가 없는 상태에서는 DROP을 선택할 수 없습니다.');
+        document.getElementById('sc_Step').focus();
+        return false;
+    }
+
+    if (noSc && !prepareNoScTitleRegistration()) {
+        return false;
+    }
+
+    var nextCheckEl = document.getElementById('next_CheckDate');
+    var nextReasonEl = document.getElementById('next_CheckDate_reason');
+    var scNoEl = document.getElementById('sc_fkey');
+    var scNo = scNoEl ? String(scNoEl.value || '').replace(/^\s+|\s+$/g, '') : '';
+    if (scNo === '' || scNo === '0') {
+        if (nextCheckEl) nextCheckEl.value = '';
+        if (nextReasonEl) nextReasonEl.value = '';
+    }
+    var nextCheck = nextCheckEl ? String(nextCheckEl.value || '').replace(/^\s+|\s+$/g, '') : '';
+    var nextReason = nextReasonEl ? String(nextReasonEl.value || '').replace(/^\s+|\s+$/g, '') : '';
+    if (scNo !== '' && scNo !== '0' && nextCheck !== '') {
+        if (nextReason === '') {
+            alert('\uB2E4\uC74C \uCCB4\uD06C\uC77C\uC790\uB97C \uC124\uC815\uD588\uC73C\uBA74 \uC124\uC815\uC0AC\uC720\uB97C \uC785\uB825\uD574\uC57C \uD569\uB2C8\uB2E4.');
+            if (nextReasonEl) {
+                nextReasonEl.focus();
+            }
+            return false;
+        }
+    } else if (nextReasonEl) {
+        nextReasonEl.value = '';
+    }
+
+    if (saveMode) {
+        document.getElementById('save_mode').value = saveMode;
+    }
+    document.actForm.submit();
+    return true;
+}
+
+function validateAndSubmit() {
+    validateActRegistCommon('');
+}
+
+function validateAndSubmitAndQuot() {
+    validateActRegistCommon('save_quot');
+}
+
+function itemModBOX(ref, event) {
+   var popupWidth = 500;
+   var popupHeight = 350;
+
+   var window_left = event.screenX + 30;
+   var window_top = event.screenY - (popupHeight / 2);
+
+   // 화면 위를 벗어나지 않도록 보정
+   if (window_top < 0) window_top = 0;
+
+   window.open(ref, "itemModBOXWin", 'width=' + popupWidth + ',height=' + popupHeight + ',scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left);
+}
+
+
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const input = document.getElementById("sc_title");
+    if (input) {
+        input.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                const title = input.value.trim();
+                console.log("엔터 입력값:", title);
+                if (title) {
+                    openSalesChancePopup(title);
+                } else {
+                    alert("영업기회명을 입력해주세요.");
+                }
+            }
+        });
+    }
+});
+
+function openSalesChancePopup(searchTitle) {
+    if (!searchTitle) {
+        const input = document.getElementById("sc_title");
+        if (input) {
+            searchTitle = input.value.trim();
+        }
+    }
+
+    const button = document.querySelector(".icon-btn");
+    const rect = button.getBoundingClientRect();
+    const popupWidth = 1000;
+    const popupHeight = 700;
+    const left = window.screenX + rect.right + 10;
+    const top = window.screenY + rect.top;
+
+    let url = "#";
+    if (searchTitle && searchTitle !== '') {
+        url += "?sc_title=" + encodeURIComponent(searchTitle);
+    }
+
+    console.log("팝업 열기 URL:", url);
+
+    const popup = window.open(
+        url,
+        "salesChancePopup",
+        `width=${popupWidth}, height=${popupHeight}, top=${top}, left=${left}, resizable=no, scrollbars=yes`
+    );
+
+    if (popup) popup.focus();
+    else alert("팝업 차단이 활성화되어 있습니다. 팝업을 허용해주세요.");
+}
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+});
+</script>
+
+
+</body>
+</html>
+

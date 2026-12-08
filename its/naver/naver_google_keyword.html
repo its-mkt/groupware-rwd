@@ -1,0 +1,4058 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>관리자 일별리포트</title>
+<link type="text/css" rel="stylesheet" href="../../its2/include/css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style type="text/css">
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+
+div#wrap { width:95%; margin:30px 20px; font-family:'Noto Sans KR',sans-serif;}
+div#wrap h2 {font-family:'Noto Sans KR',sans-serif; font-size:26px; font-weight:500; text-align:center; margin-bottom:20px;}
+
+#tbl1 tbody th,td { border-top:1px solid #ccc; border-left:1px solid #ccc; height:35px; background:#f0f0f0;}
+#tbl1 tbody td { border-bottom:none; background:none;}
+#tbl1 tbody td:last-child { border-right:1px solid #ccc;}
+
+#tbl2 thead th { border-top:1px solid #ccc; border-left:1px solid #ccc; height:50px; border-bottom:1px solid #ccc; background:#F0F0F0;border-bottom:1px solid #ccc;}
+#tbl2 thead th:last-child { border-right:1px solid #ccc;}
+#tbl2 tbody td { border-top:none; border-bottom:1px solid #ccc; border-left:1px solid #ccc; height:40px; background:#fff; text-align:center;}
+#tbl2 tbody td:last-child { border-right:1px solid #ccc;}
+#tbl2 tbody td.right { text-align:right; padding-right:20px;}
+#tbl2 tbody td.left  { text-align:left; padding-left:10px;}
+#tbl2 tbody td.left a:hover { text-decoration:underline; text-underline-position: under;}
+#tbl2 tbody td.tdcolor {background:#b4fffe; height:45px; font-family:'Roboto',sans-serif; font-size:14px;}
+#tbl2 tbody td.tdcolor1 {background:#ffedc1;}
+#tbl2 tbody td.num  { font-family:'Roboto',sans-serif;color:#555;}
+
+div#btn { width:90%; overflow:hidden; margin:30px; text-align:center;}
+div#btn button.close { width:130px; padding:5px 0px 7px; border:1px solid #555; background:#666; color:#f0f0f0;}
+div#btn button.close:hover { border:1px solid #000; background:#222222; color:#fff; font-weight:bold;}
+select.sel { padding:5px; border:1px solid #bbb; }
+
+</style>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function keyWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"keyWin",'width=1000,height=700,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+//-->
+</script>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap">
+	<h2 style="text-align:center;"><font color="#0076bd"></font><img src="img/naver_google_keyword_title.png" border="0"></h2>
+<div style="text-align:right;margin-bottom:10px;overflow:hidden;">
+   <ul>
+        <li style="width:45%;float:left;text-align:left;padding-top:8px">
+		비교기간 : &nbsp; <font style="font-size:15px;color:#0076bd;">2026 . 01 . 01 ~ 2026 . 01 . 31</font>
+        </li>
+        <li style="width:55%;float:right">
+        <form name="frm" id="frm" enctype="multipart/form-data" method="get">
+        <select class="sel" name="s_y" id="s_y">
+                        <option value="2026" selected>2026</option>
+<option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026'>2026</option>        </select>
+        <select class="sel" name="s_m" id="s_m">
+                        <option value="01" selected>01</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option>        </select>
+        <select class="sel" name="s_d" id="s_d">
+                        <option value="01" selected>01</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option><option value='24'>24</option><option value='25'>25</option><option value='26'>26</option><option value='27'>27</option><option value='28'>28</option><option value='29'>29</option><option value='30'>30</option><option value='31'>31</option>        </select>
+
+~
+
+        <select class="sel" name="e_y" id="e_y">
+                        <option value="2026" selected>2026</option>
+<option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026'>2026</option>        </select>
+        <select class="sel" name="e_m" id="e_m">
+                        <option value="01" selected>01</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option>        </select>
+        <select class="sel" name="e_d" id="e_d">
+                        <option value="31" selected>31</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option><option value='24'>24</option><option value='25'>25</option><option value='26'>26</option><option value='27'>27</option><option value='28'>28</option><option value='29'>29</option><option value='30'>30</option><option value='31'>31</option>        </select> &nbsp;
+
+        <input type="image" src="img/btn_search.png" alt="submit">
+
+        </form>
+        </li>
+   <ul>
+</div>
+
+<table id="tbl2" width="100%" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="50px" />
+		<col width="170px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col />
+	<colgroup>
+	<thead>
+	   <tr>
+		<th>순서</th>
+		<th><a href="naver_google_keyword.html?s_date=2026.01.01&e_date=2026.01.31&order_by=keyword">키워드 ▼</a></th>
+		<th><a href="naver_google_keyword.html?s_date=2026.01.01&e_date=2026.01.31&order_by=cost">N 광고비 ▼</a></th>
+		<th>G 광고비</th>
+		<th><a href="naver_google_keyword.html?s_date=2026.01.01&e_date=2026.01.31&order_by=showup">N 노출수 ▼</a></th>
+		<th>G 노출수</th>
+		<th><a href="naver_google_keyword.html?s_date=2026.01.01&e_date=2026.01.31&order_by=click">N 클릭수 ▼</a></th>
+		<th>G 클릭수</th>
+		<th>N 클릭율</th>
+		<th>G 클릭율</th>
+	   </tr>
+	</thead>
+	<tbody>
+	   <tr>
+		<td>325</td>
+		<td class="left">AI인공지능</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">396,748</td>
+		<td class="right num" title="구글 광고금액">42,715</td>
+		<td class="right num tdcolor1" title="네이버 노출수">8,271</td>
+		<td class="right num" title="구글 노출수">1,339</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">261</td>
+		<td class="right num" title="구글 클릭수">17</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">2.72</td>
+		<td class="right num" title="구글 클릭율">1.18</td>
+	   </tr>
+	   <tr>
+		<td>324</td>
+		<td class="left">미니PC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">705,782</td>
+		<td class="right num" title="구글 광고금액">34,920</td>
+		<td class="right num tdcolor1" title="네이버 노출수">9,880</td>
+		<td class="right num" title="구글 노출수">4,183</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">90</td>
+		<td class="right num" title="구글 클릭수">31</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">1.40</td>
+		<td class="right num" title="구글 클릭율">1.79</td>
+	   </tr>
+	   <tr>
+		<td>323</td>
+		<td class="left">스토리지</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">513,048</td>
+		<td class="right num" title="구글 광고금액">79,282</td>
+		<td class="right num tdcolor1" title="네이버 노출수">868</td>
+		<td class="right num" title="구글 노출수">2,738</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">14</td>
+		<td class="right num" title="구글 클릭수">40</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">1.61</td>
+		<td class="right num" title="구글 클릭율">3.45</td>
+	   </tr>
+	   <tr>
+		<td>322</td>
+		<td class="left">NAS</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">550,345</td>
+		<td class="right num" title="구글 광고금액">12,614</td>
+		<td class="right num tdcolor1" title="네이버 노출수">9,406</td>
+		<td class="right num" title="구글 노출수">5,066</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">48</td>
+		<td class="right num" title="구글 클릭수">58</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.80</td>
+		<td class="right num" title="구글 클릭율">2.49</td>
+	   </tr>
+	   <tr>
+		<td>321</td>
+		<td class="left">워크스테이션</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">748,017</td>
+		<td class="right num" title="구글 광고금액">68,695</td>
+		<td class="right num tdcolor1" title="네이버 노출수">8,183</td>
+		<td class="right num" title="구글 노출수">739</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">14</td>
+		<td class="right num" title="구글 클릭수">28</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">1.40</td>
+		<td class="right num" title="구글 클릭율">3.79</td>
+	   </tr>
+	   <tr>
+		<td>320</td>
+		<td class="left">DELL서버</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">139,495</td>
+		<td class="right num" title="구글 광고금액">24,482</td>
+		<td class="right num tdcolor1" title="네이버 노출수">123</td>
+		<td class="right num" title="구글 노출수">421</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">11</td>
+		<td class="right num" title="구글 클릭수">27</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">8.94</td>
+		<td class="right num" title="구글 클릭율">6.41</td>
+	   </tr>
+	   <tr>
+		<td>319</td>
+		<td class="left">레노버</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">177,650</td>
+		<td class="right num" title="구글 광고금액">86,087</td>
+		<td class="right num tdcolor1" title="네이버 노출수">64,657</td>
+		<td class="right num" title="구글 노출수">3,600</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">37</td>
+		<td class="right num" title="구글 클릭수">70</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.16</td>
+		<td class="right num" title="구글 클릭율">2.21</td>
+	   </tr>
+	   <tr>
+		<td>318</td>
+		<td class="left">HP서버</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">820,495</td>
+		<td class="right num" title="구글 광고금액">70,453</td>
+		<td class="right num tdcolor1" title="네이버 노출수">296</td>
+		<td class="right num" title="구글 노출수">341</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">10</td>
+		<td class="right num" title="구글 클릭수">41</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">3.38</td>
+		<td class="right num" title="구글 클릭율">12.02</td>
+	   </tr>
+	   <tr>
+		<td>317</td>
+		<td class="left">HP워크스테이션</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">32,959</td>
+		<td class="right num" title="구글 광고금액">14,371</td>
+		<td class="right num tdcolor1" title="네이버 노출수">147</td>
+		<td class="right num" title="구글 노출수">337</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">10</td>
+		<td class="right num" title="구글 클릭수">21</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">6.80</td>
+		<td class="right num" title="구글 클릭율">6.23</td>
+	   </tr>
+	   <tr>
+		<td>316</td>
+		<td class="left">APCUPS</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">61,319</td>
+		<td class="right num" title="구글 광고금액">1,595</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3,954</td>
+		<td class="right num" title="구글 노출수">96</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">22</td>
+		<td class="right num" title="구글 클릭수">8</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">1.71</td>
+		<td class="right num" title="구글 클릭율">8.33</td>
+	   </tr>
+	   <tr>
+		<td>315</td>
+		<td class="left">LG전자칠판</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">69,820</td>
+		<td class="right num" title="구글 광고금액">5,511</td>
+		<td class="right num tdcolor1" title="네이버 노출수">672</td>
+		<td class="right num" title="구글 노출수">236</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">17</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">2.53</td>
+		<td class="right num" title="구글 클릭율">0.85</td>
+	   </tr>
+	   <tr>
+		<td>314</td>
+		<td class="left">서버견적</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">20,605</td>
+		<td class="right num" title="구글 광고금액">70,675</td>
+		<td class="right num tdcolor1" title="네이버 노출수">98</td>
+		<td class="right num" title="구글 노출수">63</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">10</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">4.08</td>
+		<td class="right num" title="구글 클릭율">15.87</td>
+	   </tr>
+	   <tr>
+		<td>313</td>
+		<td class="left">워크스테이션노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">14,923</td>
+		<td class="right num" title="구글 광고금액">9,045</td>
+		<td class="right num tdcolor1" title="네이버 노출수">176</td>
+		<td class="right num" title="구글 노출수">147</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">10</td>
+		<td class="right num" title="구글 클릭수">4</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">5.68</td>
+		<td class="right num" title="구글 클릭율">2.72</td>
+	   </tr>
+	   <tr>
+		<td>312</td>
+		<td class="left">레노버서버</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">32,666</td>
+		<td class="right num" title="구글 광고금액">9,152</td>
+		<td class="right num tdcolor1" title="네이버 노출수">44</td>
+		<td class="right num" title="구글 노출수">71</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">9</td>
+		<td class="right num" title="구글 클릭수">4</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">20.45</td>
+		<td class="right num" title="구글 클릭율">5.63</td>
+	   </tr>
+	   <tr>
+		<td>311</td>
+		<td class="left">서버구매</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">97,570</td>
+		<td class="right num" title="구글 광고금액">76,592</td>
+		<td class="right num tdcolor1" title="네이버 노출수">15</td>
+		<td class="right num" title="구글 노출수">84</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">6</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">26.67</td>
+		<td class="right num" title="구글 클릭율">7.14</td>
+	   </tr>
+	   <tr>
+		<td>310</td>
+		<td class="left">델서버</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">78,880</td>
+		<td class="right num" title="구글 광고금액">22,008</td>
+		<td class="right num tdcolor1" title="네이버 노출수">50</td>
+		<td class="right num" title="구글 노출수">188</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">9</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">8.00</td>
+		<td class="right num" title="구글 클릭율">4.79</td>
+	   </tr>
+	   <tr>
+		<td>309</td>
+		<td class="left">윈도우11업데이트</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">58,804</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">89,501</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">102</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.88</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>308</td>
+		<td class="left">GPU서버</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">66,401</td>
+		<td class="right num" title="구글 광고금액">74,374</td>
+		<td class="right num tdcolor1" title="네이버 노출수">21</td>
+		<td class="right num" title="구글 노출수">499</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">19</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">14.29</td>
+		<td class="right num" title="구글 클릭율">3.81</td>
+	   </tr>
+	   <tr>
+		<td>307</td>
+		<td class="left">고사양노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">10,895</td>
+		<td class="right num" title="구글 광고금액">8,246</td>
+		<td class="right num tdcolor1" title="네이버 노출수">981</td>
+		<td class="right num" title="구글 노출수">48</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">13</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">1.33</td>
+		<td class="right num" title="구글 클릭율">4.17</td>
+	   </tr>
+	   <tr>
+		<td>306</td>
+		<td class="left">윈도우태블릿</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">24,405</td>
+		<td class="right num" title="구글 광고금액">2,887</td>
+		<td class="right num tdcolor1" title="네이버 노출수">879,072</td>
+		<td class="right num" title="구글 노출수">813</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">194</td>
+		<td class="right num" title="구글 클릭수">15</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.03</td>
+		<td class="right num" title="구글 클릭율">1.85</td>
+	   </tr>
+	   <tr>
+		<td>305</td>
+		<td class="left">-</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">38,073</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">98,766</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">129</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.14</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>304</td>
+		<td class="left">서버추천</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">38,073</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">6,053</td>
+		<td class="right num" title="구글 노출수">19</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">7</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.38</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>303</td>
+		<td class="left">AI서버</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">28,131</td>
+		<td class="right num" title="구글 광고금액">87,919</td>
+		<td class="right num tdcolor1" title="네이버 노출수">57</td>
+		<td class="right num" title="구글 노출수">274</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">9</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">7.02</td>
+		<td class="right num" title="구글 클릭율">3.28</td>
+	   </tr>
+	   <tr>
+		<td>302</td>
+		<td class="left">COPILOT</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">75,876</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">82,711</td>
+		<td class="right num" title="구글 노출수">27</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">85</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.25</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>301</td>
+		<td class="left">DELLEMC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">90,137</td>
+		<td class="right num" title="구글 광고금액">54,271</td>
+		<td class="right num tdcolor1" title="네이버 노출수">173</td>
+		<td class="right num" title="구글 노출수">890</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">8</td>
+		<td class="right num" title="구글 클릭수">38</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">4.62</td>
+		<td class="right num" title="구글 클릭율">4.27</td>
+	   </tr>
+	   <tr>
+		<td>300</td>
+		<td class="left">DL360</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">41,555</td>
+		<td class="right num" title="구글 광고금액">11,472</td>
+		<td class="right num tdcolor1" title="네이버 노출수">69</td>
+		<td class="right num" title="구글 노출수">376</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">28</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">4.35</td>
+		<td class="right num" title="구글 클릭율">7.45</td>
+	   </tr>
+	   <tr>
+		<td>299</td>
+		<td class="left">미니컴퓨터</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">31,490</td>
+		<td class="right num" title="구글 광고금액">763</td>
+		<td class="right num tdcolor1" title="네이버 노출수">535</td>
+		<td class="right num" title="구글 노출수">187</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">13</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">2.43</td>
+		<td class="right num" title="구글 클릭율">1.07</td>
+	   </tr>
+	   <tr>
+		<td>298</td>
+		<td class="left">고사양컴퓨터</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">96,506</td>
+		<td class="right num" title="구글 광고금액">4,926</td>
+		<td class="right num tdcolor1" title="네이버 노출수">190</td>
+		<td class="right num" title="구글 노출수">382</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">6</td>
+		<td class="right num" title="구글 클릭수">8</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">3.16</td>
+		<td class="right num" title="구글 클릭율">2.09</td>
+	   </tr>
+	   <tr>
+		<td>297</td>
+		<td class="left">포티게이트</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">15,850</td>
+		<td class="right num" title="구글 광고금액">1,885</td>
+		<td class="right num tdcolor1" title="네이버 노출수">53</td>
+		<td class="right num" title="구글 노출수">93</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">7.55</td>
+		<td class="right num" title="구글 클릭율">1.08</td>
+	   </tr>
+	   <tr>
+		<td>296</td>
+		<td class="left">고성능노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">64,538</td>
+		<td class="right num" title="구글 광고금액">51,304</td>
+		<td class="right num tdcolor1" title="네이버 노출수">808</td>
+		<td class="right num" title="구글 노출수">675</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">11</td>
+		<td class="right num" title="구글 클릭수">13</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">1.36</td>
+		<td class="right num" title="구글 클릭율">1.93</td>
+	   </tr>
+	   <tr>
+		<td>295</td>
+		<td class="left">딥러닝서버</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">78,743</td>
+		<td class="right num" title="구글 광고금액">7,953</td>
+		<td class="right num tdcolor1" title="네이버 노출수">9</td>
+		<td class="right num" title="구글 노출수">62</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">5</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">22.22</td>
+		<td class="right num" title="구글 클릭율">8.06</td>
+	   </tr>
+	   <tr>
+		<td>294</td>
+		<td class="left">캐드용노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">98,296</td>
+		<td class="right num" title="구글 광고금액">5,413</td>
+		<td class="right num tdcolor1" title="네이버 노출수">102</td>
+		<td class="right num" title="구글 노출수">260</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">6</td>
+		<td class="right num" title="구글 클릭수">8</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">5.88</td>
+		<td class="right num" title="구글 클릭율">3.08</td>
+	   </tr>
+	   <tr>
+		<td>293</td>
+		<td class="left">방화벽장비</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">75,445</td>
+		<td class="right num" title="구글 광고금액">7,123</td>
+		<td class="right num tdcolor1" title="네이버 노출수">12</td>
+		<td class="right num" title="구글 노출수">42</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">4.76</td>
+	   </tr>
+	   <tr>
+		<td>292</td>
+		<td class="left">미니피씨</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">31,166</td>
+		<td class="right num" title="구글 광고금액">383</td>
+		<td class="right num tdcolor1" title="네이버 노출수">232</td>
+		<td class="right num" title="구글 노출수">105</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">9</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">3.88</td>
+		<td class="right num" title="구글 클릭율">0.95</td>
+	   </tr>
+	   <tr>
+		<td>291</td>
+		<td class="left">HPE서버</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">31,580</td>
+		<td class="right num" title="구글 광고금액">229,521</td>
+		<td class="right num tdcolor1" title="네이버 노출수">21</td>
+		<td class="right num" title="구글 노출수">9,201</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">121</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">14.29</td>
+		<td class="right num" title="구글 클릭율">6.31</td>
+	   </tr>
+	   <tr>
+		<td>290</td>
+		<td class="left">HPZ8</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">63,729</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">10</td>
+		<td class="right num" title="구글 노출수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">30.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>289</td>
+		<td class="left">무선네트워크</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">90,860</td>
+		<td class="right num" title="구글 광고금액">7,688</td>
+		<td class="right num tdcolor1" title="네이버 노출수">37</td>
+		<td class="right num" title="구글 노출수">774</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">9</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">8.11</td>
+		<td class="right num" title="구글 클릭율">1.16</td>
+	   </tr>
+	   <tr>
+		<td>288</td>
+		<td class="left">포티넷</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">11,839</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">144</td>
+		<td class="right num" title="구글 노출수">70</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">2.78</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>287</td>
+		<td class="left">밧데리교체</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">46,971</td>
+		<td class="right num" title="구글 광고금액">475</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1,152</td>
+		<td class="right num" title="구글 노출수">400</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">26</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.34</td>
+		<td class="right num" title="구글 클릭율">0.50</td>
+	   </tr>
+	   <tr>
+		<td>286</td>
+		<td class="left">UPS배터리</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">94,422</td>
+		<td class="right num" title="구글 광고금액">49,451</td>
+		<td class="right num tdcolor1" title="네이버 노출수">598</td>
+		<td class="right num" title="구글 노출수">364</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">11</td>
+		<td class="right num" title="구글 클릭수">18</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">1.84</td>
+		<td class="right num" title="구글 클릭율">4.95</td>
+	   </tr>
+	   <tr>
+		<td>285</td>
+		<td class="left">ML350</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">31,693</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">334</td>
+		<td class="right num" title="구글 노출수">10</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">1.20</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>284</td>
+		<td class="left">WINDOWS10종료</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">85,131</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">9,656</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">40</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">1.52</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>283</td>
+		<td class="left">BATTERY</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">82,713</td>
+		<td class="right num" title="구글 광고금액">185</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2,131</td>
+		<td class="right num" title="구글 노출수">231</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">20</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.62</td>
+		<td class="right num" title="구글 클릭율">0.43</td>
+	   </tr>
+	   <tr>
+		<td>282</td>
+		<td class="left">모바일워크스테이션</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">96,390</td>
+		<td class="right num" title="구글 광고금액">986</td>
+		<td class="right num tdcolor1" title="네이버 노출수">31</td>
+		<td class="right num" title="구글 노출수">15</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">12.90</td>
+		<td class="right num" title="구글 클릭율">6.67</td>
+	   </tr>
+	   <tr>
+		<td>281</td>
+		<td class="left">윈도우11</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">21,670</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">6,861</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">35</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.65</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>280</td>
+		<td class="left">서버용PC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">51,802</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">73</td>
+		<td class="right num" title="구글 노출수">15</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">4.11</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>279</td>
+		<td class="left">머신러닝</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">21,257</td>
+		<td class="right num" title="구글 광고금액">2,042</td>
+		<td class="right num tdcolor1" title="네이버 노출수">287</td>
+		<td class="right num" title="구글 노출수">112</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.70</td>
+		<td class="right num" title="구글 클릭율">0.89</td>
+	   </tr>
+	   <tr>
+		<td>278</td>
+		<td class="left">미니PC추천</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">25,386</td>
+		<td class="right num" title="구글 광고금액">624</td>
+		<td class="right num tdcolor1" title="네이버 노출수">243</td>
+		<td class="right num" title="구글 노출수">357</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">7</td>
+		<td class="right num" title="구글 클릭수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">2.88</td>
+		<td class="right num" title="구글 클릭율">0.84</td>
+	   </tr>
+	   <tr>
+		<td>277</td>
+		<td class="left">UPS배터리교체</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">71,784</td>
+		<td class="right num" title="구글 광고금액">7,491</td>
+		<td class="right num tdcolor1" title="네이버 노출수">73</td>
+		<td class="right num" title="구글 노출수">15</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">5</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">6.85</td>
+		<td class="right num" title="구글 클릭율">6.67</td>
+	   </tr>
+	   <tr>
+		<td>276</td>
+		<td class="left">GPU</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">53,656</td>
+		<td class="right num" title="구글 광고금액">70,767</td>
+		<td class="right num tdcolor1" title="네이버 노출수">90,755</td>
+		<td class="right num" title="구글 노출수">7,650</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">8</td>
+		<td class="right num" title="구글 클릭수">47</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.05</td>
+		<td class="right num" title="구글 클릭율">2.61</td>
+	   </tr>
+	   <tr>
+		<td>275</td>
+		<td class="left">화웨이</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">91,473</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2,021</td>
+		<td class="right num" title="구글 노출수">27</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">21</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.85</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>274</td>
+		<td class="left">HP미니PC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">12,560</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">195</td>
+		<td class="right num" title="구글 노출수">20</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">16</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">8.21</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>273</td>
+		<td class="left">ZBOOK</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">11,434</td>
+		<td class="right num" title="구글 광고금액">3,758</td>
+		<td class="right num tdcolor1" title="네이버 노출수">19</td>
+		<td class="right num" title="구글 노출수">119</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">21.05</td>
+		<td class="right num" title="구글 클릭율">2.52</td>
+	   </tr>
+	   <tr>
+		<td>272</td>
+		<td class="left">ASUS</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">15,088</td>
+		<td class="right num" title="구글 광고금액">1,771</td>
+		<td class="right num tdcolor1" title="네이버 노출수">40,864</td>
+		<td class="right num" title="구글 노출수">395</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">19</td>
+		<td class="right num" title="구글 클릭수">9</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.03</td>
+		<td class="right num" title="구글 클릭율">2.28</td>
+	   </tr>
+	   <tr>
+		<td>271</td>
+		<td class="left">서버PC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">15,088</td>
+		<td class="right num" title="구글 광고금액">5,287</td>
+		<td class="right num tdcolor1" title="네이버 노출수">38</td>
+		<td class="right num" title="구글 노출수">67</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">4</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">5.26</td>
+		<td class="right num" title="구글 클릭율">5.97</td>
+	   </tr>
+	   <tr>
+		<td>270</td>
+		<td class="left">나스스토리지</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">13,556</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">11</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">27.27</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>269</td>
+		<td class="left">HPZ4G4</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">67,271</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">8</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>268</td>
+		<td class="left">캐드노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">19,210</td>
+		<td class="right num" title="구글 광고금액">7,494</td>
+		<td class="right num tdcolor1" title="네이버 노출수">80</td>
+		<td class="right num" title="구글 노출수">150</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">5.00</td>
+		<td class="right num" title="구글 클릭율">2.00</td>
+	   </tr>
+	   <tr>
+		<td>267</td>
+		<td class="left">영상편집노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">73,061</td>
+		<td class="right num" title="구글 광고금액">4,845</td>
+		<td class="right num tdcolor1" title="네이버 노출수">332</td>
+		<td class="right num" title="구글 노출수">257</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">5</td>
+		<td class="right num" title="구글 클릭수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">1.51</td>
+		<td class="right num" title="구글 클릭율">1.17</td>
+	   </tr>
+	   <tr>
+		<td>266</td>
+		<td class="left">DL380</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">55,394</td>
+		<td class="right num" title="구글 광고금액">12,018</td>
+		<td class="right num tdcolor1" title="네이버 노출수">42</td>
+		<td class="right num" title="구글 노출수">704</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">37</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">4.76</td>
+		<td class="right num" title="구글 클릭율">5.26</td>
+	   </tr>
+	   <tr>
+		<td>265</td>
+		<td class="left">서버컴퓨터</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">11,102</td>
+		<td class="right num" title="구글 광고금액">33,498</td>
+		<td class="right num tdcolor1" title="네이버 노출수">20</td>
+		<td class="right num" title="구글 노출수">550</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">33</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">5.00</td>
+		<td class="right num" title="구글 클릭율">6.00</td>
+	   </tr>
+	   <tr>
+		<td>264</td>
+		<td class="left">윈도우11업그레이드</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">18,584</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">9,830</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">23</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">1.48</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>263</td>
+		<td class="left">HP워크스테이션노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">36,837</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">24</td>
+		<td class="right num" title="구글 노출수">13</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">16.67</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>262</td>
+		<td class="left">웹서버</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">74,938</td>
+		<td class="right num" title="구글 광고금액">6,996</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">46</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">2.17</td>
+	   </tr>
+	   <tr>
+		<td>261</td>
+		<td class="left">POLYCOM</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">14,818</td>
+		<td class="right num" title="구글 광고금액">8,239</td>
+		<td class="right num tdcolor1" title="네이버 노출수">35</td>
+		<td class="right num" title="구글 노출수">54</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">8.57</td>
+		<td class="right num" title="구글 클릭율">3.70</td>
+	   </tr>
+	   <tr>
+		<td>260</td>
+		<td class="left">서피스프로</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,620</td>
+		<td class="right num" title="구글 광고금액">20,700</td>
+		<td class="right num tdcolor1" title="네이버 노출수">18,345</td>
+		<td class="right num" title="구글 노출수">451</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">26</td>
+		<td class="right num" title="구글 클릭수">14</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.14</td>
+		<td class="right num" title="구글 클릭율">3.10</td>
+	   </tr>
+	   <tr>
+		<td>259</td>
+		<td class="left">서버유지보수</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">4,266</td>
+		<td class="right num" title="구글 광고금액">72,523</td>
+		<td class="right num tdcolor1" title="네이버 노출수">5</td>
+		<td class="right num" title="구글 노출수">367</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">14</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">20.00</td>
+		<td class="right num" title="구글 클릭율">3.81</td>
+	   </tr>
+	   <tr>
+		<td>258</td>
+		<td class="left">전산실UPS</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">7,587</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">75.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>257</td>
+		<td class="left">Z4G4</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">6,620</td>
+		<td class="right num" title="구글 광고금액">561</td>
+		<td class="right num tdcolor1" title="네이버 노출수">5</td>
+		<td class="right num" title="구글 노출수">35</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">20.00</td>
+		<td class="right num" title="구글 클릭율">2.86</td>
+	   </tr>
+	   <tr>
+		<td>256</td>
+		<td class="left">AIGPU</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">4,026</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">21</td>
+		<td class="right num" title="구글 노출수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">14.29</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>255</td>
+		<td class="left">UPS설치</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">6,874</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">38</td>
+		<td class="right num" title="구글 노출수">22</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">10.53</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>254</td>
+		<td class="left">배터리</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">7,271</td>
+		<td class="right num" title="구글 광고금액">69,156</td>
+		<td class="right num tdcolor1" title="네이버 노출수">44,855</td>
+		<td class="right num" title="구글 노출수">3,297</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">10</td>
+		<td class="right num" title="구글 클릭수">93</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.01</td>
+		<td class="right num" title="구글 클릭율">1.76</td>
+	   </tr>
+	   <tr>
+		<td>253</td>
+		<td class="left">MINIPC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,626</td>
+		<td class="right num" title="구글 광고금액">5,168</td>
+		<td class="right num tdcolor1" title="네이버 노출수">47</td>
+		<td class="right num" title="구글 노출수">550</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">18</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">6.38</td>
+		<td class="right num" title="구글 클릭율">3.27</td>
+	   </tr>
+	   <tr>
+		<td>252</td>
+		<td class="left">파일서버</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">3,842</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">10</td>
+		<td class="right num" title="구글 노출수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">10.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>251</td>
+		<td class="left">SMARTUPS</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">9,059</td>
+		<td class="right num" title="구글 광고금액">1,703</td>
+		<td class="right num tdcolor1" title="네이버 노출수">15</td>
+		<td class="right num" title="구글 노출수">80</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">7</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">26.67</td>
+		<td class="right num" title="구글 클릭율">8.75</td>
+	   </tr>
+	   <tr>
+		<td>250</td>
+		<td class="left">컴퓨터백업</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">9,059</td>
+		<td class="right num" title="구글 광고금액">73,627</td>
+		<td class="right num tdcolor1" title="네이버 노출수">58</td>
+		<td class="right num" title="구글 노출수">852</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">12</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">3.45</td>
+		<td class="right num" title="구글 클릭율">1.41</td>
+	   </tr>
+	   <tr>
+		<td>249</td>
+		<td class="left">MS오피스</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,620</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1,055</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">9</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.48</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>248</td>
+		<td class="left">고성능컴퓨터</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,110</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">29</td>
+		<td class="right num" title="구글 노출수">10</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">6.90</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>247</td>
+		<td class="left">DB서버</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">1,495</td>
+		<td class="right num" title="구글 광고금액">8,454</td>
+		<td class="right num tdcolor1" title="네이버 노출수">7</td>
+		<td class="right num" title="구글 노출수">97</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">14.29</td>
+		<td class="right num" title="구글 클릭율">3.09</td>
+	   </tr>
+	   <tr>
+		<td>246</td>
+		<td class="left">HPZ6</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">3,810</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">5</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">20.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>245</td>
+		<td class="left">서버판매</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">4,705</td>
+		<td class="right num" title="구글 광고금액">884</td>
+		<td class="right num tdcolor1" title="네이버 노출수">13</td>
+		<td class="right num" title="구글 노출수">12</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">7.69</td>
+		<td class="right num" title="구글 클릭율">8.33</td>
+	   </tr>
+	   <tr>
+		<td>244</td>
+		<td class="left">Z8</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,006</td>
+		<td class="right num" title="구글 광고금액">3,258</td>
+		<td class="right num tdcolor1" title="네이버 노출수">24</td>
+		<td class="right num" title="구글 노출수">122</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">8.33</td>
+		<td class="right num" title="구글 클릭율">1.64</td>
+	   </tr>
+	   <tr>
+		<td>243</td>
+		<td class="left">IT인프라</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">3,104</td>
+		<td class="right num" title="구글 광고금액">6,953</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">390</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">15</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">3.85</td>
+	   </tr>
+	   <tr>
+		<td>242</td>
+		<td class="left">H200</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">3,614</td>
+		<td class="right num" title="구글 광고금액">544</td>
+		<td class="right num tdcolor1" title="네이버 노출수">74,632</td>
+		<td class="right num" title="구글 노출수">115</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">13</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.11</td>
+		<td class="right num" title="구글 클릭율">0.87</td>
+	   </tr>
+	   <tr>
+		<td>241</td>
+		<td class="left">그래픽작업용노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">3,932</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">8</td>
+		<td class="right num" title="구글 노출수">5</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>240</td>
+		<td class="left">AI서버견적</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">1,406</td>
+		<td class="right num" title="구글 광고금액">70,003</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">75</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">9</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">12.00</td>
+	   </tr>
+	   <tr>
+		<td>239</td>
+		<td class="left">DL20</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,773</td>
+		<td class="right num" title="구글 광고금액">17,942</td>
+		<td class="right num tdcolor1" title="네이버 노출수">5</td>
+		<td class="right num" title="구글 노출수">708</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">49</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">20.00</td>
+		<td class="right num" title="구글 클릭율">6.92</td>
+	   </tr>
+	   <tr>
+		<td>238</td>
+		<td class="left">PC유지보수</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,004</td>
+		<td class="right num" title="구글 광고금액">1,669</td>
+		<td class="right num tdcolor1" title="네이버 노출수">24</td>
+		<td class="right num" title="구글 노출수">105</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">4</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">8.33</td>
+		<td class="right num" title="구글 클릭율">3.81</td>
+	   </tr>
+	   <tr>
+		<td>237</td>
+		<td class="left">소형UPS</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">9,792</td>
+		<td class="right num" title="구글 광고금액">4,323</td>
+		<td class="right num tdcolor1" title="네이버 노출수">43</td>
+		<td class="right num" title="구글 노출수">32</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">4</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">9.30</td>
+		<td class="right num" title="구글 클릭율">12.50</td>
+	   </tr>
+	   <tr>
+		<td>236</td>
+		<td class="left">NAS서버구축</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">6,701</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">16</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">12.50</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>235</td>
+		<td class="left">A100</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">7,325</td>
+		<td class="right num" title="구글 광고금액">6,558</td>
+		<td class="right num tdcolor1" title="네이버 노출수">428</td>
+		<td class="right num" title="구글 노출수">328</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">5</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.47</td>
+		<td class="right num" title="구글 클릭율">1.52</td>
+	   </tr>
+	   <tr>
+		<td>234</td>
+		<td class="left">3상UPS</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">3,958</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">5</td>
+		<td class="right num" title="구글 노출수">5</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">20.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>233</td>
+		<td class="left">4K모니터</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">8,893</td>
+		<td class="right num" title="구글 광고금액">164,587</td>
+		<td class="right num tdcolor1" title="네이버 노출수">35,278</td>
+		<td class="right num" title="구글 노출수">4,468</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">8</td>
+		<td class="right num" title="구글 클릭수">121</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.04</td>
+		<td class="right num" title="구글 클릭율">1.22</td>
+	   </tr>
+	   <tr>
+		<td>232</td>
+		<td class="left">Z6</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">1,843</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">9</td>
+		<td class="right num" title="구글 노출수">30</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">11.11</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>231</td>
+		<td class="left">서버</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">1,843</td>
+		<td class="right num" title="구글 광고금액">10,893</td>
+		<td class="right num tdcolor1" title="네이버 노출수">6,116</td>
+		<td class="right num" title="구글 노출수">6,649</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">10</td>
+		<td class="right num" title="구글 클릭수">63</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.10</td>
+		<td class="right num" title="구글 클릭율">2.02</td>
+	   </tr>
+	   <tr>
+		<td>230</td>
+		<td class="left">컴퓨터서버</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,431</td>
+		<td class="right num" title="구글 광고금액">6,663</td>
+		<td class="right num tdcolor1" title="네이버 노출수">130</td>
+		<td class="right num" title="구글 노출수">67</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">5</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.77</td>
+		<td class="right num" title="구글 클릭율">7.46</td>
+	   </tr>
+	   <tr>
+		<td>229</td>
+		<td class="left">고성능미니PC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">9,666</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">109</td>
+		<td class="right num" title="구글 노출수">26</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">7</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">6.42</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>228</td>
+		<td class="left">DAS</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">1,855</td>
+		<td class="right num" title="구글 광고금액">6,908</td>
+		<td class="right num tdcolor1" title="네이버 노출수">355</td>
+		<td class="right num" title="구글 노출수">252</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">5</td>
+		<td class="right num" title="구글 클릭수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">1.41</td>
+		<td class="right num" title="구글 클릭율">1.19</td>
+	   </tr>
+	   <tr>
+		<td>227</td>
+		<td class="left">미니데스크탑</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">3,279</td>
+		<td class="right num" title="구글 광고금액">8,413</td>
+		<td class="right num tdcolor1" title="네이버 노출수">11</td>
+		<td class="right num" title="구글 노출수">108</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">18.18</td>
+		<td class="right num" title="구글 클릭율">1.85</td>
+	   </tr>
+	   <tr>
+		<td>226</td>
+		<td class="left">AI워크스테이션</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,466</td>
+		<td class="right num" title="구글 광고금액">10,834</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">149</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">6</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">4.03</td>
+	   </tr>
+	   <tr>
+		<td>225</td>
+		<td class="left">HA</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">8,892</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">7,943</td>
+		<td class="right num" title="구글 노출수">13</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">8</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.36</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>224</td>
+		<td class="left">워크스테이션PC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">8,892</td>
+		<td class="right num" title="구글 광고금액">3,518</td>
+		<td class="right num tdcolor1" title="네이버 노출수">8</td>
+		<td class="right num" title="구글 노출수">105</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">5</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">12.50</td>
+		<td class="right num" title="구글 클릭율">4.76</td>
+	   </tr>
+	   <tr>
+		<td>223</td>
+		<td class="left">영상편집용노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">6,394</td>
+		<td class="right num" title="구글 광고금액">1,763</td>
+		<td class="right num tdcolor1" title="네이버 노출수">67</td>
+		<td class="right num" title="구글 노출수">10</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">4.48</td>
+		<td class="right num" title="구글 클릭율">20.00</td>
+	   </tr>
+	   <tr>
+		<td>222</td>
+		<td class="left">서피스</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">3,338</td>
+		<td class="right num" title="구글 광고금액">57,964</td>
+		<td class="right num tdcolor1" title="네이버 노출수">7,772</td>
+		<td class="right num" title="구글 노출수">8,083</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">15</td>
+		<td class="right num" title="구글 클릭수">95</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.20</td>
+		<td class="right num" title="구글 클릭율">3.32</td>
+	   </tr>
+	   <tr>
+		<td>221</td>
+		<td class="left">POLY</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,760</td>
+		<td class="right num" title="구글 광고금액">50,254</td>
+		<td class="right num tdcolor1" title="네이버 노출수">663</td>
+		<td class="right num" title="구글 노출수">650</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">8</td>
+		<td class="right num" title="구글 클릭수">28</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">1.21</td>
+		<td class="right num" title="구글 클릭율">4.31</td>
+	   </tr>
+	   <tr>
+		<td>220</td>
+		<td class="left">SERVER</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">7,780</td>
+		<td class="right num" title="구글 광고금액">32,252</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2,121</td>
+		<td class="right num" title="구글 노출수">5,867</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">102</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.23</td>
+		<td class="right num" title="구글 클릭율">2.70</td>
+	   </tr>
+	   <tr>
+		<td>219</td>
+		<td class="left">WINDOWS11</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">9,524</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">354</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">9</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">2.54</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>218</td>
+		<td class="left">디자인용노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">6,286</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">8</td>
+		<td class="right num" title="구글 노출수">9</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>217</td>
+		<td class="left">FG-40F</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">3,675</td>
+		<td class="right num" title="구글 광고금액">6,439</td>
+		<td class="right num tdcolor1" title="네이버 노출수">10</td>
+		<td class="right num" title="구글 노출수">23</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">4</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">30.00</td>
+		<td class="right num" title="구글 클릭율">17.39</td>
+	   </tr>
+	   <tr>
+		<td>216</td>
+		<td class="left">ZBOOKPOWER</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,231</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">7</td>
+		<td class="right num" title="구글 노출수">8</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">28.57</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>215</td>
+		<td class="left">설계용노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">6,015</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">11</td>
+		<td class="right num" title="구글 노출수">6</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">18.18</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>214</td>
+		<td class="left">스토리지서버</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">8,471</td>
+		<td class="right num" title="구글 광고금액">1,652</td>
+		<td class="right num tdcolor1" title="네이버 노출수">9</td>
+		<td class="right num" title="구글 노출수">210</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">6</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">11.11</td>
+		<td class="right num" title="구글 클릭율">2.86</td>
+	   </tr>
+	   <tr>
+		<td>213</td>
+		<td class="left">오피스365</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">8,471</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">327</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">1.22</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>212</td>
+		<td class="left">디자이너노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,997</td>
+		<td class="right num" title="구글 광고금액">1,884</td>
+		<td class="right num tdcolor1" title="네이버 노출수">17</td>
+		<td class="right num" title="구글 노출수">160</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">11.76</td>
+		<td class="right num" title="구글 클릭율">1.25</td>
+	   </tr>
+	   <tr>
+		<td>211</td>
+		<td class="left">APCSMARTUPS</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,427</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">14</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">28.57</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>210</td>
+		<td class="left">고성능PC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">6,055</td>
+		<td class="right num" title="구글 광고금액">7,421</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">15</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">13.33</td>
+	   </tr>
+	   <tr>
+		<td>209</td>
+		<td class="left">ROSEHA</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">6,789</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">43</td>
+		<td class="right num" title="구글 노출수">7</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">7</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">16.28</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>208</td>
+		<td class="left">아이티스정보통신</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,668</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">233</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">51</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">21.89</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>207</td>
+		<td class="left">DATASCIENCE</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,342</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">7</td>
+		<td class="right num" title="구글 노출수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">14.29</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>206</td>
+		<td class="left">고사양PC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">9,163</td>
+		<td class="right num" title="구글 광고금액">976</td>
+		<td class="right num tdcolor1" title="네이버 노출수">5</td>
+		<td class="right num" title="구글 노출수">5</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">20.00</td>
+		<td class="right num" title="구글 클릭율">20.00</td>
+	   </tr>
+	   <tr>
+		<td>205</td>
+		<td class="left">개발용노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,836</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">7</td>
+		<td class="right num" title="구글 노출수">11</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">28.57</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>204</td>
+		<td class="left">서버이중화</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">8,857</td>
+		<td class="right num" title="구글 광고금액">4,200</td>
+		<td class="right num tdcolor1" title="네이버 노출수">7</td>
+		<td class="right num" title="구글 노출수">60</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">14.29</td>
+		<td class="right num" title="구글 클릭율">3.33</td>
+	   </tr>
+	   <tr>
+		<td>203</td>
+		<td class="left">GSTARCAD가격</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,714</td>
+		<td class="right num" title="구글 광고금액">3,862</td>
+		<td class="right num tdcolor1" title="네이버 노출수">36</td>
+		<td class="right num" title="구글 노출수">47</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">9</td>
+		<td class="right num" title="구글 클릭수">6</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">12.77</td>
+	   </tr>
+	   <tr>
+		<td>202</td>
+		<td class="left">서피스프로7</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,699</td>
+		<td class="right num" title="구글 광고금액">239</td>
+		<td class="right num tdcolor1" title="네이버 노출수">424</td>
+		<td class="right num" title="구글 노출수">26</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">9</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">2.12</td>
+		<td class="right num" title="구글 클릭율">3.85</td>
+	   </tr>
+	   <tr>
+		<td>201</td>
+		<td class="left">서버용UPS</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">4,017</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">4</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>200</td>
+		<td class="left">DELLPOWEREDGE</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,769</td>
+		<td class="right num" title="구글 광고금액">641</td>
+		<td class="right num tdcolor1" title="네이버 노출수">11</td>
+		<td class="right num" title="구글 노출수">55</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">18.18</td>
+		<td class="right num" title="구글 클릭율">1.82</td>
+	   </tr>
+	   <tr>
+		<td>199</td>
+		<td class="left">APC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">6,594</td>
+		<td class="right num" title="구글 광고금액">29,272</td>
+		<td class="right num tdcolor1" title="네이버 노출수">791</td>
+		<td class="right num" title="구글 노출수">916</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">75</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.38</td>
+		<td class="right num" title="구글 클릭율">8.19</td>
+	   </tr>
+	   <tr>
+		<td>198</td>
+		<td class="left">주식용컴퓨터</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">6,967</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">76</td>
+		<td class="right num" title="구글 노출수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">3.95</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>197</td>
+		<td class="left">CLUSTER</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,061</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">933</td>
+		<td class="right num" title="구글 노출수">28</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.32</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>196</td>
+		<td class="left">HUAWEI</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">7,806</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">95</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">5</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">5.26</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>195</td>
+		<td class="left">OA유지보수</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">4,133</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">10</td>
+		<td class="right num" title="구글 노출수">13</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">30.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>194</td>
+		<td class="left">윈도우10</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">8,475</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">146</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">5</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">3.42</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>193</td>
+		<td class="left">서피스랩탑</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">4,149</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">9,009</td>
+		<td class="right num" title="구글 노출수">119</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">7</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.70</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>192</td>
+		<td class="left">동영상편집노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">7,877</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">19</td>
+		<td class="right num" title="구글 노출수">6</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">15.79</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>191</td>
+		<td class="left">LG사이니지</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">9,701</td>
+		<td class="right num" title="구글 광고금액">2,105</td>
+		<td class="right num tdcolor1" title="네이버 노출수">7</td>
+		<td class="right num" title="구글 노출수">281</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">7</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">14.29</td>
+		<td class="right num" title="구글 클릭율">2.49</td>
+	   </tr>
+	   <tr>
+		<td>190</td>
+		<td class="left">코딩용노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">9,638</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">17</td>
+		<td class="right num" title="구글 노출수">8</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">5.88</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>189</td>
+		<td class="left">소형컴퓨터</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">9,033</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">23</td>
+		<td class="right num" title="구글 노출수">92</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">8.70</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>188</td>
+		<td class="left">T150</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,643</td>
+		<td class="right num" title="구글 광고금액">223</td>
+		<td class="right num tdcolor1" title="네이버 노출수">822</td>
+		<td class="right num" title="구글 노출수">67</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.24</td>
+		<td class="right num" title="구글 클릭율">1.49</td>
+	   </tr>
+	   <tr>
+		<td>187</td>
+		<td class="left">베어본PC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,324</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">36</td>
+		<td class="right num" title="구글 노출수">17</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">5.56</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>186</td>
+		<td class="left">지스타캐드</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,324</td>
+		<td class="right num" title="구글 광고금액">69,140</td>
+		<td class="right num tdcolor1" title="네이버 노출수">189</td>
+		<td class="right num" title="구글 노출수">1,808</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">80</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">2.12</td>
+		<td class="right num" title="구글 클릭율">5.61</td>
+	   </tr>
+	   <tr>
+		<td>185</td>
+		<td class="left">SAN</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">7,061</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">83</td>
+		<td class="right num" title="구글 노출수">49</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">2.41</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>184</td>
+		<td class="left">서피스프로8</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">7,061</td>
+		<td class="right num" title="구글 광고금액">332</td>
+		<td class="right num tdcolor1" title="네이버 노출수">224</td>
+		<td class="right num" title="구글 노출수">25</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">5</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">2.23</td>
+		<td class="right num" title="구글 클릭율">4.00</td>
+	   </tr>
+	   <tr>
+		<td>183</td>
+		<td class="left">윈도우11정품</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">8,980</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">8,170</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">11</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.81</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>182</td>
+		<td class="left">컴퓨터견적사이트</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">4,124</td>
+		<td class="right num" title="구글 광고금액">61,471</td>
+		<td class="right num tdcolor1" title="네이버 노출수">63</td>
+		<td class="right num" title="구글 노출수">719</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">34</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">3.17</td>
+		<td class="right num" title="구글 클릭율">4.73</td>
+	   </tr>
+	   <tr>
+		<td>181</td>
+		<td class="left">HP데스크탑</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,919</td>
+		<td class="right num" title="구글 광고금액">58,856</td>
+		<td class="right num tdcolor1" title="네이버 노출수">74</td>
+		<td class="right num" title="구글 노출수">347</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">13</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">2.70</td>
+		<td class="right num" title="구글 클릭율">3.75</td>
+	   </tr>
+	   <tr>
+		<td>180</td>
+		<td class="left">3DCONNEXION</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">4,491</td>
+		<td class="right num" title="구글 광고금액">334,630</td>
+		<td class="right num tdcolor1" title="네이버 노출수">162</td>
+		<td class="right num" title="구글 노출수">883</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">13</td>
+		<td class="right num" title="구글 클릭수">135</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">8.02</td>
+		<td class="right num" title="구글 클릭율">15.29</td>
+	   </tr>
+	   <tr>
+		<td>179</td>
+		<td class="left">HPZ840</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">1,624</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>178</td>
+		<td class="left">레노버미니PC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,572</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">71</td>
+		<td class="right num" title="구글 노출수">8</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">5.63</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>177</td>
+		<td class="left">컴퓨터견적</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">7,072</td>
+		<td class="right num" title="구글 광고금액">18,363</td>
+		<td class="right num tdcolor1" title="네이버 노출수">23</td>
+		<td class="right num" title="구글 노출수">870</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">12</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">8.70</td>
+		<td class="right num" title="구글 클릭율">1.38</td>
+	   </tr>
+	   <tr>
+		<td>176</td>
+		<td class="left">OFFICE365</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,225</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">116</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">1.72</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>175</td>
+		<td class="left">델타UPS</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">7,329</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">19</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">10.53</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>174</td>
+		<td class="left">UPSAPC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">6,418</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">9</td>
+		<td class="right num" title="구글 노출수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">22.22</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>173</td>
+		<td class="left">워크스테이션구매</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">8,378</td>
+		<td class="right num" title="구글 광고금액">6,400</td>
+		<td class="right num tdcolor1" title="네이버 노출수">8</td>
+		<td class="right num" title="구글 노출수">39</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">7.69</td>
+	   </tr>
+	   <tr>
+		<td>172</td>
+		<td class="left">POLY헤드셋</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">7,731</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">18</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">11.11</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>171</td>
+		<td class="left">데이터스토리지</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,634</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">10</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">20.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>170</td>
+		<td class="left">HPZ2MINIG1A</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">8,536</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">15</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">13.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>169</td>
+		<td class="left">WINCLON</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">4,312</td>
+		<td class="right num" title="구글 광고금액">3,492</td>
+		<td class="right num tdcolor1" title="네이버 노출수">7</td>
+		<td class="right num" title="구글 노출수">33</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">5</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">28.57</td>
+		<td class="right num" title="구글 클릭율">15.15</td>
+	   </tr>
+	   <tr>
+		<td>168</td>
+		<td class="left">HP모니터</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,749</td>
+		<td class="right num" title="구글 광고금액">4,039</td>
+		<td class="right num tdcolor1" title="네이버 노출수">228</td>
+		<td class="right num" title="구글 노출수">177</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">5</td>
+		<td class="right num" title="구글 클릭수">4</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">2.19</td>
+		<td class="right num" title="구글 클릭율">2.26</td>
+	   </tr>
+	   <tr>
+		<td>167</td>
+		<td class="left">HPZ2MINIG9</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">3,827</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">26</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">66.67</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>166</td>
+		<td class="left">HPZ2G9</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">1,494</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>165</td>
+		<td class="left">3D커넥션</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">1,727</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">8</td>
+		<td class="right num" title="구글 노출수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">5</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">62.50</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>164</td>
+		<td class="left">MS서피스</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">1,727</td>
+		<td class="right num" title="구글 광고금액">9,744</td>
+		<td class="right num tdcolor1" title="네이버 노출수">338</td>
+		<td class="right num" title="구글 노출수">63</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.89</td>
+		<td class="right num" title="구글 클릭율">3.17</td>
+	   </tr>
+	   <tr>
+		<td>163</td>
+		<td class="left">G스타캐드</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">7,772</td>
+		<td class="right num" title="구글 광고금액">4,189</td>
+		<td class="right num tdcolor1" title="네이버 노출수">39</td>
+		<td class="right num" title="구글 노출수">54</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">4</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">7.69</td>
+		<td class="right num" title="구글 클릭율">7.41</td>
+	   </tr>
+	   <tr>
+		<td>162</td>
+		<td class="left">NPU</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,459</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">271</td>
+		<td class="right num" title="구글 노출수">50</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.74</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>161</td>
+		<td class="left">ZBOOKFURY</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,459</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>160</td>
+		<td class="left">씽크패드X1카본</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,459</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">105</td>
+		<td class="right num" title="구글 노출수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">2.86</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>159</td>
+		<td class="left">솔리드웍스노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,204</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">6</td>
+		<td class="right num" title="구글 노출수">16</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>158</td>
+		<td class="left">HPZBOOK</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">1,591</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">56</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">3.57</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>157</td>
+		<td class="left">POLYSTUDIOV12</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">6,983</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>156</td>
+		<td class="left">HPZ4G5</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,803</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>155</td>
+		<td class="left">HPZ8FURY</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">7,309</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">66.67</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>154</td>
+		<td class="left">HP모바일워크스테이션</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">7,909</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">7</td>
+		<td class="right num" title="구글 노출수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">28.57</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>153</td>
+		<td class="left">레노버X1카본</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,509</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">51</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">5.88</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>152</td>
+		<td class="left">A6000</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">7,641</td>
+		<td class="right num" title="구글 광고금액">3,443</td>
+		<td class="right num tdcolor1" title="네이버 노출수">785</td>
+		<td class="right num" title="구글 노출수">73</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.25</td>
+		<td class="right num" title="구글 클릭율">2.74</td>
+	   </tr>
+	   <tr>
+		<td>151</td>
+		<td class="left">MCCS</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,383</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">44</td>
+		<td class="right num" title="구글 노출수">7</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">6.82</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>150</td>
+		<td class="left">DELL서버구매</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">3,697</td>
+		<td class="right num" title="구글 광고금액">8,869</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">12</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">8.33</td>
+	   </tr>
+	   <tr>
+		<td>149</td>
+		<td class="left">FG-80F</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">3,515</td>
+		<td class="right num" title="구글 광고금액">1,657</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">23</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">8.70</td>
+	   </tr>
+	   <tr>
+		<td>148</td>
+		<td class="left">DELLT150</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">9,167</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>147</td>
+		<td class="left">T560</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">9,167</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>146</td>
+		<td class="left">인텔미니PC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,194</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">5</td>
+		<td class="right num" title="구글 노출수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">40.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>145</td>
+		<td class="left">UPS시스템</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">4,916</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">5</td>
+		<td class="right num" title="구글 노출수">7</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">20.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>144</td>
+		<td class="left">순간정전보상장치</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">4,916</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">6</td>
+		<td class="right num" title="구글 노출수">7</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">16.67</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>143</td>
+		<td class="left">AI카메라</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">9,912</td>
+		<td class="right num" title="구글 광고금액">25,357</td>
+		<td class="right num tdcolor1" title="네이버 노출수">15</td>
+		<td class="right num" title="구글 노출수">303</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">11</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">6.67</td>
+		<td class="right num" title="구글 클릭율">3.63</td>
+	   </tr>
+	   <tr>
+		<td>142</td>
+		<td class="left">GSTARCAD</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">9,912</td>
+		<td class="right num" title="구글 광고금액">53,618</td>
+		<td class="right num tdcolor1" title="네이버 노출수">31</td>
+		<td class="right num" title="구글 노출수">7,123</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">114</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">3.23</td>
+		<td class="right num" title="구글 클릭율">6.38</td>
+	   </tr>
+	   <tr>
+		<td>141</td>
+		<td class="left">Z4G4WORKSTATION</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">9,912</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>140</td>
+		<td class="left">서피스키보드</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">9,912</td>
+		<td class="right num" title="구글 광고금액">701</td>
+		<td class="right num tdcolor1" title="네이버 노출수">85</td>
+		<td class="right num" title="구글 노출수">17</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">3.53</td>
+		<td class="right num" title="구글 클릭율">5.88</td>
+	   </tr>
+	   <tr>
+		<td>139</td>
+		<td class="left">AI서버구매</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,257</td>
+		<td class="right num" title="구글 광고금액">3,041</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">65</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">1.54</td>
+	   </tr>
+	   <tr>
+		<td>138</td>
+		<td class="left">전문가용노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,257</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">30</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>137</td>
+		<td class="left">사무용미니PC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">1,802</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">14</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>136</td>
+		<td class="left">산업용미니PC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">1,802</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">7</td>
+		<td class="right num" title="구글 노출수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">14.29</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>135</td>
+		<td class="left">DL20G11</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,667</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">6</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>134</td>
+		<td class="left">HPZ8FURYG5</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,667</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>133</td>
+		<td class="left">딥러닝서버견적</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,667</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>132</td>
+		<td class="left">GSTARCAD2023</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,990</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>131</td>
+		<td class="left">POWEREDGER450</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">5,990</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>130</td>
+		<td class="left">Z1G9</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">6,468</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>129</td>
+		<td class="left">사무용컴퓨터견적</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">2,582</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">8</td>
+		<td class="right num" title="구글 노출수">16</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">12.50</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>128</td>
+		<td class="left">디자인노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">9,009</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">14</td>
+		<td class="right num" title="구글 노출수">81</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">7.14</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>127</td>
+		<td class="left">732PK</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">990</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">13</td>
+		<td class="right num" title="구글 노출수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">23.08</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>126</td>
+		<td class="left">ASUS미니PC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">990</td>
+		<td class="right num" title="구글 광고금액">203</td>
+		<td class="right num tdcolor1" title="네이버 노출수">50</td>
+		<td class="right num" title="구글 노출수">7</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">4.00</td>
+		<td class="right num" title="구글 클릭율">14.29</td>
+	   </tr>
+	   <tr>
+		<td>125</td>
+		<td class="left">Z420</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">990</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">33</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>124</td>
+		<td class="left">HPZ1TOWERG9</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">979</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>123</td>
+		<td class="left">서피스프로115G</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">968</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">77</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">4</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">5.19</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>122</td>
+		<td class="left">3D마우스</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">957</td>
+		<td class="right num" title="구글 광고금액">62,818</td>
+		<td class="right num tdcolor1" title="네이버 노출수">51</td>
+		<td class="right num" title="구글 노출수">204</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">9</td>
+		<td class="right num" title="구글 클릭수">9</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">17.65</td>
+		<td class="right num" title="구글 클릭율">4.41</td>
+	   </tr>
+	   <tr>
+		<td>121</td>
+		<td class="left">HPZ800</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">957</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>120</td>
+		<td class="left">VERITASBACKUP</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">957</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>119</td>
+		<td class="left">캐드프로그램추천</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">957</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">5</td>
+		<td class="right num" title="구글 노출수">9</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">40.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>118</td>
+		<td class="left">베리타스BACKUP</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">946</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>117</td>
+		<td class="left">워크스테이션렌탈</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">946</td>
+		<td class="right num" title="구글 광고금액">7,683</td>
+		<td class="right num tdcolor1" title="네이버 노출수">5</td>
+		<td class="right num" title="구글 노출수">9</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">4</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">20.00</td>
+		<td class="right num" title="구글 클릭율">44.44</td>
+	   </tr>
+	   <tr>
+		<td>116</td>
+		<td class="left">그래픽용노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">935</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">8</td>
+		<td class="right num" title="구글 노출수">113</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">12.50</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>115</td>
+		<td class="left">전문가노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">935</td>
+		<td class="right num" title="구글 광고금액">734</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">86</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">1.16</td>
+	   </tr>
+	   <tr>
+		<td>114</td>
+		<td class="left">Z640</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">924</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">6</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>113</td>
+		<td class="left">서버리스</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">924</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">10</td>
+		<td class="right num" title="구글 노출수">5</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">10.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>112</td>
+		<td class="left">클러스터링</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">924</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">52</td>
+		<td class="right num" title="구글 노출수">7</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">3.85</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>111</td>
+		<td class="left">HPZCENTRAL</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">891</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>110</td>
+		<td class="left">시놀로지스토리지</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">891</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>109</td>
+		<td class="left">QNAP</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">880</td>
+		<td class="right num" title="구글 광고금액">93,853</td>
+		<td class="right num tdcolor1" title="네이버 노출수">27</td>
+		<td class="right num" title="구글 노출수">256</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">21</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">3.70</td>
+		<td class="right num" title="구글 클릭율">8.20</td>
+	   </tr>
+	   <tr>
+		<td>108</td>
+		<td class="left">3D설계노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">869</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>107</td>
+		<td class="left">HPEML350</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">858</td>
+		<td class="right num" title="구글 광고금액">3,452</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">195</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">5</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">2.56</td>
+	   </tr>
+	   <tr>
+		<td>106</td>
+		<td class="left">65TR3DQ</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">847</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">8</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">12.50</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>105</td>
+		<td class="left">DS925+</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">836</td>
+		<td class="right num" title="구글 광고금액">700</td>
+		<td class="right num tdcolor1" title="네이버 노출수">28</td>
+		<td class="right num" title="구글 노출수">65</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">3.57</td>
+		<td class="right num" title="구글 클릭율">1.54</td>
+	   </tr>
+	   <tr>
+		<td>104</td>
+		<td class="left">HPZ6G5A</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">825</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>103</td>
+		<td class="left">HPZGX</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">814</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>102</td>
+		<td class="left">WIN11PRO</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">803</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">34</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">5.88</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>101</td>
+		<td class="left">POLYSTUDIO</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">792</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>100</td>
+		<td class="left">LLM</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">770</td>
+		<td class="right num" title="구글 광고금액">327</td>
+		<td class="right num tdcolor1" title="네이버 노출수">778</td>
+		<td class="right num" title="구글 노출수">63</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.26</td>
+		<td class="right num" title="구글 클릭율">1.59</td>
+	   </tr>
+	   <tr>
+		<td>99</td>
+		<td class="left">NVIDIARTXPRO6000BLACKWELL</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">770</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>98</td>
+		<td class="left">Z6G5</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">748</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>97</td>
+		<td class="left">아이티켓</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">748</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">80</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">10</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">12.50</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>96</td>
+		<td class="left">로지텍랠리카메라</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">737</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">8</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">12.50</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>95</td>
+		<td class="left">HPZ4워크스테이션</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">726</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>94</td>
+		<td class="left">UPS장치</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">726</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">11</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">18.18</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>93</td>
+		<td class="left">포티넷교육</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">715</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>92</td>
+		<td class="left">GSTARSOFT</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">704</td>
+		<td class="right num" title="구글 광고금액">752</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">20</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">10.00</td>
+	   </tr>
+	   <tr>
+		<td>91</td>
+		<td class="left">시놀로지나스</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">704</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">28</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">3.57</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>90</td>
+		<td class="left">엘리트데스크8MINIG1I</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">704</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>89</td>
+		<td class="left">WDRED</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">693</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>88</td>
+		<td class="left">DL20GEN11</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">682</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">11</td>
+		<td class="right num" title="구글 노출수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">18.18</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>87</td>
+		<td class="left">기업용UPS</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">660</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>86</td>
+		<td class="left">ZBOOKXG1I16</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">649</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">6</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">16.67</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>85</td>
+		<td class="left">SURFACEPRO8</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">627</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">17</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">11.76</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>84</td>
+		<td class="left">DELL파워엣지</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">616</td>
+		<td class="right num" title="구글 광고금액">40,142</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">438</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">26</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">5.94</td>
+	   </tr>
+	   <tr>
+		<td>83</td>
+		<td class="left">ITPLEXCLUSTERPLEX</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">616</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">66.67</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>82</td>
+		<td class="left">WINDOWS11정품</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">605</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">20</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">10.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>81</td>
+		<td class="left">PA-440</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">594</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">15</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>80</td>
+		<td class="left">ML110GEN11</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">583</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>79</td>
+		<td class="left">HPZBOOKFURY16G10</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">572</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>78</td>
+		<td class="left">베리타스백업솔루션</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">572</td>
+		<td class="right num" title="구글 광고금액">4,268</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">6</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">16.67</td>
+	   </tr>
+	   <tr>
+		<td>77</td>
+		<td class="left">시놀로지엔터프라이즈</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">572</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>76</td>
+		<td class="left">Z2TOWERG1I</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">561</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>75</td>
+		<td class="left">P24VG5</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">550</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">9</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>74</td>
+		<td class="left">WINDOWS11업데이트</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">550</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">20</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">5.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>73</td>
+		<td class="left">지스타캐드2018</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">550</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>72</td>
+		<td class="left">THINKPADX1CARBON</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">539</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>71</td>
+		<td class="left">인텔NUC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">539</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>70</td>
+		<td class="left">HPZ420</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">528</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>69</td>
+		<td class="left">SAFEPRIVACYKEEPER</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">528</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>68</td>
+		<td class="left">UPS3KVA</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">528</td>
+		<td class="right num" title="구글 광고금액">1,995</td>
+		<td class="right num tdcolor1" title="네이버 노출수">6</td>
+		<td class="right num" title="구글 노출수">135</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">11</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">16.67</td>
+		<td class="right num" title="구글 클릭율">8.15</td>
+	   </tr>
+	   <tr>
+		<td>67</td>
+		<td class="left">32인치4K모니터</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">517</td>
+		<td class="right num" title="구글 광고금액">1,211</td>
+		<td class="right num tdcolor1" title="네이버 노출수">49</td>
+		<td class="right num" title="구글 노출수">327</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">7</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">2.04</td>
+		<td class="right num" title="구글 클릭율">2.14</td>
+	   </tr>
+	   <tr>
+		<td>66</td>
+		<td class="left">컴퓨터유지보수</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">506</td>
+		<td class="right num" title="구글 광고금액">5,625</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">63</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">4.76</td>
+	   </tr>
+	   <tr>
+		<td>65</td>
+		<td class="left">HPE27U</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">495</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>64</td>
+		<td class="left">이튼UPS</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">495</td>
+		<td class="right num" title="구글 광고금액">994</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">42</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">4.76</td>
+	   </tr>
+	   <tr>
+		<td>63</td>
+		<td class="left">HPE27</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">484</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">13</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">7.69</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>62</td>
+		<td class="left">X1카본</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">484</td>
+		<td class="right num" title="구글 광고금액">969</td>
+		<td class="right num tdcolor1" title="네이버 노출수">9</td>
+		<td class="right num" title="구글 노출수">83</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">11.11</td>
+		<td class="right num" title="구글 클릭율">2.41</td>
+	   </tr>
+	   <tr>
+		<td>61</td>
+		<td class="left">727PK</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">473</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">17</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>60</td>
+		<td class="left">UPS업체</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">473</td>
+		<td class="right num" title="구글 광고금액">73,111</td>
+		<td class="right num tdcolor1" title="네이버 노출수">5</td>
+		<td class="right num" title="구글 노출수">59</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">15</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">20.00</td>
+		<td class="right num" title="구글 클릭율">25.42</td>
+	   </tr>
+	   <tr>
+		<td>59</td>
+		<td class="left">대안캐드</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">473</td>
+		<td class="right num" title="구글 광고금액">1,317</td>
+		<td class="right num tdcolor1" title="네이버 노출수">6</td>
+		<td class="right num" title="구글 노출수">224</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">4</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">16.67</td>
+		<td class="right num" title="구글 클릭율">1.79</td>
+	   </tr>
+	   <tr>
+		<td>58</td>
+		<td class="left">PC유지보수업체</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">462</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">18</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>57</td>
+		<td class="left">캐드대체</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">462</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>56</td>
+		<td class="left">GSTARCAD2020</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">451</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>55</td>
+		<td class="left">SR850</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">451</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>54</td>
+		<td class="left">Z440</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">451</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">35</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>53</td>
+		<td class="left">레노버씽크패드X1</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">451</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">14</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">7.14</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>52</td>
+		<td class="left">화웨이EKIT</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">451</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>51</td>
+		<td class="left">9A667AV</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">440</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>50</td>
+		<td class="left">LENOVOTHINKSERVER</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">440</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>49</td>
+		<td class="left">MS노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">440</td>
+		<td class="right num" title="구글 광고금액">8,914</td>
+		<td class="right num tdcolor1" title="네이버 노출수">21</td>
+		<td class="right num" title="구글 노출수">56</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">4.76</td>
+		<td class="right num" title="구글 클릭율">5.36</td>
+	   </tr>
+	   <tr>
+		<td>48</td>
+		<td class="left">레노보</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">440</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">27</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">3.70</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>47</td>
+		<td class="left">3DCONNEXIONCADMOUSE</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">429</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>46</td>
+		<td class="left">ITKET</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">429</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">29</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">5</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">17.24</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>45</td>
+		<td class="left">SURFACEPRO</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">429</td>
+		<td class="right num" title="구글 광고금액">6,000</td>
+		<td class="right num tdcolor1" title="네이버 노출수">52</td>
+		<td class="right num" title="구글 노출수">306</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">12</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">3.85</td>
+		<td class="right num" title="구글 클릭율">3.92</td>
+	   </tr>
+	   <tr>
+		<td>44</td>
+		<td class="left">ZGX나노</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">429</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">5</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">20.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>43</td>
+		<td class="left">마이크로소프트태블릿</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">429</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">16</td>
+		<td class="right num" title="구글 노출수">9</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">6.25</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>42</td>
+		<td class="left">3DX-700083</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">407</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>41</td>
+		<td class="left">MSSURFACE</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">407</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">5</td>
+		<td class="right num" title="구글 노출수">82</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">20.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>40</td>
+		<td class="left">지스타캐드플러스</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">407</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>39</td>
+		<td class="left">7B623AV</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">396</td>
+		<td class="right num" title="구글 광고금액">991</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">50</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">2.00</td>
+	   </tr>
+	   <tr>
+		<td>38</td>
+		<td class="left">Z2MINIG5</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">396</td>
+		<td class="right num" title="구글 광고금액">1,904</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">75</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">1.33</td>
+	   </tr>
+	   <tr>
+		<td>37</td>
+		<td class="left">마이크로소프트노트북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">374</td>
+		<td class="right num" title="구글 광고금액">4,198</td>
+		<td class="right num tdcolor1" title="네이버 노출수">67</td>
+		<td class="right num" title="구글 노출수">421</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">14</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">1.49</td>
+		<td class="right num" title="구글 클릭율">3.33</td>
+	   </tr>
+	   <tr>
+		<td>36</td>
+		<td class="left">527PQ</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">363</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>35</td>
+		<td class="left">LG올레드</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">363</td>
+		<td class="right num" title="구글 광고금액">799,691</td>
+		<td class="right num tdcolor1" title="네이버 노출수">48</td>
+		<td class="right num" title="구글 노출수">4,133</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">133</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">2.08</td>
+		<td class="right num" title="구글 클릭율">5.10</td>
+	   </tr>
+	   <tr>
+		<td>34</td>
+		<td class="left">캐드마우스</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">363</td>
+		<td class="right num" title="구글 광고금액">4,232</td>
+		<td class="right num tdcolor1" title="네이버 노출수">51</td>
+		<td class="right num" title="구글 노출수">146</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">3</td>
+		<td class="right num" title="구글 클릭수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">5.88</td>
+		<td class="right num" title="구글 클릭율">2.05</td>
+	   </tr>
+	   <tr>
+		<td>33</td>
+		<td class="left">SPK</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">352</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">40</td>
+		<td class="right num" title="구글 노출수">4</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">5.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>32</td>
+		<td class="left">큐냅NAS</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">352</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">11</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">9.09</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>31</td>
+		<td class="left">ARCTERA</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">286</td>
+		<td class="right num" title="구글 광고금액">8,443</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">11</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">9.09</td>
+	   </tr>
+	   <tr>
+		<td>30</td>
+		<td class="left">CAD마우스</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">275</td>
+		<td class="right num" title="구글 광고금액">4,235</td>
+		<td class="right num tdcolor1" title="네이버 노출수">10</td>
+		<td class="right num" title="구글 노출수">113</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">20.00</td>
+		<td class="right num" title="구글 클릭율">2.65</td>
+	   </tr>
+	   <tr>
+		<td>29</td>
+		<td class="left">클러스터플렉스</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">253</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">5</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>28</td>
+		<td class="left">DL345G11</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">242</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>27</td>
+		<td class="left">CAD프로그램</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">220</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">6</td>
+		<td class="right num" title="구글 노출수">106</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">16.67</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>26</td>
+		<td class="left">HP255RG10</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">220</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">7</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">14.29</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>25</td>
+		<td class="left">서버다운</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">220</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2,371</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">2</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.06</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>24</td>
+		<td class="left">DELLR660</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">209</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>23</td>
+		<td class="left">HPZ440</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">209</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">4</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">25.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>22</td>
+		<td class="left">HP프로북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">176</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">8</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>21</td>
+		<td class="left">GSTARCAD2022</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">154</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>20</td>
+		<td class="left">ST-860F</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">143</td>
+		<td class="right num" title="구글 광고금액">2,767</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">50.00</td>
+	   </tr>
+	   <tr>
+		<td>19</td>
+		<td class="left">CLUSTERPLEX</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">132</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>18</td>
+		<td class="left">T160</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">132</td>
+		<td class="right num" title="구글 광고금액">1,675</td>
+		<td class="right num tdcolor1" title="네이버 노출수">10</td>
+		<td class="right num" title="구글 노출수">17</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">2</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">10.00</td>
+		<td class="right num" title="구글 클릭율">11.76</td>
+	   </tr>
+	   <tr>
+		<td>17</td>
+		<td class="left">HP255R</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">121</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>16</td>
+		<td class="left">Z27K</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">121</td>
+		<td class="right num" title="구글 광고금액">91,716</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">421</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">12</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">2.85</td>
+	   </tr>
+	   <tr>
+		<td>15</td>
+		<td class="left">GSTARCADPLUS</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">110</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>14</td>
+		<td class="left">HPZBOOKFURYG1I16</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">110</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>13</td>
+		<td class="left">Z북</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">110</td>
+		<td class="right num" title="구글 광고금액">7,956</td>
+		<td class="right num tdcolor1" title="네이버 노출수">23</td>
+		<td class="right num" title="구글 노출수">113</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">3</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">4.35</td>
+		<td class="right num" title="구글 클릭율">2.65</td>
+	   </tr>
+	   <tr>
+		<td>12</td>
+		<td class="left">서피스COPILOT</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">110</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>11</td>
+		<td class="left">L40</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">99</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">48</td>
+		<td class="right num" title="구글 노출수">7</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">2.08</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>10</td>
+		<td class="left">프로북4</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">99</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">38</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>9</td>
+		<td class="left">ZDW-00033</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">88</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>8</td>
+		<td class="left">클러스터</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">88</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">7,677</td>
+		<td class="right num" title="구글 노출수">124</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">0.04</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>7</td>
+		<td class="left">3DX-700116</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">77</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>6</td>
+		<td class="left">3DX-700118</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">77</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>5</td>
+		<td class="left">EXEC</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">77</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">15</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">6.67</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>4</td>
+		<td class="left">Z32</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">77</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">18</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>3</td>
+		<td class="left">저렴한CAD</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">77</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">2</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">50.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>2</td>
+		<td class="left">서버납품</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">66</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">3</td>
+		<td class="right num" title="구글 노출수">1</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">33.33</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td>1</td>
+		<td class="left">DL385G11</td>
+		<td class="right num tdcolor1" title="네이버 광고금액">55</td>
+		<td class="right num" title="구글 광고금액">0</td>
+		<td class="right num tdcolor1" title="네이버 노출수">1</td>
+		<td class="right num" title="구글 노출수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭수">1</td>
+		<td class="right num" title="구글 클릭수">0</td>
+		<td class="right num tdcolor1" title="네이버 클릭율">100.00</td>
+		<td class="right num" title="구글 클릭율">0.00</td>
+	   </tr>
+	   <tr>
+		<td colspan="2" class="tdcolor">계</td>
+		<td class="right tdcolor1 num">3,995,888</td>
+		<td class="right tdcolor num">1,201,842</td>
+		<td class="right tdcolor1 num">2,084,894</td>
+		<td class="right tdcolor num">24,516</td>
+		<td class="right tdcolor1 num">8,744</td>
+		<td class="right tdcolor num">9,619</td>
+		<td class="right tdcolor1 num">0.19</td>
+		<td class="right tdcolor num">3.20</td>
+	   </tr>
+	
+	</tbody>
+</table>
+
+	<div id="btn">
+		<ul><li style="padding:0px 0px 50px">
+		<a href="javascript:history.go(-1);"><img src="img/btn_beforepage.png" border="0"></a> &nbsp; &nbsp;
+		<a href="javascript:window.close();"><img src="img/btn_winclosesmall.png" border="0"></a> &nbsp; &nbsp;
+		</li></ul>
+	</div>
+
+</div>
+</body>
+</html>

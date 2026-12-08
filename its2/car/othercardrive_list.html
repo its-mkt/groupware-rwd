@@ -1,0 +1,335 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>그룹웨어</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<!-- head 태그 안에 추가 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/pretendard.css">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@300..800&family=Bebas+Neue&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/earlyaccess/nanumgothic.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/earlyaccess/nanummyeongjo.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900" rel="stylesheet">
+<link type="text/css" rel="stylesheet" href="../include/css/default.css" />
+<script type="text/javascript" src="../include/js/lib/jquery.min.js"></script>
+<style>
+div.quick a.jisi {
+    color: #333 !important;
+}
+div.quick a.jisi:hover,
+div.quick a.jisi:active {
+    color: #0076BD !important;
+}
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<script type="text/javascript">
+function signCheckBOX(ref, event) {
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+    var options = 'width=550,height=400,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+    window.open(ref, "signCheckBoxWin", options);
+}
+function signCheckBOXB(ref, event) {
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+    var options = 'width=550,height=390,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+    window.open(ref, "signCheckBoxWin", options);
+}
+</script>
+<script type="text/javascript">
+<!--
+function calendarBox(ref) {
+	var ua = navigator.userAgent || '';
+	var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+	var w = null;
+	if (mobile) {
+		w = window.open(ref, '_blank');
+	} else {
+		if (typeof calendarWinCount === 'undefined') calendarWinCount = 0;
+		calendarWinCount++;
+		var window_left = (screen.width - 1150) / 2;
+		var window_top = (screen.height - 950) / 2;
+		if (!window_left || window_left < 0 || isNaN(window_left)) window_left = 0;
+		if (!window_top || window_top < 0 || isNaN(window_top)) window_top = 0;
+		w = window.open(ref, 'calendarWin_' + calendarWinCount, 'width=1150,height=950,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left);
+	}
+	if (!w) {
+		location.href = ref;
+	}
+	return false;
+}
+function calendarRede(today) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open("../../its/calendar_read.html?mydate="+today+"&param=$para1","calendarWin",'width=1080,height=900,scrollbars=yes,status=no,top=0,left=0,location=yes');
+}
+
+//-->
+</script>
+<div id="wrap"><!-- 현재 1820px : 2023.02.08 -->
+	<div id="header" style="width:1320px">
+		<div class="logo"><a href="../../its/index.html"><img src="../img/common/img_logo.png" /></a></div>
+		<div class="quick">
+			<ul><li>
+					<a href="javascript:void(0);" class="jisi" onclick="signCheckBOX('../../its/epay/signCheck.html?tot_lamp=0', event);"><b>전자결재 미결재건 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u><span><a href="javascript:void(0);" class="jisi" onclick="signCheckBOXB('../../its/epay/signCheckn.html?tot_lamp=0', event);">|</a></span>
+				 <a href="#" target="_blank">ITKET 바로가기</a> <span>|</span> <a href="../../its/ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+			</li></ul>
+	</div>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+li.epay { text-align:left; }
+a.jej { padding-left:10px;}
+a.jej:hover,active { color:#FF3300; }
+a.jej1 { padding-left:10px; color:#0076bd !important;}
+a.jej1:hover,active { color:#FF3300 !important; }
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #bbb;padding:9px 7px;box-shadow:5px 5px 10px #999999"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php');"><img src="../img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd style="padding-top:15px"><a href="../../its/ITS_memberview.html?ID=user043">정두빈</a>(1)</dd>
+				</dl>
+			</li>
+			<li class="epay">
+				<dl>
+					<dt style="background:#FFD8D9;">메뉴</dt>
+                                        <dd><a href="cardrive_daily.html" class="user019">차량운행일지</a></dd>
+                                        <dd><a href="cardrive_week.html" class="user019">주간 차량운행일지</a></dd>
+                                        <dd><a href="othercardrive_list.html" class="user019">자가차량 운행일지</a></dd>
+				</dl>
+			</li>
+		</ul>
+	</div>
+
+
+
+
+<style>
+li.search { padding-bottom:10px; }
+li.search input.inp_txt_100 {
+    height:28px; border:1px solid #bbb; padding:0px 10px;
+    font-family:'Lato','Pretendard','nanum Gothic',sans-serif;
+}
+li.search select.sel {
+    height:28px; border:1px solid #bbb; padding:0px 10px;
+}
+input.submit_btn {
+    border:1px solid #bbb;
+    padding:4px 10px;
+    color:#444;
+}
+input.submit_btn:hover,active {
+    border:1px solid #222;
+    background-color:#444;
+    color:#fff;
+}
+a.read { color:#999; }
+a.read:hover,active { color:#000; }
+</style>
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function carViewBOX(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/8;
+   window.open(ref,"carViewBOXWin",'width=800,height=800,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function carRegBOX(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/8;
+   window.open(ref,"carViewBOXWin",'width=800,height=800,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function openMemoBOX(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/4;
+   window.open(ref,"openMemoBOXWin",'width=700,height=700,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+
+<div id="contents" style="padding:15px;border-right">
+
+
+<div style="width:100%; padding:10px 20px; line-height:150%;">
+    <h3 style="font-size:36px;font-family:'Lato','Pretendard','NanumSquare',sans-serif; text-align:center ">
+        <span style="font-size:36px; font-family:'Lato','Pretendard','NanumSquare',sans-serif; color:#009ccc">2026년12월</span> &nbsp; 자가차량 운행일지
+    </h3><br />
+</div>
+
+<div style="width:100%">
+<ul>
+<li style="width:30%;float:left;padding-bottom:5px">
+    11월
+    <a href="othercardrive_list.html?sdate=2026-11-01&edate=2026-11-30&name1=&carname=&param=2">
+        <img src="../../its/image/month_pre.gif" border="0" align="absmiddle">
+    </a>
+    &nbsp;&nbsp;
+    <a href="othercardrive_list.html?sdate=2027-01-01&edate=2027-01-31&name1=&carname=&param=2">
+        <img src="../../its/image/month_next.gif" border="0" align="absmiddle">
+    </a>
+    01월
+</li>
+
+<li style="width:70%;float:right;text-align:right" class="search">
+    <form name="searchForm" method="get" action="othercardrive_list.html" style="display:inline; margin:0; padding:0;">
+        <select name="carname" class="sel" onchange="this.form.submit();">
+            <option value="">차량선택</option>
+<option value="22다1012">22다1012</option><option value="자가">자가</option><option value="정두서1000">정두서1000</option>        </select>
+        &nbsp; &nbsp;
+        검색기간
+        <input type="date" id="sdate" name="sdate" value="2026-12-01" class="inp_txt_100"> ~
+        <input type="date" id="edate" name="edate" value="2026-12-31" class="inp_txt_100">
+        <input type="submit" value="검색" class="submit_btn">
+        &nbsp; &nbsp;
+
+        <select name="name1" class="sel" onchange="this.form.submit();">
+            <option value="">운전자선택</option>
+            <option value='조도하' >조도하 주임</option><option value='이보온' >이보온 팀장</option><option value='정두빈' >정두빈 대리</option><option value='임부은' >임부은 과장</option><option value='박다민' >박다민 주임</option><option value='정주준' >정주준 팀장</option><option value='윤바수' >윤바수 대리</option><option value='조무준' >조무준 대리</option><option value='임나수' >임나수 차장</option><option value='장구현' >장구현 이사</option><option value='김소진' >김소진 프로</option><option value='이라린' >이라린 주임</option><option value='최추결' >최추결 대리</option><option value='조파하' >조파하 대리</option><option value='윤우인' >윤우인 차장</option><option value='김마서' >김마서 대리</option><option value='장도린' >장도린 대리</option><option value='조두준' >조두준 팀장</option><option value='장조현' >장조현 과장</option><option value='윤차설' >윤차설 차장</option><option value='김모진' >김모진 대리</option><option value='박파진' >박파진 팀장</option><option value='장무온' >장무온 대리</option><option value='최우린' >최우린 팀장</option><option value='조마은' >조마은 차장</option><option value='최로윤' >최로윤 팀장</option><option value='박마솔' >박마솔 대리</option><option value='이루수' >이루수 주임</option><option value='임라설' >임라설 주임</option><option value='박카진' >박카진 부장</option><option value='강보지' >강보지 과장</option><option value='김무윤' >김무윤 부장</option><option value='임로솔' >임로솔 팀장</option><option value='박구연' >박구연 대리</option><option value='정소설' >정소설 이사</option><option value='이보은' >이보은 대리</option><option value='정주솔' >정주솔 프로</option><option value='정마인' >정마인 주임</option><option value='윤타지' >윤타지 주임</option>        </select>
+
+
+    </form>
+</li>
+</ul>
+</div>
+
+<style type="text/css">
+table#reservition_tbl { width:100%; background:#CCC; font-size:13px; }
+table#reservition_tbl thead tr { background: linear-gradient(to bottom, #FFFFFF, #DDDDDD); }
+table#reservition_tbl thead tr th { padding:15px 0px; color:#222; }
+table#reservition_tbl tbody tr td,
+table#reservition_tbl tfoot tr td { height:50px !important; line-height:1.5; text-align:center; font-family:'Noto Sans KR',sans-serif; vertical-align:middle; }
+table#reservition_tbl tbody tr td.left,
+table#reservition_tbl tfoot tr td.left {padding:10px 0 10px 10px; text-align:left;}
+table#reservition_tbl tbody tr td.right,
+table#reservition_tbl tfoot tr td.right {padding:10px 10px 10px 0px; text-align:right;}
+table#reservition_tbl tbody tr td.num,
+table#reservition_tbl tfoot tr td.num { font-family:'Lato',sans-serif; }
+</style>
+
+<table id="reservition_tbl" border="0" cellpadding="0" cellspacing="1">
+<colgroup>
+    <col width="60px" />
+    <col width="120px" />
+    <col width="250px" />
+    <col width="100px" />
+    <col  />
+    <col width="100px" />
+    <col width="110px" />
+    <col width="110px" />
+    <col width="110px" />
+    <col width="80px" />
+    <col width="80px" />
+    <col width="70px" />
+</colgroup>
+<thead>
+    <tr>
+        <th>No.</th>
+        <th>차량번호</th>
+        <th>운행일자</th>
+        <th>운전자</th>
+        <th>고객사</th>
+        <th>운행거리</th>
+        <th>누적거리</th>
+        <th>주유량</th>
+        <th>주유비용</th>
+        <th>등록자</th>
+        <th>메모</th>
+        <th>메모답변</th>
+    </tr>
+</thead>
+<tbody>
+</tbody>
+<tfoot>
+    <tr style="background-color:#f5f5cb !important; font-weight:bold;">
+        <td colspan="5">계</td>
+        <td class="right num">0Km</td>
+        <td class="right num">-</td>
+        <td class="right num">0.000리터</td>
+        <td class="right num">0원</td>
+        <td colspan="3"></td>
+    </tr>
+</tfoot>
+</table>
+
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../../its/image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../../its/image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../../its/image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../../its/image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="../../its/image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../../its/image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../../its/image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../../its/image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>
+

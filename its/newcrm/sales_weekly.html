@@ -1,0 +1,637 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>주간 매출자료 업데이트</title>
+<style type="text/css">
+body { margin:0; padding:0; background:#fff; color:#333; }
+div#wrap { width:auto; max-width:none; margin:20px; padding-bottom:30px; overflow-x:auto; font-family:'Lato','Pretendard','Noto Sans KR',sans-serif; }
+.sw-title { text-align:left; margin:20px 0 16px; font-size:26px; font-weight:600; color:#333; }
+#sw-filter {
+  margin:0;
+  display:flex;
+  align-items:center;
+}
+#sw-filter select.selbox {
+  height:28px; border:1px solid #ccc; border-radius:4px; padding:0 8px;
+  font-size:13px; color:#333; background:#fff;
+}
+.sw-month-nav {
+  display:inline-flex; align-items:center; gap:0; padding:0; line-height:1;
+  margin-left:50px;
+}
+.sw-meet-week {
+  margin-left:30px;
+  display:inline-flex;
+  align-items:center;
+  gap:0;
+  font-size:14px;
+  font-weight:600;
+  color:#222;
+  white-space:nowrap;
+  font-family:'Noto Sans KR',sans-serif;
+}
+.sw-meet-prefix { margin-right:8px; }
+.sw-meet-week-label {
+  margin-left:7px; margin-right:7px; padding:0; min-width:0;
+  text-align:center; color:#222; font-size:14px; font-weight:600; white-space:nowrap;
+}
+.sw-month-nav-arrow {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:22px; height:24px; margin:0; padding:0; box-sizing:border-box;
+  border:1px solid #CCC; border-radius:3px; background:#F5F5F5; color:#333;
+  font-size:17px; font-family:Arial,sans-serif; font-weight:400; text-decoration:none; line-height:1;
+}
+.sw-month-nav-arrow:hover { background:#E1E1E1; border-color:#AAA; color:#111; }
+.sw-month-nav-label {
+  margin-left:7px; margin-right:7px; padding:0; min-width:0;
+  text-align:center; color:#222; font-size:14px; font-weight:600; white-space:nowrap;
+}
+#swTable { width:auto; border-collapse:collapse; table-layout:fixed; border:2px solid #000; }
+#swTable col.sw-col-gap { width:10px !important; }
+#swTable thead th.sw-memo-gap { width:10px !important; }
+#swTable th, #swTable td {
+  border:1px solid #ccc; padding:6px 8px; font-size:12px; vertical-align:middle;
+}
+#swTable thead th {
+  background:#f2f3f4; font-size:13px; font-weight:bold; text-align:center; height:30px; color:#333;
+  border-bottom:1px solid #000;
+}
+#swTable thead th:first-child { border-right:1px solid #000; }
+#swTable thead th:nth-child(2) { border-right:1px solid #000; }
+#swTable thead th:last-child { border-right:1px solid #000; }
+/* major verticals #000 (thead + tbody) */
+#swTable thead th:nth-child(3),
+#swTable td.sw-target { border-right:1px solid #000; }
+#swTable thead th:nth-child(4),
+#swTable td.sw-mtd { border-right:1px solid #000; }
+#swTable thead th:nth-child(5),
+#swTable td.sw-togo { border-right:1px solid #000; }
+#swTable thead th:nth-child(11) {
+  position:relative; z-index:3;
+  border-top:2px solid #f00 !important;
+  border-left:2px solid #f00 !important;
+  border-right:2px solid #f00 !important;
+  border-bottom:2px solid #f00 !important;
+}
+#swTable thead th:nth-child(11):before {
+  content:''; position:absolute; left:-2px; right:-2px; top:-2px;
+  height:2px; background:#f00; z-index:4;
+}
+.sw-table-wrap { position:relative; display:inline-block; max-width:100%; vertical-align:top; }
+.sw-unit {
+  text-align:right;
+  font-size:12px;
+  color:#333;
+  margin:0 0 4px 0;
+  padding:0;
+  font-family:'Noto Sans KR',sans-serif;
+  white-space:nowrap;
+}
+#swTable thead th.sw-memo-h { font-size:12px; line-height:1.25; padding:4px 2px; word-break:keep-all; background:#fff; }
+#swTable thead th.sw-memo-g { border-top:2px solid #000; border-bottom:1px solid #000; border-right:1px dotted #999; }
+#swTable thead th.sw-memo-g-first { border-left:none; }
+#swTable thead th.sw-memo-g-last { border-right:2px solid #000; }
+#swTable thead th.sw-memo-wow {
+  border:2px solid #000 !important;
+  background:#fff !important;
+  text-align:right !important;
+  padding-right:10px !important;
+}
+#swTable thead th.sw-memo-g-first { border-left:none; } /* red from close right */
+#swTable td.sw-memo-g-first { border-left:none; }
+#swTable td.sw-memo-g { border-right:1px dotted #999; }
+#swTable td.sw-memo-g-first { border-left:none; }
+#swTable td.sw-memo-g-last { border-right:2px solid #000; }
+#swTable td.sw-memo-wow {
+  border-left:2px solid #000 !important;
+  border-right:2px solid #000 !important;
+  background:#fff;
+  text-align:right !important;
+  padding-right:10px !important;
+}
+#swTable td.sw-memo-wow.sw-wow-neg {
+  color:#c00 !important;
+}
+/* empty spacer: 10px, no lines (esp. top/bottom) so left/right look separated */
+#swTable th.sw-memo-gap,
+#swTable td.sw-memo-gap {
+  width:10px !important;
+  min-width:10px !important;
+  max-width:10px !important;
+  padding:0 !important;
+  border:none !important;
+  background:#fff !important;
+  font-size:0 !important;
+  line-height:0 !important;
+  position:relative;
+  overflow:visible !important;
+}
+#swTable .sw-gap-pad { display:block; width:10px; height:1px; overflow:hidden; }
+/* cover table outer top/bottom border only over the spacer */
+#swTable thead th.sw-memo-gap:before {
+  content:'';
+  position:absolute;
+  left:0; right:0; top:-3px;
+  height:6px;
+  background:#fff;
+  z-index:6;
+}
+#swTable tbody tr.sw-grand td.sw-memo-gap:after {
+  content:'';
+  position:absolute;
+  left:0; right:0; bottom:-3px;
+  height:6px;
+  background:#fff;
+  z-index:6;
+}
+#swTable tbody tr:first-child td.sw-memo-g { border-top:1px solid #000; }
+#swTable tbody tr.sw-grand td.sw-memo-g { border-bottom:2px solid #000; }
+#swTable tbody tr:first-child td.sw-memo-wow { border-top:2px solid #000; }
+#swTable tbody tr.sw-grand td.sw-memo-wow { border-bottom:2px solid #000; }
+#swTable td.num { text-align:right; font-family:'Lato',sans-serif; }
+#swTable td.left { text-align:left; }
+#swTable td.sw-mem-name { text-align:right; padding-right:10px; font-weight:bold; border-right:1px solid #000; background:transparent; }
+#swTable tr.sw-team td { font-weight:700; }
+/* team row numbers: +1px, heaviest; member numbers: same size, heaviest */
+#swTable tr.sw-team > td.num,
+#swTable tr.sw-sum-hq > td.num,
+#swTable tr.sw-tech > td.num,
+#swTable tr.sw-grand > td.num {
+  font-size:13px !important;
+  font-weight:900 !important;
+}
+#swTable tr.sw-mem > td.num {
+  font-weight:900 !important;
+}
+#swTable tr.sw-team > td {
+  border-top:1px solid #000 !important;
+  border-bottom:1px solid #000 !important;
+  position:relative;
+}
+/* paint top #000 over previous row's #ccc (border-collapse) */
+#swTable tr.sw-team > td:not(.sw-memo-gap):before {
+  content:'';
+  position:absolute;
+  left:0; right:0;
+  top:-1px;
+  height:1px;
+  background:#000;
+  z-index:3;
+  pointer-events:none;
+}
+#swTable tr.sw-team > td.sw-memo-gap {
+  border-top:none !important;
+  border-bottom:none !important;
+}
+#swTable tr.sw-team > td.sw-memo-gap:before { content:none; }
+#swTable tr.sw-mem-last > td {
+  border-bottom:1px solid #000 !important;
+}
+#swTable tr.sw-mem-last > td.sw-memo-gap {
+  border-bottom:none !important;
+}
+#swTable tr.sw-team > td:not(.sw-memo-gap):not(.sw-div) {
+  background:#fff6ad !important;
+}
+#swTable tr.sw-team td.sw-team-name,
+#swTable tr.sw-tech td.sw-team-name {
+  background:#fff6ad; font-size:13px; font-weight:bold; border-right:1px solid #000;
+}
+#swTable tr.sw-sum-hq td.left { border-right:1px solid #000; }
+#swTable tr.sw-sum-hq td { font-weight:700; }
+#swTable tr.sw-tech td { font-weight:700; }
+#swTable tr.sw-tech td.left { font-size:13px; font-weight:bold; border-right:1px solid #000; }
+#swTable tr.sw-grand td { font-weight:700; }
+#swTable td.sw-div { text-align:center; font-size:13px; font-weight:bold; border-right:1px solid #000; background:#ffffff !important; }
+#swTable td.sw-target { background:transparent; }
+#swTable td.sw-mtd { background:#e2efda; }
+#swTable tr.sw-sum-hq td.sw-mtd,
+#swTable tr.sw-tech td.sw-mtd,
+#swTable tr.sw-grand td.sw-mtd { background:#e2efda; }
+.sw-fc-arrow {
+  display:inline-block; position:static; margin-right:1px;
+  font-size:11px; line-height:1; vertical-align:middle;
+  cursor:pointer !important;
+}
+.sw-fc-plus {
+  font-size:10px; font-weight:bold; line-height:1;
+  vertical-align:super; margin-left:-1px;
+}
+.sw-fc-up { color:#ce1586; cursor:pointer !important; }
+.sw-fc-down { color:#2187f9; cursor:pointer !important; }
+#swTable td.sw-w { position:relative; overflow:visible; }
+.sw-fc-tip {
+  display:none; position:absolute; left:100%; top:0;
+  bottom:auto; transform:none; z-index:50;
+  width:250px; max-width:250px; padding:8px 10px;
+  background:#F5F5F5; color:#000; font-size:12px; font-weight:normal;
+  line-height:1.35; text-align:left; white-space:normal; word-break:break-all;
+  border:1px solid #333; border-radius:3px;
+  cursor:pointer !important;
+  box-sizing:border-box;
+}
+.sw-fc-tip:before {
+  content:''; position:absolute; right:100%; top:10px;
+  border:7px solid transparent; border-right-color:#333;
+}
+.sw-fc-tip:after {
+  content:''; position:absolute; right:100%; top:11px;
+  border:6px solid transparent; border-right-color:#F5F5F5;
+}
+.sw-fc-tip-empty { color:#c00 !important; }
+.sw-fc-arrow:hover .sw-fc-tip { display:block; }
+#swTable tr.sw-sum-hq td.sw-w,
+#swTable tr.sw-tech td.sw-w,
+#swTable tr.sw-grand td.sw-w { background:#f4f0c0; }
+#swTable tr.sw-sum-hq td.sw-close,
+#swTable tr.sw-tech td.sw-close { background:#ffcf3e; }
+#swTable tr.sw-grand td.sw-close { background:#FFFF00 !important; }
+#swTable td.sw-togo { background:transparent; }
+#swTable td.sw-w { background:#f4f0c0; }
+#swTable td.sw-close {
+  background:#ffcf3e;
+  font-weight:700;
+  border-top-color:#ccc;
+  border-bottom-color:#ccc;
+  border-left:2px solid #f00 !important;
+  border-right:2px solid #f00 !important;
+}
+#swTable tbody tr:first-child td.sw-close {
+  border-top:1px solid #f00 !important;
+}
+#swTable tbody tr.sw-grand td.sw-close,
+#swTable tr.sw-grand > td.sw-close {
+  border-bottom:2px solid #f00 !important;
+}
+/* sw-bottom-summary: match attachment ? thick above tech + bottom of grand */
+#swTable tr.sw-sum-hq > td {
+  border-top:2px solid #000 !important;
+  border-bottom:2px solid #000 !important;
+  background:#fff;
+}
+#swTable tr.sw-tech > td {
+  border-top:2px solid #000 !important;
+  border-bottom:1px solid #000 !important;
+  background:#c9e6ff !important;
+}
+#swTable tr.sw-grand > td {
+  border-top:2px solid #000 !important;
+  border-bottom:2px solid #000 !important;
+  background:#d9fbbb !important;
+}
+#swTable tr.sw-grand > td.sw-close {
+  position:relative; z-index:3;
+  background:#FFFF00 !important;
+  border-left:2px solid #f00 !important;
+  border-right:2px solid #f00 !important;
+  border-bottom:2px solid #f00 !important;
+}
+#swTable tr.sw-grand > td.sw-close:after {
+  content:''; position:absolute; left:-2px; right:-2px; bottom:-2px;
+  height:2px; background:#f00; z-index:4;
+}
+/* tech / grand full-row backgrounds */
+#swTable tr.sw-tech > td,
+#swTable tr.sw-tech > td.sw-mtd,
+#swTable tr.sw-tech > td.sw-w,
+#swTable tr.sw-tech > td.sw-close,
+#swTable tr.sw-tech > td.sw-team-name,
+#swTable tr.sw-tech > td.sw-memo-wow,
+#swTable tr.sw-tech > td.sw-div {
+  background:#c9e6ff !important;
+}
+#swTable tr.sw-grand > td,
+#swTable tr.sw-grand > td.sw-mtd,
+#swTable tr.sw-grand > td.sw-w,
+#swTable tr.sw-grand > td.sw-memo-wow,
+#swTable tr.sw-grand > td.sw-div {
+  background:#d9fbbb !important;
+}
+#swTable tr.sw-tech > td.sw-memo-gap,
+#swTable tr.sw-grand > td.sw-memo-gap {
+  background:#fff !important;
+}
+/* leftmost #000 2px (outer edge; sum-hq uses rowspan sw-div) */
+#swTable { border-left:2px solid #000 !important; }
+#swTable td.sw-div,
+#swTable tr.sw-tech > td:first-child,
+#swTable tr.sw-grand > td:first-child {
+  border-left:2px solid #000 !important;
+}
+/* keep colored measure cols on summary rows */
+#swTable tr.sw-sum-hq > td.sw-mtd,
+#swTable tr.sw-tech > td.sw-mtd,
+#swTable tr.sw-grand > td.sw-mtd { background:#e2efda; }
+#swTable tr.sw-sum-hq > td.sw-w,
+#swTable tr.sw-tech > td.sw-w,
+#swTable tr.sw-grand > td.sw-w { background:#f4f0c0; }
+#swTable tr.sw-sum-hq > td.sw-close,
+#swTable tr.sw-tech > td.sw-close {
+  background:#ffcf3e;
+  border-left:2px solid #f00 !important;
+  border-right:2px solid #f00 !important;
+}
+#swTable tr.sw-grand > td.sw-close {
+  background:#FFFF00 !important;
+  border-left:2px solid #f00 !important;
+  border-right:2px solid #f00 !important;
+}
+#swTable tr.sw-tech > td.sw-team-name { background:#c9e6ff !important; }
+/* spacer: no lines through gap (incl. summary rows) */
+#swTable tr.sw-sum-hq > td.sw-memo-gap,
+#swTable tr.sw-tech > td.sw-memo-gap,
+#swTable tr.sw-grand > td.sw-memo-gap,
+#swTable tbody td.sw-memo-gap {
+  border:none !important;
+  border-top:none !important;
+  border-bottom:none !important;
+  border-left:none !important;
+  border-right:none !important;
+  background:#fff !important;
+  box-shadow:none !important;
+}
+#swTable tbody td.sw-memo-gap:before {
+  content:'';
+  position:absolute;
+  left:0; right:0;
+  top:-2px; bottom:-2px;
+  background:#fff;
+  z-index:5;
+  pointer-events:none;
+}
+/* WoW box on summary rows */
+#swTable tr.sw-sum-hq > td.sw-memo-wow {
+  border-left:2px solid #000 !important;
+  border-right:2px solid #000 !important;
+  border-top:2px solid #000 !important;
+  border-bottom:2px solid #000 !important;
+  background:#fff !important;
+}
+#swTable tr.sw-tech > td.sw-memo-wow {
+  border-left:2px solid #000 !important;
+  border-right:2px solid #000 !important;
+  border-top:2px solid #000 !important;
+  border-bottom:1px solid #000 !important;
+  background:#fff !important;
+}
+#swTable tr.sw-grand > td.sw-memo-wow {
+  border-left:2px solid #000 !important;
+  border-right:2px solid #000 !important;
+  border-top:2px solid #000 !important;
+  border-bottom:2px solid #000 !important;
+  background:#fff !important;
+}
+#swTable tr.sw-sum-hq > td.sw-memo-g-last,
+#swTable tr.sw-tech > td.sw-memo-g-last,
+#swTable tr.sw-grand > td.sw-memo-g-last {
+  border-right:2px solid #000 !important;
+}
+/* summary rows: interior verticals #ccc; major separators #000 (YOY 2px) */
+#swTable tr.sw-sum-hq > td.sw-w,
+#swTable tr.sw-tech > td.sw-w {
+  border-left-color:#ccc !important;
+  border-right-color:#ccc !important;
+}
+/* label / goal / MTD / ToGo major rights */
+#swTable tr.sw-sum-hq > td.left,
+#swTable tr.sw-tech > td.sw-div,
+#swTable tr.sw-tech > td.sw-team-name,
+#swTable tr.sw-sum-hq > td.sw-target,
+#swTable tr.sw-tech > td.sw-target,
+#swTable tr.sw-sum-hq > td.sw-mtd,
+#swTable tr.sw-tech > td.sw-mtd,
+#swTable tr.sw-sum-hq > td.sw-togo,
+#swTable tr.sw-tech > td.sw-togo {
+  border-right:1px solid #000 !important;
+}
+#swTable tr.sw-sum-hq > td.sw-close,
+#swTable tr.sw-tech > td.sw-close,
+#swTable tr.sw-grand > td.sw-close {
+  border-left:2px solid #f00 !important;
+  border-right:2px solid #f00 !important;
+}
+/* memo internals dotted; YOY (g-last) stays 2px #000 ? exclude g-last from dotted */
+#swTable tr.sw-sum-hq > td.sw-memo-g:not(.sw-memo-g-last),
+#swTable tr.sw-tech > td.sw-memo-g:not(.sw-memo-g-last),
+#swTable tr.sw-grand > td.sw-memo-g:not(.sw-memo-g-last) {
+  border-right:1px dotted #999 !important;
+}
+#swTable tr.sw-sum-hq > td.sw-memo-g-last,
+#swTable tr.sw-tech > td.sw-memo-g-last,
+#swTable tr.sw-grand > td.sw-memo-g-last {
+  border-right:2px solid #000 !important;
+}
+#swTable tr.sw-sum-hq > td.sw-memo-wow,
+#swTable tr.sw-tech > td.sw-memo-wow,
+#swTable tr.sw-grand > td.sw-memo-wow {
+  border-left:2px solid #000 !important;
+  border-right:2px solid #000 !important;
+}
+#swTable td.sw-div,
+#swTable tr.sw-tech > td:first-child,
+#swTable tr.sw-grand > td:first-child {
+  border-left:2px solid #000 !important;
+}
+#swTable tr.sw-sum-hq > td.sw-memo-gap,
+#swTable tr.sw-tech > td.sw-memo-gap,
+#swTable tr.sw-grand > td.sw-memo-gap {
+  border:none !important;
+}
+/* online monthly sales tables */
+.sw-online-monthly { margin-top:28px; width:1505px; max-width:none; overflow-x:visible; }
+.sw-ol-table-wrap { display:block; width:1505px; min-width:1505px; max-width:none; vertical-align:top; }
+.sw-ol-headrow {
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:16px; margin:18px 0 13px 0;
+}
+.sw-ol-unit {
+  text-align:right;
+  font-size:12px;
+  color:#333;
+  margin:0;
+  padding:0;
+  font-family:'Noto Sans KR',sans-serif;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.sw-ol-title {
+  margin:0; padding:0;
+  font-size:20px; font-weight:700; color:#222;
+  font-family:'Lato','Pretendard','Noto Sans KR',sans-serif;
+  flex:1; min-width:0;
+}
+.sw-ol-table {
+  border-collapse:collapse; width:1505px !important; min-width:1505px !important; max-width:none !important; table-layout:fixed;
+  border:1px solid #000; font-size:12px;
+  font-family:'Noto Sans KR',sans-serif;
+}
+.sw-ol-table col.sw-ol-col-hq { width:80px !important; }
+.sw-ol-table col.sw-ol-col-team { width:95px !important; }
+.sw-ol-table th.sw-ol-cat, .sw-ol-table td.sw-ol-cat { width:80px !important; min-width:80px !important; max-width:80px !important; }
+.sw-ol-table th.sw-ol-cust, .sw-ol-table td.sw-ol-cust { width:95px !important; min-width:95px !important; max-width:95px !important; }
+.sw-ol-table col.sw-ol-col-m { width:100px !important; }
+.sw-ol-table col.sw-ol-col-sum { width:130px !important; }
+.sw-ol-table thead th.sw-ol-m,
+.sw-ol-table tbody td.sw-ol-m {
+  width:100px !important; min-width:100px !important; max-width:100px !important;
+  border-right:1px solid #000 !important;
+}
+.sw-ol-table th.sw-ol-sumcol, .sw-ol-table td.sw-ol-sumcol {
+  width:130px !important; min-width:130px !important; max-width:130px !important;
+}
+.sw-ol-table th, .sw-ol-table td {
+  border:1px solid #ccc; padding:6px 8px; vertical-align:middle; height:30px;
+  box-sizing:border-box;
+}
+.sw-ol-table thead th,
+.sw-ol-table tr.sw-ol-head th {
+  background:#f2f3f4; text-align:center; font-weight:700;
+  border:1px solid #000;
+}
+.sw-ol-table tr.sw-ol-head td.sw-ol-cat,
+.sw-ol-table td.sw-ol-cat {
+  background:#fff !important;
+  color:#1565c0;
+  font-weight:700;
+  text-align:center;
+  vertical-align:middle;
+  border:1px solid #000 !important;
+}
+.sw-ol-table td.num { text-align:right; font-family:'Lato',sans-serif; }
+.sw-ol-table td.left { text-align:left; }
+.sw-ol-table td.sw-ol-cat {
+  text-align:center; font-weight:700; color:#1565c0;
+  border:1px solid #000; white-space:nowrap;
+}
+.sw-ol-table td.sw-ol-cust, .sw-ol-table th.sw-ol-cust {
+  border-left:1px solid #000; border-right:1px solid #000;
+  white-space:nowrap; width:95px !important; min-width:95px !important; max-width:95px !important;
+}
+.sw-ol-table tr.sw-ol-data > td {
+  border-top:1px solid #000;
+  border-bottom:1px solid #000;
+}
+.sw-ol-table tr.sw-ol-data:first-of-type > td { border-top:1px solid #000; }
+.sw-ol-table tr.sw-ol-sum td {
+  font-weight:700;
+  border-top:1px solid #000;
+  border-bottom:1px solid #000;
+}
+.sw-ol-table th.sw-ol-hl, .sw-ol-table td.sw-ol-hl { background:#fff200; }
+.sw-ol-table th.sw-ol-sumcol,
+.sw-ol-table td.sw-ol-sumcol {
+  border-right:1px solid #000 !important;
+}
+
+</style>
+<script type="text/javascript">
+function openReasonView(el) {
+  if (!el) { return; }
+  var ixno = el.getAttribute('data-ixno') || '0';
+  var src = "#"'data-src') || 'forecast';
+  var name = el.getAttribute('data-name') || '';
+  var yyyy = el.getAttribute('data-yyyy') || '';
+  var mm = el.getAttribute('data-mm') || '';
+  var week = el.getAttribute('data-week') || '';
+  var url = 'reason_view.html?popup=1'
+    + '&ixno=' + encodeURIComponent(ixno)
+    + '&src=' + encodeURIComponent(src)
+    + '&name=' + encodeURIComponent(name)
+    + '&yyyy=' + encodeURIComponent(yyyy)
+    + '&mm=' + encodeURIComponent(mm)
+    + '&week=' + encodeURIComponent(week);
+  var w = 400, h = 300;
+  var left = Math.max(0, Math.round((screen.width - w) / 2));
+  var top = Math.max(0, Math.round((screen.height - h) / 2));
+  window.open(url, 'reasonViewWin',
+    'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',scrollbars=yes,resizable=yes');
+}
+</script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap">
+  <p class="sw-title">주간 매출자료 업데이트</p>
+    <div id="sw-filter">
+    <form method="get" action="" accept-charset="utf-8" style="margin:0;padding:0;display:inline;">
+      <input type="hidden" name="mm" value="12" />
+      <select name="yyyy" class="selbox" onchange="this.form.submit();">
+<option value="2027">2027</option><option value="2026" selected>2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option>      </select>
+    </form>
+    <div class="sw-month-nav" aria-label="month">
+      <a class="sw-month-nav-arrow" href="sales_weekly.html?yyyy=2026&mm=11" title="prev">&#8249;</a>
+      <span class="sw-month-nav-label">12월</span>
+      <a class="sw-month-nav-arrow" href="sales_weekly.html?yyyy=2027&mm=01" title="next">&#8250;</a>
+    </div>
+    <span class="sw-meet-week">
+      <span class="sw-meet-prefix">회의주간 :</span>
+      <a class="sw-month-nav-arrow" href="sales_weekly.html?yyyy=2026&mm=12&wk=1" title="prev week">&#8249;</a>
+      <span class="sw-meet-week-label">2주차</span>
+      <a class="sw-month-nav-arrow" href="sales_weekly.html?yyyy=2026&mm=12&wk=3" title="next week">&#8250;</a>
+    </span>
+  </div>
+
+
+  <!-- sw_isr_cnt:7 --><div class="sw-table-wrap">
+  <div class="sw-unit">단위: 100만원</div>
+  <table id="swTable" summary="weekly sales">
+    <colgroup>
+      <col style="width:100px" />
+      <col style="width:110px" />
+      <col style="width:80px" />
+      <col style="width:100px" />
+      <col style="width:80px" />
+      <col style="width:80px" />
+      <col style="width:80px" />
+      <col style="width:80px" />
+      <col style="width:80px" />
+      <col style="width:80px" />
+      <col style="width:100px" />
+      <col style="width:100px" />
+      <col style="width:80px" />
+      <col style="width:80px" />
+      <col style="width:80px" />
+      <col style="width:80px" />
+      <col class="sw-col-gap" style="width:10px" />
+      <col style="width:100px" />
+    </colgroup>
+    <thead>
+      <tr>
+        <th>본부</th>
+        <th>팀</th>
+        <th>12월 목표</th>
+        <th>MTD(현매출)</th>
+        <th>To Go</th>
+<th>W1(12/1)</th><th>W2(12/8)</th><th>W3(12/15)</th><th>W4(12/22)</th><th>W5(12/29)</th>        <th>12월 마감예상</th>
+        <th class="sw-memo-h sw-memo-g sw-memo-g-first">MTD %</th>
+        <th class="sw-memo-h sw-memo-g">마감진도율</th>
+        <th class="sw-memo-h sw-memo-g">11월마감</th>
+        <th class="sw-memo-h sw-memo-g">FY25 12월</th>
+        <th class="sw-memo-h sw-memo-g sw-memo-g-last">YOY %</th>
+        <th class="sw-memo-gap" width="10" aria-hidden="true"><span class="sw-gap-pad"></span></th>
+        <th class="sw-memo-h sw-memo-wow">WoW FCST 변화</th>
+      </tr>
+    </thead>
+    <tbody>
+<tr class="sw-team"><td class="sw-div" rowspan="23">영업본부</td><td class="left sw-team-name">본부</td><td class="num sw-target">140</td><td class="num sw-mtd">2</td><td class="num sw-togo">58</td><td class="num sw-w">60</td><td class="num sw-w">60</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">60</td><td class="num sw-memo-g sw-memo-g-first">3%</td><td class="num sw-memo-g">3%</td><td class="num sw-memo-g">46</td><td class="num sw-memo-g">137</td><td class="num sw-memo-g sw-memo-g-last">75%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-mem"><td class="sw-mem-name">강오지</td><td class="num sw-target">50</td><td class="num sw-mtd">2</td><td class="num sw-togo">48</td><td class="num sw-w">50</td><td class="num sw-w">50</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">50</td><td class="num sw-memo-g sw-memo-g-first">4%</td><td class="num sw-memo-g">4%</td><td class="num sw-memo-g">46</td><td class="num sw-memo-g">137</td><td class="num sw-memo-g sw-memo-g-last">62%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-mem sw-mem-last"><td class="sw-mem-name">장구현</td><td class="num sw-target">90</td><td class="num sw-mtd"></td><td class="num sw-togo">10</td><td class="num sw-w">10</td><td class="num sw-w">10</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">10</td><td class="num sw-memo-g sw-memo-g-first">0%</td><td class="num sw-memo-g">0%</td><td class="num sw-memo-g"></td><td class="num sw-memo-g"></td><td class="num sw-memo-g sw-memo-g-last"></td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-team"><td class="left sw-team-name">ISR팀</td><td class="num sw-target">870</td><td class="num sw-mtd">273</td><td class="num sw-togo">512</td><td class="num sw-w">755</td><td class="num sw-w">785</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">785</td><td class="num sw-memo-g sw-memo-g-first">35%</td><td class="num sw-memo-g">35%</td><td class="num sw-memo-g">1,053</td><td class="num sw-memo-g">816</td><td class="num sw-memo-g sw-memo-g-last">5%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">30</td></tr><tr class="sw-mem"><td class="sw-mem-name">박파진</td><td class="num sw-target">300</td><td class="num sw-mtd">7</td><td class="num sw-togo">43</td><td class="num sw-w">50</td><td class="num sw-w">50</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">50</td><td class="num sw-memo-g sw-memo-g-first">14%</td><td class="num sw-memo-g">14%</td><td class="num sw-memo-g">8</td><td class="num sw-memo-g">177</td><td class="num sw-memo-g sw-memo-g-last">-69%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-mem"><td class="sw-mem-name">윤차설</td><td class="num sw-target">270</td><td class="num sw-mtd">86</td><td class="num sw-togo">154</td><td class="num sw-w">240</td><td class="num sw-w">240</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">240</td><td class="num sw-memo-g sw-memo-g-first">36%</td><td class="num sw-memo-g">36%</td><td class="num sw-memo-g">187</td><td class="num sw-memo-g">196</td><td class="num sw-memo-g sw-memo-g-last">52%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-mem"><td class="sw-mem-name">임부은</td><td class="num sw-target">100</td><td class="num sw-mtd">79</td><td class="num sw-togo">151</td><td class="num sw-w">200</td><td class="num sw-w"><span class="sw-fc-arrow sw-fc-up" style="cursor:pointer;" onclick="openReasonView(this);return false;" data-ixno="441" data-src="forecast/index.html" data-name="임부은" data-yyyy="2026" data-mm="12" data-week="2">&#11014;<span class="sw-fc-tip sw-fc-tip-empty">사유 미등록</span></span>230</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">230</td><td class="num sw-memo-g sw-memo-g-first">34%</td><td class="num sw-memo-g">34%</td><td class="num sw-memo-g">283</td><td class="num sw-memo-g">103</td><td class="num sw-memo-g sw-memo-g-last">94%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">30</td></tr><tr class="sw-mem"><td class="sw-mem-name">조파하</td><td class="num sw-target">100</td><td class="num sw-mtd">94</td><td class="num sw-togo">56</td><td class="num sw-w">150</td><td class="num sw-w">150</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">150</td><td class="num sw-memo-g sw-memo-g-first">63%</td><td class="num sw-memo-g">63%</td><td class="num sw-memo-g">104</td><td class="num sw-memo-g">137</td><td class="num sw-memo-g sw-memo-g-last">162%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-mem"><td class="sw-mem-name">김모진</td><td class="num sw-target">100</td><td class="num sw-mtd"></td><td class="num sw-togo">100</td><td class="num sw-w">100</td><td class="num sw-w">100</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">100</td><td class="num sw-memo-g sw-memo-g-first">0%</td><td class="num sw-memo-g">0%</td><td class="num sw-memo-g">453</td><td class="num sw-memo-g">201</td><td class="num sw-memo-g sw-memo-g-last">243%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-mem"><td class="sw-mem-name">조도하</td><td class="num sw-target"></td><td class="num sw-mtd">7</td><td class="num sw-togo">3</td><td class="num sw-w">10</td><td class="num sw-w">10</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">10</td><td class="num sw-memo-g sw-memo-g-first">70%</td><td class="num sw-memo-g">70%</td><td class="num sw-memo-g">109</td><td class="num sw-memo-g"></td><td class="num sw-memo-g sw-memo-g-last"></td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-mem sw-mem-last"><td class="sw-mem-name">정마인</td><td class="num sw-target"></td><td class="num sw-mtd"></td><td class="num sw-togo">5</td><td class="num sw-w">5</td><td class="num sw-w">5</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">5</td><td class="num sw-memo-g sw-memo-g-first">0%</td><td class="num sw-memo-g">0%</td><td class="num sw-memo-g">4</td><td class="num sw-memo-g"></td><td class="num sw-memo-g sw-memo-g-last"></td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-team"><td class="left sw-team-name">온라인사업팀</td><td class="num sw-target">510</td><td class="num sw-mtd">127</td><td class="num sw-togo">403</td><td class="num sw-w">530</td><td class="num sw-w">530</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">530</td><td class="num sw-memo-g sw-memo-g-first">24%</td><td class="num sw-memo-g">24%</td><td class="num sw-memo-g">896</td><td class="num sw-memo-g">516</td><td class="num sw-memo-g sw-memo-g-last">131%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-mem"><td class="sw-mem-name">임로솔</td><td class="num sw-target">180</td><td class="num sw-mtd">113</td><td class="num sw-togo">137</td><td class="num sw-w">250</td><td class="num sw-w">250</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">250</td><td class="num sw-memo-g sw-memo-g-first">45%</td><td class="num sw-memo-g">45%</td><td class="num sw-memo-g">647</td><td class="num sw-memo-g">260</td><td class="num sw-memo-g sw-memo-g-last">133%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-mem"><td class="sw-mem-name">윤우인</td><td class="num sw-target">30</td><td class="num sw-mtd"></td><td class="num sw-togo">60</td><td class="num sw-w">60</td><td class="num sw-w">60</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">60</td><td class="num sw-memo-g sw-memo-g-first">0%</td><td class="num sw-memo-g">0%</td><td class="num sw-memo-g">49</td><td class="num sw-memo-g">66</td><td class="num sw-memo-g sw-memo-g-last">0%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-mem sw-mem-last"><td class="sw-mem-name">오픈마켓</td><td class="num sw-target">300</td><td class="num sw-mtd">14</td><td class="num sw-togo">206</td><td class="num sw-w">220</td><td class="num sw-w">220</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">220</td><td class="num sw-memo-g sw-memo-g-first">6%</td><td class="num sw-memo-g">6%</td><td class="num sw-memo-g">200</td><td class="num sw-memo-g">189</td><td class="num sw-memo-g sw-memo-g-last">198%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-team"><td class="left sw-team-name">영업지원팀</td><td class="num sw-target">50</td><td class="num sw-mtd"></td><td class="num sw-togo">50</td><td class="num sw-w">50</td><td class="num sw-w">50</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">50</td><td class="num sw-memo-g sw-memo-g-first">0%</td><td class="num sw-memo-g">0%</td><td class="num sw-memo-g">56</td><td class="num sw-memo-g">75</td><td class="num sw-memo-g sw-memo-g-last">50%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-mem sw-mem-last"><td class="sw-mem-name">이보온</td><td class="num sw-target">50</td><td class="num sw-mtd"></td><td class="num sw-togo">50</td><td class="num sw-w">50</td><td class="num sw-w">50</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">50</td><td class="num sw-memo-g sw-memo-g-first">0%</td><td class="num sw-memo-g">0%</td><td class="num sw-memo-g">56</td><td class="num sw-memo-g">75</td><td class="num sw-memo-g sw-memo-g-last">50%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-team"><td class="left sw-team-name">DataScience팀</td><td class="num sw-target">6,722</td><td class="num sw-mtd">8</td><td class="num sw-togo">1,447</td><td class="num sw-w">4,556</td><td class="num sw-w">6,582</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">6,582</td><td class="num sw-memo-g sw-memo-g-first">0%</td><td class="num sw-memo-g">0%</td><td class="num sw-memo-g">776</td><td class="num sw-memo-g">7,080</td><td class="num sw-memo-g sw-memo-g-last">19%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">185</td></tr><tr class="sw-mem"><td class="sw-mem-name">최로윤</td><td class="num sw-target">270</td><td class="num sw-mtd"></td><td class="num sw-togo">520</td><td class="num sw-w">430</td><td class="num sw-w"><span class="sw-fc-arrow sw-fc-up" style="cursor:pointer;" onclick="openReasonView(this);return false;" data-ixno="449" data-src="forecast/index.html" data-name="최로윤" data-yyyy="2026" data-mm="12" data-week="2">&#11014;<span class="sw-fc-tip sw-fc-tip-empty">사유 미등록</span></span>520</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">520</td><td class="num sw-memo-g sw-memo-g-first">0%</td><td class="num sw-memo-g">0%</td><td class="num sw-memo-g">305</td><td class="num sw-memo-g">173</td><td class="num sw-memo-g sw-memo-g-last">55%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">90</td></tr><tr class="sw-mem"><td class="sw-mem-name">김무윤</td><td class="num sw-target">300</td><td class="num sw-mtd">2</td><td class="num sw-togo">148</td><td class="num sw-w">150</td><td class="num sw-w">150</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">150</td><td class="num sw-memo-g sw-memo-g-first">1%</td><td class="num sw-memo-g">1%</td><td class="num sw-memo-g">174</td><td class="num sw-memo-g">430</td><td class="num sw-memo-g sw-memo-g-last">-13%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-mem"><td class="sw-mem-name">박카진</td><td class="num sw-target">250</td><td class="num sw-mtd"></td><td class="num sw-togo">935</td><td class="num sw-w">840</td><td class="num sw-w"><span class="sw-fc-arrow sw-fc-up" style="cursor:pointer;" onclick="openReasonView(this);return false;" data-ixno="450" data-src="forecast/index.html" data-name="박카진" data-yyyy="2026" data-mm="12" data-week="2">&#11014;<span class="sw-fc-tip sw-fc-tip-empty">사유 미등록</span></span>935</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">935</td><td class="num sw-memo-g sw-memo-g-first">0%</td><td class="num sw-memo-g">0%</td><td class="num sw-memo-g">23</td><td class="num sw-memo-g">370</td><td class="num sw-memo-g sw-memo-g-last">2%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">95</td></tr><tr class="sw-mem sw-mem-last"><td class="sw-mem-name">임나수</td><td class="num sw-target">270</td><td class="num sw-mtd">6</td><td class="num sw-togo">304</td><td class="num sw-w">310</td><td class="num sw-w">310</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">310</td><td class="num sw-memo-g sw-memo-g-first">2%</td><td class="num sw-memo-g">2%</td><td class="num sw-memo-g">274</td><td class="num sw-memo-g">207</td><td class="num sw-memo-g sw-memo-g-last">39%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td></tr><tr class="sw-sum-hq"><td class="left">영업본부 합계</td><td class="num sw-target">5,212</td><td class="num sw-mtd">410</td><td class="num sw-togo">4,860</td><td class="num sw-w">7,742</td><td class="num sw-w">7,449</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">7,449</td><td class="num sw-memo-g sw-memo-g-first">12%</td><td class="num sw-memo-g">12%</td><td class="num sw-memo-g">7,440</td><td class="num sw-memo-g">9,293</td><td class="num sw-memo-g sw-memo-g-last">34%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">215</td></tr>      <tr class="sw-tech">
+        <td class="sw-div">기술지원본부</td>
+        <td class="left sw-team-name">기술지원팀</td>
+<td class="num sw-target">50</td><td class="num sw-mtd"></td><td class="num sw-togo">50</td><td class="num sw-w">50</td><td class="num sw-w">50</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">50</td><td class="num sw-memo-g sw-memo-g-first">0%</td><td class="num sw-memo-g">0%</td><td class="num sw-memo-g">57</td><td class="num sw-memo-g">19</td><td class="num sw-memo-g sw-memo-g-last">5%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">0</td>      </tr>
+      <tr class="sw-grand">
+        <td class="sw-div" colspan="2">합계</td>
+<td class="num sw-target">2,176</td><td class="num sw-mtd">410</td><td class="num sw-togo">3,067</td><td class="num sw-w">9,127</td><td class="num sw-w">8,112</td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-w"></td><td class="num sw-close">8,112</td><td class="num sw-memo-g sw-memo-g-first">12%</td><td class="num sw-memo-g">12%</td><td class="num sw-memo-g">3,690</td><td class="num sw-memo-g">7,173</td><td class="num sw-memo-g sw-memo-g-last">33%</td><td class="sw-memo-gap" width="10"><span class="sw-gap-pad"></span></td><td class="num sw-memo-wow" align="right" style="text-align:right;padding-right:10px;">215</td>      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sw-online-monthly">
+<div class="sw-ol-table-wrap"><div class="sw-ol-headrow"><p class="sw-ol-title">더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다</p><div class="sw-ol-unit">단위:원</div></div><table class="sw-ol-table" summary="online monthly" style="width:1505px;min-width:1505px;max-width:none;table-layout:fixed;"><colgroup><col class="sw-ol-col-hq" style="width:80px" /><col class="sw-ol-col-team" style="width:95px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-sum" style="width:130px" /></colgroup><tbody><tr class="sw-ol-head"><td class="sw-ol-cat" rowspan="5">온라인 매출</td><th class="sw-ol-cust">거래처명</th><th class="sw-ol-m">2026.1</th><th class="sw-ol-m">2026.2</th><th class="sw-ol-m">2026.3</th><th class="sw-ol-m">2026.4</th><th class="sw-ol-m">2026.5</th><th class="sw-ol-m">2026.6</th><th class="sw-ol-m">2026.7</th><th class="sw-ol-m">2026.8</th><th class="sw-ol-m">2026.9</th><th class="sw-ol-m">2026.10</th><th class="sw-ol-m">2026.11</th><th class="sw-ol-m sw-ol-hl">2026.12</th><th class="sw-ol-sumcol">합계</th></tr><tr class="sw-ol-data"><td class="sw-ol-cust left">(주)샘플기업117</td><td class="num sw-ol-m">966,895,613</td><td class="num sw-ol-m">903,439,230</td><td class="num sw-ol-m">305,739,859</td><td class="num sw-ol-m">808,355,721</td><td class="num sw-ol-m">499,714,352</td><td class="num sw-ol-m">489,109,662</td><td class="num sw-ol-m">860,989,115</td><td class="num sw-ol-m">717,518,484</td><td class="num sw-ol-m">389,463,361</td><td class="num sw-ol-m">274,622,145</td><td class="num sw-ol-m">805,358,939</td><td class="num sw-ol-m sw-ol-hl">242,028,813</td><td class="num sw-ol-sumcol">9,314,862,196</td></tr><tr class="sw-ol-data"><td class="sw-ol-cust left">네이버파이낸셜</td><td class="num sw-ol-m">13,765,187</td><td class="num sw-ol-m">77,226,949</td><td class="num sw-ol-m">98,360,572</td><td class="num sw-ol-m">69,056,819</td><td class="num sw-ol-m">15,905,681</td><td class="num sw-ol-m">88,614,913</td><td class="num sw-ol-m">50,652,080</td><td class="num sw-ol-m">81,544,585</td><td class="num sw-ol-m">43,075,299</td><td class="num sw-ol-m">98,570,825</td><td class="num sw-ol-m">81,782,731</td><td class="num sw-ol-m sw-ol-hl">9,298,009</td><td class="num sw-ol-sumcol">508,080,882</td></tr><tr class="sw-ol-data"><td class="sw-ol-cust left">쿠팡</td><td class="num sw-ol-m">383,893,959</td><td class="num sw-ol-m">396,908,322</td><td class="num sw-ol-m">777,860,256</td><td class="num sw-ol-m">548,776,799</td><td class="num sw-ol-m">387,368,201</td><td class="num sw-ol-m">958,841,044</td><td class="num sw-ol-m">547,978,336</td><td class="num sw-ol-m">177,412,046</td><td class="num sw-ol-m">558,636,256</td><td class="num sw-ol-m">646,250,892</td><td class="num sw-ol-m">324,411,911</td><td class="num sw-ol-m sw-ol-hl">68,755,723</td><td class="num sw-ol-sumcol">4,977,611,223</td></tr><tr class="sw-ol-sum"><td class="sw-ol-cust left">합계</td><td class="num sw-ol-m">864,963,158</td><td class="num sw-ol-m">869,450,328</td><td class="num sw-ol-m">597,918,178</td><td class="num sw-ol-m">680,870,673</td><td class="num sw-ol-m">580,345,298</td><td class="num sw-ol-m">216,538,808</td><td class="num sw-ol-m">431,154,384</td><td class="num sw-ol-m">273,818,258</td><td class="num sw-ol-m">437,019,340</td><td class="num sw-ol-m">343,760,790</td><td class="num sw-ol-m">709,223,862</td><td class="num sw-ol-m sw-ol-hl">694,741,284</td><td class="num sw-ol-sumcol">7,778,571,152</td></tr></tbody></table></div><div class="sw-ol-table-wrap"><div class="sw-ol-headrow"><p class="sw-ol-title">화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다</p><div class="sw-ol-unit">단위:원</div></div><table class="sw-ol-table" summary="online monthly" style="width:1505px;min-width:1505px;max-width:none;table-layout:fixed;"><colgroup><col class="sw-ol-col-hq" style="width:80px" /><col class="sw-ol-col-team" style="width:95px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-m" style="width:100px" /><col class="sw-ol-col-sum" style="width:130px" /></colgroup><tbody><tr class="sw-ol-head"><td class="sw-ol-cat" rowspan="5">온라인 매출</td><th class="sw-ol-cust">거래처명</th><th class="sw-ol-m">2025.1</th><th class="sw-ol-m">2025.2</th><th class="sw-ol-m">2025.3</th><th class="sw-ol-m">2025.4</th><th class="sw-ol-m">2025.5</th><th class="sw-ol-m">2025.6</th><th class="sw-ol-m">2025.7</th><th class="sw-ol-m">2025.8</th><th class="sw-ol-m">2025.9</th><th class="sw-ol-m">2025.10</th><th class="sw-ol-m">2025.11</th><th class="sw-ol-m sw-ol-hl">2025.12</th><th class="sw-ol-sumcol">합계</th></tr><tr class="sw-ol-data"><td class="sw-ol-cust left">(주)샘플기업117</td><td class="num sw-ol-m">21,206,550</td><td class="num sw-ol-m">89,234,021</td><td class="num sw-ol-m">777,082,637</td><td class="num sw-ol-m">11,822,775</td><td class="num sw-ol-m">71,291,696</td><td class="num sw-ol-m">21,262,186</td><td class="num sw-ol-m">96,548,581</td><td class="num sw-ol-m">164,837,013</td><td class="num sw-ol-m">13,356,593</td><td class="num sw-ol-m">800,460,373</td><td class="num sw-ol-m">88,633,040</td><td class="num sw-ol-m sw-ol-hl">378,085,472</td><td class="num sw-ol-sumcol">2,860,542,725</td></tr><tr class="sw-ol-data"><td class="sw-ol-cust left">네이버파이낸셜</td><td class="num sw-ol-m">26,772,675</td><td class="num sw-ol-m">61,024,765</td><td class="num sw-ol-m">53,670,473</td><td class="num sw-ol-m">40,256,687</td><td class="num sw-ol-m">99,020,576</td><td class="num sw-ol-m">93,593,946</td><td class="num sw-ol-m">15,052,383</td><td class="num sw-ol-m">14,368,384</td><td class="num sw-ol-m">55,446,639</td><td class="num sw-ol-m">90,246,095</td><td class="num sw-ol-m">60,605,751</td><td class="num sw-ol-m sw-ol-hl">10,003,130</td><td class="num sw-ol-sumcol">484,066,599</td></tr><tr class="sw-ol-data"><td class="sw-ol-cust left">쿠팡</td><td class="num sw-ol-m">24,353,335</td><td class="num sw-ol-m">73,148,924</td><td class="num sw-ol-m">93,557,302</td><td class="num sw-ol-m">318,006,365</td><td class="num sw-ol-m">75,951,484</td><td class="num sw-ol-m">78,612,574</td><td class="num sw-ol-m">13,439,013</td><td class="num sw-ol-m">84,896,441</td><td class="num sw-ol-m">435,155,516</td><td class="num sw-ol-m">16,126,074</td><td class="num sw-ol-m">942,778,867</td><td class="num sw-ol-m sw-ol-hl">272,909,984</td><td class="num sw-ol-sumcol">5,981,397,311</td></tr><tr class="sw-ol-sum"><td class="sw-ol-cust left">합계</td><td class="num sw-ol-m">909,024,518</td><td class="num sw-ol-m">944,194,235</td><td class="num sw-ol-m">435,402,534</td><td class="num sw-ol-m">973,180,059</td><td class="num sw-ol-m">376,030,786</td><td class="num sw-ol-m">957,924,896</td><td class="num sw-ol-m">974,503,304</td><td class="num sw-ol-m">126,441,088</td><td class="num sw-ol-m">969,977,532</td><td class="num sw-ol-m">397,239,163</td><td class="num sw-ol-m">801,089,539</td><td class="num sw-ol-m sw-ol-hl">694,578,806</td><td class="num sw-ol-sumcol">9,371,161,019</td></tr></tbody></table></div></div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<html>
+<head><title>휴가등록</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../css/style.css" type="text/css">
+<link rel="stylesheet" href="../css/wisenut.css" type="text/css">
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" media="all" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://code.jquery.com/ui/1.8.18/jquery-ui.min.js" type="text/javascript"></script>
+<script>
+<!--
+$(function() {
+        $( "#datepicker1" ).datepicker({
+                dateFormat: 'yy-mm-dd',
+                prevText: '이전 달',
+                nextText: '다음 달',
+                monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                dayNames: ['일','월','화','수','목','금','토'],
+                dayNamesShort: ['일','월','화','수','목','금','토'],
+                dayNamesMin: ['일','월','화','수','목','금','토'],
+                showMonthAfterYear: true,
+                yearSuffix: '년'
+        });
+
+        function updateSpecialFields() {
+                var f = document.form1;
+                if (!f) return;
+
+                // holiday == '3' 일 때만 특별휴가 사유(hwhy) 활성
+                var isSpecial = false;
+                if (f.holiday) {
+                        // 라디오 그룹 (NodeList)
+                        for (var i = 0; i < f.holiday.length; i++) {
+                                if (f.holiday[i].checked && f.holiday[i].value == '3') {
+                                        isSpecial = true;
+                                        break;
+                                }
+                        }
+                }
+
+                if (f.hwhy) {
+                        f.hwhy.disabled = !isSpecial;
+                        if (!isSpecial) {
+                                f.hwhy.value = '';
+                        }
+                }
+
+                // holiday == '3' 일 때만 사용일수(huga_step) 활성
+                if (f.huga_step) {
+                        f.huga_step.disabled = !isSpecial;
+                        if (!isSpecial) {
+                                f.huga_step.value = '0.0';
+                        }
+                }
+
+                // holiday == '3' 이고 hwhy 가 '특근휴무' 또는 '포상휴가' 일 때만 ampm 활성
+                var hwhyVal = (f.hwhy && !f.hwhy.disabled) ? f.hwhy.value : '';
+                var ampmOk = isSpecial && (hwhyVal == '특근휴무' || hwhyVal == '포상휴가');
+
+                if (f.ampm) {
+                        f.ampm.disabled = !ampmOk;
+                        if (!ampmOk) {
+                                f.ampm.value = '';
+                        }
+                }
+
+                // holiday == 'q'(반반차) 일 때만 시작/종료시간 활성
+                var isHalfHalf = false;
+                if (f.holiday) {
+                        for (var j = 0; j < f.holiday.length; j++) {
+                                if (f.holiday[j].checked && f.holiday[j].value == 'q') {
+                                        isHalfHalf = true;
+                                        break;
+                                }
+                        }
+                }
+
+                if (f.start_time) {
+                        f.start_time.disabled = !isHalfHalf;
+                        if (!isHalfHalf) {
+                                f.start_time.value = '';
+                                if (f.end_time) f.end_time.value = '';
+                        } else {
+                                refreshStartTimeOptions();
+                                if (!f.start_time.value || isStartTimeBlocked(f.start_time.value)) {
+                                        f.start_time.value = '09:00';
+                                }
+                                updateEndTime();
+                        }
+                }
+                if (f.end_time) {
+                        f.end_time.disabled = !isHalfHalf;
+                        f.end_time.readOnly = true;
+                        if (!isHalfHalf) {
+                                f.end_time.value = '';
+                        }
+                }
+        }
+
+        function refreshStartTimeOptions() {
+                var f = document.form1;
+                if (!f || !f.start_time) return;
+
+                var sel = f.start_time;
+                var i, opt, firstOk = '';
+                for (i = 0; i < sel.options.length; i++) {
+                        opt = sel.options[i];
+                        if (!opt.value) {
+                                opt.disabled = false;
+                                continue;
+                        }
+                        if (isStartTimeBlocked(opt.value)) {
+                                opt.disabled = true;
+                        } else {
+                                opt.disabled = false;
+                                if (!firstOk) firstOk = opt.value;
+                        }
+                }
+                if (sel.value && isStartTimeBlocked(sel.value)) {
+                        sel.value = firstOk || '';
+                }
+        }
+
+        function updateEndTime() {
+                var f = document.form1;
+                if (!f || !f.start_time || !f.end_time) return;
+
+                var startVal = f.start_time.value;
+                if (!startVal || isStartTimeBlocked(startVal)) {
+                        f.end_time.value = '';
+                        return;
+                }
+
+                var parts = startVal.split(':');
+                var startHour = parseInt(parts[0], 10);
+                if (isNaN(startHour)) {
+                        f.end_time.value = '';
+                        return;
+                }
+
+                var endHour = startHour + 2;
+                if (endHour > 18) endHour = 18;
+                f.end_time.value = (endHour < 10 ? '0' : '') + endHour + ':00';
+        }
+
+        var banbanRemainCnt = parseInt($('#banban_remain_cnt').val(), 10) || 0;
+        var lastHolidayVal = '';
+        $('input[name=holiday]:checked').each(function() {
+                lastHolidayVal = $(this).val();
+        });
+
+        function onHolidayChange() {
+                var $t = $(this);
+                if ($t.val() == 'q' && $t.is(':checked') && banbanRemainCnt <= 0) {
+                        alert('사용할 수 있는 반반차 휴가가 없습니다.');
+                        $t.prop('checked', false);
+                        if (lastHolidayVal && lastHolidayVal != 'q') {
+                                $('input[name=holiday][value="' + lastHolidayVal + '"]').prop('checked', true);
+                        }
+                        updateSpecialFields();
+                        return;
+                }
+                if ($t.is(':checked')) {
+                        lastHolidayVal = $t.val();
+                }
+                updateSpecialFields();
+        }
+
+        // 초기/변경 시 반영
+        updateSpecialFields();
+        $('input[name=holiday]').on('change', onHolidayChange);
+        $('select[name=hwhy]').on('change', updateSpecialFields);
+        $('select[name=start_time]').on('change', updateEndTime);
+});
+//-->
+</script>
+
+<script language=javascript>
+<!--
+/* 시작시간 10:01 ~ 12:59 구간 선택 불가 (checkForm에서도 사용) */
+function timeToMinutes(t) {
+        if (!t) return -1;
+        var p = t.split(':');
+        return parseInt(p[0], 10) * 60 + parseInt(p[1] || '0', 10);
+}
+
+function isStartTimeBlocked(t) {
+        var m = timeToMinutes(t);
+        if (m < 0) return false;
+        return (m > 600 && m <= 779);
+}
+
+function getCheckedHoliday() {
+   var obj = document.getElementsByName('holiday');
+   for (var i = 0; i < obj.length; i++) {
+        if (obj[i].checked) return obj[i].value;
+   }
+   return '';
+}
+
+function getRemainCnt() {
+   var f = document.form1;
+   if (!f || !f.remain_cnt) return 0;
+   return parseFloat(f.remain_cnt.value) || 0;
+}
+
+/* 연차/반차/여름휴가: 잔여 연차일수 부족 여부 (반반차는 별도) */
+function isAnnualHugaInsufficient(holidayVal) {
+   var remain = getRemainCnt();
+   if (holidayVal == '2' || holidayVal == 's') {
+        return remain < 1;
+   }
+   if (holidayVal == 'a' || holidayVal == '4') {
+        return remain < 0.5;
+   }
+   return false;
+}
+
+function checkForm() {
+   var f=document.form1;
+   var holidayVal = getCheckedHoliday();
+	
+	if(!holidayVal) {
+		alert('휴가종류를 선택하세요!');
+		document.getElementsByName('holiday')[0].focus();
+		return;
+	}
+
+        if (isAnnualHugaInsufficient(holidayVal)) {
+                alert('사용할 수 있는  잔여휴가가 부족합니다.');
+                return;
+        }
+
+        if(holidayVal == '3') {
+                if(!f.holiday1.value) {
+                        alert('휴가 사유를 8자 이내로 입력하세요!');
+                        f.holiday1.focus();
+                        return;
+                }
+        }
+
+        if(holidayVal == 'q') {
+                var banbanCnt = 0;
+                if (f.banban_remain_cnt) banbanCnt = parseInt(f.banban_remain_cnt.value, 10) || 0;
+                if (banbanCnt <= 0) {
+                        alert('사용할 수 있는 반반차 휴가가 없습니다.');
+                        return;
+                }
+                if(!f.start_time.value) {
+                        alert('반반차 시작시간을 선택하세요!');
+                        f.start_time.focus();
+                        return;
+                }
+                if(isStartTimeBlocked(f.start_time.value)) {
+                        alert('10:01 ~ 12:59 사이는 시작시간으로 선택할 수 없습니다.');
+                        f.start_time.focus();
+                        return;
+                }
+        }
+
+	if(f.huga_date.value == "") {
+		alert('휴가 일자를 입력하세요!');
+		f.huga_date.focus();
+		return;
+	}
+
+	if(f.reason.value == "") {
+		alert('휴가사유를 입력하세요!');
+		f.reason.focus();
+		return;
+	}
+
+    // 포상휴가 등록
+
+    if(holidayVal == '3') { // 특별휴가 선택시
+        if(f.hwhy.value == "포상휴가") {
+
+            if(f.huga_step.value == "" || parseFloat(f.huga_step.value) <= 0){
+                alert('포상휴가 사용일수를 입력하세요.');
+                f.huga_step.focus();
+                return;
+            }
+
+            if(parseFloat(f.huga_step.value) == 0.5){
+                if(f.ampm.value == ""){
+                    alert('0.5일 사용시 오전/오후를 선택하세요.');
+                    f.ampm.focus();
+                    return;
+                }
+            }
+        }
+    }
+
+   f.submit();
+}
+
+function aaa(chkbox)
+{
+   var f=document.form1;
+
+
+ if ( chkbox.checked == true )
+ {
+	document.getElementById('others').readOnly = true;
+	document.getElementById('others').style.backgroundColor = '#DADADA';
+	document.getElementById('others').value = '';
+ }
+ else
+ {
+	document.getElementById('others').readOnly = false;
+	document.getElementById('others').style.backgroundColor = '#FFFFFF';
+ }
+}
+
+//-->
+</script>
+<script type="text/javascript">
+<!--
+function signBox(ref) {
+        var window_left = (screen.width-640)/2;
+        var window_top = (screen.height-480)/2;
+        window.open(ref,"signWin",'width=400,height=300,scrollbars=no,status=yes,top=0,left=0');
+}
+
+function HUGAsearchBOX(ref) {
+    // 클릭한 버튼의 위치와 크기를 계산
+    var button = document.querySelector('.btn');
+    var rect = button.getBoundingClientRect();
+    
+    // 팝업 창의 크기 설정
+    var popupWidth = 800;
+    var popupHeight = 600;
+    
+    // 팝업 창 위치 계산 (버튼의 오른쪽 10px, 버튼 높이의 중간 위치)
+    var window_left = window.screenX + rect.left + rect.width + 30;  // 버튼 오른쪽 10px
+    var window_top = window.screenY + rect.top + (rect.height / 2) - (popupHeight / 2);  // 버튼의 중간 위치
+    
+    // 팝업 창 열기
+    window.open(ref, "HugasearchBOXWin", `width=${popupWidth},height=${popupHeight},scrollbars=yes,status=no,top=${window_top},left=${window_left}`);
+}
+
+//-->
+</script>
+<style type="text/css">
+<!--
+a  {text-decoration:none; color:#000080; font-size: 9pt;}
+a:link {color:#202020;text-decoration:none;}
+a:visited {color:#202020; text-decoration:none;}
+a:hover {color:#CE0202; text-decoration:underline;}
+.data1 {padding:7 0 5 10;font-family:dotum;font-size:12px;color: #5E5E5E}
+.data2 {padding:7 0 5 0;font-family:dotum;font-size:12px;color:#FF5500;font-weight:bold}
+.subm {padding:10 0 8 10;font-family:dotum;font-size:12px;color:#888888;font-weight:bold;background-color:#F2F4F7}
+.subm1 {padding:10 0 8 7;font-family:dotum;font-size:11px;color:#333333;font-weight:bold;background-color:#F2F4F7}
+.subd {padding:8 0 8 10;font-family:dotum;font-size:11px;color:#333333;background-color:#FFFFFF}
+
+td { color:#3B3B3B; font-family: "돋움"; font-size: 9pt;}
+Body {scrollbar-face-color: #FFFFFF; scrollbar-shadow-color: #999999;
+scrollbar-highlight-color: #FFFFFF; scrollbar-3dlight-color: #BBBBBB;
+scrollbar-darkshadow-color: #FFFFFF; scrollbar-track-color: #FFFFFF;
+scrollbar-arrow-color: #333333;}
+table#head1 tr td { border-left:2px solid #333; text-align:center;font-weight:bold;font-size:13px; font-family:'바탕',batang}
+table#head1 tr th.bigtitle { font-family:batang;font-size:32px;font-weight:bold; padding:10px 0px 7px; border-top:2px solid #333; border-bottom:2px solid #333;}
+table.stbl { width:100%;}
+table.stbl tr th { height:23px; text-align:center;font-weight:bold;font-size:13px; font-family:'바탕',batang;border-bottom:1px solid #333;}
+table.stbl tr td.tdstamp { height:80px; text-align:center;border-left:0px solid #000 !important;}
+table#form1 tr th { height:36px; border-right:1px solid #333; border-bottom:1px solid #333; font-size:14px; text-align:center; }
+table#form1 tr td { height:36px; border-bottom:1px solid #333; font-size:13px; text-align:left; padding-left:30px; font-family:batang; font-weight:bold; padding:9px 0px 9px 20px;}
+table#form1 tr td input { padding:5px; }
+table#form1 tr td input.inp_text_130 { width:130px; border:1px solid #AAA; }
+table#form1 tr td select[name=start_time],
+table#form1 tr td input[name=end_time] { width:80px; border:1px solid #999; height:26px; box-sizing:border-box; }
+.banban_remain_info { margin-left:50px; font-weight:normal; font-size:12px; }
+table#form1 tr td input#filet { width:200px; }
+table#form1 tr td input.hol { height:26px; border:1px solid #bbb; width:200px; }
+table#form1 tr td input.days { height:26px; border:1px solid #bbb; width:60px; text-align:center; }
+
+.filebox label { width:80px; text-align:center; display: inline-block; padding: .9em .75em; color: #FFF; font-size: inherit; line-height: normal; vertical-align: middle; background-color: #337AB7; cursor: pointer; border: 1px solid #2E6DA4; border-bottom-color: #e2e2e2; border-radius: .25em; } .filebox input[type="file"] { /* 파일 필드 숨기기 */ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip:rect(0,0,0,0); border: 0; }
+.filebox label:hover { width:80px; text-align:center; display: inline-block; padding: .9em .75em; color: #FFF; font-size: inherit; line-height: normal; vertical-align: middle; background-color: #1F4F78; cursor: pointer; border: 1px solid #1A3F5F; border-bottom-color: #e2e2e2; border-radius: .25em; } .filebox input[type="file"] { /* 파일 필드 숨기기 */ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip:rect(0,0,0,0); border: 0; }
+.hwhy { border:1px solid #999; height:26px; }
+#form1 td input.inp_200 { width:200px; }
+a.btn { padding:7px 10px 8px; border:1px solid #888; background-color:#F0F0F0; color:#444; font-family:'NanumSquare',sans-serif; }
+a.btn:hover,active { border:1px solid #111; background-color:#333333; color:#FFF; font-family:'NanumSquare',sans-serif;text-decoration:none; }
+-->
+</style>
+<style>
+  /* Datepicker 전체 박스 크기 조정 */
+  .ui-datepicker {
+    width: 220px; /* 원하는 너비 설정 */
+    font-size: 12px; /* 텍스트 크기 조정 */
+  }
+
+  /* Datepicker 내의 날짜 셀 크기 조정 */
+  .ui-datepicker table {
+    width: 100%; /* 테이블 너비를 전체 박스에 맞추기 */
+  }
+
+  /* Datepicker의 날짜 셀 크기 조정 */
+  .ui-datepicker td {
+    padding: 1px; /* 날짜 셀의 패딩 조정 */
+  }
+</style>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<script>window.alert('휴가일자가 누락되었습니다.');window.close();</script>

@@ -1,0 +1,140 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>결재요청목록</title>
+<link type="text/css" rel="stylesheet" href="../../its2/include/css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<script type="text/javascript">
+    function openFullscreen(url) {
+        var w = 1600, h = 1000, left = 100, top = 50;
+
+        // 부모창(그룹웨어 메인)과 같은 크기/위치로 띄움
+        if (window.opener && !window.opener.closed) {
+            try {
+                w = window.opener.outerWidth || window.opener.innerWidth || w;
+                h = window.opener.outerHeight || window.opener.innerHeight || h;
+                if (typeof window.opener.screenX !== 'undefined') {
+                    left = window.opener.screenX;
+                    top = window.opener.screenY;
+                } else if (typeof window.opener.screenLeft !== 'undefined') {
+                    left = window.opener.screenLeft;
+                    top = window.opener.screenTop;
+                }
+            } catch (e) {}
+        }
+
+        window.open(
+            url,
+            '_blank',
+            'width=' + Math.round(w) + ',height=' + Math.round(h) + ',left=' + Math.round(left) + ',top=' + Math.round(top) + ',scrollbars=yes,resizable=yes'
+        );
+    }
+</script>
+<style type="text/css">
+@import url(https://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(https://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(https://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+
+p.title { text-align:center; margin:20px 0px 7px; font-family:'Noto Sans KR',sans-serif; font-size:18px; }
+
+#sign_tbl { width:480px; margin:0px auto 0px; border:1px solid #bbb; }
+#sign_tbl thead  tr { background-color:#F0F0F0;}
+#sign_tbl thead  th { text-align:center; padding:8px; border-bottom:1px solid #ccc;}
+#sign_tbl thead  td { text-align:center; padding:8px; border-bottom:1px solid #ccc; border-left:1px solid #ccc;}
+#sign_tbl tbody  th { text-align:center; padding:8px; border-bottom:1px solid #ccc;}
+#sign_tbl tbody  td { text-align:center; padding:8px; border-bottom:1px solid #ccc; border-left:1px solid #ccc;}
+#sign_tbl tbody  td a:hover,active { text-decoration:underline; color:#0000ff; text-underline-offset: 5px; border-bottom:2px solid #0000ff; }
+#sign_tbl tfoot  td a.close { text-align:center; display:inline-block; padding:5px 10px 7px; border:1px solid #bbb; background-color:#f5f5f5;}
+#sign_tbl tfoot  td a.close:hover,active { border:1px solid #222; background-color:#333;color:#fff;}
+body { height:400px;}
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+		<p class="title">결재요청목록</p>
+		    <table id="sign_tbl" border="0" cellpadding="0" cellspacing="0">
+			<colgroup>
+				<col width="180px" />
+				<col width="90px" />
+				<col width="90px" />
+				<col />
+			</colgroup>
+			<thead>
+			    <tr>
+				<th>구분</th>
+				<td>미결재 건수</td>
+				<td>내차례 건수</td>
+				<td>목록보기</td>
+			    </tr>
+			</thead>
+			<tbody>
+			    <tr>
+				<th>휴가신청</th>
+				<td style="color:">0</td>
+				<td style="color:">0</td>
+				<td><a href="#" class="link" onclick="openFullscreen('../huga_list.html'); return false;">결재하기</a></td>
+			    </tr>
+			    <tr>
+				<th>지출결의요청</th>
+				<td style="color:">0</td>
+				<td style="color:">0</td>
+				<td><a href="#" class="link" onclick="openFullscreen('epay_listn.html'); return false;">결재하기</a></td>
+			    </tr>
+			    <tr>
+				<th>물품구매품의서</th>
+				<td style="color:">0</td>
+				<td style="color:">0</td>
+				<td><a href="#" class="link" onclick="openFullscreen('../../its2/purchase/index.html'); return false;">결재하기</a></td>
+			    </tr>
+			    <tr>
+				<th>휴일/연장근무 신청</th>
+				<td style="color:">0</td>
+				<td style="color:">0</td>
+				<td><a href="#" class="link" onclick="openFullscreen('../exwork_list.html'); return false;">결재하기</a></td>
+			    </tr>
+			    <tr>
+				<th>휴일/연장근무 완료보고</th>
+				<td style="color:">0</td>
+				<td style="color:">0</td>
+				<td><a href="#" class="link" onclick="openFullscreen('../exwork_report_list.html'); return false;">결재하기</a></td>
+			    </tr>
+			    <tr>
+				<th>출장계획서</th>
+				<td style="color:">0</td>
+				<td style="color:">0</td>
+				<td><a href="#" class="link" onclick="openFullscreen('../trip/trip_list.html'); return false;">결재하기</a></td>
+			    </tr>
+			    <tr>
+				<th>출장완료보고서</th>
+				<td style="color:">0</td>
+				<td style="color:">0</td>
+				<td><a href="#" class="link" onclick="openFullscreen('../trip/tripreport_list.html'); return false;">결재하기</a></td>
+			    </tr>
+
+
+			</tbody>
+			<tfoot>
+			    <tr><td colspan="4" style="padding:8px 0px; text-align:center">
+                		<a href="javascript:location.reload();" class="close">창 갱신</a> &nbsp; &nbsp; &nbsp;
+                		<a href="javascript:window.close();" class="close">창 닫기</a>
+				</td></tr>
+			</tfoot>
+		    </table>
+</body>
+</html>

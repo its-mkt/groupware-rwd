@@ -1,0 +1,253 @@
+<html>
+<head>
+<title>아이티스정보통신(주) 그룹웨어</title>
+<link rel="shortcut icon" href="http://itketweb.cafe24.com/image/2011/itket.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 추가 : 2023.01.11 by 정두서 -->
+<link rel="STYLESHEET" type="text/css" href="../../css/default.css">
+<link rel="STYLESHEET" type="text/css" href="../../css/style.css">
+<style type="text/css">
+<!--
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+a:link {text-decoration: none; color:#333333;}
+a:visited {text-decoration: none; color:#333333;}
+a:active {text-decoration: none; color:#FF6600;}
+a:hover {ext-decoration: underline; color:#FF6600;}
+a.today:link {text-decoration: none; color:#FFFFFF;}
+a.today:visited {text-decoration: none; color:#FFFFFF;}
+a.today:active {text-decoration: none; color:#FF6600;}
+a.today:hover {ext-decoration: underline; color:#FF6600;}
+td {font-size:12px; color:#333333; }
+.input{ border-color:CCCCCC; border-width:1px; font-family:dotum; font-size:12px}
+.txt {font-size:12px; color:#000000;}
+-->
+</style>
+<style type="text/css">
+<!--
+  select,option {background-color:#F8F8F8;border-width:1pt;border-style:solid;border-color:#AAAAAA;font-family:dotum;font-size:12px;color:#333333}
+-->
+</style>
+<style>
+td {text-decoration:none; }
+A:link,A:active,A:visited{text-decoration:none;color:'#333333';}
+A:hover {text-decoration:none; color:'ff3300'}
+</style>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body bgcolor="#FFFFFF" style="margin:0; padding:0;text-align:left;" onLoad="document.LoginCheck1.ID.focus();">
+<script type="text/javascript">
+<!--
+function del_BOX(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = 100;
+   window.open(ref,"delWin",'width=10,height=10,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+-->
+</script>
+<script type="text/javascript" src="http://code.jquery.com/jquery-latest.min.js"></script>
+<style type="text/css">
+div#purchase_btn { margin:30px; text-align:center; }
+div#purchase_btn a { padding:7px 20px; background:#F7F7F7; border:1px solid #CCC; font-size:10pt;}
+div#purchase_btn a:hover,active { padding:7px 20px; background:#0076BD; border:1px solid #003B84;color:#FFF }
+</style>
+<style type="text/css">
+fieldset { padding:0 0 0 0; margin:0 0 0 0; }
+table#delivery_tbl { margin:0 auto; width:93%; background:#CCC; border:2px solid #999;}
+table#delivery_tbl tr th { background:#F7F7F7; font-size:12px; padding:10px; }
+table#delivery_tbl tr td { background:#FFF; text-align:left; padding:10px; }
+table#delivery_add_tbl { margin:0 auto; width:93%; background:#CCC; border:3px solid #3f63bf;}
+table#delivery_add_tbl tr th { background:#F7F7F7; font-size:12px; padding:10px; }
+table#delivery_add_tbl tr td { background:#FFF; text-align:left; padding:10px; }
+table#delivery_add_tbl tr td.be { background:#dedede; text-align:left; padding:10px; }
+
+table#delivery_add_tbl input.inp_txt { padding-left:12px; height:28px !important; font-size:12px; color:#000;}
+table#delivery_add_tbl input.inp_txt1 { padding-left:12px; height:28px !important; font-size:12px; color:#000; background-color:#FFFFFF;border:1px solid #bbb;}
+</style>
+
+<h3 style="padding:30px 0px 0px 35px">배송정보</h3>
+<table id="delivery_tbl" border="0" cellpadding="0" cellspacing="1">
+<colgroup>
+	<col width="120px" />
+	<col width="335px" />
+	<col width="120px" />
+	<col width="335px" />
+</colgroup>
+<tbody>
+	<tr>
+		<th>등록자</th>
+		<td>윤차설</td>
+		<th>배송자</th>
+		<td>조마은</td>
+	</tr>
+	<tr>
+		<th>고객사명</th>
+		<td>원익큐엔씨</td>
+		<th>배송요청일</th>
+		<td>2026-12-15</td>
+	</tr>
+	<tr>
+		<th>수령자</th>
+		<td>김태규 과장님</td>
+		<th>수령자 핸드폰</th>
+		<td>010-0000-0093</td>
+	</tr>
+	<tr>
+		<th>회사전화</td>
+		<td colspan="3"></td>
+	</tr>
+	<tr>
+		<th>배송주소</td>
+		<td colspan="3">서울특별시 샘플구 샘플로 106</td>
+	</tr>
+	<tr>
+		<th>수령자 요청사항</td>
+		<td colspan="3"></td>
+	</tr>
+	<tr>
+		<th>배송자에게<br>요구사항</td>
+		<td colspan="3"></td>
+	</tr>
+</tbody>
+</table>
+<p style="padding:20px 0px 0px 30px;font-weight:bold;font-size:20px">배송품목 수정</p>
+<p style="text-align:right;font-size:12px;color:#888;padding-right:30px">순서 1번이 대표품목 입니다.</p>
+<form name="frm" id="frm" enctype="multipart/form-data" method="post" action="#">
+<input type="hidden" name="mode" value="modify" />
+<input type="hidden" name="fkey" value="10204" />
+<input type="hidden" name="mem_id" value="user017" />
+<table id="delivery_add_tbl" border="0" cellpadding="0" cellspacing="1">
+<colgroup>
+        <col width="120px" />
+        <col />
+        <col width="50px" />
+        <col width="150x" />
+        <col width="40px" />
+        <col width="50px" />
+</colgroup>
+<thead>
+   <tr>
+	<th>분류</th>
+	<th>품목</th>
+	<th>수량</th>
+	<th>비고</th>
+	<th>순서</th>
+	<th><input type="button" value="추가" id="itemAdd" style="font-weight:bold;color:#333;width:43px;font-size:11px"/></th>
+   </tr>
+</thead>
+<tbody id="AddOption">
+        <tr>
+                <td><input type="text" name="prod[]" class="inp_txt" style="width:140px;color:#003B84" value="노트북"></td>
+                <td><input type="text" name="proddesc[]" class="inp_txt" style="width:420px" value="HP EliteBook 6 G1i 16"></td>
+                <td><input type="text" name="prodnum[]" class="inp_txt onlynum" style="width:50px" value="23"></td>
+                <td><input type="text" name="bigo[]" class="inp_txt" style="width:150px" value=""></td>
+                <td><input type="text" name="pos[]" class="inp_txt" style="width:30px" value="1"></td>
+                <td style="text-align:center"><a href="javascript:del_BOX('./bsitem_delete.php?index_no=24507');" onClick="return confirm('정말 삭제하시겠습니까?');"><img src="../img/btn_bsdel.gif" border="0"></a></td>
+        </tr>
+        <tr>
+                <td><input type="text" name="prod[]" class="inp_txt" style="width:140px;color:#003B84" value="기타"></td>
+                <td><input type="text" name="proddesc[]" class="inp_txt" style="width:420px" value="HP 노트북 가방"></td>
+                <td><input type="text" name="prodnum[]" class="inp_txt onlynum" style="width:50px" value="23"></td>
+                <td><input type="text" name="bigo[]" class="inp_txt" style="width:150px" value=""></td>
+                <td><input type="text" name="pos[]" class="inp_txt" style="width:30px" value="1"></td>
+                <td style="text-align:center"><a href="javascript:del_BOX('./bsitem_delete.php?index_no=24508');" onClick="return confirm('정말 삭제하시겠습니까?');"><img src="../img/btn_bsdel.gif" border="0"></a></td>
+        </tr>
+        <tr>
+                <td><input type="text" name="prod[]" class="inp_txt" style="width:140px;color:#003B84" value="기타"></td>
+                <td><input type="text" name="proddesc[]" class="inp_txt" style="width:420px" value="HP 무선마우스"></td>
+                <td><input type="text" name="prodnum[]" class="inp_txt onlynum" style="width:50px" value="23"></td>
+                <td><input type="text" name="bigo[]" class="inp_txt" style="width:150px" value=""></td>
+                <td><input type="text" name="pos[]" class="inp_txt" style="width:30px" value="1"></td>
+                <td style="text-align:center"><a href="javascript:del_BOX('./bsitem_delete.php?index_no=24509');" onClick="return confirm('정말 삭제하시겠습니까?');"><img src="../img/btn_bsdel.gif" border="0"></a></td>
+        </tr>
+</tbody>
+</table>
+<div id="purchase_btn">
+<a href="javascript:history.go(-1);"><b>이전페이지</b></a> &nbsp; &nbsp; &nbsp;
+<a href="javascript:window.close();"><b>창닫기</b></a> &nbsp; &nbsp; &nbsp;
+<a href="javascript:frmCheck();"><b>품목 저장하기</b></a>
+</form>
+
+<script type="text/javascript">
+$('#itemAdd').click(function(){
+        // alert("row add in");
+        var contents = '';
+
+contents += '<tr>';
+contents += '<td class="be"><input type="text" name="prod[]" class="inp_txt1" style="width:140px"></td>';
+contents += '<td class="be"><input type="text" name="proddesc[]" class="inp_txt1" style="width:420px"></td>';
+contents += '<td class="be"><input type="text" name="prodnum[]" class="inp_txt1 onlynum" style="width:50px" onkeyup="onlyNum(this);this.value=this.value.comma();" /></td>';
+contents += '<td class="be"><input type="text" name="bigo[]" class="inp_txt1" style="width:150px"></td>';
+contents += '<td class="be"><input type="text" name="pos[]" class="inp_txt1" value="99" style="width:30px"></td>';
+contents += '<td class="be" style="text-align:center"><input type="button" name="delRow" class="delRow" value=" X " /></td>';
+contents += '</tr>';
+
+        $('#AddOption').append(contents); // 추가기능
+
+        $('.delRow').click(function(){ // 삭제기능
+                $(this).parent().parent().remove();
+                //alert("aaa");
+        });
+
+        $('.price, .qty, .sumPrice').keyup(function(){
+                $(this).val( $(this).val().replace(/[^0-9]/gi,"") ); //숫자만 입력가능
+        });
+
+});
+String.prototype.comma = function() {
+        tmp = this.split('.');
+        var str = new Array();
+        var v = tmp[0].replace(/,/gi,'');
+        for(var i=0; i<=v.length; i++) {
+                str[str.length] = v.charAt(v.length-i);
+                if(i%3==0 && i!=0 && i!=v.length) {
+                        str[str.length] = '.';
+                }
+        }
+        str = str.reverse().join('').replace(/\./gi,',');
+
+
+        return (tmp.length==2) ? str + '.' + tmp[1] : str;
+}
+function frmCheck(){
+        var frm = document.frm;
+
+        for( var i = 0; i <= frm.elements.length - 1; i++ ){
+                if( frm.elements[i].name == "prod[]" ){
+                        if( !frm.elements[i].value ){
+                                alert("분류를 입력하세요!");
+                                frm.elements[i].focus();
+                                return;
+                        }
+                }
+        }
+
+        for( var i = 0; i <= frm.elements.length - 1; i++ ){
+                if( frm.elements[i].name == "proddesc[]" ){
+                        if( !frm.elements[i].value ){
+                                alert("픔목을 입력하세요!");
+                                frm.elements[i].focus();
+                                return;
+                        }
+                }
+        }
+
+        for( var i = 0; i <= frm.elements.length - 1; i++ ){
+                if( frm.elements[i].name == "prodnum[]" ){
+                        if( !frm.elements[i].value ){
+                                alert("수량을 입력하세요!");
+                                frm.elements[i].focus();
+                                return;
+                        }
+                }
+        }
+	frm.submit();
+}
+</script>
+</div>
+</body>
+</html>

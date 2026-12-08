@@ -1,0 +1,522 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>매출목표 업데이트</title>
+<link type="text/css" rel="stylesheet" href="../../its2/include/css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style type="text/css">
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+
+div#wrap { width:90%; margin:20px 20px; font-family:'Noto Sans KR',sans-serif;}
+div#wrap p  {font-family:'Noto Sans KR',sans-serif; font-size:13px; font-weight:500; margin:10px; color:#666;}
+div#wrap p span {font-family:'Noto Sans KR',sans-serif; font-size:13px; font-weight:500; color:#0076bd;}
+div#wrap p.page-title { text-align:center; margin-bottom:30px; font-size:24px; color:#333; font-weight:600; font-family:'Noto Sans KR',sans-serif; }
+
+#tbl2, #tbl3 { width:98%; margin:10px auto; border:1px solid #ccc; font-family:'Noto Sans KR',sans-serif; font-size:14px; }
+#tbl3 { table-layout:fixed; }
+#tbl2 th, #tbl2 td, #tbl3 th, #tbl3 td { font-family:'Noto Sans KR',sans-serif; font-size:14px; }
+#tbl2 .num-text, #tbl3 .num-text { font-family:'Lato',sans-serif; }
+#tbl2 .num-text a, #tbl3 .num-text a { font-family:'Lato',sans-serif; }
+#tbl2 tbody td.num-text a,
+#tbl2 tbody td.num-text a:link,
+#tbl2 tbody td.num-text a:visited,
+#tbl2 tbody td.num-text a:hover,
+#tbl2 tbody td.num-text a:active { text-decoration:underline !important; color:#666; }
+#tbl2 tbody td.num-text a:hover { color:#0076bd !important; }
+div#wrap p.target-year-title .num-text { font-size:36px; font-weight:600; font-family:'Lato','Pretendard','Noto Sans KR',sans-serif; color:#0076bd; }
+#tbl2 thead th,
+#tbl2 thead td { border-bottom:1px solid #ccc; border-left:1px solid #ccc; height:40px; text-align:center; vertical-align:middle; }
+#tbl2 thead th:first-child { border-left:none; }
+#tbl2 tbody th { background:#fff; color:#666; text-align:center; border-bottom:1px solid #bbb; height:35px; }
+#tbl2 tbody td { background:#fff; color:#666; text-align:center; border-bottom:1px solid #bbb; height:42px; border-left:1px solid #CCC; }
+#tbl2 tfoot th { background:#fff; color:#666; text-align:center; height:55px; }
+#tbl3 thead th,
+#tbl3 thead td { border-bottom:1px solid #ccc; border-left:1px solid #ccc; height:40px; text-align:center; vertical-align:middle; }
+#tbl3 thead th:first-child { border-left:none; }
+#tbl3 tbody th { background:#fff; color:#666; text-align:center; border-bottom:1px solid #bbb; height:35px; }
+#tbl3 tbody td { background:#fff; color:#666; text-align:center; border-bottom:1px solid #bbb; height:42px;  border-left:1px solid #CCC;}
+#tbl3 tfoot th { background:#fff; color:#666; text-align:center; height:55px; }
+#tbl3 tfoot td { background:#fff; color:#666; text-align:center; height:55px; border-left:1px solid #CCC; }
+div#wrap p.target-year-title { width:96%; margin:30px auto 10px; text-align:left; box-sizing:border-box; font-size:36px; color:#333; font-weight:600; font-family:'Lato','Pretendard','Noto Sans KR',sans-serif; line-height:1.2; }
+select.sbox { height:30px; border:1px solid #ddd; }
+input.txt { border:1px solid #ddd; height:25px; }
+input.num { text-align:right;padding-right:5px; }
+div#wrap .target-month-head {
+  width:96%;
+  margin:30px auto 10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  box-sizing:border-box;
+}
+div#wrap p.target-month-title {
+  margin:0;
+  flex:1;
+  text-align:left;
+  font-size:36px;
+  font-weight:600;
+  color:#333;
+  font-family:'Lato','Pretendard','Noto Sans KR',sans-serif;
+  line-height:1.2;
+}
+div#wrap p.target-month-title span.hl,
+div#wrap p.target-month-title span.hl .num-text {
+  color:#0076bd !important;
+  font-size:36px !important;
+  font-weight:600 !important;
+  font-family:'Lato','Pretendard','Noto Sans KR',sans-serif !important;
+}
+button.btn-reg { border:1px solid #0076bd; background:#0076bd; color:#fff; padding:10px 24px; font-size:15px; font-family:'Noto Sans KR',sans-serif; font-weight:500; cursor:pointer; border-radius:4px; transition:background .2s ease,border-color .2s ease,box-shadow .2s ease; }
+button.btn-reg:hover { background:#005a94; border-color:#005a94; box-shadow:0 2px 6px rgba(0,90,148,.25); }
+select.yselect { margin-left:15px; height:30px; width:120px; border:1px solid #ddd; }
+.target-year-nav { display:inline-flex; align-items:center; gap:8px; margin-left:15px; vertical-align:middle; font-family:'Noto Sans KR',sans-serif; font-size:18px; font-weight:600; color:#333; }
+.target-year-nav a { color:#0076bd; text-decoration:none; font-size:20px; line-height:1; padding:2px 8px; border:1px solid #ddd; border-radius:4px; background:#fff; }
+.target-year-nav a:hover { background:#f0f7fc; border-color:#0076bd; }
+.target-year-nav .year-label { font-family:'Lato','Noto Sans KR',sans-serif; font-size:20px; font-weight:600; color:#0076bd; min-width:0; text-align:center; }
+#tbl3 td.amt-right, #tbl3 th.amt-right { text-align:right !important; padding-right:20px !important; }
+#tbl_mm { width:98%; margin:10px auto; border:1px solid #ccc; font-family:'Noto Sans KR',sans-serif; font-size:14px; table-layout:fixed; }
+#tbl_mm th, #tbl_mm td { font-family:'Noto Sans KR',sans-serif; font-size:14px; }
+#tbl_mm .num-text { font-family:'Lato',sans-serif; }
+#tbl_mm thead th, #tbl_mm thead td { border-bottom:1px solid #ccc; border-left:1px solid #ccc; height:40px; text-align:center; vertical-align:middle; }
+#tbl_mm thead th:first-child { border-left:none; }
+#tbl_mm tbody td { background:#fff; color:#666; text-align:center; border-bottom:1px solid #bbb; height:42px; border-left:1px solid #CCC; }
+#tbl_mm tfoot th, #tbl_mm tfoot td { background:#fff; color:#666; text-align:center; height:55px; border-left:1px solid #CCC; }
+#tbl_mm td.amt-right, #tbl_mm th.amt-right { text-align:right !important; padding-right:20px !important; }
+select.sel-mm { margin-left:8px; height:30px; width:90px; border:1px solid #ddd; vertical-align:middle; }
+div#wrap p.target-mm-all-title { width:96%; margin:30px auto 10px; text-align:left; box-sizing:border-box; font-size:36px; color:#333; font-weight:600; font-family:'Lato','Pretendard','Noto Sans KR',sans-serif; line-height:1.2; }
+div#wrap p.target-mm-all-title .num-text { font-size:36px; font-weight:600; font-family:'Lato','Pretendard','Noto Sans KR',sans-serif; color:#0076bd; }
+
+
+#tbl3 tbody td a.sman-link,
+#tbl3 tbody td a.sman-link:link,
+#tbl3 tbody td a.sman-link:visited,
+#tbl3 tbody td a.sman-link:active,
+#tbl_mm tbody td a.sman-link,
+#tbl_mm tbody td a.sman-link:link,
+#tbl_mm tbody td a.sman-link:visited,
+#tbl_mm tbody td a.sman-link:active {
+  color:inherit !important;
+  text-decoration:none;
+  cursor:pointer;
+  font-weight:inherit;
+  font-family:inherit;
+  font-size:inherit;
+}
+#tbl3 tbody td a.sman-link:hover,
+#tbl_mm tbody td a.sman-link:hover {
+  color:#0076bd !important;
+  font-weight:bold;
+  text-decoration:none;
+}
+</style>
+<script language=javascript>
+<!--
+function openTargetPopup(url) {
+ var w = 600, h = 600;
+ var left = Math.max(0, Math.round((screen.width - w) / 2));
+ var top = Math.max(0, Math.round((screen.height - h) / 2));
+ var features = 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',scrollbars=yes,resizable=yes';
+ window.open(url, 'targetPopup', features);
+ return false;
+}
+
+function send_post(){
+ var form = document.form2;
+
+ if(!form.name.value) {
+     alert("이름을 입력하세요!");
+     form.name.focus();
+     return ;
+  }
+ if(!form.yyyy.value) {
+     alert("연도를 입력하세요!");
+     form.yyyy.focus();
+     return ;
+  }
+ if(!form.yyyy_target.value) {
+     alert("연도목표를 입력하세요!");
+     form.yyyy_target.focus();
+     return ;
+  }
+ if(!form.mm.value) {
+     alert("월을 입력하세요!");
+     form.mm.focus();
+     return ;
+  }
+ if(!form.mm_target.value) {
+     alert("월 목표액r을 입력하세요!");
+     form.mm_target.focus();
+     return ;
+  }
+
+ form.submit();
+}
+
+function selectSalesman(name) {
+ var form = document.form3;
+ if (!form || !form.Name) { return; }
+ name = String(name || '');
+ var found = false;
+ var i;
+ for (i = 0; i < form.Name.options.length; i++) {
+  if (form.Name.options[i].value === name) { found = true; break; }
+ }
+ if (!found && name !== '') {
+  var opt = document.createElement('option');
+  opt.value = name;
+  opt.text = name;
+  form.Name.appendChild(opt);
+ }
+ form.Name.value = name;
+ form.submit();
+}
+
+(function () {
+  try {
+    var path = String(location.pathname || '');
+    if (path.indexOf('Target_List.html') < 0) { return; }
+    var search = String(location.search || '');
+    var key = 'target_list_last_url';
+    if (search && search.length > 1) {
+      sessionStorage.setItem(key, path + search);
+      return;
+    }
+    var saved = sessionStorage.getItem(key);
+    if (saved && String(saved).indexOf('Target_List.html') >= 0 && String(saved).indexOf('?') >= 0) {
+      location.replace(saved);
+    }
+  } catch (eTlPersist) {}
+})();
+
+//-->
+</script>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap">
+		<p class="page-title">영업대표 연도별/월별 매출목표</p>
+		<form name="form3" class="yselect" action="" method="get">
+		<input type="hidden" name="yyyy" value="2026" />
+		<span class="target-year-nav">
+			<a href="Target_List.html?yyyy=2025" title="prev">&lt;</a>
+			<span class="year-label"><span class="num-text">2026</span>년</span>
+			<a href="Target_List.html?yyyy=2027" title="next">&gt;</a>
+		</span>
+		<select name="mm" class="sel-mm" onChange="this.form.submit();">
+			<option value="" selected>전체</option>
+<option value="01">1월</option><option value="02">2월</option><option value="03">3월</option><option value="04">4월</option><option value="05">5월</option><option value="06">6월</option><option value="07">7월</option><option value="08">8월</option><option value="09">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option>		</select>
+		&nbsp; &nbsp;
+		<select name="Name" class="yselect" onChange="this.form.submit();">
+<option value=''>이름선택</option><option value='조도하'> 조도하 주임</option><option value='이보온'> 이보온 차장</option><option value='임부은'> 임부은 과장</option><option value='임나수'> 임나수 차장</option><option value='장구현'> 장구현 이사</option><option value='조파하'> 조파하 대리</option><option value='윤우인'> 윤우인 차장</option><option value='윤차설'> 윤차설 차장</option><option value='김모진'> 김모진 대리</option><option value='박파진'> 박파진 차장</option><option value='강오지'> 강오지 상무</option><option value='오픈마켓'> 오픈마켓 </option><option value='최로윤'> 최로윤 부장</option><option value='박카진'> 박카진 부장</option><option value='김무윤'> 김무윤 부장</option><option value='임로솔'> 임로솔 부장</option><option value='정마인'> 정마인 주임</option><option value='김소온'> 김소온 과장</option><option value="기술지원본부">기술지원본부</option>		</select>
+	</form>
+<div class="target-month-head">
+	<p class="target-month-title"><span class="hl"></span> <span class="hl"><span class="num-text">2026</span></span>년 월별 매출목표</p>
+	<button type="button" class="btn-reg" onclick="openTargetPopup('Target_Reg.html?Name=&popup=1');">매출목표등록</button>
+</div>
+<table id="tbl2" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="12%" />
+		<col width="10%" />
+		<col width="14%" />
+		<col width="8%" />
+		<col width="14%" />
+		<col width="12%" />
+		<col width="20%" />
+	</colgroup>
+	<thead>
+		<tr style="background:#F0F0F0">
+			<th>이름</th>
+			<td>연도</td>
+			<td>연도 목표</td>
+			<td>월</td>
+			<td>월 목표</td>
+			<td>등록자</td>
+			<td>등록일시</td>
+		</tr>
+	</thead>
+	<tbody>
+	</tbody>
+	<tfoot>
+		<tr>
+			<th colspan="3"></th>
+			<th style="text-align:left;border-right:0px solid red;border-left:0px solid blue">계</th>
+			<th class="num-text" style="text-align:center">0</th>
+			<th></th>
+			<th></th>
+		</tr>
+	</tfoot>
+</table>
+<p class="target-year-title"><span class="num-text">2026</span>년 영업대표별 연간 매출목표</p>
+<table id="tbl3" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col style="width:180px" />
+		<col style="width:180px" />
+		<col style="width:180px" />
+		<col style="width:180px" />
+		<col style="width:180px" />
+		<col style="width:180px" />
+		<col style="width:180px" />
+		<col style="width:180px" />
+		<col style="width:180px" />
+		<col style="width:180px" />
+	</colgroup>
+	<thead>
+		<tr style="background:#F0F0F0">
+			<th>이름 직책</th>
+			<td>연도</td>
+			<td>연도 목표</td>
+			<td>등록개월수</td>
+			<td>등록월누적</td>
+			<td>월목표 최소금액</td>
+			<td>월목표 최대금액</td>
+			<td>평균월목표금액</td>
+			<td>등록자</td>
+			<td>등록일시</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('조도하');">조도하 주임</a></td>
+			<td class="num-text"></td>
+			<td class="num-text amt-right">0</td>
+			<td class="num-text" style="background:#FFFF00">0</td>
+			<td class="num-text amt-right">0</td>
+			<td class="num-text amt-right">0</td>
+			<td class="num-text amt-right">0</td>
+			<td class="num-text amt-right">0</td>
+			<td></td>
+			<td class="num-text"></td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('이보온');">이보온 차장</a></td>
+			<td class="num-text">2026</td>
+			<td class="num-text amt-right">266,336,870</td>
+			<td class="num-text">12</td>
+			<td class="num-text amt-right">266,336,870</td>
+			<td class="num-text amt-right">64,391,513</td>
+			<td class="num-text amt-right">64,391,513</td>
+			<td class="num-text amt-right">64,391,513</td>
+			<td></td>
+			<td class="num-text"></td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('임부은');">임부은 과장</a></td>
+			<td class="num-text">2026</td>
+			<td class="num-text amt-right">9,956,810,101</td>
+			<td class="num-text">12</td>
+			<td class="num-text amt-right">9,956,810,101</td>
+			<td class="num-text amt-right">486,239,621</td>
+			<td class="num-text amt-right">486,239,621</td>
+			<td class="num-text amt-right">486,239,621</td>
+			<td></td>
+			<td class="num-text"></td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('임나수');">임나수 차장</a></td>
+			<td class="num-text">2026</td>
+			<td class="num-text amt-right">6,678,570,452</td>
+			<td class="num-text">12</td>
+			<td class="num-text amt-right">6,678,570,452</td>
+			<td class="num-text amt-right">842,762,149</td>
+			<td class="num-text amt-right">804,875,483</td>
+			<td class="num-text amt-right">503,259,829</td>
+			<td>강오지</td>
+			<td class="num-text">2026-09-28 19:07:27</td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('장구현');">장구현 이사</a></td>
+			<td class="num-text">2026</td>
+			<td class="num-text amt-right">402,384,079</td>
+			<td class="num-text">12</td>
+			<td class="num-text amt-right">402,384,079</td>
+			<td class="num-text amt-right">50,099,385</td>
+			<td class="num-text amt-right">91,538,236</td>
+			<td class="num-text amt-right">53,392,798</td>
+			<td>강오지</td>
+			<td class="num-text">2026-09-28 19:09:18</td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('조파하');">조파하 대리</a></td>
+			<td class="num-text">2026</td>
+			<td class="num-text amt-right">9,956,810,101</td>
+			<td class="num-text">12</td>
+			<td class="num-text amt-right">9,956,810,101</td>
+			<td class="num-text amt-right">486,239,621</td>
+			<td class="num-text amt-right">486,239,621</td>
+			<td class="num-text amt-right">486,239,621</td>
+			<td></td>
+			<td class="num-text"></td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('윤우인');">윤우인 차장</a></td>
+			<td class="num-text">2026</td>
+			<td class="num-text amt-right">167,941,066</td>
+			<td class="num-text">12</td>
+			<td class="num-text amt-right">167,941,066</td>
+			<td class="num-text amt-right">93,175,992</td>
+			<td class="num-text amt-right">79,599,717</td>
+			<td class="num-text amt-right">49,037,164</td>
+			<td>강오지</td>
+			<td class="num-text">2026-09-28 19:11:45</td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('윤차설');">윤차설 차장</a></td>
+			<td class="num-text">2026</td>
+			<td class="num-text amt-right">6,678,570,452</td>
+			<td class="num-text">12</td>
+			<td class="num-text amt-right">6,678,570,452</td>
+			<td class="num-text amt-right">842,762,149</td>
+			<td class="num-text amt-right">804,875,483</td>
+			<td class="num-text amt-right">503,259,829</td>
+			<td>강오지</td>
+			<td class="num-text">2026-09-28 19:13:43</td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('김모진');">김모진 대리</a></td>
+			<td class="num-text">2026</td>
+			<td class="num-text amt-right">9,956,810,101</td>
+			<td class="num-text">12</td>
+			<td class="num-text amt-right">9,956,810,101</td>
+			<td class="num-text amt-right">486,239,621</td>
+			<td class="num-text amt-right">486,239,621</td>
+			<td class="num-text amt-right">486,239,621</td>
+			<td></td>
+			<td class="num-text"></td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('박파진');">박파진 차장</a></td>
+			<td class="num-text">2026</td>
+			<td class="num-text amt-right">6,678,570,452</td>
+			<td class="num-text">12</td>
+			<td class="num-text amt-right">6,678,570,452</td>
+			<td class="num-text amt-right">875,649,213</td>
+			<td class="num-text amt-right">167,941,066</td>
+			<td class="num-text amt-right">503,259,829</td>
+			<td>강오지</td>
+			<td class="num-text">2026-09-28 19:14:37</td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('강오지');">강오지 상무</a></td>
+			<td class="num-text">2026</td>
+			<td class="num-text amt-right">266,336,870</td>
+			<td class="num-text">12</td>
+			<td class="num-text amt-right">266,336,870</td>
+			<td class="num-text amt-right">64,391,513</td>
+			<td class="num-text amt-right">64,391,513</td>
+			<td class="num-text amt-right">64,391,513</td>
+			<td></td>
+			<td class="num-text"></td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('오픈마켓');">오픈마켓</a></td>
+			<td class="num-text">2026</td>
+			<td class="num-text amt-right">1,259,107,306</td>
+			<td class="num-text">12</td>
+			<td class="num-text amt-right">1,259,107,306</td>
+			<td class="num-text amt-right">649,837,798</td>
+			<td class="num-text amt-right">167,941,066</td>
+			<td class="num-text amt-right">215,314,826</td>
+			<td>강오지</td>
+			<td class="num-text">2026-09-08 08:06:19</td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('최로윤');">최로윤 부장</a></td>
+			<td class="num-text">2026</td>
+			<td class="num-text amt-right">6,678,570,452</td>
+			<td class="num-text">12</td>
+			<td class="num-text amt-right">6,678,570,452</td>
+			<td class="num-text amt-right">842,762,149</td>
+			<td class="num-text amt-right">804,875,483</td>
+			<td class="num-text amt-right">503,259,829</td>
+			<td>강오지</td>
+			<td class="num-text">2026-09-28 19:17:37</td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('박카진');">박카진 부장</a></td>
+			<td class="num-text">2026</td>
+			<td class="num-text amt-right">6,678,570,452</td>
+			<td class="num-text">12</td>
+			<td class="num-text amt-right">6,678,570,452</td>
+			<td class="num-text amt-right">842,762,149</td>
+			<td class="num-text amt-right">649,837,798</td>
+			<td class="num-text amt-right">503,259,829</td>
+			<td>강오지</td>
+			<td class="num-text">2026-09-28 19:19:04</td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('김무윤');">김무윤 부장</a></td>
+			<td class="num-text">2026</td>
+			<td class="num-text amt-right">6,678,570,452</td>
+			<td class="num-text">12</td>
+			<td class="num-text amt-right">6,678,570,452</td>
+			<td class="num-text amt-right">875,649,213</td>
+			<td class="num-text amt-right">167,941,066</td>
+			<td class="num-text amt-right">503,259,829</td>
+			<td></td>
+			<td class="num-text"></td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('임로솔');">임로솔 부장</a></td>
+			<td class="num-text">2026</td>
+			<td class="num-text amt-right">1,384,125,664</td>
+			<td class="num-text">12</td>
+			<td class="num-text amt-right">1,384,125,664</td>
+			<td class="num-text amt-right">586,472,668</td>
+			<td class="num-text amt-right">338,992,197</td>
+			<td class="num-text amt-right">918,752,433</td>
+			<td>강오지</td>
+			<td class="num-text">2026-09-28 19:21:31</td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('정마인');">정마인 주임</a></td>
+			<td class="num-text"></td>
+			<td class="num-text amt-right">0</td>
+			<td class="num-text" style="background:#FFFF00">0</td>
+			<td class="num-text amt-right">0</td>
+			<td class="num-text amt-right">0</td>
+			<td class="num-text amt-right">0</td>
+			<td class="num-text amt-right">0</td>
+			<td></td>
+			<td class="num-text"></td>
+		</tr>
+		<tr>
+			<td><a class="sman-link" href="javascript:void(0);" onclick="selectSalesman('기술지원본부');">기술지원본부</a></td>
+			<td class="num-text">2026</td>
+			<td class="num-text amt-right">266,336,870</td>
+			<td class="num-text">12</td>
+			<td class="num-text amt-right">266,336,870</td>
+			<td class="num-text amt-right">64,391,513</td>
+			<td class="num-text amt-right">64,391,513</td>
+			<td class="num-text amt-right">64,391,513</td>
+			<td>장구현</td>
+			<td class="num-text">2026-09-09 10:44:47</td>
+		</tr>
+	</tbody>
+	<tfoot>
+		<tr>
+			<th></th>
+			<th style="text-align:left;border-right:0px solid red;border-left:0px solid blue">계</th>
+			<th class="num-text amt-right">46,623,380,263</th>
+			<th></th>
+			<th class="num-text amt-right">46,623,380,263</th>
+			<th></th>
+			<th></th>
+			<th></th>
+			<th></th>
+			<th></th>
+		</tr>
+	</tfoot>
+</table>
+</div>
+</body>
+</html>

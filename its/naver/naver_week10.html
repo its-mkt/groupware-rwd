@@ -1,0 +1,791 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="img/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>키워드광고 보고서</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function commonWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"TopWinBox",'width=1100,height=1000,scrollbars=yes,status=no,top=50,left=' + window_left + '');
+}
+function commonWindow1(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"TopWinBox1",'width=1200,height=1000,scrollbars=yes,status=no,top=50,left=' + window_left + '');
+}
+function commonWindow2(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"TopWinBox2",'width=1100,height=1000,scrollbars=yes,status=no,top=50,left=' + window_left + '');
+}
+//-->
+</script>
+
+<style>
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
+#topwrap { }
+#topwrap #topmenu { }
+#wrap { }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function keyWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"NewWin",'width=1200,height=900,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+function keyWindow1(ref,ix) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,'NewWin1' + ix ,'width=1200,height=900,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+function detailBox(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"DetailWin",'width=1200,height=900,scrollbars=yes,status=no,top=30,left=' + window_left + '');
+}
+function checkBox(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"checkBoxWin",'width=1300,height=800,scrollbars=yes,status=no,top=30,left=' + window_left + '');
+}
+function smallBox(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"smallBoxWin",'width=500,height=500,scrollbars=yes,status=no,top=30,left=' + window_left + '');
+}
+//-->
+</script>
+
+<style>
+
+#notice_tbl thead th { text-align:center; font-family:'malgun Gothic',sans-serif; font-weight:700; color:#333; border-top:2px solid #0076bd; border-bottom:1px solid #bbb; border-left:1px solid #ccc; background:#F4F4F4; }
+#notice_tbl thead th:last-child { border-right:1px solid #ccc; }
+#notice_tbl thead th a { text-decoration:underline; color:#333333; text-underline-position: under; }
+#notice_tbl thead th a:hover { text-decoration:underline; color:#0076BD; }
+#notice_tbl thead th.side { border-right:2px solid #0076bd; }
+#notice_tbl tbody tr { height:35px;}
+#notice_tbl tbody td { font-family:'Malgun Gothic',sans-serif; text-align:center; font-weight:600; color:#777; border-bottom:1px solid #ddd; border-left:1px solid #ddd;  }
+#notice_tbl tbody td.side { border-right:2px solid #0076bd; }
+#notice_tbl tbody td.left { font-family:'Malgun Gothic',sans-serif; text-align:left; font-weight:600; text-align:left;padding-left:10px; color:#555;}
+#notice_tbl tbody td.right { font-family:'Malgun Gothic',sans-serif; text-align:right; font-weight:600; padding-right:5px; color:#555;}
+#notice_tbl tbody td.num { font-family:'Lato',sans-serif; font-weight:700; color:#555; font-size:10pt;}
+#notice_tbl tbody td a.black { color:#000;}
+#notice_tbl tbody td a.black:hover,active { text-decoration: underline; text-decoration-position:under; }
+#notice_tbl tfoot td { border-bottom:1px solid #ccc; border-left:1px solid #ccc; height:50px; background:#b4fffe; font-size:14px; font-family:'Lato',sans-serif; text-align:center;}
+#notice_tbl tfoot td:last-child { border-right:1px solid #ccc;  }
+#notice_tbl tfoot td.left { text-align:left;padding-left:10px;}
+#notice_tbl tfoot td.right { text-align:right; padding-right:5px;}
+
+#keyword_table select.sel { padding:5px 3px; border:1px solid #bbb; }
+#keyword_table input.selbtn { padding:5px 20px; border-radius:0px; background:#333333;border:1px solid #222; color:#eee;font-weight:bold;}
+#keyword_table input.selbtn:hover { background:#0076bd;color:#fff; border:1px solid #0f5985;}
+#keyword_table  a.seemanager { color:#0076bd; }
+#keyword_table  a.seemanager:hover { color:#000000; text-decoration:underline; text-underline-position: under; }
+#keyword_table  a.update { color:#666666; text-decoration:underline; text-underline-position:under; }
+#keyword_table  a.update:hover { color:#0076bd; }
+#keyword_table  a.rank { color:#666666; }
+#keyword_table  a.rank:hover { color:#0076bd; }
+#keyword_table  input#searchbox { height:27px; border:1px solid #bbb; padding-left:5px; }
+#keyword_table  input#searchbox:active,focus { border:1px solid #0076bd; color:#000; }
+a.round { color:#26A8E3; font-size:18px; }
+a.round:visited { color:#0076BD; }
+a.round:hover,active { color:#FF0000; font-weight:bold; }
+#keyword_table  a.ranking { display: inline-block; width:26px;height:22px;padding-top:4px; border:1px solid #0076bd; color:#fff; background:#26a8e3; border-radius:14px;  }
+
+</style>
+
+<body>
+<center>
+<div id="body_wrap" style="width:2010px; text-align:center !important">
+ <p style="width:100%; padding:5px; text-align:left"><a href="index.html">광고 홈</a></p>
+
+		    <table id="keyword_table" width="2010px" border="0" cellpadding="0" cellspacing="0">
+			<colgroup>
+				<col width="50%" />
+				<col />
+			</colgroup>
+                        <tr><td colspan="2" style="padding:30px 0px 40px 0px; text-align:center;font-size:32px">네이버 키워드광고 주간 TOP 20   &nbsp; &nbsp; &nbsp;<span style="font-size:12px;text-decoration:underline"><a href="google_week10.html">구글 TOP30</a></span></td></tr>
+			<form name="frm" id="frm" enctype="multipart/form-data" method="get">
+			<tr><td>
+				</td>
+				<td style="text-align:right;padding:5px 0px 10px">
+					지난주 <a href="naver_week10.html?sdate=2026.11.23"><img src="../image/month_pre.gif" border="0" align="absmiddle"></a>&nbsp; &nbsp; &nbsp;<a href="naver_week10.html?sdate=2026.12.07"><img src="../image/month_next.gif" border="0" align="absmiddle"></a> 다음주 &nbsp;
+			</td></tr>
+			</form>
+			<tr><td valign="top" colspan="2">
+				<table id="notice_tbl" style="width:2020px !important;border-left:2px solid #0076bd; border-bottom:2px solid #0076bd;" border="0" cellpadding="0" cellspacing="0">
+				<colgroup>
+					<col width="40px" />
+					<col width="120px" />
+					<col width="60px" />
+					<col width="40px" />
+					<col width="40px" />
+
+					<col width="40px" />
+					<col width="120px" />
+					<col width="60px" />
+					<col width="40px" />
+					<col width="40px" />
+
+					<col width="40px" />
+					<col width="120px" />
+					<col width="60px" />
+					<col width="40px" />
+					<col width="40px" />
+
+					<col width="40px" />
+					<col width="120px" />
+					<col width="60px" />
+					<col width="40px" />
+					<col width="40px" />
+
+					<col width="40px" />
+					<col width="120px" />
+					<col width="60px" />
+					<col width="40px" />
+					<col width="40px" />
+
+				</colgroup>
+				<thead>
+                                   <tr height="45">
+					<th colspan="5" style="background:#d5f3ff; border-right:2px solid #0076bd;font-size:15px;">2026년 11월 30일</th>
+					<th colspan="5" style="background:#d5f3ff; border-right:2px solid #0076bd;font-size:15px;">2026년 12월 01일</th>
+					<th colspan="5" style="background:#d5f3ff; border-right:2px solid #0076bd;font-size:15px;">2026년 12월 02일</th>
+					<th colspan="5" style="background:#d5f3ff; border-right:2px solid #0076bd;font-size:15px;">2026년 12월 03일</th>
+					<th colspan="5" style="background:#d5f3ff; border-right:2px solid #0076bd;font-size:15px;">2026년 12월 04일</th>
+                                   </tr>
+                                   <tr height="45">
+                                        <th class="lside">번호</th>
+                                        <th style="background:#ffff00">키워드</th>
+                                        <th>소요비용</th>
+                                        <th>노출수</th>
+                                        <th class="side">클릭수</th>
+                                        <th>번호</th>
+                                        <th style="background:#ffff00">키워드</th>
+                                        <th>소요비용</th>
+                                        <th>노출수</th>
+                                        <th class="side">클릭수</th>
+                                        <th>번호</th>
+                                        <th style="background:#ffff00">키워드</th>
+                                        <th>소요비용</th>
+                                        <th>노출수</th>
+                                        <th class="side">클릭수</th>
+                                        <th>번호</th>
+                                        <th style="background:#ffff00">키워드</th>
+                                        <th>소요비용</th>
+                                        <th>노출수</th>
+                                        <th class="side">클릭수</th>
+                                        <th>번호</th>
+                                        <th style="background:#ffff00">키워드</th>
+                                        <th>소요비용</th>
+                                        <th>노출수</th>
+                                        <th class="side">클릭수</th>
+                                   </tr>
+				</thead>
+				<tbody>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>1</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=HP서버&s_date=&e_date=','0');" class="black">HP서버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">20,680</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">7</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td>1</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=HP서버&s_date=&e_date=','1');" class="black">HP서버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">48,915</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">5</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td>1</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=워크스테이션&s_date=&e_date=','2');" class="black">워크스테이션</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">73,132</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">97</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td>1</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=HP워크스테이션&s_date=&e_date=','3');" class="black">HP워크스테이션</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">28,732</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">18</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td>1</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=NAS&s_date=&e_date=','4');" class="black">NAS</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">22,246</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">224</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">3</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>2</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=서버컴퓨터&s_date=&e_date=','0');" class="black">서버컴퓨터</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">42,953</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">23</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">3</td>
+                                   		<td>2</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=서버&s_date=&e_date=','1');" class="black">서버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">28,885</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">60</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>2</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=HP워크스테이션&s_date=&e_date=','2');" class="black">HP워크스테이션</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">40,230</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">11</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>2</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=NAS&s_date=&e_date=','3');" class="black">NAS</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">66,217</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">254</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">5</td>
+                                   		<td>2</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=STORAGE&s_date=&e_date=','4');" class="black">STORAGE</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,247</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">106</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>3</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=워크스테이션&s_date=&e_date=','0');" class="black">워크스테이션</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">41,679</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">111</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td>3</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=포티게이트&s_date=&e_date=','1');" class="black">포티게이트</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">49,117</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">17</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>3</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=LG전자칠판&s_date=&e_date=','2');" class="black">LG전자칠판</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,745</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">32</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td>3</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=Z4&s_date=&e_date=','3');" class="black">Z4</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2,314</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">140</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>3</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=개발자노트북&s_date=&e_date=','4');" class="black">개발자노트북</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">5,168</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>4</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=서버&s_date=&e_date=','0');" class="black">서버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">67,762</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">152</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>4</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=레노버서버&s_date=&e_date=','1');" class="black">레노버서버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">7,242</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">5</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>4</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=NAS&s_date=&e_date=','2');" class="black">NAS</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,959</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">282</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>4</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=미니PC&s_date=&e_date=','3');" class="black">미니PC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">9,564</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">53</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td>4</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=AI인공지능&s_date=&e_date=','4');" class="black">AI인공지능</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2,514</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">416</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">3</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>5</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=HP워크스테이션&s_date=&e_date=','0');" class="black">HP워크스테이션</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">32,591</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">14</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>5</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=고사양데스크탑&s_date=&e_date=','1');" class="black">고사양데스크탑</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">4,598</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">5</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>5</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=VEEAM&s_date=&e_date=','2');" class="black">VEEAM</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">3,479</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">34</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>5</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=비즈니스노트북추천&s_date=&e_date=','3');" class="black">비즈니스노트북추천</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">867</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">305</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>5</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=AI노트북&s_date=&e_date=','4');" class="black">AI노트북</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">6,564</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">37</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>6</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=AI서버&s_date=&e_date=','0');" class="black">AI서버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">75,241</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">10</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>6</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=영상편집용노트북&s_date=&e_date=','1');" class="black">영상편집용노트북</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">9,835</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">21</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>6</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=DGXSPARK&s_date=&e_date=','2');" class="black">DGXSPARK</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">3,427</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">167</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td>6</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=27인치모니터&s_date=&e_date=','3');" class="black">27인치모니터</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">150</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>6</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=ASUS&s_date=&e_date=','4');" class="black">ASUS</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">4,248</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">648</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>7</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=LG전자칠판&s_date=&e_date=','0');" class="black">LG전자칠판</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,289</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">27</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>7</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=디자인용노트북&s_date=&e_date=','1');" class="black">디자인용노트북</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2,670</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">6</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>7</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=AI인공지능&s_date=&e_date=','2');" class="black">AI인공지능</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">7,778</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">196</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td>7</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=24인치모니터&s_date=&e_date=','3');" class="black">24인치모니터</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">55</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>7</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=비즈니스노트북추천&s_date=&e_date=','4');" class="black">비즈니스노트북추천</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2,813</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">269</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>8</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=AI노트북&s_date=&e_date=','0');" class="black">AI노트북</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">9,375</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">35</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>8</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=컴퓨터백업&s_date=&e_date=','1');" class="black">컴퓨터백업</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">6,603</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">26</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>8</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=HPAI워크스테이션&s_date=&e_date=','2');" class="black">HPAI워크스테이션</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,391</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>8</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=24인치FHD&s_date=&e_date=','3');" class="black">24인치FHD</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>8</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=-&s_date=&e_date=','4');" class="black">-</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">5,792</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">71,473</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">5</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>9</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=VEEAM&s_date=&e_date=','0');" class="black">VEEAM</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">4,894</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">24</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>9</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=HPAI워크스테이션&s_date=&e_date=','1');" class="black">HPAI워크스테이션</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,391</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>9</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=미니컴퓨터&s_date=&e_date=','2');" class="black">미니컴퓨터</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,391</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">42</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>9</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=HPZ27XSG3&s_date=&e_date=','3');" class="black">HPZ27XSG3</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>9</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=레노버미니PC&s_date=&e_date=','4');" class="black">레노버미니PC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,391</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">24</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>10</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=미니컴퓨터&s_date=&e_date=','0');" class="black">미니컴퓨터</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">6,473</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">36</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td>10</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=레노버&s_date=&e_date=','1');" class="black">레노버</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,391</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">856</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>10</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=AI노트북추천&s_date=&e_date=','2');" class="black">AI노트북추천</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,391</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">19</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>10</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=524PF&s_date=&e_date=','3');" class="black">524PF</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">3</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>10</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=GIGABYTEAITOPATOM&s_date=&e_date=','4');" class="black">GIGABYTEAITOPATOM</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,391</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>11</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=AI인공지능&s_date=&e_date=','0');" class="black">AI인공지능</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">4,737</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">316</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td>11</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=미니PC&s_date=&e_date=','1');" class="black">미니PC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">9,812</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">63</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>11</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=NVIDIADGXSPARK&s_date=&e_date=','2');" class="black">NVIDIADGXSPARK</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,391</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">118</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>11</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=주식컴퓨터&s_date=&e_date=','3');" class="black">주식컴퓨터</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">4</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>11</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=로컬LLM구축&s_date=&e_date=','4');" class="black">로컬LLM구축</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">6,857</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">6</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>12</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=NAS시놀로지&s_date=&e_date=','0');" class="black">NAS시놀로지</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,391</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">14</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>12</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=ASUS미니PC&s_date=&e_date=','1');" class="black">ASUS미니PC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">8,039</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">14</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>12</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=ASUS&s_date=&e_date=','2');" class="black">ASUS</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,391</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">632</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>12</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=주식용컴퓨터&s_date=&e_date=','3');" class="black">주식용컴퓨터</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>12</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=로컬AIPC&s_date=&e_date=','4');" class="black">로컬AIPC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">9,737</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">11</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>13</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=로컬AIPC&s_date=&e_date=','0');" class="black">로컬AIPC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,391</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">5</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>13</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=레노버미니PC&s_date=&e_date=','1');" class="black">레노버미니PC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,293</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">17</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>13</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=3D캐드마우스&s_date=&e_date=','2');" class="black">3D캐드마우스</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">550</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>13</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=인텔미니PC&s_date=&e_date=','3');" class="black">인텔미니PC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>13</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=WIFI7&s_date=&e_date=','4');" class="black">WIFI7</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">5,803</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">40</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>14</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=SERVER&s_date=&e_date=','0');" class="black">SERVER</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,495</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">11</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>14</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=POLY&s_date=&e_date=','1');" class="black">POLY</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">916</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">162</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>14</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=GSTARCAD2023&s_date=&e_date=','2');" class="black">GSTARCAD2023</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">550</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">3</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>14</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=슬림PC&s_date=&e_date=','3');" class="black">슬림PC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>14</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=설계용노트북&s_date=&e_date=','4');" class="black">설계용노트북</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2,543</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">5</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>15</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=DGXSPARK&s_date=&e_date=','0');" class="black">DGXSPARK</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">6,857</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">187</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>15</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=AI미니PC&s_date=&e_date=','1');" class="black">AI미니PC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">577</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">6</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>15</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=아이티스정보통신&s_date=&e_date=','2');" class="black">아이티스정보통신</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">330</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">15</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">3</td>
+                                   		<td>15</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=32모니터4K&s_date=&e_date=','3');" class="black">32모니터4K</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>15</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=DGXSPARK&s_date=&e_date=','4');" class="black">DGXSPARK</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">9,746</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">122</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>16</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=미니PC&s_date=&e_date=','0');" class="black">미니PC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">3,107</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">45</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>16</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=스페이스마우스&s_date=&e_date=','1');" class="black">스페이스마우스</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">532</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">3</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>16</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=아이티켓&s_date=&e_date=','2');" class="black">아이티켓</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">220</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">8</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td>16</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=32인치4K모니터&s_date=&e_date=','3');" class="black">32인치4K모니터</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">35</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>16</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=FG-50G&s_date=&e_date=','4');" class="black">FG-50G</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">905</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">6</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>17</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=GB10&s_date=&e_date=','0');" class="black">GB10</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">5,052</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">5</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>17</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=아이티켓&s_date=&e_date=','1');" class="black">아이티켓</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">330</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">6</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">3</td>
+                                   		<td>17</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=3DCONNEXION&s_date=&e_date=','2');" class="black">3DCONNEXION</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">167</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">11</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>17</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=4K모니터&s_date=&e_date=','3');" class="black">4K모니터</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">81</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>17</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=솔리드웍스노트북&s_date=&e_date=','4');" class="black">솔리드웍스노트북</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">882</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>18</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=서버PC&s_date=&e_date=','0');" class="black">서버PC</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">4,252</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">9</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>18</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=지스타캐드&s_date=&e_date=','1');" class="black">지스타캐드</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">142</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">55</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>18</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=FG-90G&s_date=&e_date=','2');" class="black">FG-90G</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>18</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=HPZ24N&s_date=&e_date=','3');" class="black">HPZ24N</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>18</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=화웨이&s_date=&e_date=','4');" class="black">화웨이</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">746</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">140</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>19</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=고성능노트북&s_date=&e_date=','0');" class="black">고성능노트북</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">990</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">14</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>19</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=3D마우스&s_date=&e_date=','1');" class="black">3D마우스</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">121</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>19</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=FORTIGATE50G&s_date=&e_date=','2');" class="black">FORTIGATE50G</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>19</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=727PK&s_date=&e_date=','3');" class="black">727PK</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">2</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>19</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=DS525&s_date=&e_date=','4');" class="black">DS525</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">592</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                    	</tr>
+					<tr  onmouseover="this.style.background=''" onmouseout="this.style.background=''">
+                                   		<td>20</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=나스&s_date=&e_date=','0');" class="black">나스</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">865</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">164</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>20</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=아이티스정보통신&s_date=&e_date=','1');" class="black">아이티스정보통신</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">110</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">12</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td>20</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=FORTIGATE90G&s_date=&e_date=','2');" class="black">FORTIGATE90G</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>20</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=724PN&s_date=&e_date=','3');" class="black">724PN</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
+                                   		<td>20</td>
+                                   		<td title="키워드" style="background:#fff5bf" class="left"  onmouseover="this.style.background=''" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=GSTARCAD2023&s_date=&e_date=','4');" class="black">GSTARCAD2023</a></td>
+                                   		<td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background=''" onmouseout="this.style.background=''">550</td>
+                                   		<td title="노출수" class="right num"  onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                   		<td title="클릭수" class="num side" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1</td>
+                                    	</tr>
+				</tbody>
+				<tfoot>
+					<tr>
+
+						<td colspan="2" style="border-top:1px solid #0076bd">일 합계</td>
+						<td style="border-top:1px solid #0076bd">553,557</td>
+						<td style="border-top:1px solid #0076bd">9,961</td>
+						<td style="border-top:1px solid #0076bd; border-right:2px solid #0076bd">35</td>
+
+						<td colspan="2" style="border-top:1px solid #0076bd">일 합계</td>
+						<td style="border-top:1px solid #0076bd">736,102</td>
+						<td style="border-top:1px solid #0076bd">3,620</td>
+						<td style="border-top:1px solid #0076bd; border-right:2px solid #0076bd">24</td>
+
+						<td colspan="2" style="border-top:1px solid #0076bd">일 합계</td>
+						<td style="border-top:1px solid #0076bd">47,054</td>
+						<td style="border-top:1px solid #0076bd">7,229</td>
+						<td style="border-top:1px solid #0076bd; border-right:2px solid #0076bd">24</td>
+
+						<td colspan="2" style="border-top:1px solid #0076bd">일 합계</td>
+						<td style="border-top:1px solid #0076bd">16,113</td>
+						<td style="border-top:1px solid #0076bd">6,456</td>
+						<td style="border-top:1px solid #0076bd; border-right:2px solid #0076bd">11</td>
+
+						<td colspan="2" style="border-top:1px solid #0076bd">일 합계</td>
+						<td style="border-top:1px solid #0076bd">37,555</td>
+						<td style="border-top:1px solid #0076bd">81,145</td>
+						<td style="border-top:1px solid #0076bd; border-right:2px solid #0076bd">37</td>
+					</tr>
+				</tfoot>
+                                </table>
+                            </td></tr>
+		</table>
+</div>
+</center>
+</body>
+</html>

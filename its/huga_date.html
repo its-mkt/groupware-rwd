@@ -1,0 +1,105 @@
+<html>
+<head><title>�ް����ڼ���</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<link rel="stylesheet" href="http://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" media="all" />
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="http://code.jquery.com/ui/1.8.18/jquery-ui.min.js" type="text/javascript"></script>
+<script>
+$(function() {
+  $( "#datepicker1, #datepicker2" ).datepicker({
+    dateFormat: 'yy-mm-dd',
+    prevText: '���� ��',
+    nextText: '���� ��',
+    monthNames: ['1��','2��','3��','4��','5��','6��','7��','8��','9��','10��','11��','12��'],
+    monthNamesShort: ['1��','2��','3��','4��','5��','6��','7��','8��','9��','10��','11��','12��'],
+    dayNames: ['��','��','ȭ','��','��','��','��'],
+    dayNamesShort: ['��','��','ȭ','��','��','��','��'],
+    dayNamesMin: ['��','��','ȭ','��','��','��','��'],
+    showMonthAfterYear: true,
+    yearSuffix: '��'
+  });
+});
+</script>
+<script type="text/javascript" src="js/HuskyEZCreator.js" charset="utf-8"></script>
+
+<script language=javascript>
+<!--
+function checkForm() {
+   var f=document.form1;
+   var obj = document.getElementsByName('holiday');
+	
+	if(f.mydate.value == "") {
+		alert('�ް� ���ڸ� �Է��ϼ���!');
+		f.mydate.focus();
+		return;
+	}
+
+   f.submit();
+}
+
+//-->
+</script>
+<style type="text/css">
+<!--
+a  {text-decoration:none; color:#000080; font-size: 9pt;}
+a:link {color:#202020;text-decoration:none;}
+a:visited {color:#202020; text-decoration:none;}
+a:hover {color:#CE0202; text-decoration:underline;}
+.data1 {padding:7 0 5 10;font-family:dotum;font-size:12px;color: #5E5E5E}
+.data2 {padding:7 0 5 0;font-family:dotum;font-size:12px;color:#FF5500;font-weight:bold}
+.subm {padding:10 0 8 10;font-family:dotum;font-size:12px;color:#888888;font-weight:bold;background-color:#F2F4F7}
+.subm1 {padding:10 0 8 7;font-family:dotum;font-size:11px;color:#333333;font-weight:bold;background-color:#F2F4F7}
+.subd {padding:8 0 8 10;font-family:dotum;font-size:11px;color:#333333;background-color:#FFFFFF}
+
+td { color:#3B3B3B; font-family: "����"; font-size: 9pt;}
+Body {scrollbar-face-color: #FFFFFF; scrollbar-shadow-color: #999999;
+scrollbar-highlight-color: #FFFFFF; scrollbar-3dlight-color: #BBBBBB;
+scrollbar-darkshadow-color: #FFFFFF; scrollbar-track-color: #FFFFFF;
+scrollbar-arrow-color: #333333;}
+table#head1 tr td { border-left:2px solid #333; text-align:center;font-weight:bold;font-size:13px; font-family:'����',batang}
+table#head1 tr th.bigtitle { font-family:batang;font-size:32px;font-weight:bold; padding:10px 0px 7px; border-top:2px solid #333; border-bottom:2px solid #333;}
+table.stbl { width:100%;}
+table.stbl tr th { height:23px; text-align:center;font-weight:bold;font-size:13px; font-family:'����',batang;border-bottom:1px solid #333;}
+table.stbl tr td.tdstamp { height:80px; text-align:center;border-left:0px solid #000 !important;}
+table#form1 tr th { height:36px; border-right:0px solid #333; border-bottom:0px solid #333; font-size:14px; text-align:center; }
+table#form1 tr td { height:36px; border-bottom:0px solid #333; font-size:13px; text-align:left; padding-left:30px; font-family:batang; font-weight:bold; padding:9px 0px 9px 20px;}
+table#form1 tr td input { padding:5px; }
+table#form1 tr td input#filet { width:200px; }
+
+.filebox label { width:80px; text-align:center; display: inline-block; padding: .9em .75em; color: #FFF; font-size: inherit; line-height: normal; vertical-align: middle; background-color: #337AB7; cursor: pointer; border: 1px solid #2E6DA4; border-bottom-color: #e2e2e2; border-radius: .25em; } .filebox input[type="file"] { /* ���� �ʵ� ����� */ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip:rect(0,0,0,0); border: 0; }
+.filebox label:hover { width:80px; text-align:center; display: inline-block; padding: .9em .75em; color: #FFF; font-size: inherit; line-height: normal; vertical-align: middle; background-color: #1F4F78; cursor: pointer; border: 1px solid #1A3F5F; border-bottom-color: #e2e2e2; border-radius: .25em; } .filebox input[type="file"] { /* ���� �ʵ� ����� */ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip:rect(0,0,0,0); border: 0; }
+.hwhy { border:1px solid #999; height:30px; }
+.inp_txt_input100 { border:1px solid #bbb; height:30px; width:150px; }
+-->
+</style>
+
+<body  style="margin:0;padding:20px 0px 28px 0px;background-color:#FFFFFF">
+		<p style="padding:50px 0px 20px 0px; text-align:center; font-size:32px;">�ް����ڼ���</p>
+         <form name="form1" action="huga_regist.html" method="post" enctype="multipart/form-data">
+<div style="width:940px;margin:0 auto;overflow:hidden;border:3px solid #bbb;background-color:#FFF">
+    <table id="form1" width="100%" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="15%"></col>
+		<col></col>
+	</colgroup>
+         <tr>
+		<th>�ް�����</th>
+		<td>
+			<input type="text" name="mydate"  id="datepicker1" class="inp_txt_input100" value="" style="padding-left:10px">
+		</td>
+	 </tr>
+    </table>
+</div>
+	<div style="text-align:center; padding:30px 0px 10px;">
+               	<a href="javascript:window.close();"><img src="image/btn/btn_schedcancel.gif" border="0"></a>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+               	<a href="javascript:checkForm()"><img src="image/btn/btn_hugaregist.gif" border="0"></a>
+	</div>
+         </form>
+</body>
+</html>

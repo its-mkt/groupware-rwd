@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title></title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@700&display=swap" rel="stylesheet">
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #FFF;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #bbbbbb transparent;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 8px;
+  background: transparent;
+}
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: transparent;
+}
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background-color: #bbbbbb;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+html::-webkit-scrollbar-button,
+body::-webkit-scrollbar-button {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+* { box-sizing: border-box; }
+.wrap {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  padding-bottom: 10px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  /* thin overlay scrollbar (left image); thumb #bbbbbb (was #8b8b8b) */
+  scrollbar-width: thin;
+  scrollbar-color: #bbbbbb transparent;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 12px;
+  color: #333;
+  background: #FFF;
+}
+.wrap::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+}
+.wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+.wrap::-webkit-scrollbar-thumb {
+  background-color: #bbbbbb;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.wrap::-webkit-scrollbar-thumb:hover {
+  background-color: #999999;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.wrap::-webkit-scrollbar-button {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+.wrap::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.step-tbl {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: fixed;
+  box-sizing: border-box;
+}
+.step-tbl th,
+.step-tbl td {
+  text-align: left;
+  padding: 7px 6px 8px 10px;
+  border: 0;
+  border-bottom: 1px solid #DDD;
+  vertical-align: middle;
+  font-weight: normal;
+  color: #333;
+  background: #fff;
+  line-height: normal;
+}
+.step-tbl tr.step-col-head th,
+.step-tbl tr.step-col-head td {
+  background: #d6f4ff !important;
+  color: #333 !important;
+  font-weight: bold !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  border-bottom: 1px solid #CCC;
+  padding: 6px 6px 7px 10px;
+}
+.step-tbl tr.step-col-head th {
+  border-right: 1px solid #CCC;
+}
+.step-tbl tr.step-col-head td.col-date {
+  border-right: 1px solid #CCC;
+}
+.step-tbl th {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-left: 10px;
+  width: 115px;
+  max-width: 115px;
+  border-right: 1px solid #ddd;
+  color: #000;
+}
+.step-tbl td.col-date {
+  width: 150px;
+  max-width: 150px;
+  white-space: nowrap;
+  overflow: visible;
+  position: relative;
+  border-right: 1px solid #ddd;
+}
+.step-tbl tr.step-col-head td.col-type {
+  border-right: 1px solid #CCC;
+}
+.step-tbl td.col-type {
+  width: 100px;
+  max-width: 100px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  border-right: 1px solid #ddd;
+  font-weight: bold !important;
+}
+.step-tbl td.col-title {
+  width: auto;
+  white-space: normal !important;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  overflow: hidden;
+  font-weight: normal !important;
+  color: #333;
+}
+.step-tbl td {
+  overflow: visible;
+  position: relative;
+}
+.step-tbl .step-seq {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+  vertical-align: middle;
+  line-height: 1;
+}
+.step-tbl td {
+  width: auto;
+}
+.step-tbl tr:last-child th,
+.step-tbl tr:last-child td {
+  border-bottom: 1px solid #DDD;
+}
+.step-tbl td {
+  font-family: Lato, 'Noto Sans KR', sans-serif;
+  font-weight: bold;
+}
+.meta-tbl {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: fixed;
+  background: #f6f7f8;
+}
+.meta-tbl td {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: normal;
+  color: #000;
+  border: 0;
+  border-right: 0;
+  border-bottom: 1px solid #DDD;
+  width: auto;
+  background: #f6f7f8 !important;
+  text-align: left;
+  padding: 8px 6px 9px 10px;
+}
+.meta-tbl .meta-lab {
+  display: inline-block;
+  width: 4.2em;
+  text-align: left;
+  vertical-align: top;
+  color: #000;
+}
+.meta-tbl .meta-val {
+  font-weight: bold;
+  font-size: 14px;
+  color: #0076bd;
+}
+.meta-tbl tr.meta-row-sales td {
+  border-bottom: 1px solid #CCC;
+}
+.step-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  border: 1px solid #BBB;
+  vertical-align: -1px;
+}
+.step-tbl .step-wday {
+  font-size: 11px;
+}
+.step-tbl .drop-reason-q {
+  display: inline-block;
+  position: relative;
+  margin-left: 4px;
+  color: #AAA !important;
+  -webkit-text-fill-color: #AAA;
+  font-weight: bold;
+  font-size: 13px;
+  font-family: 'Segoe UI Symbol', 'Noto Sans KR', sans-serif;
+  font-variant-emoji: text;
+  cursor: pointer;
+  vertical-align: baseline;
+  line-height: 1;
+  z-index: 2;
+}
+.step-tbl .drop-reason-q:hover {
+  color: #333 !important;
+  -webkit-text-fill-color: #333;
+  z-index: 50;
+}
+.step-tbl td.drop-tip-cell {
+  overflow: visible;
+  position: relative;
+  z-index: 5;
+}
+.step-tbl tr.drop-tip-row {
+  position: relative;
+  z-index: 20;
+}
+.step-tbl .drop-reason-q .drop-tip-balloon {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  top: auto;
+  transform: translateX(-50%);
+  z-index: 99999;
+  min-width: 140px;
+  max-width: 210px;
+  padding: 7px 9px;
+  background: #333;
+  color: #FFF !important;
+  -webkit-text-fill-color: #FFF;
+  font-size: 11px;
+  font-weight: normal;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-all;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+  text-align: left;
+  pointer-events: none;
+}
+.step-tbl .drop-reason-q .drop-tip-balloon::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  bottom: auto;
+  left: 50%;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top-color: #333;
+  border-bottom-color: transparent;
+}
+.step-tbl .drop-reason-q:hover .drop-tip-balloon {
+  display: block;
+}
+.step-tbl,
+.step-tbl tbody,
+.step-tbl tr {
+  overflow: visible;
+}
+.step-tbl td a {
+  color: #0076BD;
+  text-decoration: none;
+}
+.step-tbl td a:hover {
+  text-decoration: underline;
+  color: #005a91;
+}
+.step-tbl th a,
+.step-tbl th a:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sc-step-popup-footer {
+  text-align: center;
+  padding: 14px 0 12px;
+  margin: 0;
+}
+.sc-step-popup-close {
+  display: inline-block;
+  padding: 5px 20px 7px 20px;
+  border: 1px solid #CCC;
+  background: #F5F5F5;
+  color: #444;
+  font-size: 13px;
+  font-family: 'Pretendard','Noto Sans KR',sans-serif;
+  cursor: pointer;
+  border-radius: 0px;
+}
+.sc-step-popup-close:hover {
+  border: 1px solid #222;
+  background-color: #444;
+  color: #FFF;
+}
+</style>
+<script type="text/javascript">
+function scStepCellOpenStep(scIxno) {
+  scIxno = parseInt(scIxno, 10) || 0;
+  if (!scIxno) return false;
+  var ref = 'sc_info.html?ixno=' + encodeURIComponent(scIxno) + '&tab=panel-step';
+  var w = window.top || window.parent || window;
+  var left = (screen.width - 640) / 2;
+  w.open(ref, 'scReadWin', 'width=1400,height=900,scrollbars=yes,status=yes,top=50,left=' + left);
+  return false;
+}
+function scStepCellOpenAct(scIxno, actIxno) {
+  scIxno = parseInt(scIxno, 10) || 0;
+  actIxno = parseInt(actIxno, 10) || 0;
+  if (!scIxno || !actIxno) return false;
+  var ref = 'sc_info.html?ixno=' + encodeURIComponent(scIxno)
+    + '&tab=panel-activity&hilite_act=' + encodeURIComponent(actIxno);
+  var w = window.top || window.parent || window;
+  var left = (screen.width - 640) / 2;
+  w.open(ref, 'scReadWin', 'width=1400,height=900,scrollbars=yes,status=yes,top=50,left=' + left);
+  return false;
+}
+function scStepCellPopupCloseBtn() {
+  try {
+    if (parent && typeof parent.scStepCellPopupClose === 'function') {
+      parent.scStepCellPopupClose();
+      return false;
+    }
+  } catch (e0) {}
+  try { window.close(); } catch (e1) {}
+  return false;
+}
+</script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div class="wrap">
+<table class="meta-tbl" border="0" cellpadding="0" cellspacing="0">
+<tr><td><span class="meta-lab">고객사</span>: <span class="meta-val"></span></td></tr><tr class="meta-row-sales"><td><span class="meta-lab">영업대표</span>: <span class="meta-val"></span></td></tr></table>
+<table class="step-tbl" border="0" cellpadding="0" cellspacing="0">
+<tr class="step-col-head"><th>영업단계 &#x2B07;</th><td class="col-type">활동유형</td><td class="col-date">활동일자</td><td class="col-title">활동제목</td></tr>
+</table>
+<div class="sc-step-popup-footer"><button type="button" class="sc-step-popup-close" onclick="return scStepCellPopupCloseBtn();">창닫기</button></div>
+</div>
+</body>
+</html>

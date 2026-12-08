@@ -1,0 +1,210 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="img/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>키워드 상세정보</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" media="all" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://code.jquery.com/ui/1.8.18/jquery-ui.min.js" type="text/javascript"></script>
+<script>
+$(function() {
+  $( "#datepicker1, #datepicker2" ).datepicker({
+    dateFormat: 'yy.mm.dd',
+    prevText: '이전 달',
+    nextText: '다음 달',
+    monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+    monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+    dayNames: ['일','월','화','수','목','금','토'],
+    dayNamesShort: ['일','월','화','수','목','금','토'],
+    dayNamesMin: ['일','월','화','수','목','금','토'],
+    showMonthAfterYear: true,
+    yearSuffix: '년'
+  });
+});
+</script>
+
+
+
+<style type="text/css">
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+
+div#wrap { width:96%; margin:30px 20px; font-family:'Noto Sans KR',sans-serif;}
+div#wrap h2 {font-family:'Noto Sans KR',sans-serif; font-size:20px; font-weight:500; text-align:center; margin-bottom:20px;}
+
+#tbl1 tbody th,td { border-top:1px solid #ccc; border-left:1px solid #ccc; height:35px;}
+#tbl1 tbody td { border-bottom:none;}
+#tbl1 tbody td:last-child { border-right:1px solid #ccc;}
+
+#tbl2 thead th { border-top:1px solid #ccc; border-left:1px solid #ccc; height:40px; background:#006294;border-bottom:1px solid #ccc; color:#eee;}
+#tbl2 thead th:last-child { border-right:1px solid #ccc;}
+#tbl2 tbody td { border-top:none; border-bottom:1px solid #ccc; border-left:1px solid #ccc; height:35px;text-align:center;}
+#tbl2 tbody td:last-child { border-right:1px solid #ccc;}
+#tbl2 tbody td.right { text-align:right; padding-right:15px;}
+#tbl2 tbody td.tdcolor { height:45px; color:#000; background:#b4fffe; font-family:'Lato',sans-serif; font-size:15px;}
+#tbl2 tbody td.tdcolor2 { background:#ffff00; font-style:italic; font-weight:bold;}
+#tbl2 tbody td span.rankspan { display:inline-block; padding:4px 10px; border-radius:3px; background:#0076bd; color:#fff; }
+
+input.date1 { border:1px solid #bebebe; color:#000; height:30px; padding-left:10px; }
+
+div#btn { width:90%; overflow:hidden; margin:30px; text-align:center;}
+div#btn button.close { padding:5px 30px 7px; border:1px solid #555; background:#666; color:#f0f0f0;}
+div#btn button.close:hover { border:1px solid #000; background:#222222; color:#fff; font-weight:bold;}
+
+select.sel { padding:5px 2px; border:1px solid #bbb; }
+
+div#descript { padding:0px 20px 20px 20px; overflow:hidden; font-family:'Noto Sans KR',sans-serif; font-size:12px; color:#555;}
+div#descript p { padding-bottom:10px; font-size:15px; color:#000; }
+div#descript dt { padding:10px 10px 10px 0px; font-size:12px; color:#0076bd; }
+div#descript dd { padding:0px 10px 3px 20px; font-size:12px; color:#777;line-height:1.5; }
+button.btn_mod { cursor:pointer; padding:2px 10px; border:1px solid #bbb; }
+button.btn_mod:hover,active { border:1px solid #333; background:#4b4b4b; color#fff; }
+button.submit { border:1px solid #777; font-size:12px; padding:2px 10px; cursor:pointer; }
+button.submit:hover,active { border:1px solid #333; background:#4B4B4B; color:#fff; font-weight:bold; }
+a.check_holding { display:inline-block; padding:5px 10px; border:1px solid #dd3300; background:#ee5500; font-size:13px; color:#fff; }
+a.check_holding:hover,active { border:1px solid #000000; background:#333333; color:#fff; }
+a.check { display:inline-block; padding:3px 5px; border:1px solid #bbb; font-size:12px;}
+a.check:hover,active { border:1px solid #333; background:#444; color:#fff;}
+</style>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function keyWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"keyWin",'width=600,height=400,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+function checkBox(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"keyWin",'width=600,height=400,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+//-->
+</script>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap">
+	<h2 style="text-align:left">( <font color="#0076bd">HP��ъㅽ�댁</font> ) 키워드 운영정보</h2>
+<table id="tbl1" width="100%" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="15%" />
+		<col width="35%" />
+		<col width="15%" />
+		<col width="35%" />
+	</colgroup>
+	<tbody>
+	<tr>
+		<th>캠페인</th>
+		<td style="text-align:left;padding-left:20px"></td>
+		<th>그룹명</th>
+		<td style="text-align:left;padding-left:20px"></td>
+	</tr>
+	<tr>
+		<th style="border-bottom:1px solid #ccc">관리팀(자)</th>
+		<td style="background:#ffffff;text-align:left;padding-left:20px;border-bottom:1px solid #ccc"></td>
+		<th style="border-bottom:1px solid #ccc">다른 키워드 검색</th>
+		<td style="text-align:left;padding-left:20px;border-bottom:1px solid #ccc">
+			<form name="srch" method="post" action="key_history.html?s_date=2026.12.01&e_date=2026.12.31">
+				<input type="text" name="keyword" value="HP��ъㅽ�댁" style="width:200px; height:25px; border:1px solid #bbb;text-align:left;padding-left:10px">
+				<button type="submit" class="submit">검색</button>
+			</form>
+		</td>
+	</tr>
+	</tbody>
+</table>
+<br><br><br>
+        <form name="frm" id="frm" enctype="multipart/form-data" method="get">
+<div style="margin-bottom:10px">
+	<ul>
+	<li style="width:45%; float:left; padding:0px 0px 10px 5px; font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:666;font-weight:500">
+		날짜별 <font color=blue>HP��ъㅽ�댁</font> 광고상황 &nbsp; &nbsp; &nbsp; <span style="color:#0076bd">현재상태 : <font color=black>체크시작안함</font></span>
+	</li>
+	<li style="width:55%; float:left;text-align:right;padding-bottom:10px">
+
+	광고기간 : &nbsp;
+	<input type="hidden" name="keyword" value="HP��ъㅽ�댁">
+
+	<input type="text" name="s_date" id="datepicker1" class="date1" value="2026.12.01"> ～
+	<input type="text" name="e_date" id="datepicker2" class="date1" value="2026.12.31">
+
+        <input type="image" src="img/btn_search.png" alt="submit">
+	</li>
+	</ul>
+</div>
+	</form>
+<table id="tbl2" width="100%" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="130px" />
+		<col width="100px" />
+		<col width="80px" />
+		<col width="80px" />
+		<col width="80px" />
+		<col width="80px" />
+		<col width="150px" />
+		<col width="80px" />
+		<col width="80px" />
+		<col width="80px" />
+		<col />
+	<colgroup>
+	<thead>
+	   <tr>
+		<th>광고일자</th>
+		<th>소요 광고비용</th>
+		<th>노출수</th>
+		<th>클릭수</th>
+		<th>클릭률</th>
+		<th>클릭당비용</th>
+		<th>체크일시</th>
+		<th>체크시금액</th>
+		<th>체크후금액</th>
+		<th>체크시순위</th>
+		<th>후속필요작업</th>
+	   </tr>
+	</thead>
+	<tbody>
+	   <tr>
+		<th colspan="11" style="padding:20px;text-align:center">지정한 기간 (<font color="#0076bd">2026.12.01 ~ 2026.12.31</font> ) 에 조건에 맞는 데이터가 없습니다.</th>
+	   </tr>
+	   <tr>
+		<td class="tdcolor" style="height:70px">합계</td>
+		<td class="right tdcolor">0</td>
+		<td class="right tdcolor">0</td>
+		<td class="tdcolor">0</td>
+		<td class="tdcolor" colspan="8" style="text-align:right;padding-right:30px;"></td>
+	   </tr>
+	
+	</tbody>
+</table>
+
+	<div id="btn">
+		<ul><li>
+		<img src="img/btn_winclosesmall.png" border="0" onClick="javascript:window.close();" style="cursor:pointer">
+		</li></ul>
+	</div>
+
+</div>
+</body>
+</html>

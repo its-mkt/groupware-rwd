@@ -1,0 +1,2823 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>New CRM</title>
+<link type="text/css" rel="stylesheet" href="css/inner_style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" />
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<script>
+<!--
+$(function() {
+    $("#datepicker1, #datepicker2, #datepicker3").datepicker({
+        dateFormat: "yyyy-mm-dd",
+        dayNamesMin: ["일", "월", "화", "수", "목", "금", "토"], // 한글 한 글자 요일 설정
+        monthNames: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"], // 월 이름
+        showMonthAfterYear: true, // "2024년 3월" 형태로 표시
+        yearSuffix: "년", // 년도 뒤에 "년" 붙이기
+        beforeShow: function(input, inst) {
+            setTimeout(function() {
+                inst.dpDiv.css({
+                    "font-size": "11px",
+                    "width": "180px",
+                    "left": (inst.dpDiv.offset().left - 10) + "px"
+                });
+            }, 0);
+        },
+        onSelect: function() {
+            var daysOfWeek = ["일", "월", "화", "수", "목", "금", "토"];
+            var date = $(this).datepicker("getDate");
+
+            var year = date.getFullYear(); // '2025' 형식
+            var month = (date.getMonth() + 1).toString().padStart(2, '0');
+            var day = date.getDate().toString().padStart(2, '0');
+            var dayName = daysOfWeek[date.getDay()]; // 한글 한 글자 요일
+
+            var formattedDate = year + "-" + month + "-" + day;
+            $(this).val(formattedDate);
+        }
+    });
+});
+
+-->
+</script>
+<style>
+/* 전체 달력 크기 조절 */
+.ui-datepicker {
+    width: 260px; /* 달력 전체 크기 조절 */
+    font-size: 11px; /* 폰트 크기 조절 */
+}
+
+.ui-datepicker table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* 각 테두리에서 겹치는 부분을 제거 */
+.ui-datepicker td:first-child {
+    border-left: none !important;
+}
+
+.ui-datepicker td:last-child {
+    border-right: none !important;
+}
+
+.ui-datepicker tr:first-child td {
+    border-top: none !important;
+}
+
+.ui-datepicker tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* 날짜 칸 크기 조절 */
+.ui-datepicker table tbody tr td {
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 15px !important;
+    padding: 1 !important;
+}
+
+/* 헤더(이전/다음 버튼 영역) 크기 조절 */
+.ui-datepicker-header {
+    font-size: 11px;
+    padding: 2px 0;
+}
+/* 날짜 폰트 크기 */
+.ui-datepicker {
+    font-size: 11px;
+}
+
+/* 네비게이션(월/연도 선택) 폰트 크기 */
+.ui-datepicker-title {
+    font-size: 12px;
+}
+
+/* 요일(일~토) 폰트 크기 */
+.ui-datepicker th {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 날짜 숫자 크기 */
+.ui-datepicker td span,
+.ui-datepicker td a {
+    font-size: 11px;
+    padding: 2px;
+}
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', '맑은 고딕', Dotum, '돋움', sans-serif;
+}
+
+#side-menu { transform: translateX(-100%); transition: transform .25s; }
+#side-menu.is-open { transform: translateX(0); }
+
+#content { margin-left: 0; transition: margin-left .25s; }
+#content.is-shifted { margin-left: 200px; }
+
+
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+
+
+
+
+<style>
+html, body {
+  height:auto !important;
+  min-height:0 !important;
+  overflow-y:visible !important;
+  font-family:'Lato','Noto Sans KR',sans-serif;
+}
+#sc-content {
+  height:auto !important;
+  min-height:0 !important;
+  overflow:visible !important;
+  font-family:'Lato','Noto Sans KR',sans-serif;
+}
+.sel, .inp_txt_90, .inp_txt_120, button, input, select, textarea, table, th, td, a {
+  font-family:'Lato','Noto Sans KR',sans-serif;
+}
+.go_view { text-decoration:none; color:#444; }
+.act-detail-plus {
+  display: inline-block;
+  margin-left: 0;
+  font-weight: 700;
+  color: #0076BD;
+  cursor: pointer;
+}
+.act-sc-step-drop-tip {
+  cursor: help;
+}
+#actDetailTip {
+  position: fixed;
+  z-index: 10050;
+  padding: 10px 8px;
+  background: #333;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.35;
+  white-space: nowrap;
+  border-radius: 4px;
+  pointer-events: none;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: normal;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  visibility: hidden;
+}
+#actDetailTip.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+#actDetailTip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: #333;
+}
+#actDetailTip.is-drop-reason {
+  padding: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+  max-width: 420px;
+  max-height: 300px;
+  overflow-y: auto;
+  line-height: 1.45;
+  pointer-events: auto;
+  cursor: default;
+}
+#actDetailTip.is-multiline {
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+  max-width: 420px;
+  max-height: 300px;
+  overflow-y: auto;
+  line-height: 1.45;
+  pointer-events: auto;
+  cursor: default;
+}
+#actDetailTip.is-below::after {
+  bottom: auto;
+  top: -4px;
+  border-top-color: transparent;
+  border-bottom-color: #333;
+}
+
+.sel{ height:29px; line-height:29px; font-size:12px; border:1px solid #bbb; border-radius:0 !important; -webkit-border-radius:0 !important; padding:2px 6px; box-sizing:border-box; vertical-align:middle; }
+/* Mobile: square select/checkbox so text stays inside */
+#sc-content select,
+#filterTable select,
+#sc_list select,
+select.sel {
+  border-radius:0 !important;
+  -webkit-border-radius:0 !important;
+}
+#sc-content input[type="checkbox"],
+#filterTable input[type="checkbox"],
+#sc_list input[type="checkbox"],
+input[type="checkbox"] {
+  border-radius:0 !important;
+  -webkit-border-radius:0 !important;
+}
+.inp_txt_90{ height:29px; line-height:29px; width:90px; font-size:12px; padding:2px 6px; border:1px solid #bbb; box-sizing:border-box; vertical-align:middle; }
+.inp_txt_120{ height:29px; line-height:29px; width:120px; font-size:12px; padding:2px 6px; border:1px solid #bbb; box-sizing:border-box; vertical-align:middle; }
+button.search-btn{ border:1px solid #bbb; width:45px; height:29px; background:#EBEBEB; color:#222; font-size:12px; cursor:pointer; }
+button.search-btn:hover{ border:1px solid #222; background:#333; color:#fff; }
+#filterTable th.th-filter-leading .btn_add{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:auto;
+  min-width:130px;
+  height:29px;
+  padding:0 12px;
+  position:relative;
+  z-index:2;
+  margin-left:4px;
+  box-sizing:border-box;
+  border:1px solid #0f5c94;
+  background:#1b6ea3;
+  color:#fff;
+  font-size:12px;
+  font-weight:normal;
+  cursor:pointer;
+  letter-spacing:.5px;
+  white-space:nowrap;
+  vertical-align:middle;
+}
+#filterTable th.th-filter-leading .btn_add:hover,
+#filterTable th.th-filter-leading .btn_add:active{
+  background:#26a2ff;
+  border-color:#1586d1;
+  color:#fff;
+}
+#filterTable th.th-filter-leading .btn_add .plus-icon{
+  display:inline-block;
+  width:10px;
+  height:10px;
+  margin-right:6px;
+  position:relative;
+}
+#filterTable th.th-filter-leading .btn_add .plus-icon::before,
+#filterTable th.th-filter-leading .btn_add .plus-icon::after{
+  content:'';
+  position:absolute;
+  background:#fff;
+}
+#filterTable th.th-filter-leading .btn_add .plus-icon::before{
+  left:0;
+  top:50%;
+  width:100%;
+  height:2px;
+  transform:translateY(-50%);
+}
+#filterTable th.th-filter-leading .btn_add .plus-icon::after{
+  top:0;
+  left:50%;
+  width:2px;
+  height:100%;
+  transform:translateX(-50%);
+}
+#filterTable th.th-filter-leading .btn_add .add_btn{ line-height:1; }
+
+#filterTable{
+  width:100%;
+  min-width:1550px;
+  border-collapse:collapse;
+  table-layout:fixed;
+  margin:0 0 5px 0;
+}
+#filterTable th{
+  height:30px;
+  padding:2px 4px;
+  font-weight:400;
+  text-align:center;
+  vertical-align:middle;
+}
+#filterTable th.empty-cell{
+  background:transparent;
+  border-bottom:none;
+}
+.btn-reset{
+  display:inline-block;
+  padding:4px 8px;
+  font-size:11px;
+  border:1px solid #bbb;
+  background:#f5f5f5;
+  color:#444;
+  cursor:pointer;
+  font-family:'Noto Sans KR',sans-serif;
+}
+.btn-reset:hover{
+  border-color:#333;
+  background:#444;
+  color:#fff;
+}
+#filterTable select.sel{
+  width:100%;
+  padding:0 8px;
+  max-width:none;
+  font-size:12px;
+  height:29px;
+  box-sizing:border-box;
+  box-shadow:none !important;
+}
+#filterTable input.inp_txt_120{
+  width:100%;
+  max-width:none;
+  height:29px;
+  font-size:12px;
+  padding:2px 4px;
+  border:1px solid #aaa;
+  box-sizing:border-box;
+}
+#filterTable th.th-filter-date{position:relative;text-align:left!important;padding:2px 4px;overflow:visible;white-space:nowrap;}
+#filterTable th.th-filter-date #actDateToolbar{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;width:auto;max-width:none;min-width:0;}
+#actDateToolbar .sc-quick-date-radios{
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:2px 10px;
+  margin-right:4px;
+  padding:0;
+  border-right:none;
+  white-space:nowrap;
+  vertical-align:middle;
+  flex-shrink:0;
+}
+#actDateToolbar .sc-quick-date-radios label{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  margin:0;
+  font-size:12px;
+  font-weight:500;
+  color:#333;
+  cursor:pointer;
+  user-select:none;
+}
+#actDateToolbar .sc-quick-date-radios input[type="radio"]{
+  margin:0;
+  cursor:pointer;
+  vertical-align:middle;
+}
+#filterTable th.th-filter-date .sc-date-range-wrap{flex:0 0 auto;min-width:0;max-width:none;width:auto;}
+#filterTable th.th-filter-date .sc-range-btn{width:auto;min-width:0;max-width:none;padding:0 8px 0 9px;gap:4px;justify-content:flex-start;}
+#filterTable th.th-filter-date .sc-range-text{flex:0 0 auto;min-width:0;overflow:visible;text-overflow:clip;white-space:nowrap;}
+#filterTable th.th-filter-date .sc-range-part{font-weight:bold;}
+#filterTable th.th-filter-date .sc-range-cal-wrap{flex:0 0 auto;line-height:0;margin-left:0;}
+#filterTable th.th-filter-date .sc-range-arrow{padding:0 2px;}
+#filterTable th.th-filter-trailing{
+  text-align:right!important;
+  padding:2px 6px;
+  position:sticky;
+  right:0;
+  z-index:5;
+  background:#fff;
+  box-shadow:-6px 0 8px -4px rgba(0,0,0,0.06);
+}
+#filterTable th.th-filter-trailing .th-filter-trailing-inner{
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:4px;
+  white-space:nowrap;
+  width:100%;
+}
+#filterTable th.th-filter-trailing select.sel{
+  width:auto;
+  min-width:65px;
+  max-width:120px;
+  flex:0 0 auto;
+}
+#actDateToolbar{display:inline-flex;align-items:center;gap:4px;position:relative;z-index:1;overflow:visible;}
+#actDateToolbar.sc-date-layer-open{z-index:10060;}
+#actDateToolbar .sc-date-range-wrap{position:relative;display:inline-block;vertical-align:middle;z-index:2;width:auto;max-width:none;}
+#actDateToolbar .sc-range-btn{display:inline-flex;align-items:center;justify-content:flex-start;gap:4px;min-width:0;max-width:none;width:auto;height:29px;padding:0 8px 0 9px;font-size:12px;font-family:'Lato','Noto Sans KR',sans-serif;border:1px solid #bbb;border-radius:4px;background:#fff;box-sizing:border-box;cursor:pointer;}
+#actDateToolbar .sc-range-text{flex:0 0 auto;min-width:0;white-space:nowrap;}
+#actDateToolbar .sc-range-part{font-weight:bold;}
+#actDateToolbar .sc-range-arrow{display:inline-block;padding:0 2px;}
+#actDateToolbar .sc-range-cal-wrap{flex:0 0 auto;line-height:0;margin-left:0;}
+#actDateToolbar .sc-step-nav{display:inline-flex;flex:0 0 auto;border:1px solid #bbb;border-radius:4px;overflow:hidden;background:#fff;}
+#actDateToolbar .sc-step-nav button{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;padding:0;border:0;border-right:1px solid #ddd;background:#fff;cursor:pointer;flex:0 0 29px;box-sizing:border-box;}
+#actDateToolbar .sc-step-nav button:last-child{border-right:0;}
+#actDateToolbar .sc-step-nav .sc-step-chevron{display:block;}
+#filterTable th.th-filter-leading .search-btn{flex:0 0 auto;}
+#filterTable th.th-filter-leading .btn_add{flex:0 0 auto;}
+#actDateToolbar .act-toolbar-search-fields{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  flex:0 0 auto;
+}
+#actDateToolbar .act-toolbar-search-fields input[name="act_title_kw"]{
+  width:120px;
+  max-width:120px;
+  height:29px;
+  box-sizing:border-box;
+}
+#actDateToolbar .act-toolbar-search-fields input[name="Customer"]{
+  width:120px;
+  max-width:120px;
+  height:29px;
+  box-sizing:border-box;
+}
+
+#mobileMenuBar{ display:none; margin:6px 0 8px; padding:0 10px; gap:8px; align-items:center; }
+#mobileMenuBar .mnuBtn{ border:1px solid #bbb; background:#f5f5f5; color:#333; height:30px; padding:0 10px; font-size:12px; cursor:pointer; }
+#mobileMenuBar .mnuBtn:hover{ border-color:#333; background:#444; color:#fff; }
+@media (max-width:900px){ #mobileMenuBar{ display:flex; } }
+#stepSearch { position:relative; z-index:1; overflow:visible; margin:0 0 15px 0; }
+#stepSearch.sc-date-layer-open { z-index:10060; }
+#stepSearch .stepbar{ display:flex; flex-wrap:nowrap; gap:0; list-style:none; margin:0; padding:0; width:100%; }
+#stepSearch .btn { color:#2A2A2A; }
+#stepSearch .btn{
+  flex:0 0 110px; display:flex; align-items:center; justify-content:center; padding:8px 4px;
+  background:#f0f0f0; color:#333; border:1px solid #d0d5db; margin-left:-1px; position:relative;
+  z-index:1; font-weight:normal; cursor:pointer; user-select:none; white-space:nowrap; font-size:12px;
+}
+#stepSearch .btn:hover,
+#stepSearch .btn.is-active{
+  background:#0e6da8; color:#000; font-weight:bold; border-color:#0d659c; z-index:2;
+}
+#stepSearch .red:hover,
+#stepSearch .red:active,
+#stepSearch .red:focus { font-weight:bold; }
+#stepSearch .btn .badge{
+  display:inline-block; min-width:30px; height:20px; line-height:20px; padding:0 5px; border-radius:999px;
+  font-size:12px; font-weight:normal; text-align:center; background:#999; color:#fff; margin-right:8px;
+  font-family:'Lato',sans-serif;
+}
+#stepSearch .stepbar > li.spacer{ flex:1 1 auto; min-width:0; }
+#stepSearch .step-filter{ flex:0 0 auto; position:relative; overflow:visible; }
+#stepSearch .filter-inner-top{ display:flex; align-items:center; justify-content:flex-end; gap:4px; }
+#stepSearch .btn[data-step="기회인지"]{ background:#DFFFC0; border-color:#C3C3C3; }
+#stepSearch .btn[data-step="견적"]{ background:#D6F6FF; border-color:#C3C3C3; }
+#stepSearch .btn[data-step="수주"]{ background:#FCF5C7; border-color:#C3C3C3; }
+#stepSearch .btn[data-step="납품"]{ background:#FFE6B8; border-color:#C3C3C3; }
+#stepSearch .btn[data-step="계산서발행"]{ background:#ddd3ff; border-color:#C3C3C3; }
+#stepSearch .btn[data-step="계산서발행"]:hover,
+#stepSearch .btn[data-step="계산서발행"].is-active{
+  background:#cfc2ff; color:#2a2450; border-color:#b8a8f0; font-weight:bold;
+}
+#stepSearch .btn[data-step="종료"]{ background:#EBEBEB; border-color:#C3C3C3; }
+#stepSearch .btn[data-step="종료"]:hover,
+#stepSearch .btn[data-step="종료"].is-active{
+  background:#DCDCDC; color:#222; border-color:#C3C3C3; font-weight:bold;
+}
+#stepSearch .btn[data-step="기타"]{
+  background:#90f3ff; border-color:#C3C3C3;
+}
+#stepSearch .btn[data-step="기타"]:hover,
+#stepSearch .btn[data-step="기타"].is-active{
+  background:#7ee9f5; color:#222; border-color:#C3C3C3; font-weight:bold;
+}
+#stepSearch .btn[data-step="DROP"]{ background:#FFC1C1; border-color:#CCCCCC; }
+
+/* summary 영역 제거 후 스크롤 랩 */
+/* Keep PC-like layout on mobile: page-level X scroll (do not squeeze) */
+html, body {
+  overflow-x: auto !important;
+  min-width: 1600px;
+}
+#sc-content {
+  min-width: 1600px;
+  max-width: none !important;
+  width: auto;
+  box-sizing: border-box;
+}
+#act_scroll_wrap,
+#sc_list,
+#salesTableWrap {
+  min-width: 1550px;
+}
+#act_scroll_wrap{
+  padding: 0 0px 0px 5px;           /* sc_list와 동일 정렬 */
+  margin: 0 0 0px;
+}
+
+/* ? 위(가짜) 스크롤바: 너무 얇으면 클릭/드래그가 안 됨 → 충분한 높이 */
+#act_scroll_top{
+  display:none;
+  width:100%;
+  height:16px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  background:#F0F0F0;
+  border:1px solid #FFF;
+  box-sizing:border-box;
+  -webkit-overflow-scrolling:touch;
+
+  margin-top: 4px;      /* 윗쪽 2px 더 띄우기 */
+  margin-bottom: -8px;  /* 아랫쪽 5px 줄이기 */
+}
+#act_scroll_inner{ height:1px; }
+
+/* 스크롤바 스타일 */
+#act_scroll_top::-webkit-scrollbar:horizontal{ height: 12px; }
+#act_scroll_top::-webkit-scrollbar-track:horizontal{
+  background:#F0F0F0 !important;
+  box-shadow: inset 0 0 0 0px #DDD;
+  border:none;
+}
+#act_scroll_top::-webkit-scrollbar-thumb:horizontal{
+  background:#DBDBDB !important;
+  border-radius:0;
+}
+
+/* 본문(아래 실제 스크롤 영역) */
+#sc_list{
+  scrollbar-width: none;          /* Firefox: 숨김 */
+  -ms-overflow-style: none;       /* IE/old Edge: 숨김 */
+  width:100%;
+  overflow-x:auto !important;
+  overflow-y:visible !important;
+  -webkit-overflow-scrolling:touch;
+  padding:0 10px 4px;
+  box-sizing:border-box;
+}
+#salesTableWrap{ overflow:visible; }
+#filterTable{ overflow:visible; }
+
+/* Chrome/Safari/Edge */
+#sc_list::-webkit-scrollbar{
+  height: 12px;                   /* ← “자리” 유지용 (원하는 높이로) */
+}
+#sc_list::-webkit-scrollbar-thumb{
+  background: transparent !important;
+  border: 0 !important;
+}
+#sc_list::-webkit-scrollbar-track{
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#salesTableWrap{ width:100%; min-width:1550px; box-sizing:border-box; }
+
+#salesTable{
+  width:100%;
+  min-width:1550px;
+  border-collapse:collapse;
+  table-layout:fixed;
+}
+#salesTable thead th, #salesTable tbody td{ white-space:nowrap; }
+
+#salesTable thead th{
+  position:sticky; top:0; z-index:2;
+  background: linear-gradient(to bottom, #DBF1FF 0%, #FCFCFC 100%) !important;
+  color:#333 !important;
+  font-weight:normal !important;
+  padding:10px 8px;
+  border-top:1px solid #C3C3C3 !important;
+  border-bottom:1px solid #D0D0D0 !important;
+  background-clip:padding-box;
+}
+#salesTable td.sc_title,
+#salesTable td.sc_opptitle{
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+#salesTable td.sc_title{
+  padding-right:10px !important;
+}
+#salesTable thead th.act-contract-money-head,
+#salesTable tbody td.act-contract-money,
+#salesTable tfoot td.act-contract-money{
+  text-align:right !important;
+  padding-right:10px !important;
+  box-sizing:border-box;
+}
+#salesTable tfoot td.act-contract-money{
+  font-size:12px;
+  font-weight:700;
+  color:#222;
+  background:#f7f9fb;
+  border-top:1px solid #DDD;
+  border-bottom:1px solid #DDD;
+}
+#salesTable tbody td.act-customer-name{
+  white-space:normal !important;
+  word-break:break-word;
+  overflow-wrap:break-word;
+  padding-right:5px !important;
+  vertical-align:middle;
+}
+#salesTable tbody td.act-customer-name a.go_view{
+  white-space:normal;
+  word-break:break-word;
+  overflow-wrap:break-word;
+}
+#salesTable tbody td.act-cust-manager{
+  white-space:normal !important;
+  word-break:break-word;
+  overflow-wrap:break-word;
+  vertical-align:middle;
+}
+
+
+#stepSearch .step-filter{flex:0 0 auto;position:relative;overflow:visible;}
+#stepSearch .filter-inner-top{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-wrap:nowrap;}
+#filterTable th.th-filter-leading{text-align:left!important;padding:2px 4px;white-space:nowrap;}
+#filterTable th.th-filter-leading .th-filter-leading-inner{display:inline-flex;align-items:center;justify-content:flex-start;gap:4px;white-space:nowrap;}
+#filterTable th.th-filter-leading .btn-reset{flex:0 0 auto;}
+#filterTable th.th-filter-leading .act-toolbar-search-fields{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;}
+#filterTable th.th-filter-leading .act-toolbar-search-fields input[name="act_title_kw"]{width:120px;max-width:120px;height:29px;box-sizing:border-box;}
+#filterTable th.th-filter-leading .act-toolbar-search-fields input[name="Customer"]{width:120px;max-width:120px;height:29px;box-sizing:border-box;}
+#filterTable th.th-filter-leading .btn_add{flex:0 0 auto;}
+#filterTable th.th-filter-sc-step,
+#filterTable th.th-filter-salesman{text-align:center!important;padding:2px 2px;white-space:nowrap;}
+#filterTable th.th-filter-sc-step select.sel,
+#filterTable th.th-filter-salesman select.sel{width:100%;min-width:0;max-width:none;box-sizing:border-box;padding:0;}
+#filterTable th.th-filter-trailing{text-align:right!important;padding:2px 6px;}
+#filterTable th.th-filter-trailing .th-filter-trailing-inner{display:inline-flex;align-items:center;justify-content:flex-end;gap:4px;white-space:nowrap;width:100%;}
+.ui-datepicker{ z-index:9999 !important; }
+#scDatePopover {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 4px;
+  z-index: 10070;
+  width: auto;
+  min-width: 0;
+  padding: 10px 12px 12px;
+  background: #fff;
+  border: 1px solid #c8c8c8;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+  white-space: normal;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+#scDatePopover.sc-date-popover--open {
+  display: block;
+  border: 1px solid #999999;
+  min-height: 0 !important;
+  height: auto !important;
+}
+#scDatePopover .sc-date-popover-drag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  margin: -2px 0 6px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: bold;
+  font-family: 'Malgun Gothic', sans-serif;
+  color: #555;
+  background: #e8f4fc;
+  border: 1px solid #c5dde8;
+  border-radius: 0;
+  cursor: move;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+}
+#scDatePopover .sc-date-popover-drag:active {
+  cursor: grabbing;
+  background: #d6ebf7;
+}
+#scDatePopover.sc-date-popover--dragging {
+  opacity: 0.96;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+#scDatePopover .sc-date-popover-layout {
+  display: flex;
+  align-items: stretch;
+  min-height: 0;
+  height: auto;
+  background: #fff;
+}
+#scDatePopover .sc-date-presets {
+  flex: 0 0 104px;
+  width: 104px;
+  max-width: 104px;
+  padding: 2px 6px 2px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: #fff;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+#scDatePopover .sc-date-preset {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 5px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #222;
+  font-size: 13px;
+  font-family: 'Malgun Gothic', sans-serif;
+  text-align: left;
+  line-height: 1.3;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+#scDatePopover .sc-date-preset:hover { background: #f3f5f7; }
+#scDatePopover .sc-date-preset.is-active {
+  background: #1b6ea3;
+  color: #fff;
+  font-weight: 500;
+}
+#scDatePopover .sc-date-popover-divider {
+  flex: 0 0 1px;
+  width: 1px;
+  background: #dddddd;
+  margin: 2px 8px 2px 2px;
+  align-self: stretch;
+}
+#scDatePopover .sc-date-popover-right {
+  flex: 0 0 282px;
+  width: 282px;
+  min-width: 282px;
+  max-width: 282px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  background: #fff;
+  box-sizing: border-box;
+  padding: 0 4px 0 0;
+}
+#scDatePopover .sc-date-fields {
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0 0 6px;
+  padding-top: 2px;
+  white-space: nowrap;
+}
+#scDatePopover .sc-date-field-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+#scDatePopover .sc-date-field-line--range { gap: 8px; }
+#scDatePopover .sc-date-field-line--range .sc-date-tilde {
+  color: #555;
+  font-size: 13px;
+  line-height: 1;
+}
+#scDatePopover .sc-date-fields .inp_txt_90,
+#scDatePopover #scInlineS,
+#scDatePopover #scInlineE {
+  width: 98px;
+  height: 28px;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: bold;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+#scDatePopover #scInlineS.sc-inline-active,
+#scDatePopover #scInlineE.sc-inline-active {
+  border: 2px solid #0076BD !important;
+  outline: none;
+  background: #fafdff;
+  font-weight: bold !important;
+  color: #0076BD !important;
+}
+#scDatePopover .sc-date-popover-right-body {
+  flex: 0 0 auto;
+  width: 100%;
+  background: #fff;
+}
+
+/* ===== dashboard 와 동일한 컴팩트 달력 ===== */
+#scDatePopover #scDatePopoverCal,
+#scDatePopover .sc-date-popover-cal,
+#scDatePopover #scDatePopoverCal.ui-datepicker,
+#scDatePopover #scDatePopoverCal.ui-datepicker-inline,
+#scDatePopover #scDatePopoverCal.sc-dp-compact,
+#scDatePopover .ui-datepicker.sc-dp-compact {
+  display: block !important;
+  visibility: visible !important;
+  position: static !important;
+  float: none !important;
+  left: auto !important;
+  top: auto !important;
+  width: 260px !important;
+  min-width: 260px !important;
+  max-width: 260px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 0 0 10px !important;
+  padding: 2px 0 !important;
+  font-size: 11px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+#scDatePopover .ui-datepicker-header {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 2px 30px 4px !important;
+  min-height: 30px !important;
+  background: #f6f6f6 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #ddd !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+#scDatePopover .ui-datepicker-title {
+  margin: 0 !important;
+  font-size: 14px !important;
+  line-height: 1.3 !important;
+  text-align: center !important;
+}
+#scDatePopover .ui-datepicker-title select {
+  font-size: 13px !important;
+  height: 24px !important;
+  border: 1px solid #bbb !important;
+  border-radius: 4px !important;
+  background: #fff !important;
+}
+/* 연도 · 월 선택박스 사이 간격 */
+#scDatePopover .ui-datepicker-title select.ui-datepicker-year {
+  margin-right: 10px !important;
+}
+#scDatePopover .ui-datepicker-title select.ui-datepicker-month {
+  margin-left: 0 !important;
+}
+#scDatePopover .ui-datepicker-prev,
+#scDatePopover .ui-datepicker-next {
+  position: absolute !important;
+  top: 50% !important;
+  width: 26px !important;
+  height: 26px !important;
+  margin: -13px 0 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  cursor: pointer;
+}
+#scDatePopover .ui-datepicker-prev { left: 0 !important; right: auto !important; }
+#scDatePopover .ui-datepicker-next { right: 0 !important; left: auto !important; }
+
+#scDatePopover #scDatePopoverCal table,
+#scDatePopover #scDatePopoverCal table.ui-datepicker-calendar,
+#scDatePopover .ui-datepicker table,
+#scDatePopover .ui-datepicker table.ui-datepicker-calendar,
+#scDatePopover .ui-datepicker.sc-dp-compact table,
+#scDatePopover .ui-datepicker.sc-dp-compact table.ui-datepicker-calendar {
+  display: table !important;
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 8px 0 0 !important;
+  table-layout: fixed !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+#scDatePopover #scDatePopoverCal tr,
+#scDatePopover .ui-datepicker tr {
+  display: table-row !important;
+  float: none !important;
+  height: auto !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+#scDatePopover #scDatePopoverCal th,
+#scDatePopover .ui-datepicker th,
+#scDatePopover .ui-datepicker.sc-dp-compact th {
+  display: table-cell !important;
+  float: none !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  padding: 6px 0 2px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  font-size: 12px !important;
+  font-weight: bold !important;
+  color: #333 !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  box-sizing: border-box !important;
+}
+#scDatePopover #scDatePopoverCal td,
+#scDatePopover .ui-datepicker td,
+#scDatePopover .ui-datepicker table tbody tr td,
+#scDatePopover .ui-datepicker.sc-dp-compact td,
+#scDatePopover .ui-datepicker td:first-child,
+#scDatePopover .ui-datepicker td:last-child,
+#scDatePopover .ui-datepicker tr:first-child td,
+#scDatePopover .ui-datepicker tr:last-child td {
+  display: table-cell !important;
+  float: none !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 28px !important;
+  min-height: 0 !important;
+  max-height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  line-height: 0 !important;
+  vertical-align: middle !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+#scDatePopover .ui-datepicker table tbody tr {
+  height: 28px !important;
+}
+
+/* 날짜 칸: dashboard 컴팩트 (테두리 없는 셀, 선택일만 원형) */
+#scDatePopover #scDatePopoverCal td a,
+#scDatePopover #scDatePopoverCal td span,
+#scDatePopover .ui-datepicker td a,
+#scDatePopover .ui-datepicker td span,
+#scDatePopover .ui-datepicker td a.ui-state-default,
+#scDatePopover .ui-datepicker td span.ui-state-default,
+#scDatePopover .ui-datepicker.sc-dp-compact td a,
+#scDatePopover .ui-datepicker.sc-dp-compact td span {
+  display: block !important;
+  float: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  line-height: 28px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: #333 !important;
+  font-size: 13px !important;
+  font-weight: normal !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  box-sizing: content-box !important;
+}
+/* Sun/Sat header */
+#scDatePopover .ui-datepicker th:first-child,
+#scDatePopover .ui-datepicker th:last-child,
+#scDatePopover .ui-datepicker.sc-dp-compact th:first-child,
+#scDatePopover .ui-datepicker.sc-dp-compact th:last-child {
+  color: #e53935 !important;
+}
+/* Weekend + holiday date text */
+#scDatePopover .ui-datepicker td.dash-dp-weekend a,
+#scDatePopover .ui-datepicker td.dash-dp-weekend span,
+#scDatePopover .ui-datepicker td.dash-dp-weekend a.ui-state-default,
+#scDatePopover .ui-datepicker td.dash-dp-holiday a,
+#scDatePopover .ui-datepicker td.dash-dp-holiday span,
+#scDatePopover .ui-datepicker td.dash-dp-holiday a.ui-state-default {
+  color: #e53935 !important;
+}
+#scDatePopover .ui-datepicker td.sc-dp-today.dash-dp-weekend a,
+#scDatePopover .ui-datepicker td.sc-dp-today.dash-dp-holiday a,
+#scDatePopover .ui-datepicker td.dash-dp-weekend a.ui-state-highlight,
+#scDatePopover .ui-datepicker td.dash-dp-holiday a.ui-state-highlight {
+  color: #e53935 !important;
+}
+#scDatePopover .ui-datepicker tbody tr:first-child td a,
+#scDatePopover .ui-datepicker tbody tr:first-child td span {
+  border-top: 1px solid #CCCCCC !important;
+}
+/* 선택일(시작/종료): 파란 원 */
+#scDatePopover #scDatePopoverCal td a.ui-state-active,
+#scDatePopover #scDatePopoverCal td.ui-datepicker-current-day a,
+#scDatePopover #scDatePopoverCal td.ui-datepicker-current-day a.ui-state-active,
+#scDatePopover #scDatePopoverCal td.sc-dp-range-day a,
+#scDatePopover .ui-datepicker td a.ui-state-active,
+#scDatePopover .ui-datepicker td.ui-datepicker-current-day a,
+#scDatePopover .ui-datepicker td.ui-datepicker-current-day a.ui-state-active {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  max-width: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  line-height: 22px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  border-radius: 50% !important;
+  background: #1B6EA3 !important;
+  border: 1px solid #165a85 !important;
+  border-top: 1px solid #165a85 !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  box-sizing: border-box !important;
+}
+/* 오늘: 엷은 노란 원 + 진한 노란 테두리 (선택일보다 우선) */
+#scDatePopover #scDatePopoverCal td.sc-dp-today a,
+#scDatePopover #scDatePopoverCal td a.ui-state-highlight,
+#scDatePopover #scDatePopoverCal td.sc-dp-today a.ui-state-default,
+#scDatePopover #scDatePopoverCal td.sc-dp-today a.ui-state-active,
+#scDatePopover #scDatePopoverCal td.sc-dp-today a.ui-state-highlight,
+#scDatePopover #scDatePopoverCal td.ui-datepicker-current-day.sc-dp-today a,
+#scDatePopover #scDatePopoverCal td.sc-dp-range-day.sc-dp-today a,
+#scDatePopover .ui-datepicker td.sc-dp-today a,
+#scDatePopover .ui-datepicker td a.ui-state-highlight {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  max-width: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  line-height: 22px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  border-radius: 50% !important;
+  background: #fff9c4 !important;
+  border: 1px solid #e6c200 !important;
+  border-top: 1px solid #e6c200 !important;
+  color: #333 !important;
+  font-weight: normal !important;
+  box-sizing: border-box !important;
+}
+#scDatePopover #scDatePopoverCal td.sc-dp-in-range a,
+#scDatePopover .ui-datepicker td.sc-dp-in-range a {
+  background: #e8f4fc !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: #333 !important;
+  width: 100% !important;
+  height: 28px !important;
+  line-height: 28px !important;
+  margin: 0 !important;
+}
+/* 오늘이면서 구간 안인 경우에도 노란 원 유지 */
+#scDatePopover #scDatePopoverCal td.sc-dp-in-range.sc-dp-today a,
+#scDatePopover .ui-datepicker td.sc-dp-in-range.sc-dp-today a {
+  width: 24px !important;
+  height: 24px !important;
+  line-height: 22px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  border-radius: 50% !important;
+  background: #fff9c4 !important;
+  border: 1px solid #e6c200 !important;
+  color: #333 !important;
+}
+#scDatePopover .ui-datepicker td span.ui-state-default {
+  background: #f0f0f0 !important;
+  color: #999 !important;
+}
+
+#scDatePopover .sc-date-popover-actions {
+  flex: 0 0 auto;
+  position: static !important;
+  margin-top: 10px !important;
+  padding: 0 !important;
+  width: 100%;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 16px !important;
+  background: #fff;
+}
+#scDatePopover button.sc-date-pop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  margin: 0;
+  padding: 0 24px !important;
+  font-size: 13px;
+  font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  line-height: 32px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid #ccc !important;
+  background: #f5f5f5 !important;
+  color: #222 !important;
+  box-sizing: border-box;
+}
+#scDatePopover button.sc-date-pop-btn:not(.sc-date-pop-btn--primary):hover {
+  border: 1px solid #333 !important;
+  background: #444 !important;
+  color: #fff !important;
+}
+#scDatePopover button.sc-date-pop-btn--primary {
+  border: 1px solid #1b6ea3 !important;
+  background: #1b6ea3 !important;
+  color: #fff !important;
+}
+#scDatePopover button.sc-date-pop-btn--primary:hover {
+  border-color: #1b6ea3 !important;
+  background: #26a2ff !important;
+  color: #fff !important;
+}
+
+/* Weekend/holiday red - after other important color rules */
+#scDatePopover #scDatePopoverCal th:first-child,
+#scDatePopover #scDatePopoverCal th:last-child,
+#scDatePopover .ui-datepicker th:first-child,
+#scDatePopover .ui-datepicker th:last-child {
+  color: #e53935 !important;
+}
+#scDatePopover #scDatePopoverCal td.dash-dp-weekend a,
+#scDatePopover #scDatePopoverCal td.dash-dp-weekend span,
+#scDatePopover #scDatePopoverCal td.dash-dp-weekend a.ui-state-default,
+#scDatePopover #scDatePopoverCal td.dash-dp-weekend a.ui-state-highlight,
+#scDatePopover #scDatePopoverCal td.dash-dp-holiday a,
+#scDatePopover #scDatePopoverCal td.dash-dp-holiday span,
+#scDatePopover #scDatePopoverCal td.dash-dp-holiday a.ui-state-default,
+#scDatePopover #scDatePopoverCal td.dash-dp-holiday a.ui-state-highlight,
+#scDatePopover #scDatePopoverCal td.sc-dp-today.dash-dp-weekend a,
+#scDatePopover #scDatePopoverCal td.sc-dp-today.dash-dp-holiday a,
+#scDatePopover #scDatePopoverCal td.sc-dp-in-range.dash-dp-weekend a,
+#scDatePopover #scDatePopoverCal td.sc-dp-in-range.dash-dp-holiday a,
+#scDatePopover #scDatePopoverCal td.ui-datepicker-other-month.dash-dp-weekend a,
+#scDatePopover #scDatePopoverCal td.ui-datepicker-other-month.dash-dp-holiday a {
+  color: #e53935 !important;
+}
+#filterTable th.th-filter-date #actDateToolbar > #scDatePopover,
+#actDateToolbar > #scDatePopover{left:auto;right:0;}
+#scDatePopover.sc-date-popover--open{
+  position:fixed;
+  z-index:10070;
+  min-height:0 !important;
+  height:auto !important;
+}
+#scDatePopover #scDatePopoverCal,
+#scDatePopover #scDatePopoverCal.ui-datepicker,
+#scDatePopover #scDatePopoverCal.ui-datepicker-inline{
+  display:block !important;
+  visibility:visible !important;
+  width:260px !important;
+  min-width:260px !important;
+  max-width:260px !important;
+  margin-left:10px !important;
+  font-size:11px !important;
+}
+#salesTable tfoot tr.list-tfoot-bar #page_navi {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#salesTable tfoot tr.list-tfoot-bar #page_navi span.cbox,
+#salesTable tfoot tr.list-tfoot-bar #page_navi span.box,
+#salesTable tfoot tr.list-tfoot-bar #page_navi span.prev,
+#salesTable tfoot tr.list-tfoot-bar #page_navi span.next {
+  margin-right: 0 !important;
+}
+#salesTable tfoot tr.list-tfoot-bar #page_navi span.cbox {
+  font-weight: 700;
+}
+.ta-popup-close-wrap {
+  text-align: center;
+  margin: 10px auto;
+}
+.ta-popup-close-btn {
+  display: inline-block;
+  margin: 10px auto;
+  padding: 10px 30px;
+  font-size: 14px;
+  border: 1px solid #BBB;
+  background: #F4F4F4;
+  color: #444;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.ta-popup-close-btn:hover {
+  border: 1px solid #222;
+  background-color: #444;
+  color: #FFF;
+}
+</style>
+
+<script type="text/javascript">
+function actReadBOX(ref) {
+  var window_left = (screen.width-640)/2;
+  window.open(ref,"actReadWin",'width=1400,height=900,scrollbars=yes,status=yes,top=50,left=' + window_left);
+}
+function CustReadBOX(ref) {
+  var window_left = (screen.width-640)/2;
+  window.open(ref,"CustReadWin",'width=1400,height=900,scrollbars=yes,status=yes,top=50,left=' + window_left);
+}
+function scReadBOX(ref) {
+  var window_left = (screen.width-640)/2;
+  window.open(ref,"scReadWin",'width=1400,height=900,scrollbars=yes,status=yes,top=50,left=' + window_left );
+}
+</script>
+
+<div id="sc-content">
+
+  <div id="mobileMenuBar">
+    <button type="button" class="mnuBtn" onclick="toggleSideMenu(true)">사이드메뉴보기</button>
+    <button type="button" class="mnuBtn" onclick="toggleSideMenu(false)">사이드메뉴감추기</button>
+  </div>
+
+  <form name="list_form" id="listForm" action="activity.html" method="get">
+
+  <div id="act_scroll_wrap">
+    <div id="act_scroll_top"><div id="act_scroll_inner"></div></div>
+  </div>
+
+  <div id="sc_list">
+    <div id="salesTableWrap">
+      <div id="stepSearch">
+        <ul class="stepbar">
+                    <li class="btn" data-step="기회인지"><span class="badge">0</span>기회인지</li>
+          <li class="btn" data-step="견적"><span class="badge">0</span>견적</li>
+          <li class="btn" data-step="수주"><span class="badge">0</span>수주</li>
+          <li class="btn" data-step="납품"><span class="badge">0</span>납품</li>
+          <li class="btn" data-step="계산서발행"><span class="badge">0</span>계산서발행</li>
+          <li class="btn red" data-step="DROP"><span class="badge">0</span>DROP</li>
+          <li class="btn" data-step="종료"><span class="badge">0</span>종료</li>
+          <li class="btn" data-step="기타"><span class="badge">0</span>기타</li>
+          
+                    <li class="spacer"></li>
+          <li class="step-filter">
+            <div class="filter-inner-top" id="actDateToolbar">
+              <div class="sc-quick-date-radios" role="radiogroup" aria-label="빠른 기간 선택">
+                  <label><input type="radio" class="sc-quick-range-radio" value="lastweek">지난주</label>
+                  <label><input type="radio" class="sc-quick-range-radio" value="thisweek">금주</label>
+                  <label><input type="radio" class="sc-quick-range-radio" value="yesterday">어제</label>
+                  <label><input type="radio" class="sc-quick-range-radio" value="today" checked="checked">오늘</label>
+                  <label><input type="radio" class="sc-quick-range-radio" value="custom">직접</label>
+                </div>
+                <div class="sc-date-range-wrap">
+                  <button type="button" id="scRangeBtn" class="sc-range-btn" title="기간 선택" aria-expanded="false" aria-haspopup="true">
+                    <span class="sc-range-text" id="scRangeText"><span class="sc-range-part">2026.12.08</span><span class="sc-range-arrow" aria-hidden="true">&#8594;</span><span class="sc-range-part">2026.12.08</span></span>
+                    <span class="sc-range-cal-wrap" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="3" width="12" height="11" rx="1" stroke="#555" stroke-width="1.2" fill="none"/>
+                        <path d="M2 6h12" stroke="#555" stroke-width="1.2"/>
+                        <path d="M5 1.5V4M11 1.5V4" stroke="#555" stroke-width="1.2" stroke-linecap="round"/>
+                        <circle cx="5.5" cy="9" r="0.9" fill="#555"/><circle cx="8" cy="9" r="0.9" fill="#555"/><circle cx="10.5" cy="9" r="0.9" fill="#555"/>
+                      </svg>
+                    </span>
+                  </button>
+                
+          <div id="scDatePopover" class="sc-date-popover" role="dialog" aria-label="기간 설정">
+  <div class="sc-date-popover-drag" id="scDatePopoverDrag" title="끌어서 이동">기간 설정</div>
+  <div class="sc-date-popover-layout">
+    <nav class="sc-date-presets" aria-label="빠른 기간 선택">
+      <button type="button" class="sc-date-preset" data-range="custom">직접입력</button>
+      <button type="button" class="sc-date-preset" data-range="today">오늘</button>
+      <button type="button" class="sc-date-preset" data-range="yesterday">어제</button>
+      <button type="button" class="sc-date-preset" data-range="thisweek">금주</button>
+      <button type="button" class="sc-date-preset" data-range="lastweek">지난주</button>
+      <button type="button" class="sc-date-preset" data-range="thismonth">이번달</button>
+      <button type="button" class="sc-date-preset" data-range="lastmonth">지난달</button>
+      <button type="button" class="sc-date-preset" data-range="thisyear">금년</button>
+      <button type="button" class="sc-date-preset" data-range="lastyearfull">전년도</button>
+    </nav>
+    <div class="sc-date-popover-divider" aria-hidden="true"></div>
+    <div class="sc-date-popover-right">
+      <div class="sc-date-popover-right-body">
+        <div class="sc-date-fields">
+          <div class="sc-date-field-line sc-date-field-line--range">
+            <input type="text" id="scInlineS" class="inp_txt_90" value="2026-12-08" autocomplete="off" title="시작일" />
+            <span class="sc-date-tilde" aria-hidden="true">~</span>
+            <input type="text" id="scInlineE" class="inp_txt_90" value="2026-12-08" autocomplete="off" title="종료일" />
+          </div>
+        </div>
+        <div id="scDatePopoverCal" class="sc-date-popover-cal"></div>
+      </div>
+      <div class="sc-date-popover-actions">
+        <button type="button" class="sc-date-pop-btn" id="scDateCancelBtn">닫기</button>
+        <button type="button" class="sc-date-pop-btn sc-date-pop-btn--primary" id="scDateApplyBtn">적용</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+                <input type="hidden" name="sdate" id="scH_sdate" value="2026-12-08">
+                <input type="hidden" name="edate" id="scH_edate" value="2026-12-08">
+                <input type="hidden" name="quick_range" id="scH_quick_range" value="today">
+                <div class="sc-step-nav" role="group" aria-label="기간 이동">
+                  <button type="button" id="scPrevRange" title="이전 기간">
+                    <svg class="sc-step-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><polyline points="15,5 8,12 15,19" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </button>
+                  <button type="button" id="scNextRange" title="다음 기간">
+                    <svg class="sc-step-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><polyline points="9,5 16,12 9,19" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </button>
+                </div>
+                
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <table id="filterTable">
+        <colgroup>
+          <col width="50px" />
+          <col width="140px" />
+          <col width="400px" />
+          <col width="100px" />
+          <col width="180px" />
+          <col width="80px" />
+          <col width="110px" />
+          <col />
+          <col width="110px" />
+          <col width="90px" />
+          <col width="90px" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th colspan="9" class="th-filter-leading">
+              <div class="th-filter-leading-inner">
+                <button type="button" class="btn-reset" onclick="actHardReset();">조건리셋</button>
+                <div class="act-toolbar-search-fields">
+                  <input type="text" name="act_title_kw" class="inp_txt_120"
+                         value=""
+                         placeholder="활동명 검색">
+                  <input type="text" name="Customer" class="inp_txt_120"
+                         value=""
+                         placeholder="고객사명 검색">
+                </div>
+                <button type="submit" class="search-btn">검색</button>
+                <button type="button" class="btn_add" onclick="openPopup(event);">
+                  <span class="plus-icon"></span><span class="add_btn">활동정보등록</span>
+                </button>
+              </div>
+            </th>
+            <th class="th-filter-sc-step">
+              <select name="sc_Step" class="sel" style="min-width:65px;padding:0;" onChange="this.form.submit();">
+                                <option value="">영업단계</option>
+                <option value="기회인지">기회인지</option>
+                <option value="견적">견적</option>
+                <option value="수주">수주</option>
+                <option value="납품">납품</option>
+                <option value="계산서발행">계산서발행</option>
+                <option value="DROP">DROP</option>
+                <option value="종료">종료</option>
+                <option value="기타">기타</option>
+              </select>
+            </th>
+            <th class="th-filter-salesman">
+                            <select class="sel" name="Salesman" onChange="this.form.submit();" style="background:#CEFFDA;min-width:65px;padding:0;">
+                <option value="정두빈" selected>정두빈</option><option value='all'>전체</option><option value="조도하">조도하</option><option value="이보온">이보온</option><option value="임부은">임부은</option><option value="임나수">임나수</option><option value="장구현">장구현</option><option value="조파하">조파하</option><option value="윤우인">윤우인</option><option value="윤차설">윤차설</option><option value="김모진">김모진</option><option value="박파진">박파진</option><option value="강오지">강오지</option><option value="최로윤">최로윤</option><option value="박카진">박카진</option><option value="김무윤">김무윤</option><option value="임로솔">임로솔</option><option value="정두서">정두서</option><option value="정마인">정마인</option>              </select>
+                          </th>
+          </tr>
+        </thead>
+      </table>
+
+      <table id="salesTable">
+        <colgroup>
+          <col width="50px" />
+          <col width="100px" />
+          <col width="380px" />
+          <col width="90px" />
+          <col width="160px" />
+          <col width="80px" />
+          <col width="110px" />
+          <col />
+          <col width="110px" />
+          <col width="90px" />
+          <col width="90px" />
+        </colgroup>
+
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>활동일자</th>
+            <th>활동명</th>
+            <th>활동유형</th>
+            <th>고객사</th>
+            <th>고객구분</th>
+            <th>고객사담당</th>
+            <th>영업기회명</th>
+            <th class="act-contract-money-head">견적금액(별도)</th>
+            <th>영업단계</th>
+            <th>영업대표</th>
+          </tr>
+        </thead>
+
+        <tbody>
+                  <tr style="background-color:#FFF">
+            <td colspan="11" style="text-align:center">검색된 활동정보가 없습니다.</td>
+          </tr>
+        
+          <tr>
+            <td colspan="11" style="padding:0 !important; height:6px;background:#FFF"></td>
+          </tr>
+        </tbody>
+
+        <tfoot>
+          <tr class="list-tfoot-bar">
+            <td colspan="8" class="list-tfoot-bar-cell" style="border-left:1px solid #DDD">
+              <div class="list-tfoot-bar-inner">
+                <div class="list-tfoot-left">
+                  검색건수 : 0 건
+                  <select class="sel" name="lines" onchange="changeLineCount(this.value);">
+                    <option value='20'>20</option>                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                    <option value="200">200</option>
+                    <option value="300">300</option>
+                    <option value="500">500</option>
+                  </select>
+                </div>
+                <div id="page_navi">
+                                </div>
+              </div>
+            </td>
+            <td class="act-contract-money" style="text-align:right;padding-right:10px !important;">
+              0            </td>
+            <td colspan="2" class="list-tfoot-bar-cell" style="border-right:1px solid #DDD;background:#f7f9fb;">&nbsp;</td>
+          </tr>
+        </tfoot>
+
+      </table>
+    </div>
+  </div>
+
+
+  </form>
+
+<script>
+function toggleSideMenu(opened){
+  try{
+    window.parent.postMessage({ type:'menu-toggle', opened: !!opened }, "*");
+    document.body.classList.toggle('menu-open', !!opened);
+  }catch(e){}
+}
+window.addEventListener('message', function (event) {
+  if (!event.data || event.data.type !== 'menu-toggle') return;
+  var opened = !!event.data.opened;
+  document.body.classList.toggle('menu-open', opened);
+}, false);
+
+function changeLineCount(lines) {
+  var url = new url(#);
+  url.searchParams.set("lines", lines);
+  url.searchParams.set("page", "1");
+  window.location.href = url.toString();
+}
+</script>
+
+<script>
+/* 湲곌� ��� (salesChance.php� ���� UX) */
+var SC_DATE_PRESET_KEYS = ["today","yesterday","thisweek","lastweek","thismonth","lastmonth","thisyear","lastyearfull"];
+var SC_DATE_LAYER_ID = "stepSearch";
+var SC_QUICK_RADIO_KEYS = ["lastweek","thisweek","yesterday","today"];
+window.dashSideHolidayMap = {"2025-01-01":"\uc2e0\uc815","2025-01-28":"\uc124\uc5f0\ud734","2025-01-29":"\uc124\uc5f0\ud734","2025-01-30":"\uc124\uc5f0\ud734","2025-03-03":"\ub300\uccb4\uacf5\ud734\uc77c","2025-05-01":"\uadfc\ub85c\uc790\uc758\ub0a0","2025-05-05":"\uc5b4\ub9b0\uc774\ub0a0","2025-05-06":"\ub300\uccb4\uacf5\ud734\uc77c","2025-06-03":"\uc784\uc2dc\uacf5\ud734\uc77c","2025-06-06":"\ud604\ucda9\uc77c","2025-07-28":"\uc124\uc5f0\ud734","2025-08-15":"\uad11\ubcf5\uc808","2025-10-03":"\uac1c\ucc9c\uc808","2025-10-06":"\ucd94\uc11d\uc5f0\ud734","2025-10-07":"\ucd94\uc11d\uc5f0\ud734","2025-10-08":"\ucd94\uc11d\uc5f0\ud734","2025-10-09":"\ud55c\uae00\ub0a0","2025-12-25":"\uc131\ud0c4\uc808","2026-01-01":"\uc2e0\uc815(\u65b0\u6b63)","2026-02-16":"\uc124\uc5f0\ud734","2026-02-17":"\uc124\uc5f0\ud734","2026-02-18":"\uc124\uc5f0\ud734","2026-03-02":"\ub300\uccb4\ud734\uc77c","2026-05-01":"\ub178\ub3d9\uc808(\u52de\u52d5\u7bc0)","2026-05-05":"\uc5b4\ub9b0\uc774\ub0a0","2026-05-25":"\ub300\uccb4\ud734\uc77c","2026-06-03":"\uc9c0\ubc29\uc120\uac70","2026-07-17":"\uc81c\ud5cc\uc808 (\u5236\u61b2\u7bc0)","2026-08-17":"\ub300\uccb4\ud734\uc77c","2026-09-24":"\ucd94\uc11d\uba85\uc808","2026-09-25":"\ucd94\uc11d\uba85\uc808","2026-10-05":"\ub300\uccb4\ud734\uc77c","2026-10-09":"\ud55c\uae00\ub0a0","2026-12-25":"\uc131\ud0c4\uc808"};
+var SC_DATE_COOKIE_S = "act_sdate";
+var SC_DATE_COOKIE_E = "act_edate";
+var SC_DATE_COOKIE_QR = "act_quick_range";
+
+function scSetCookie(name, value, days) {
+  var expires = '';
+  var maxAgeDays = (typeof days === 'number' && days > 0) ? days : 30;
+  var dt = new Date();
+  dt.setTime(dt.getTime() + (maxAgeDays * 24 * 60 * 60 * 1000));
+  expires = '; expires=' + dt.toUTCString();
+  document.cookie = name + '=' + encodeURIComponent(value) + expires + '; path=/';
+}
+
+function scPersistDateCookies(sdate, edate) {
+  if (!SC_DATE_COOKIE_S || !SC_DATE_COOKIE_E) return;
+  sdate = String(sdate || '').replace(/^\s+|\s+$/g, '');
+  edate = String(edate || '').replace(/^\s+|\s+$/g, '');
+  if (!sdate || !edate) return;
+  scSetCookie(SC_DATE_COOKIE_S, sdate, 30);
+  scSetCookie(SC_DATE_COOKIE_E, edate, 30);
+}
+
+function scPersistQuickRangeCookie(key) {
+  if (!SC_DATE_COOKIE_QR) return;
+  key = String(key || '').replace(/^\s+|\s+$/g, '');
+  if (!key) return;
+  scSetCookie(SC_DATE_COOKIE_QR, key, 30);
+}
+
+function scClearQuickRangeCookie() {
+  if (!SC_DATE_COOKIE_QR) return;
+  document.cookie = SC_DATE_COOKIE_QR + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+}
+
+function scSetQuickRangeHidden(key) {
+  var h = document.getElementById('scH_quick_range');
+  if (h) h.value = key || '';
+}
+
+function scBindDateCookiePersistence() {
+  if (!SC_DATE_COOKIE_S || !SC_DATE_COOKIE_E) return;
+  var form = document.getElementById('listForm');
+  var hS = document.getElementById('scH_sdate');
+  var hE = document.getElementById('scH_edate');
+  if (hS && hE) {
+    scPersistDateCookies(hS.value, hE.value);
+  }
+  if (form) {
+    form.addEventListener('submit', function () {
+      var hs = document.getElementById('scH_sdate');
+      var he = document.getElementById('scH_edate');
+      var hqr = document.getElementById('scH_quick_range');
+      scPersistDateCookies(hs ? hs.value : '', he ? he.value : '');
+      if (hqr && hqr.value) scPersistQuickRangeCookie(hqr.value);
+    });
+  }
+}
+
+function scParseYmd(ymd) {
+  var p = String(ymd).replace(/^\s+|\s+$/g, '').split('-');
+  if (p.length !== 3) return null;
+  var y = parseInt(p[0], 10);
+  var m = parseInt(p[1], 10);
+  var d = parseInt(p[2], 10);
+  if (!y || !m || !d) return null;
+  var dt = new Date(y, m - 1, d);
+  if (isNaN(dt.getTime())) return null;
+  return dt;
+}
+
+function scFmtYmd(dt) {
+  if (!dt || isNaN(dt.getTime())) return '';
+  var y = dt.getFullYear();
+  var m = ('0' + (dt.getMonth() + 1)).slice(-2);
+  var d = ('0' + dt.getDate()).slice(-2);
+  return y + '-' + m + '-' + d;
+}
+
+function scDateOnly(d) {
+  var x = new Date(d.getTime());
+  x.setHours(0, 0, 0, 0);
+  return x;
+}
+
+function scAddDays(d, n) {
+  var x = scDateOnly(d);
+  x.setDate(x.getDate() + n);
+  return x;
+}
+
+function scMondayOf(d) {
+  var x = scDateOnly(d);
+  var w = (x.getDay() + 6) % 7;
+  return scAddDays(x, -w);
+}
+
+function scQuickRangeByKey(key) {
+  var today = scDateOnly(new Date());
+  var s;
+  var e;
+  switch (key) {
+    case 'today':
+      s = today;
+      e = today;
+      break;
+    case 'yesterday':
+      s = scAddDays(today, -1);
+      e = s;
+      break;
+    case 'thisweek':
+      s = scMondayOf(today);
+      e = today;
+      break;
+    case 'lastweek':
+      s = scAddDays(scMondayOf(today), -7);
+      e = scAddDays(s, 6);
+      break;
+    case 'thismonth':
+      s = new Date(today.getFullYear(), today.getMonth(), 1);
+      e = today;
+      break;
+    case 'lastmonth':
+      s = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+      e = new Date(today.getFullYear(), today.getMonth(), 0);
+      break;
+    case 'thisyear':
+      s = new Date(today.getFullYear(), 0, 1);
+      e = today;
+      break;
+    case 'lastyearfull':
+      var ly = today.getFullYear() - 1;
+      s = new Date(ly, 0, 1);
+      e = new Date(ly, 11, 31);
+      break;
+    default:
+      return null;
+  }
+  return { s: scFmtYmd(s), e: scFmtYmd(e) };
+}
+
+function scMarkActivePreset(activeKey) {
+  var nodes = document.querySelectorAll('#scDatePopover .sc-date-preset');
+  var i;
+  for (i = 0; i < nodes.length; i++) {
+    var btn = nodes[i];
+    var k = btn.getAttribute('data-range');
+    if (activeKey && k === activeKey) {
+      btn.className = 'sc-date-preset is-active';
+    } else {
+      btn.className = 'sc-date-preset';
+    }
+  }
+}
+
+function scMarkActiveQuickRadio(activeKey) {
+  if (!SC_DATE_LAYER_ID) return;
+  var nodes = document.querySelectorAll('#' + SC_DATE_LAYER_ID + ' .sc-quick-date-radios input.sc-quick-range-radio');
+  var i;
+  for (i = 0; i < nodes.length; i++) {
+    nodes[i].checked = !!(activeKey && nodes[i].value === activeKey);
+  }
+}
+
+function scPickQuickRangeKey(matches) {
+  if (!matches || matches.length !== 1) return '';
+  return matches[0];
+}
+
+function scDetectQuickRadioPreset(s, e) {
+  var keys = (typeof SC_QUICK_RADIO_KEYS !== 'undefined' && SC_QUICK_RADIO_KEYS) ? SC_QUICK_RADIO_KEYS : [];
+  var matches = [];
+  var i;
+  for (i = 0; i < keys.length; i++) {
+    var r = scQuickRangeByKey(keys[i]);
+    if (r && r.s === s && r.e === e) {
+      matches.push(keys[i]);
+    }
+  }
+  return scPickQuickRangeKey(matches);
+}
+
+function scSyncQuickRangeUi(s, e) {
+  var hQr = document.getElementById('scH_quick_range');
+  var explicit = hQr ? String(hQr.value || '').replace(/^\s+|\s+$/g, '') : '';
+  if (explicit && explicit !== 'custom') {
+    var rx = scQuickRangeByKey(explicit);
+    if (rx && rx.s === s && rx.e === e) {
+      scMarkActiveQuickRadio(explicit);
+      scMarkActivePreset(explicit);
+      return;
+    }
+  }
+  var quickKey = scDetectQuickRadioPreset(s, e);
+  if (!quickKey) {
+    quickKey = 'custom';
+  }
+  scMarkActiveQuickRadio(quickKey);
+  if (hQr && quickKey === 'custom') {
+    hQr.value = 'custom';
+  }
+  scMarkActivePreset(quickKey);
+}
+
+function scDetectActivePreset(s, e) {
+  var keys = (typeof SC_DATE_PRESET_KEYS !== 'undefined' && SC_DATE_PRESET_KEYS) ? SC_DATE_PRESET_KEYS : [];
+  var matches = [];
+  var i;
+  for (i = 0; i < keys.length; i++) {
+    var r = scQuickRangeByKey(keys[i]);
+    if (r && r.s === s && r.e === e) {
+      matches.push(keys[i]);
+    }
+  }
+  return scPickQuickRangeKey(matches);
+}
+
+function scEscapeHtml(s) {
+  if (s === null || s === undefined) return '';
+  s = String(s);
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function scFmtDisplayDate(ymd) {
+  var s = String(ymd || '').replace(/^\s+|\s+$/g, '');
+  return s;
+}
+
+function scRefreshRangeDisplay() {
+  var hS = document.getElementById('scH_sdate');
+  var hE = document.getElementById('scH_edate');
+  var rt = document.getElementById('scRangeText');
+  var iS = document.getElementById('scInlineS');
+  var iE = document.getElementById('scInlineE');
+  if (!hS || !hE || !rt) return;
+  var s = hS.value.replace(/^\s+|\s+$/g, '');
+  var e = hE.value.replace(/^\s+|\s+$/g, '');
+  var d1 = scEscapeHtml(scFmtDisplayDate(s));
+  var d2 = scEscapeHtml(scFmtDisplayDate(e));
+  rt.innerHTML = '<span class="sc-range-part">' + d1 + '</span><span class="sc-range-arrow" aria-hidden="true">&#8594;</span><span class="sc-range-part">' + d2 + '</span>';
+  if (iS) iS.value = s;
+  if (iE) iE.value = e;
+  if (typeof scUpdateRangeNavButtons === 'function') scUpdateRangeNavButtons();
+
+}
+
+function scResetPopoverCalendarLayout() {
+  if (!window.jQuery) return;
+  jQuery('#scDatePopover .sc-date-popover-right-body').css('padding-bottom', '');
+  jQuery('#scDatePopover .sc-date-popover-actions').css({ top: '', left: '', right: '', position: '' });
+}
+
+/* �リ린/��⑹ �щ�� �� �쇰� �由� �誘濡 absolute ��ы吏 �� */
+function scAlignPopoverActions() {
+  scResetPopoverCalendarLayout();
+}
+
+function scGetDateLayerEl() {
+  if (!SC_DATE_LAYER_ID) return null;
+  return document.getElementById(SC_DATE_LAYER_ID);
+}
+
+function scCloseDatePopover() {
+  var pop = document.getElementById('scDatePopover');
+  var btn = document.getElementById('scRangeBtn');
+  var dateLayer = scGetDateLayerEl();
+  if (pop) {
+    pop.classList.remove('sc-date-popover--open');
+    pop.classList.remove('sc-date-popover--dragging');
+    pop.removeAttribute('data-sc-dragged');
+  }
+  if (dateLayer) dateLayer.classList.remove('sc-date-layer-open');
+  if (btn) {
+    btn.classList.remove('sc-range-btn--open');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  scResetPopoverCalendarLayout();
+}
+
+var scActiveField = 's';
+var scInlineCalInited = false;
+var scPopoverDragBound = false;
+var scPopoverDragState = null;
+var scDpLocale = {
+  dayNamesMin: ['\uc77c', '\uc6d4', '\ud654', '\uc218', '\ubaa9', '\uae08', '\ud1a0'],
+  dayNames: ['\uc77c\uc694\uc77c', '\uc6d4\uc694\uc77c', '\ud654\uc694\uc77c', '\uc218\uc694\uc77c', '\ubaa9\uc694\uc77c', '\uae08\uc694\uc77c', '\ud1a0\uc694\uc77c'],
+  monthNames: ['1\uc6d4', '2\uc6d4', '3\uc6d4', '4\uc6d4', '5\uc6d4', '6\uc6d4', '7\uc6d4', '8\uc6d4', '9\uc6d4', '10\uc6d4', '11\uc6d4', '12\uc6d4'],
+  monthNamesShort: ['1\uc6d4', '2\uc6d4', '3\uc6d4', '4\uc6d4', '5\uc6d4', '6\uc6d4', '7\uc6d4', '8\uc6d4', '9\uc6d4', '10\uc6d4', '11\uc6d4', '12\uc6d4'],
+  showMonthAfterYear: true,
+  yearSuffix: ''
+};
+
+function scEnsureInlineDefaults() {
+  var iS = document.getElementById('scInlineS');
+  var iE = document.getElementById('scInlineE');
+  var today = scFmtYmd(scDateOnly(new Date()));
+  if (iS && !String(iS.value || '').replace(/^\s+|\s+$/g, '')) iS.value = today;
+  if (iE && !String(iE.value || '').replace(/^\s+|\s+$/g, '')) iE.value = today;
+}
+
+/* Active field: click start/end input then pick a date into that field (no auto-advance). */
+function scSetActiveField(which) {
+  scActiveField = (which === 'e') ? 'e' : 's';
+  scSyncInlineDateFieldBorders();
+}
+
+function scSyncInlineDateFieldBorders() {
+  var iS = document.getElementById('scInlineS');
+  var iE = document.getElementById('scInlineE');
+  if (!iS || !iE) return;
+  if (iS.classList) {
+    iS.classList.toggle('sc-inline-active', scActiveField === 's');
+    iE.classList.toggle('sc-inline-active', scActiveField === 'e');
+  } else {
+    iS.className = String(iS.className || '').replace(/\s*sc-inline-active/g, '');
+    iE.className = String(iE.className || '').replace(/\s*sc-inline-active/g, '');
+    if (scActiveField === 's') iS.className += ' sc-inline-active';
+    else iE.className += ' sc-inline-active';
+  }
+}
+
+function scCalYmd(dt) {
+  return scFmtYmd(scDateOnly(dt));
+}
+
+function scForceInlineCalendarSize() {
+  if (!window.jQuery) return;
+  var el = document.getElementById('scDatePopoverCal');
+  if (!el || !el.style || !el.style.setProperty) return;
+  el.style.setProperty('width', '260px', 'important');
+  el.style.setProperty('min-width', '260px', 'important');
+  el.style.setProperty('max-width', '260px', 'important');
+  el.style.setProperty('margin-left', '10px', 'important');
+  el.style.setProperty('font-size', '11px', 'important');
+  el.style.setProperty('display', 'block', 'important');
+  el.style.setProperty('float', 'none', 'important');
+  var tables = el.getElementsByTagName('table');
+  var i;
+  for (i = 0; i < tables.length; i++) {
+    tables[i].style.setProperty('width', '100%', 'important');
+    tables[i].style.setProperty('min-width', '0', 'important');
+    tables[i].style.setProperty('max-width', '100%', 'important');
+    tables[i].style.setProperty('display', 'table', 'important');
+    tables[i].style.setProperty('border-collapse', 'collapse', 'important');
+    tables[i].style.setProperty('table-layout', 'fixed', 'important');
+  }
+}
+
+function scBindInlineCalendar() {
+  if (!window.jQuery || !jQuery.fn.datepicker) return false;
+  var $cal = jQuery('#scDatePopoverCal');
+  if (!$cal.length) return false;
+  if ($cal.hasClass('hasDatepicker')) return true;
+
+  $cal.datepicker(jQuery.extend({}, scDpLocale, {
+    dateFormat: 'yy-mm-dd',
+    changeMonth: true,
+    changeYear: true,
+    showOtherMonths: true,
+    selectOtherMonths: true,
+    onSelect: function (dateText) {
+      var iS = document.getElementById('scInlineS');
+      var iE = document.getElementById('scInlineE');
+      if (!iS || !iE) return;
+      var prevS = String(iS.value || '');
+      var prevE = String(iE.value || '');
+      var ymd = String(dateText || '').replace(/^\s+|\s+$/g, '');
+      if (!ymd) return;
+      if (scActiveField === 'e') {
+        iE.value = ymd;
+      } else {
+        iS.value = ymd;
+      }
+      var s = String(iS.value || '').replace(/^\s+|\s+$/g, '');
+      var e = String(iE.value || '').replace(/^\s+|\s+$/g, '');
+      if (s && e && s > e) {
+        window.alert('\uc2dc\uc791\uc77c\uc790\uac00 \uc885\ub8cc\uc77c\uc790\ubcf4\ub2e4 \ud07d\ub2c8\ub2e4.');
+        iS.value = prevS;
+        iE.value = prevE;
+        scSyncInlineDateFieldBorders();
+        try { $cal.datepicker('refresh'); } catch (eBad) {}
+        scForceInlineCalendarSize();
+        return;
+      }
+      scMarkActivePreset('');
+      scSetQuickRangeHidden('');
+      scClearQuickRangeCookie();
+      scMarkActiveQuickRadio('');
+      scSyncInlineDateFieldBorders();
+      try {
+        $cal.datepicker('refresh');
+      } catch (eR) {}
+      scForceInlineCalendarSize();
+    },
+    onChangeMonthYear: function () {
+      setTimeout(scForceInlineCalendarSize, 0);
+    },
+    beforeShowDay: function (date) {
+      var iS = document.getElementById('scInlineS');
+      var iE = document.getElementById('scInlineE');
+      var ymd = scCalYmd(date);
+      var s = iS ? String(iS.value || '').replace(/^\s+|\s+$/g, '') : '';
+      var e = iE ? String(iE.value || '').replace(/^\s+|\s+$/g, '') : '';
+      var todayYmd = scFmtYmd(scDateOnly(new Date()));
+      var cls = [];
+      var title = '';
+      var dow = date.getDay();
+      var hmap = window.dashSideHolidayMap || {};
+      if (ymd && hmap[ymd]) {
+        cls.push('dash-dp-holiday');
+        title = String(hmap[ymd] || '');
+      }
+      if (dow === 0 || dow === 6) {
+        cls.push('dash-dp-weekend');
+      }
+      if (ymd && ymd === todayYmd) {
+        cls.push('sc-dp-today');
+      }
+      if (ymd && (ymd === s || ymd === e)) {
+        cls.push('ui-datepicker-current-day');
+        cls.push('sc-dp-range-day');
+      } else if (s && e && ymd > s && ymd < e) {
+        cls.push('sc-dp-in-range');
+      }
+      return [true, cls.join(' '), title];
+    }
+  }));
+  $cal.addClass('sc-dp-compact ui-datepicker-inline');
+  scForceInlineCalendarSize();
+  scInlineCalInited = true;
+  return true;
+}
+
+/* display:none ���� 珥湲고�硫� �щ�μ� 鍮�� 蹂댁� � ���, �대┫ � ���/媛깆� */
+function scEnsureInlineCalendar() {
+  if (!window.jQuery || !jQuery.fn.datepicker) return;
+  var $cal = jQuery('#scDatePopoverCal');
+  if (!$cal.length) return;
+
+  if (!scBindInlineCalendar()) return;
+
+  try {
+    var iS = document.getElementById('scInlineS');
+    var d = iS ? scParseYmd(String(iS.value || '').replace(/^\s+|\s+$/g, '')) : null;
+    if (d) {
+      $cal.datepicker('setDate', d);
+    }
+    $cal.datepicker('refresh');
+  } catch (e0) {}
+  scForceInlineCalendarSize();
+  setTimeout(scForceInlineCalendarSize, 0);
+}
+
+function scRefreshInlineCalendar() {
+  scEnsureInlineCalendar();
+}
+
+function scToggleDatePopover() {
+  var pop = document.getElementById('scDatePopover');
+  var btn = document.getElementById('scRangeBtn');
+  if (!pop || !btn) return;
+  if (pop.classList.contains('sc-date-popover--open')) {
+    scCloseDatePopover();
+    return;
+  }
+  scRefreshRangeDisplay();
+  scEnsureInlineDefaults();
+  pop.removeAttribute('data-sc-dragged');
+  scSetActiveField('s');
+  var hS0 = document.getElementById('scH_sdate');
+  var hE0 = document.getElementById('scH_edate');
+  if (hS0 && hE0) {
+    scSyncQuickRangeUi(
+      hS0.value.replace(/^\s+|\s+$/g, ''),
+      hE0.value.replace(/^\s+|\s+$/g, '')
+    );
+  }
+  pop.classList.add('sc-date-popover--open');
+  var dateLayer = scGetDateLayerEl();
+  if (dateLayer) dateLayer.classList.add('sc-date-layer-open');
+  btn.classList.add('sc-range-btn--open');
+  btn.setAttribute('aria-expanded', 'true');
+  scAlignPopoverActions();
+  scBindPopoverDrag();
+  /* ��ㅻ�媛 蹂댁� �ㅼ �щ�� 珥湲고 (�④� �� 珥湲고 諛⑹�) */
+  setTimeout(scEnsureInlineCalendar, 0);
+  setTimeout(scEnsureInlineCalendar, 50);
+}
+
+function scBindPopoverDrag() {
+  if (scPopoverDragBound) return;
+  var pop = document.getElementById('scDatePopover');
+  var handle = document.getElementById('scDatePopoverDrag');
+  if (!pop || !handle) return;
+  scPopoverDragBound = true;
+
+  function onMove(ev) {
+    if (!scPopoverDragState) return;
+    var st = scPopoverDragState;
+    var clientX = ev.touches && ev.touches[0] ? ev.touches[0].clientX : ev.clientX;
+    var clientY = ev.touches && ev.touches[0] ? ev.touches[0].clientY : ev.clientY;
+    var left = st.startLeft + (clientX - st.startX);
+    var top = st.startTop + (clientY - st.startY);
+    var maxL = Math.max(0, window.innerWidth - pop.offsetWidth - 4);
+    var maxT = Math.max(0, window.innerHeight - pop.offsetHeight - 4);
+    if (left < 0) left = 0;
+    if (top < 0) top = 0;
+    if (left > maxL) left = maxL;
+    if (top > maxT) top = maxT;
+    pop.style.position = 'fixed';
+    pop.style.left = Math.round(left) + 'px';
+    pop.style.top = Math.round(top) + 'px';
+    pop.style.right = 'auto';
+    pop.setAttribute('data-sc-dragged', '1');
+    if (ev.preventDefault) ev.preventDefault();
+  }
+
+  function onUp() {
+    if (!scPopoverDragState) return;
+    scPopoverDragState = null;
+    pop.classList.remove('sc-date-popover--dragging');
+    document.removeEventListener('mousemove', onMove);
+    document.removeEventListener('mouseup', onUp);
+    document.removeEventListener('touchmove', onMove);
+    document.removeEventListener('touchend', onUp);
+  }
+
+  function onDown(ev) {
+    if (ev.button != null && ev.button !== 0) return;
+    var clientX = ev.touches && ev.touches[0] ? ev.touches[0].clientX : ev.clientX;
+    var clientY = ev.touches && ev.touches[0] ? ev.touches[0].clientY : ev.clientY;
+    var rect = pop.getBoundingClientRect();
+    scPopoverDragState = {
+      startX: clientX,
+      startY: clientY,
+      startLeft: rect.left,
+      startTop: rect.top
+    };
+    pop.classList.add('sc-date-popover--dragging');
+    pop.style.position = 'fixed';
+    pop.style.left = Math.round(rect.left) + 'px';
+    pop.style.top = Math.round(rect.top) + 'px';
+    pop.style.right = 'auto';
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+    document.addEventListener('touchmove', onMove, { passive: false });
+    document.addEventListener('touchend', onUp);
+    if (ev.preventDefault) ev.preventDefault();
+  }
+
+  handle.addEventListener('mousedown', onDown);
+  handle.addEventListener('touchstart', onDown, { passive: false });
+}
+
+function scApplyFromPopup(sdate, edate, quickKey) {
+  var hS = document.getElementById('scH_sdate');
+  var hE = document.getElementById('scH_edate');
+  if (hS) hS.value = sdate;
+  if (hE) hE.value = edate;
+  if (arguments.length >= 3) {
+    scSetQuickRangeHidden(quickKey || '');
+    if (quickKey) scPersistQuickRangeCookie(quickKey);
+    else scClearQuickRangeCookie();
+  }
+  scPersistDateCookies(sdate, edate);
+  scCloseDatePopover();
+  scRefreshRangeDisplay();
+  scSyncQuickRangeUi(sdate, edate);
+  var form = document.getElementById('listForm');
+  if (form) form.submit();
+}
+
+function scApplyQuickRange(key, stayInPopover) {
+  key = String(key || '').replace(/^\s+|\s+$/g, '');
+  if (key === 'custom') {
+    scMarkActivePreset('custom');
+    scMarkActiveQuickRadio('custom');
+    scSetQuickRangeHidden('custom');
+    if (stayInPopover) {
+      scSetActiveField('s');
+      var iS = document.getElementById('scInlineS');
+      if (iS) {
+        try { iS.focus(); } catch (eFocus) {}
+      }
+      return;
+    }
+    var hS = document.getElementById('scH_sdate');
+    var hE = document.getElementById('scH_edate');
+    if (!hS || !hE) return;
+    var s = String(hS.value || '').replace(/^\s+|\s+$/g, '');
+    var e = String(hE.value || '').replace(/^\s+|\s+$/g, '');
+    if (!s || !e) return;
+    scApplyFromPopup(s, e, 'custom');
+    return;
+  }
+  var r = scQuickRangeByKey(key);
+  if (!r) return;
+  var iS2 = document.getElementById('scInlineS');
+  var iE2 = document.getElementById('scInlineE');
+  if (iS2) iS2.value = r.s;
+  if (iE2) iE2.value = r.e;
+  scMarkActivePreset(key);
+  scRefreshInlineCalendar();
+  scSetActiveField('s');
+  scApplyFromPopup(r.s, r.e, key);
+}
+
+function scApplyInlineDates() {
+  var iS = document.getElementById('scInlineS');
+  var iE = document.getElementById('scInlineE');
+  if (!iS || !iE) return;
+  var s = iS.value.replace(/^\s+|\s+$/g, '');
+  var e = iE.value.replace(/^\s+|\s+$/g, '');
+  if (!s || !e) {
+    window.alert('\uc2dc\uc791\uc77c\uacfc \uc885\ub8cc\uc77c\uc744 \uc785\ub825\ud558\uc138\uc694.');
+    return;
+  }
+  if (s > e) {
+    window.alert('\uc2dc\uc791\uc77c\uc790\uac00 \uc885\ub8cc\uc77c\uc790\ubcf4\ub2e4 \ud07d\ub2c8\ub2e4.');
+    return;
+  }
+  scMarkActivePreset('');
+  scApplyFromPopup(s, e, '');
+}
+
+function scIsFullCalendarMonth(s, e) {
+  var d0 = scParseYmd(String(s || '').replace(/^\s+|\s+$/g, ''));
+  var d1 = scParseYmd(String(e || '').replace(/^\s+|\s+$/g, ''));
+  if (!d0 || !d1) return false;
+  if (d0.getFullYear() !== d1.getFullYear() || d0.getMonth() !== d1.getMonth()) return false;
+  if (d0.getDate() !== 1) return false;
+  var lastDay = new Date(d0.getFullYear(), d0.getMonth() + 1, 0).getDate();
+  return d1.getDate() === lastDay;
+}
+
+
+function scTodayYmd() {
+  return scFmtYmd(scDateOnly(new Date()));
+}
+
+function scIsFullCalendarWeek(s, e) {
+  var d0 = scParseYmd(String(s || '').replace(/^\s+|\s+$/g, ''));
+  var d1 = scParseYmd(String(e || '').replace(/^\s+|\s+$/g, ''));
+  if (!d0 || !d1) return false;
+  var mon = scMondayOf(d0);
+  if (scFmtYmd(mon) !== String(s || '').replace(/^\s+|\s+$/g, '')) return false;
+  return scFmtYmd(scAddDays(mon, 6)) === String(e || '').replace(/^\s+|\s+$/g, '');
+}
+
+function scGetNavModeKey(s, e) {
+  var h = document.getElementById('scH_quick_range');
+  var k = h ? String(h.value || '').replace(/^\s+|\s+$/g, '') : '';
+  if (k === 'today' || k === 'yesterday' || k === 'thisweek' || k === 'thismonth') {
+    return k;
+  }
+  s = String(s || '').replace(/^\s+|\s+$/g, '');
+  e = String(e || '').replace(/^\s+|\s+$/g, '');
+  if (s && e && s === e) return 'today';
+  if (scIsFullCalendarWeek(s, e)) return 'thisweek';
+  if (scIsFullCalendarMonth(s, e)) return 'thismonth';
+  var tw = scQuickRangeByKey('thisweek');
+  if (tw && tw.s === s && tw.e === e) return 'thisweek';
+  var tm = scQuickRangeByKey('thismonth');
+  if (tm && tm.s === s && tm.e === e) return 'thismonth';
+  return 'custom';
+}
+
+function scNextRangeWouldExceedToday(mode, s, e) {
+  var today = scTodayYmd();
+  var d0 = scParseYmd(s);
+  if (!d0) return true;
+  if (mode === 'today' || mode === 'yesterday' || (mode === 'custom' && s === e)) {
+    var nd = scAddDays(d0, 1);
+    return scFmtYmd(nd) > today;
+  }
+  if (mode === 'thisweek' || scIsFullCalendarWeek(s, e)) {
+    var mon = scMondayOf(d0);
+    var nextMon = scAddDays(mon, 7);
+    return scFmtYmd(nextMon) > today;
+  }
+  if (mode === 'thismonth' || scIsFullCalendarMonth(s, e)) {
+    var nextM = new Date(d0.getFullYear(), d0.getMonth() + 1, 1);
+    return scFmtYmd(nextM) > today;
+  }
+  var d1 = scParseYmd(e);
+  if (!d1) return true;
+  var span = Math.round((d1.getTime() - d0.getTime()) / 86400000) + 1;
+  if (span < 1) span = 1;
+  var n0 = scAddDays(d0, span);
+  return scFmtYmd(n0) > today;
+}
+
+function scUpdateRangeNavButtons() {
+  var nextB = document.getElementById('scNextRange');
+  if (!nextB) return;
+  var hS = document.getElementById('scH_sdate');
+  var hE = document.getElementById('scH_edate');
+  if (!hS || !hE) return;
+  var s = hS.value.replace(/^\s+|\s+$/g, '');
+  var e = hE.value.replace(/^\s+|\s+$/g, '');
+  var mode = scGetNavModeKey(s, e);
+  var block = scNextRangeWouldExceedToday(mode, s, e);
+  nextB.disabled = !!block;
+  if (block) nextB.setAttribute('aria-disabled', 'true');
+  else nextB.removeAttribute('aria-disabled');
+}
+
+function scShiftRange(dir) {
+  var hS = document.getElementById('scH_sdate');
+  var hE = document.getElementById('scH_edate');
+  if (!hS || !hE) return;
+  var s = hS.value.replace(/^\s+|\s+$/g, '');
+  var e = hE.value.replace(/^\s+|\s+$/g, '');
+  var d0 = scParseYmd(s);
+  var d1 = scParseYmd(e);
+  if (!d0 || !d1) return;
+
+  var today = scTodayYmd();
+  var mode = scGetNavModeKey(s, e);
+
+  /* 1) today / single-day: step 1 day -> custom */
+  if (mode === 'today' || mode === 'yesterday' || (s === e && mode !== 'thisweek' && mode !== 'thismonth')) {
+    var day = scAddDays(d0, dir);
+    var ds = scFmtYmd(day);
+    if (dir > 0 && ds > today) return;
+    scApplyFromPopup(ds, ds, 'custom');
+    return;
+  }
+
+  /* 2) thisweek: full Mon~Sun weeks */
+  if (mode === 'thisweek' || scIsFullCalendarWeek(s, e)) {
+    var mon = scMondayOf(d0);
+    var nextMon = scAddDays(mon, 7 * dir);
+    var nextSun = scAddDays(nextMon, 6);
+    var ws = scFmtYmd(nextMon);
+    var we = scFmtYmd(nextSun);
+    if (dir > 0 && ws > today) return;
+    scApplyFromPopup(ws, we, 'custom');
+    return;
+  }
+
+  /* 3) thismonth: full calendar months */
+  if (mode === 'thismonth' || scIsFullCalendarMonth(s, e)) {
+    var anchor = new Date(d0.getFullYear(), d0.getMonth() + dir, 1);
+    var monthEnd = new Date(anchor.getFullYear(), anchor.getMonth() + 1, 0);
+    var ms = scFmtYmd(anchor);
+    var me = scFmtYmd(monthEnd);
+    if (dir > 0 && ms > today) return;
+    scApplyFromPopup(ms, me, 'custom');
+    return;
+  }
+
+  /* fallback: keep span length */
+  var span = Math.round((d1.getTime() - d0.getTime()) / 86400000) + 1;
+  if (span < 1) span = 1;
+  var step = span * dir;
+  d0.setDate(d0.getDate() + step);
+  d1.setDate(d1.getDate() + step);
+  var fs = scFmtYmd(d0);
+  var fe = scFmtYmd(d1);
+  if (dir > 0 && fs > today) return;
+  scApplyFromPopup(fs, fe, 'custom');
+}
+
+function scInitDateRange() {
+  var btn = document.getElementById('scRangeBtn');
+  var ap = document.getElementById('scDateApplyBtn');
+  var ca = document.getElementById('scDateCancelBtn');
+  var prevB = document.getElementById('scPrevRange');
+  var nextB = document.getElementById('scNextRange');
+
+  var iS0 = document.getElementById('scInlineS');
+  var iE0 = document.getElementById('scInlineE');
+  if (iS0) {
+    iS0.onclick = function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      scSetActiveField('s');
+      return false;
+    };
+    iS0.onfocus = function () { scSetActiveField('s'); };
+  }
+  if (iE0) {
+    iE0.onclick = function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      scSetActiveField('e');
+      return false;
+    };
+    iE0.onfocus = function () { scSetActiveField('e'); };
+  }
+  scSetActiveField('s');
+
+  if (window.jQuery) {
+    jQuery('#scInlineS, #scInlineE').attr('readonly', 'readonly');
+    jQuery('#scInlineS, #scInlineE').on('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.keyCode === 13) {
+        ev.preventDefault();
+        scApplyInlineDates();
+      }
+    });
+    jQuery('#scDatePopover').on('mousedown click', '.ui-datepicker, .ui-datepicker *', function (ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+    });
+    jQuery('#scDatePopover').on('click', '.sc-date-preset', function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      var key = jQuery(this).attr('data-range');
+      if (key) scApplyQuickRange(key, true);
+      return false;
+    });
+  }
+
+  if (btn) {
+    btn.onclick = function (ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      scToggleDatePopover();
+      return false;
+    };
+  }
+  if (ap) {
+    ap.onclick = function () {
+      scApplyInlineDates();
+      return false;
+    };
+  }
+  if (ca) {
+    ca.onclick = function () {
+      scCloseDatePopover();
+      return false;
+    };
+  }
+  if (prevB) {
+    prevB.onclick = function () {
+      scShiftRange(-1);
+      return false;
+    };
+  }
+  if (nextB) {
+    nextB.onclick = function () {
+      scShiftRange(1);
+      return false;
+    };
+  }
+
+  var quickRadios = SC_DATE_LAYER_ID
+    ? document.querySelectorAll('#' + SC_DATE_LAYER_ID + ' .sc-quick-date-radios input.sc-quick-range-radio')
+    : [];
+  var qi;
+  for (qi = 0; qi < quickRadios.length; qi++) {
+    quickRadios[qi].addEventListener('change', function () {
+      if (this.checked) {
+        scApplyQuickRange(this.value);
+      }
+    });
+  }
+
+  scRefreshRangeDisplay();
+  scEnsureInlineDefaults();
+  var hS1 = document.getElementById('scH_sdate');
+  var hE1 = document.getElementById('scH_edate');
+  if (hS1 && hE1) {
+    scSyncQuickRangeUi(
+      hS1.value.replace(/^\s+|\s+$/g, ''),
+      hE1.value.replace(/^\s+|\s+$/g, '')
+    );
+    if (typeof scUpdateRangeNavButtons === 'function') scUpdateRangeNavButtons();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  scInitDateRange();
+  scBindDateCookiePersistence();
+});
+</script>
+<script>
+var ACT_RESET_ON_LOAD = true;
+function actClearDateCookies() {
+  if (typeof SC_DATE_COOKIE_S === 'string' && SC_DATE_COOKIE_S) {
+    document.cookie = SC_DATE_COOKIE_S + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+  }
+  if (typeof SC_DATE_COOKIE_E === 'string' && SC_DATE_COOKIE_E) {
+    document.cookie = SC_DATE_COOKIE_E + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+  }
+  if (typeof SC_DATE_COOKIE_QR === 'string' && SC_DATE_COOKIE_QR) {
+    document.cookie = SC_DATE_COOKIE_QR + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+  }
+}
+function actSyncLastUrl() {
+  try {
+    var path = String(location.pathname || '');
+    var search = String(location.search || '');
+    search = search.replace(/([?&])reset=Y(&|$)/, function (m, a, b) {
+      return b === '&' ? a : '';
+    });
+    if (search === '?' || search === '&') search = '';
+    if (search.charAt(0) === '&') search = '?' + search.substring(1);
+    var url = path + search;
+    localStorage.setItem('act_last_url', url);
+    var savedRaw = localStorage.getItem('lastSelectedMenu');
+    if (savedRaw) {
+      var saved = JSON.parse(savedRaw);
+      if (saved && saved.url && String(saved.url).indexOf('activity.html') >= 0
+          && String(saved.url).indexOf('activity_new.html') < 0) {
+        saved.url = url;
+        localStorage.setItem('lastSelectedMenu', JSON.stringify(saved));
+      }
+    }
+  } catch (e) {}
+}
+function actHardReset() {
+  try {
+    actClearDateCookies();
+    localStorage.removeItem('act_last_url');
+  } catch (e) {}
+  location.href = "\/its\/newcrm\/activity.php?reset=Y";
+}
+document.addEventListener('DOMContentLoaded', function () {
+  if (ACT_RESET_ON_LOAD) {
+    actClearDateCookies();
+    try { localStorage.removeItem('act_last_url'); } catch (e) {}
+  }
+  actSyncLastUrl();
+});
+</script>
+
+<script>
+(function () {
+  function actPositionDatePopover() {
+    var pop = document.getElementById('scDatePopover');
+    var anchor = document.querySelector('#actDateToolbar .sc-date-range-wrap');
+    if (!pop || !anchor) return;
+    if (!pop.classList.contains('sc-date-popover--open')) {
+      pop.style.left = '';
+      pop.style.top = '';
+      pop.style.right = '';
+      return;
+    }
+    /* 사용자가 드래그로 옮긴 뒤에는 자동 위치 고정 유지 */
+    if (pop.getAttribute('data-sc-dragged') === '1') return;
+    var rect = anchor.getBoundingClientRect();
+    var popW = pop.offsetWidth || 440;
+    var left = Math.round(rect.right - popW);
+    var maxL = Math.max(4, window.innerWidth - popW - 4);
+    if (left < 4) left = 4;
+    if (left > maxL) left = maxL;
+    pop.style.left = left + 'px';
+    pop.style.top = Math.round(rect.bottom + 4) + 'px';
+    pop.style.right = 'auto';
+    if (typeof window.scAlignPopoverActions === 'function') {
+      setTimeout(window.scAlignPopoverActions, 0);
+    }
+  }
+
+  function actInitDatePopoverLayer() {
+    var pop = document.getElementById('scDatePopover');
+    if (!pop || pop.getAttribute('data-act-popover-ready') === '1') return;
+    pop.setAttribute('data-act-popover-ready', '1');
+
+    var observer = new MutationObserver(actPositionDatePopover);
+    observer.observe(pop, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', actPositionDatePopover);
+    window.addEventListener('scroll', actPositionDatePopover, true);
+
+    var origToggle = window.scToggleDatePopover;
+    if (typeof origToggle === 'function') {
+      window.scToggleDatePopover = function () {
+        origToggle.apply(this, arguments);
+        actPositionDatePopover();
+        setTimeout(actPositionDatePopover, 0);
+        setTimeout(function () {
+          actPositionDatePopover();
+          if (typeof window.scEnsureInlineCalendar === 'function') {
+            window.scEnsureInlineCalendar();
+          }
+        }, 50);
+      };
+    }
+    var origClose = window.scCloseDatePopover;
+    if (typeof origClose === 'function') {
+      window.scCloseDatePopover = function () {
+        origClose.apply(this, arguments);
+        actPositionDatePopover();
+      };
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', actInitDatePopoverLayer);
+  } else {
+    actInitDatePopoverLayer();
+  }
+})();
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.getElementById('listForm');
+  var customerInput = document.querySelector('input[name="Customer"]');
+  var actTitleInput = document.querySelector('input[name="act_title_kw"]');
+  if (!form) return;
+  function bindEnterSubmit(input) {
+    if (!input) return;
+    input.addEventListener('keydown', function (e) {
+      var key = e.key || e.keyCode;
+      if (key === 'Enter' || key === 13) {
+        e.preventDefault();
+        form.submit();
+      }
+    });
+  }
+  bindEnterSubmit(customerInput);
+  bindEnterSubmit(actTitleInput);
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.getElementById('listForm');
+  var btns = document.querySelectorAll('#stepSearch .btn[data-step]');
+  var stepSelect = form ? form.querySelector('select[name="sc_Step"]') : null;
+  if (!form || !btns.length || !stepSelect) return;
+
+  function chooseStep(step) {
+    stepSelect.value = step || '';
+    form.submit();
+  }
+
+  for (var i = 0; i < btns.length; i++) {
+    (function (btn) {
+      btn.setAttribute('role', 'button');
+      btn.setAttribute('tabindex', '0');
+      btn.addEventListener('click', function () {
+        chooseStep(btn.getAttribute('data-step'));
+      });
+      btn.addEventListener('keydown', function (e) {
+        var key = e.key || e.keyCode;
+        if (key === 'Enter' || key === ' ' || key === 13 || key === 32) {
+          e.preventDefault();
+          chooseStep(btn.getAttribute('data-step'));
+        }
+      });
+    })(btns[i]);
+  }
+
+  var currentStep = stepSelect.value || '';
+  for (var j = 0; j < btns.length; j++) {
+    if ((btns[j].getAttribute('data-step') || '') === currentStep) {
+      btns[j].className += ' is-active';
+    }
+  }
+});
+</script>
+
+<script>
+function openPopup(event) {
+  event.preventDefault();
+  var url = "act_regist.html";
+  var window_left = (screen.width - 640) / 2;
+  var popupWindow = window.open(url, "actRegistPopup", 'width=1400,height=900,scrollbars=yes,status=yes,top=50,left=' + window_left);
+  if (popupWindow) popupWindow.focus();
+  else alert("팝업이 차단되었습니다. 팝업 차단을 해제해주세요.");
+}
+</script>
+
+<script>
+/* ? 핵심: 폭은 wrap이 아니라 “테이블” 기준으로 맞춰야 안정적 */
+(function(){
+  var topBar   = document.getElementById('act_scroll_top');
+  var topInner = document.getElementById('act_scroll_inner');
+  var scList   = document.getElementById('sc_list');
+  var table    = document.getElementById('salesTable');
+  var filterTable = document.getElementById('filterTable');
+
+  if(!topBar || !topInner || !scList || !table) return;
+
+  function getContentWidth(){
+    var w = table.scrollWidth || 0;
+    if (filterTable && filterTable.scrollWidth > w) {
+      w = filterTable.scrollWidth;
+    }
+    var wrap = document.getElementById('salesTableWrap');
+    if (wrap && wrap.scrollWidth > w) {
+      w = wrap.scrollWidth;
+    }
+    return w;
+  }
+
+  function syncWidth(){
+    topInner.style.width = getContentWidth() + 'px';
+  }
+
+  function updateTopBarVisibility(){
+    var contentWidth = getContentWidth();
+    var isScrollable = contentWidth > (scList.clientWidth + 1);
+
+    topBar.style.display = isScrollable ? 'block' : 'none';
+
+    if (isScrollable) {
+      syncWidth();
+    } else {
+      scList.scrollLeft = 0;
+      topBar.scrollLeft = 0;
+    }
+  }
+
+  var lockTop=false, lockBottom=false;
+
+  function setAllScroll(x){
+    if (topBar.scrollLeft !== x) topBar.scrollLeft = x;
+    if (scList.scrollLeft !== x) scList.scrollLeft = x;
+  }
+
+  topBar.addEventListener('scroll', function(){
+    if(lockTop){ lockTop=false; return; }
+    lockBottom=true;
+    setAllScroll(topBar.scrollLeft);
+    lockBottom=false;
+  });
+
+  scList.addEventListener('scroll', function(){
+    if(lockBottom){ lockBottom=false; return; }
+    lockTop=true;
+    setAllScroll(scList.scrollLeft);
+    lockTop=false;
+  });
+
+  function refresh(){
+    syncWidth();
+    updateTopBarVisibility();
+    setAllScroll(scList.scrollLeft || 0);
+  }
+
+  // iframe/폰트/레이아웃 지연까지 대비
+  window.addEventListener('load', function(){
+    refresh();
+    setTimeout(refresh, 200);
+    setTimeout(refresh, 600);
+  });
+  window.addEventListener('resize', function(){ refresh(); });
+
+})();
+</script>
+
+<script>
+function activityOpenDetailPopup(e, ixno) {
+  if (e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  if (!ixno) return;
+  var sw = window.screen.availWidth || window.screen.width || window.innerWidth || 500;
+  var sh = window.screen.availHeight || window.screen.height || window.innerHeight || 900;
+  var isMobile = (sw <= 768) || /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  var w = 500;
+  var h = 300;
+  if (isMobile) {
+    w = Math.max(280, Math.round(sw - 16));
+    h = Math.max(120, Math.round(sh / 3));
+  }
+  var left = Math.max(0, Math.round((screen.width - w) / 2));
+  var top = Math.max(0, Math.round((screen.height - h) / 2));
+  var feat = 'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top
+    + ',scrollbars=yes,resizable=yes,menubar=no,toolbar=no,location=no,status=no';
+  var win = window.open('dailywork_act_detail_popup.html?ixno=' + encodeURIComponent(ixno), 'actDetailWin', feat);
+  if (win) win.focus();
+}
+</script>
+
+<script>
+(function() {
+  var tip = document.getElementById('actDetailTip');
+  if (!tip) {
+    tip = document.createElement('div');
+    tip.id = 'actDetailTip';
+    tip.setAttribute('role', 'tooltip');
+    document.body.appendChild(tip);
+  }
+
+  var activeTrigger = null;
+  var hideTimer = null;
+
+  function clearHideTimer() {
+    if (hideTimer) {
+      clearTimeout(hideTimer);
+      hideTimer = null;
+    }
+  }
+
+  function findTrigger(el) {
+    if (!el || !el.closest) return null;
+    var target = el.closest('[data-detail-tip]');
+    if (target) return target;
+    return el.closest('.act-detail-plus[data-tip]');
+  }
+
+  function hideActDetailTip() {
+    clearHideTimer();
+    activeTrigger = null;
+    tip.classList.remove('is-visible', 'is-below', 'is-multiline', 'is-drop-reason');
+    tip.textContent = '';
+  }
+
+  function scheduleHide() {
+    clearHideTimer();
+    hideTimer = setTimeout(function() {
+      var overTip = tip.classList.contains('is-visible') && tip.matches(':hover');
+      var overTrigger = activeTrigger && activeTrigger.matches(':hover');
+      if (!overTip && !overTrigger) {
+        hideActDetailTip();
+      }
+    }, 150);
+  }
+
+  function showActDetailTip(el) {
+    var text = el.getAttribute('data-detail-tip') || el.getAttribute('data-tip') || '';
+    if (!text) {
+      hideActDetailTip();
+      return;
+    }
+    clearHideTimer();
+    activeTrigger = el;
+    var isDropReason = el.hasAttribute('data-drop-reason-tip');
+    var isMultiline = el.hasAttribute('data-detail-tip') && !isDropReason;
+    if (isDropReason) {
+      isMultiline = false;
+    }
+    tip.textContent = text;
+    tip.classList.remove('is-below');
+    tip.classList.toggle('is-multiline', isMultiline);
+    tip.classList.toggle('is-drop-reason', isDropReason);
+    tip.classList.add('is-visible');
+    tip.style.left = '-9999px';
+    tip.style.top = '0';
+
+    var rect = el.getBoundingClientRect();
+    var tipW = tip.offsetWidth;
+    var tipH = tip.offsetHeight;
+    var gap = (isMultiline || isDropReason) ? 4 : 8;
+    var left = rect.left + (rect.width / 2) - (tipW / 2);
+    var top = rect.top - tipH - gap;
+    var below = false;
+
+    if (top < 8) {
+      top = rect.bottom + gap;
+      below = true;
+    }
+    if (left < 8) left = 8;
+    if (left + tipW > window.innerWidth - 8) {
+      left = window.innerWidth - tipW - 8;
+    }
+
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+    tip.classList.toggle('is-below', below);
+  }
+
+  document.body.addEventListener('mouseover', function(e) {
+    if (tip.contains(e.target)) {
+      clearHideTimer();
+      return;
+    }
+    var target = findTrigger(e.target);
+    if (target) showActDetailTip(target);
+  });
+
+  document.body.addEventListener('mouseout', function(e) {
+    var fromTrigger = findTrigger(e.target);
+    var fromTip = tip.contains(e.target);
+    if (!fromTrigger && !fromTip) return;
+
+    var to = e.relatedTarget;
+    if (to && (tip.contains(to) || findTrigger(to))) {
+      clearHideTimer();
+      return;
+    }
+    scheduleHide();
+  });
+
+  tip.addEventListener('mouseenter', clearHideTimer);
+  tip.addEventListener('mousedown', clearHideTimer);
+  tip.addEventListener('mouseleave', function(e) {
+    var to = e.relatedTarget;
+    if (to && activeTrigger && (activeTrigger === to || activeTrigger.contains(to))) {
+      return;
+    }
+    scheduleHide();
+  });
+
+  window.addEventListener('scroll', function(e) {
+    if (!tip.classList.contains('is-visible')) return;
+    var scrollEl = e.target;
+    if (scrollEl === tip || (scrollEl && scrollEl.nodeType === 1 && tip.contains(scrollEl))) {
+      return;
+    }
+    hideActDetailTip();
+  }, true);
+  window.addEventListener('resize', hideActDetailTip);
+})();
+</script>
+
+<script>
+function sendHeight() {
+  var body = document.body;
+  var html = document.documentElement;
+  var height = Math.max(
+    body.scrollHeight, body.offsetHeight,
+    html.clientHeight, html.scrollHeight, html.offsetHeight
+  );
+  parent.postMessage({ frameHeight: height }, "*");
+}
+window.addEventListener('load', function(){
+  window.parent.postMessage({ title: "활동정보" }, "*");
+  sendHeight();
+});
+window.addEventListener('resize', function(){
+  setTimeout(sendHeight, 50);
+});
+</script>
+
+</div>
+
+</body>
+</html>
+

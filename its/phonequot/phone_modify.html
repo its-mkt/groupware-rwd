@@ -1,0 +1,149 @@
+<html  lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head><title>전화문의정보 수정</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../../css/style.css" type="text/css">
+<link rel="stylesheet" href="../../css/wisenut.css" type="text/css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+</style>
+<script language=javascript>
+<!--
+// 전송 단추 클릭 시 호출
+function send_post(){
+ var form = document.form1;
+
+ if(!form.salesman.value) {
+     alert("영업대표 이름을 입력하세요!");
+     form.salesman.focus();
+     return ;
+  }
+
+   // 이메일 입력값이 있으면 유효성 검사
+    if (form.email.value) {
+        // 이메일 정규식
+        var emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+        // 이메일 유효성 검사
+        if (!emailPattern.test(form.email.value)) {
+            alert("유효한 이메일 주소를 입력하세요!");
+            form.email.focus();
+            return;
+        }
+    }
+
+ form.submit();
+}
+
+function aaa(chkbox)
+{
+   var f=document.form1;
+
+
+ if ( chkbox.checked == true )
+ {
+	document.getElementById('others').readOnly = true;
+	document.getElementById('others').style.backgroundColor = '#DADADA';
+	document.getElementById('others').value = '';
+ }
+ else
+ {
+	document.getElementById('others').readOnly = false;
+	document.getElementById('others').style.backgroundColor = '#FFFFFF';
+ }
+}
+
+//-->
+</script>
+<script type="text/javascript">
+<!--
+function signBox(ref) {
+        var window_left = (screen.width-640)/2;
+        var window_top = (screen.height-480)/2;
+        window.open(ref,"signWin",'width=500,height=400,scrollbars=no,status=yes,top=0,left=0');
+}
+//-->
+</script>
+<style type="text/css">
+<!--
+body { background:#EBEBEB; }
+table#phone_tbl { width:90%; margin:0 auto; font-size:13px; border:5px solid #CCCCCC; font-family:'Noto Sans KR',sans-serif; background:#FFF; }
+table#phone_tbl thead tr th { text-align:center; height:40px; border-bottom:1px solid #bbb; border-right:1px solid #ccc; background:#d4fbff; font-family:'Noto Sans KR',sans-serif; }
+table#phone_tbl thead tr td { text-align:left; padding-left:15px; height:40px; border-bottom:1px solid #bbb; border-right:1px solid #ccc; background:#d4fbff; font-family:'Noto Sans KR',sans-serif; }
+table#phone_tbl tbody tr th { text-align:center; height:40px; border-bottom:1px solid #bbb; border-right:1px solid #ccc;  font-family:'Noto Sans KR',sans-serif;}
+table#phone_tbl tbody tr td { text-align:left; padding-left:10px; border-bottom:1px solid #bbb; border-right:1px solid #ccc;  font-family:'Noto Sans KR',sans-serif;}
+table#phone_tbl tbody tr td input { height:25px; border:1px solid #ccc; padding-left:10px;}
+table#phone_tbl tbody tr td textarea { border:1px solid #ccc; padding:10px;}
+table#phone_tbl tbody tr:last-child th { border-bottom:none; }
+table#phone_tbl tbody tr:last-child td { border-bottom:none; }
+p.title { text-align:center; font-family:'Noto Sans KR',sans-serif; font-size:25px; font-weight:400; }
+table#phone_tbl tr th { text-align:center; height:35px; }
+</style>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body  style="margin:0;padding:20px 0px 28px 0px;background-color:#FFFFFF">
+	<p class="title">전화상담 접수내용 수정</p>
+    <table id="phone_tbl" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="130px" />
+		<col width="240px" />
+		<col width="130px" />
+		<col width="240px" />
+	</colgroup>
+	<thead>
+         <tr>
+                <th>등록자</th>
+                <td>최추결 대리</td>
+                <th>등록시간</th>
+                <td>2026-12-03 14:30:19</td>
+         </tr>
+	</thead>
+	<tbody>
+	<form name="form1" action="#" method="post">
+		<input type="hidden" name="num" value="466">
+		<input type="hidden" name="mode_modify" value="modify">
+         <tr>
+		<th>고객사명</th>
+		<td><input type="text" name="customer" size="22" value="-"></td>
+		<th>고객사 담당</th>
+		<td><input type="text" name="customer_name" size="22" value="김주연"></td>
+	 </tr>
+         <tr>
+		<th>고객사전화</th>
+		<td><input type="text" name="customer_phone" size="22" value="010-0000-0090"></td>
+		<th>영업대표</th>
+		<td><input type="text" name="salesman" size="22" value="최로윤"></td>
+	 </tr>
+         <tr>
+		<th>정보수신동의여부</th>
+		<td style="vertical-align:middle">
+			예<input type="radio" name="agree" value="Y" style="vertical-align:middle" > &nbsp; &nbsp; &nbsp;
+			아니오<input type="radio" name="agree" value="N" style="vertical-align:middle" >
+		</td>
+		<th>이메일주소</th>
+		<td><input type="text" name="email" size="22" value=""></td>
+	 </tr>
+         <tr>
+		<th>상담 카테고리</th>
+		<td><input type="text" name="category" size="22" value="스토리지"></td>
+		<th>접수시간</th>
+		<td><input type="text" name="call_time" size="22" value="2026-12-03 14:20"></td>
+	 </tr>
+         <tr>
+		<th>메모</th>
+		<td colspan="3" style="padding:10px"><textarea name="memo" rows="5" cols="65">EMC 스토리지 견적요청</textarea>
+		</td>
+	 </tr>
+	</tbody>
+    </table>
+        <div style="text-align:center; padding:30px 0px;">
+                <a href="javascript:history.go(-1);"><img src="../image/btn/btn_cancel.gif" border="0"></a> &nbsp; &nbsp;
+                <a href="javascript:send_post()"><img src="../image/btn/btn_save.gif" border="0"></a>
+        </div>
+         </form>
+</body>
+</html>

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<!-- noc-build:20260917-kpi-sc-link -->
+<title>신규/기존고객 비율</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;font-family:'Noto Sans KR',sans-serif;color:#222;min-width:1520px;overflow-x:auto}
+#nocTopBar{
+  width:100%;max-width:none;box-sizing:border-box;background:#F3F5F7;border-bottom:1px solid #ddd;
+  padding:10px 12px 12px;min-height:44px;font-size:14px;overflow:visible;
+}
+#nocTopBar .noc-topbar-inner,#nocTopBar form.noc-topbar-inner{
+  display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:nowrap;
+  width:100%;max-width:1520px;min-width:0;box-sizing:border-box;margin:0;white-space:nowrap;
+}
+.noc-summary{display:flex;align-items:center;flex:0 0 auto;min-width:0;font-size:20px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:visible;padding-right:12px}
+.noc-summary .lbl{color:#777;margin-right:4px;font-weight:700}
+.noc-summary .val{color:#379ADA;font-family:'Lato','Noto Sans KR',sans-serif}
+.noc-step-label{margin-left:50px;font-size:18px;font-weight:700;color:#777;white-space:nowrap}
+.noc-step-wrap{margin-left:4px;display:inline-flex;align-items:center}
+.noc-step{height:40px;border:1px solid #c8c8c8;border-radius:5px;background:#fff;padding:0 20px 0 8px;font-size:15px;color:#333;font-family:'Noto Sans KR',sans-serif}
+.noc-controls{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;justify-content:flex-end;flex:0 0 auto;margin-left:auto;white-space:nowrap}
+.noc-controls select,.noc-sales-select{height:40px;border:1px solid #c8c8c8;border-radius:5px;background:#fff;padding:0 20px 0 8px;font-size:15px;color:#333;font-family:'Noto Sans KR',sans-serif;min-width:120px}
+.noc-radios{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:#444;padding:0 6px;flex-wrap:nowrap;white-space:nowrap}
+.noc-radios label{cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.noc-radios input{accent-color:#379ADA}
+.noc-range-wrap{position:relative;display:inline-block;vertical-align:middle}
+.noc-range-btn{
+  display:inline-flex;align-items:center;justify-content:flex-start;gap:3px;
+  min-width:190px;width:auto;max-width:360px;height:40px;padding:0 8px 0 5px;font-size:14px;
+  font-family:'Lato','Noto Sans KR','Lato',sans-serif;color:#000;border:1px solid #c8c8c8;border-radius:5px;background:#fff;
+  box-sizing:border-box;cursor:pointer;text-align:left;overflow:visible;
+}
+.noc-range-btn:hover,.noc-range-btn.noc-range-btn--open{border-color:#2893d7;background:#fafdff}
+.noc-range-text{flex:0 1 auto;min-width:0;max-width:calc(360px - 44px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0.02em}
+.noc-range-arrow{display:inline-block;padding:0 8px}
+.noc-range-cal-wrap{flex:0 0 16px;width:16px;height:16px;margin-left:0;opacity:0.9;line-height:0;overflow:visible}
+.noc-range-cal-wrap svg{display:block;color:#000}
+.noc-date-popover{
+  display:none;position:absolute;right:0;top:100%;margin-top:6px;z-index:10050;
+  padding:10px 12px 12px;background:#fff;border:1px solid #c8c8c8;border-radius:8px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.32);white-space:normal;min-width:280px;
+}
+.noc-date-popover.noc-date-popover--open{display:block}
+.noc-date-fields{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.noc-inline-date{
+  width:110px;height:28px;padding:0 6px;border:1px solid #ccc;border-radius:4px;
+  font-size:13px;font-family:'Lato',sans-serif;color:#222;box-sizing:border-box;cursor:pointer;outline:none;
+}
+.noc-inline-date.is-active{border-color:#0076bd;box-shadow:0 0 0 1px #0076bd}
+.noc-date-tilde{color:#666;font-size:13px}
+#nocDatePopoverCal .ui-datepicker{width:100%;border:0;padding:0;font-size:13px}
+#nocDatePopoverCal .ui-datepicker-header{background:#f5f7fa;border:1px solid #e5e8ec}
+#nocDatePopoverCal .ui-datepicker-title{display:flex;align-items:center;justify-content:center;gap:4px;margin:0 2.1em;line-height:1.4;white-space:nowrap}
+#nocDatePopoverCal .ui-datepicker-title select{display:inline-block;width:auto !important;min-width:0;max-width:82px;margin:0 2px;vertical-align:middle;font-size:12px;height:24px}
+#nocDatePopoverCal .ui-datepicker-title select.ui-datepicker-year{max-width:78px}
+#nocDatePopoverCal .ui-datepicker-title select.ui-datepicker-month{max-width:74px}
+#nocDatePopoverCal .ui-state-default{text-align:center}
+#nocDatePopoverCal .ui-datepicker-current-day .ui-state-default{background:#379ADA;color:#fff;border-color:#379ADA}
+.noc-date-popover-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.noc-date-pop-btn{
+  min-width:64px;height:30px;padding:0 12px;border:1px solid #ccc;border-radius:4px;
+  background:#f5f5f5;cursor:pointer;font-size:13px;font-family:'Noto Sans KR',sans-serif;
+}
+.noc-date-pop-btn--primary{border-color:#1b6ea3;background:#1b6ea3;color:#fff}
+.noc-date-pop-btn--primary:hover{background:#26a2ff}
+.noc-step-nav{display:inline-flex;border:1px solid #c8c8c8;border-radius:8px;overflow:hidden;background:#fff;box-sizing:border-box}
+.noc-step-nav button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0;padding:0;border:0;border-right:1px solid #ddd;background:#fff;cursor:pointer;color:#333;box-sizing:border-box}
+.noc-step-nav button:last-child{border-right:0}
+.noc-step-nav button:hover{background:#f0f0f0;color:#111}
+.noc-step-nav button:disabled,.noc-step-nav button.is-disabled{color:#DDD;cursor:default;pointer-events:none}
+.noc-step-nav button:disabled:hover,.noc-step-nav button.is-disabled:hover{background:#fff;color:#DDD}
+.noc-step-nav button svg{width:20px;height:20px;display:block}
+.noc-step-nav button svg polyline{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.noc-section-title{margin:20px 0 0 0;padding:0 12px 22px;max-width:1520px;width:100%;box-sizing:border-box;font-size:36px;font-weight:700;color:#222;font-family:'Lato',Pretendard,'Noto Sans KR',sans-serif;text-align:left}.noc-section-title--in{margin:40px 0 0 0;padding:0 0 22px;max-width:none}.noc-card-head .noc-inline-legend{margin-left:auto}
+.noc-wrap{padding:14px 12px 40px;max-width:1520px;width:100%;box-sizing:border-box;text-align:left;margin:0}
+.noc-title-num{color:#0076bd}
+.noc-title-step{color:#0076bd}
+.noc-title-sm{color:#F0A202}
+.noc-title-ratio{color:#222;font-weight:700}
+.noc-kpi{display:grid;grid-template-columns:repeat(6,1fr);gap:19px;margin-bottom:40px;width:calc(100% + 21px);box-sizing:border-box;text-align:left}
+.noc-kpi.noc-kpi--count-only{grid-template-columns:repeat(3,1fr)}
+.noc-kcard{background:#fff;border:5px solid #ecdec3;border-radius:6px;padding:34px 16px;box-sizing:border-box;text-align:center}
+.noc-kcard.noc-kcard--total{border-color:#0076BD}
+.noc-kcard .k-label{font-size:20px;color:#555;margin-bottom:6px}
+.noc-kcard .k-value{font-size:36px;font-weight:700;color:#222;font-family:'Lato','Noto Sans KR',sans-serif}.noc-kcard .k-value a.noc-kpi-link{color:inherit;text-decoration:none;cursor:pointer}.noc-kcard .k-value a.noc-kpi-link:hover{color:#0076BD;text-decoration:underline}.noc-kcard.noc-kcard--total .k-value a.noc-kpi-link:hover{color:#0076BD}
+.noc-kcard .k-sub{font-size:20px;color:#379ADA;margin-top:4px;font-family:'Lato',sans-serif}
+.noc-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px;margin-bottom:0;width:calc(100% + 20px);box-sizing:border-box;text-align:left}
+.noc-card{background:#fff;border:5px solid #e5e8ec !important;border-radius:6px;padding:20px;box-sizing:border-box}
+.noc-wrap > .noc-card{width:calc(100% + 20px);box-sizing:border-box}
+.noc-card h3{margin:0 0 12px;font-size:30px;font-weight:700;font-family:'Lato','Pretendard','Noto Sans KR',sans-serif}
+.noc-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;width:100%;box-sizing:border-box}
+.noc-card-head h3{margin:0;flex:0 1 auto}.noc-card-head h3.noc-sm-title{font-size:24px;color:#333}
+.noc-inline-legend{display:inline-flex;align-items:center;gap:14px;flex:0 0 auto;font-size:14px;color:#555;font-family:'Lato','Noto Sans KR',sans-serif;white-space:nowrap}
+.noc-inline-legend .lg-item{display:inline-flex;align-items:center;gap:6px}
+.noc-inline-legend .lg-swatch{display:inline-block;width:12px;height:12px;border-radius:2px}
+
+.noc-detail-period{font-size:20px;font-weight:400;color:#888;margin-left:8px;font-family:'Lato','Noto Sans KR',sans-serif}
+.noc-chart-box{position:relative;width:100%}
+.noc-chart-box.donut{height:404px;padding-top:10px;box-sizing:border-box}
+.noc-chart-box.tall{height:380px}
+.noc-err{margin:0 0 10px;padding:8px 12px;background:#fff8e1;border:1px solid #ffe082;color:#8d6e00;font-size:12px;border-radius:4px}
+.noc-table{width:100%;border-collapse:collapse;font-size:15px}
+.noc-table th,.noc-table td{padding:8px;border-bottom:1px solid #eef1f4;text-align:right;font-size:15px}
+.noc-table th:first-child,.noc-table td:first-child{text-align:left;font-weight:700;font-family:'Noto Sans KR',sans-serif}
+.noc-table td:not(:first-child){font-family:'Lato','Noto Sans KR',sans-serif;font-weight:400}
+.noc-table th{background:#f7f9fb;font-family:'Noto Sans KR',sans-serif}
+.noc-table tr.total td{background:#eef7fc;font-weight:700;color:#1a7bb8}
+.noc-table tr.total td:not(:first-child){font-family:'Lato','Noto Sans KR',sans-serif}
+.pct-new{color:#379ADA;font-weight:700;font-family:'Lato',sans-serif}
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="nocTopBar">
+  <form id="nocFilterForm" class="noc-topbar-inner" method="get" action="new_old_customer.html">
+    <input type="hidden" name="sdate" id="nocSdate" value="2026-12-01" />
+    <input type="hidden" name="edate" id="nocEdate" value="2026-12-08" />
+    <div class="noc-summary">
+      <span class="lbl">적용기간 :</span>
+      <span class="val">2026.12.01 ~ 2026.12.08</span>
+      <span class="noc-step-label">영업단계 :</span>
+      <span class="noc-step-wrap">
+        <select name="sc_step" class="noc-step" onchange="this.form.submit()" title="영업단계">
+          <option value="전체" selected>전체</option>
+          <option value="기회인지" >기회인지</option>
+          <option value="견적" >견적</option>
+          <option value="수주" >수주</option>
+          <option value="납품" >납품</option>
+          <option value="계산서발행" >계산서발행</option>
+          <option value="종료" >종료</option>
+          <option value="DROP" >DROP</option>
+        </select>
+      </span>
+    </div>
+    <div class="noc-controls">
+      <select name="salesman" class="noc-sales-select" onchange="this.form.submit()" title="영업대표">
+        <option value="영업대표" selected>영업대표</option>
+        <option value="조도하" >조도하</option>
+        <option value="임부은" >임부은</option>
+        <option value="임나수" >임나수</option>
+        <option value="장구현" >장구현</option>
+        <option value="조파하" >조파하</option>
+        <option value="윤우인" >윤우인</option>
+        <option value="윤차설" >윤차설</option>
+        <option value="김모진" >김모진</option>
+        <option value="박파진" >박파진</option>
+        <option value="강오지" >강오지</option>
+        <option value="윤부진" >윤부진</option>
+        <option value="최로윤" >최로윤</option>
+        <option value="박카진" >박카진</option>
+        <option value="김무윤" >김무윤</option>
+        <option value="임로솔" >임로솔</option>
+        <option value="정소설" >정소설</option>
+        <option value="정두서" >정두서</option>
+        <option value="정마인" >정마인</option>
+      </select>
+      <div class="noc-radios" title="기간 선택">
+        <label><input type="radio" name="range" value="1y"  onchange="nocOnRangeChange(this)" /> 1년</label>
+        <label><input type="radio" name="range" value="6m"  onchange="nocOnRangeChange(this)" /> 6개월</label>
+        <label><input type="radio" name="range" value="3m"  onchange="nocOnRangeChange(this)" /> 3개월</label>
+        <label><input type="radio" name="range" value="1m" checked onchange="nocOnRangeChange(this)" /> 1개월</label>
+        <label><input type="radio" name="range" value="custom"  onchange="nocOnRangeChange(this)" /> 직접입력</label>
+      </div>
+      <div class="noc-range-wrap">
+        <button type="button" id="nocRangeBtn" class="noc-range-btn" title="기간 설정" aria-expanded="false" aria-haspopup="true">
+          <span class="noc-range-text" id="nocRangeText"><span class="noc-range-part">2026.12.01</span><span class="noc-range-arrow" aria-hidden="true">&#8594;</span><span class="noc-range-part">2026.12.08</span></span>
+          <span class="noc-range-cal-wrap" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="3" width="12" height="11" rx="1" stroke="#555" stroke-width="1.2" fill="none"/>
+              <path d="M2 6h12" stroke="#555" stroke-width="1.2"/>
+              <path d="M5 1.5V4M11 1.5V4" stroke="#555" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="5.5" cy="9" r="0.9" fill="#555"/><circle cx="8" cy="9" r="0.9" fill="#555"/><circle cx="10.5" cy="9" r="0.9" fill="#555"/>
+            </svg>
+          </span>
+        </button>
+        <div id="nocDatePopover" class="noc-date-popover" role="dialog" aria-label="기간 설정">
+          <div class="noc-date-fields">
+            <input type="text" id="nocInlineS" class="noc-inline-date" value="2026-12-01" autocomplete="off" readonly="readonly" title="시작일" />
+            <span class="noc-date-tilde" aria-hidden="true">~</span>
+            <input type="text" id="nocInlineE" class="noc-inline-date" value="2026-12-08" autocomplete="off" readonly="readonly" title="종료일" />
+          </div>
+          <div id="nocDatePopoverCal" aria-label="기간 달력"></div>
+          <div class="noc-date-popover-actions">
+            <button type="button" class="noc-date-pop-btn" id="nocDateCancelBtn">닫기</button>
+            <button type="button" class="noc-date-pop-btn noc-date-pop-btn--primary" id="nocDateApplyBtn">적용</button>
+          </div>
+        </div>
+      </div>
+      <div class="noc-step-nav" role="group" aria-label="이전 다음 기간">
+        <button type="button" id="nocPrevRange" title="이전 기간" class="" onclick="nocShiftRange(-1)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><polyline points="15,5 8,12 15,19"></polyline></svg></button>
+        <button type="button" id="nocNextRange" title="다음 기간" disabled class="is-disabled" onclick="nocShiftRange(1)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><polyline points="9,5 16,12 9,19"></polyline></svg></button>
+      </div>
+    </div>
+  </form>
+</div>
+<div class="noc-section-title">1. <span class="noc-title-num">2026</span>년 <span class="noc-title-num">12</span>월 <span class="noc-title-ratio">기존고객 / 신규고객 비율</span></div>
+<div class="noc-wrap">
+  <div class="noc-kpi noc-kpi--count-only">
+    
+    <div class="noc-kcard noc-kcard--total"><div class="k-label">총 건수</div><div class="k-value"><a class="noc-kpi-link" href="salesChance.html?sdate=2026-12-01&edate=2026-12-08&step_view=sum&quick_range=custom&Salesman=all">285</a></div><div class="k-sub">&nbsp;</div></div>
+    <div class="noc-kcard"><div class="k-label">기존고객 건수</div><div class="k-value"><a class="noc-kpi-link" href="salesChance.html?sdate=2026-12-01&edate=2026-12-08&step_view=sum&quick_range=custom&Salesman=all&NewOld=%B1%E2%C1%B8">162</a></div><div class="k-sub">56.8% / 285</div></div>
+    <div class="noc-kcard"><div class="k-label">신규고객 건수</div><div class="k-value"><a class="noc-kpi-link" href="salesChance.html?sdate=2026-12-01&edate=2026-12-08&step_view=sum&quick_range=custom&Salesman=all&NewOld=%BD%C5%B1%D4">123</a></div><div class="k-sub">43.2% / 285</div></div>
+    </div>
+  <div class="noc-grid">
+    <div class="noc-card"><div class="noc-card-head"><h3>건수 비율</h3><div class="noc-inline-legend"><span class="lg-item"><span class="lg-swatch" style="background:#379ADA"></span>기존</span><span class="lg-item"><span class="lg-swatch" style="background:#F0A202"></span>신규</span></div></div><div class="noc-chart-box donut"><canvas id="c1"></canvas></div></div>
+      </div>
+  <div class="noc-section-title noc-section-title--in">2. 영업대표별 건수/매출</div>
+  <div class="noc-grid">
+    <div class="noc-card"><div class="noc-card-head"><h3 class="noc-sm-title">영업대표별 건수</h3><div class="noc-inline-legend"><span class="lg-item"><span class="lg-swatch" style="background:#379ADA"></span>기존</span><span class="lg-item"><span class="lg-swatch" style="background:#F0A202"></span>신규</span></div></div><div class="noc-chart-box tall"><canvas id="c3"></canvas></div></div>
+      </div>
+  <div class="noc-section-title noc-section-title--in">3. 영업대표별 상세 <span class="noc-detail-period">( 기간 : 2026.12.01 ~ 2026.12.08 , 영업단계 : 전체 )</span></div>
+  <div class="noc-card">
+    <table class="noc-table">
+      <thead><tr><th>영업대표</th><th>전체건수</th><th>기존고객건수</th><th>신규고객건수</th><th>신규점유율</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>박카진</td>
+          <td>10</td>
+          <td>3</td>
+          <td>7</td>
+          <td class="pct-new">70%</td>
+        </tr>
+        <tr>
+          <td>최로윤</td>
+          <td>10</td>
+          <td>6</td>
+          <td>4</td>
+          <td class="pct-new">40%</td>
+        </tr>
+        <tr>
+          <td>김무윤</td>
+          <td>62</td>
+          <td>35</td>
+          <td>27</td>
+          <td class="pct-new">43.5%</td>
+        </tr>
+        <tr>
+          <td>임로솔</td>
+          <td>11</td>
+          <td>11</td>
+          <td>0</td>
+          <td class="pct-new">0%</td>
+        </tr>
+        <tr>
+          <td>정마인</td>
+          <td>1</td>
+          <td>0</td>
+          <td>1</td>
+          <td class="pct-new">100%</td>
+        </tr>
+        <tr>
+          <td>정두서</td>
+          <td>1</td>
+          <td>1</td>
+          <td>0</td>
+          <td class="pct-new">0%</td>
+        </tr>
+        <tr>
+          <td>박파진</td>
+          <td>10</td>
+          <td>8</td>
+          <td>2</td>
+          <td class="pct-new">20%</td>
+        </tr>
+        <tr>
+          <td>김모진</td>
+          <td>52</td>
+          <td>22</td>
+          <td>30</td>
+          <td class="pct-new">57.7%</td>
+        </tr>
+        <tr>
+          <td>임나수</td>
+          <td>8</td>
+          <td>5</td>
+          <td>3</td>
+          <td class="pct-new">37.5%</td>
+        </tr>
+        <tr>
+          <td>임부은</td>
+          <td>44</td>
+          <td>27</td>
+          <td>17</td>
+          <td class="pct-new">38.6%</td>
+        </tr>
+        <tr>
+          <td>조파하</td>
+          <td>38</td>
+          <td>23</td>
+          <td>15</td>
+          <td class="pct-new">39.5%</td>
+        </tr>
+        <tr>
+          <td>윤우인</td>
+          <td>9</td>
+          <td>6</td>
+          <td>3</td>
+          <td class="pct-new">33.3%</td>
+        </tr>
+        <tr>
+          <td>윤차설</td>
+          <td>19</td>
+          <td>14</td>
+          <td>5</td>
+          <td class="pct-new">26.3%</td>
+        </tr>
+        <tr>
+          <td>조도하</td>
+          <td>10</td>
+          <td>1</td>
+          <td>9</td>
+          <td class="pct-new">90%</td>
+        </tr>
+        <tr class="total">
+          <td>전체</td>
+          <td>285</td>
+          <td>162</td>
+          <td>123</td>
+          <td class="pct-new">43.2%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>
+(function(){
+  var colors=['#379ADA','#F0A202','#CFD8DC'];
+  var cntLabels=["\uae30\uc874","\uc2e0\uaddc"];
+  var cntData=[162,123];
+  var amtLabels=["\uae30\uc874","\uc2e0\uaddc"];
+  var amtData=[0,0];
+  var smLabels=["\uc774\uc7ac\ucca0","\uc774\ubcd1\ud0dc","\uc784\ud604\ucca0","\uc804\uae30\uba85","\ud669\uc608\ub9bc","\uc9c0\uc740\uc885","\uc11c\uc815\ud544","\ubc15\uce58\ud615","\uae40\ubd09\uc218","\uae40\ub0a8\uc11d","\uae40\ud604\ud0dc","\ub178\ucc2c\uc624","\ubc15\uc9c4\ubc30","\uac15\uc2b9\ud611"];
+  var smNewCnt=[7,4,27,0,1,0,2,30,3,17,15,3,5,9];
+  var smOldCnt=[3,6,35,11,0,1,8,22,5,27,23,6,14,1];
+  var smNewAmt=[0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+  var smOldAmt=[0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+  var labelNew="\uc2e0\uaddc";
+  var labelOld="\uae30\uc874";
+  function nocMillion(n){
+    return Math.round((Number(n)||0)/1000000).toLocaleString()+'백만';
+  }
+  function nocDonutBoxText(v,pct,isAmt){
+    var n=Number(v)||0;
+    var p=(pct!=null&&pct!=='')?pct:'0.0';
+    return {v:isAmt?nocMillion(n):n.toLocaleString()+'\uAC74', p:'( '+p+' % )'};
+  }
+  function nocDrawDonutBoxes(chart,isAmt){
+    var meta=chart.getDatasetMeta(0);
+    if(!meta||!meta.data||!meta.data.length) return;
+    var ds=chart.data.datasets[0];
+    var data=ds.data||[];
+    var labels=chart.data.labels||[];
+    var sum=data.reduce(function(a,b){return a+(Number(b)||0);},0);
+    var ctx=chart.ctx;
+    var base=Math.round(14*1.3), valFs=Math.round(base*1.2), pctFs=base, cenFs=Math.round(base*1.5);
+    ctx.save();
+    meta.data.forEach(function(arc,i){
+      if(!arc||arc.hidden||arc.circumference<=0) return;
+      var lbl=labels[i];
+      if(lbl!==labelOld&&lbl!==labelNew) return;
+      var v=Number(data[i])||0;
+      var pct=sum?(v/sum*100).toFixed(1):'0.0';
+      var t=nocDonutBoxText(v,pct,isAmt);
+      var pad=8, gap=2;
+      ctx.font='bold '+valFs+"px Lato, 'Noto Sans KR', sans-serif";
+      var w1=ctx.measureText(t.v).width;
+      ctx.font=pctFs+"px Lato, 'Noto Sans KR', sans-serif";
+      var w2=ctx.measureText(t.p).width;
+      var boxW=Math.max(w1,w2)+pad*2;
+      var boxH=valFs+pctFs+gap+pad*2;
+      var ang=(arc.startAngle+arc.endAngle)/2;
+      var r=(arc.innerRadius+arc.outerRadius)/2;
+      var x=arc.x+Math.cos(ang)*r;
+      var y=arc.y+Math.sin(ang)*r;
+      var bx=x-boxW/2, by=y-boxH/2;
+      ctx.fillStyle='#FFF';
+      ctx.strokeStyle='#333';
+      ctx.lineWidth=1;
+      var rad=7;
+      ctx.beginPath();
+      ctx.moveTo(bx+rad, by);
+      ctx.arcTo(bx+boxW, by, bx+boxW, by+boxH, rad);
+      ctx.arcTo(bx+boxW, by+boxH, bx, by+boxH, rad);
+      ctx.arcTo(bx, by+boxH, bx, by, rad);
+      ctx.arcTo(bx, by, bx+boxW, by, rad);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle='#000';
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.font='bold '+valFs+"px Lato, 'Noto Sans KR', sans-serif";
+      ctx.fillText(t.v, x, y-(pctFs+gap)/2);
+      ctx.font=pctFs+"px Lato, 'Noto Sans KR', sans-serif";
+      ctx.fillText(t.p, x, y+(valFs+gap)/2);
+    });
+    if(meta.data[0]){
+      var cx=meta.data[0].x, cy=meta.data[0].y;
+      var cen=isAmt?nocMillion(sum):Math.round(sum).toLocaleString()+'\uAC74';
+      ctx.fillStyle='#222';
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.font='bold '+cenFs+"px Lato, 'Noto Sans KR', sans-serif";
+      ctx.fillText(cen, cx, cy);
+    }
+    ctx.restore();
+  }
+  function donut(id,labels,data,isAmt){
+    var labs=labels.slice(), vals=data.slice(), cols=colors.slice();
+    var iNew=-1, iOld=-1, i;
+    for(i=0;i<labs.length;i++){
+      if(labs[i]===labelNew) iNew=i;
+      if(labs[i]===labelOld) iOld=i;
+    }
+    if(iNew>=0&&iOld>=0){
+      labs=[labelNew,labelOld];
+      vals=[Number(data[iNew])||0, Number(data[iOld])||0];
+      cols=['#F0A202','#379ADA'];
+      for(i=0;i<labels.length;i++){
+        if(i===iNew||i===iOld) continue;
+        labs.push(labels[i]); vals.push(Number(data[i])||0); cols.push(colors[i]||'#CFD8DC');
+      }
+    }
+    var boxPlugin={id:'nocDonutBox_'+id,afterDraw:function(chart){nocDrawDonutBoxes(chart,!!isAmt);}};
+    new Chart(document.getElementById(id),{type:'doughnut',data:{labels:labs,datasets:[{data:vals,backgroundColor:cols,borderWidth:2,borderColor:'#fff'}]},plugins:[boxPlugin],options:{responsive:true,maintainAspectRatio:false,rotation:0,circumference:360,plugins:{legend:{display:false}},cutout:'58%'}});
+  }
+  function nocFmtBarNum(v,isAmt){
+    var n=Number(v)||0;
+    if(isAmt) return nocMillion(n);
+    return Math.round(n).toLocaleString();
+  }
+  function nocDrawBarEndLabels(chart,isAmt){
+    var meta0=chart.getDatasetMeta(0);
+    var meta1=chart.getDatasetMeta(1);
+    if(!meta0||!meta0.data||!meta0.data.length) return;
+    var ds0=chart.data.datasets[0].data||[];
+    var ds1=(chart.data.datasets[1]&&chart.data.datasets[1].data)?chart.data.datasets[1].data:[];
+    var ctx=chart.ctx;
+    ctx.save();
+    ctx.font=(isAmt?"12px ":"bold 12px ")+"Lato, 'Noto Sans KR', sans-serif";
+    ctx.fillStyle=isAmt?"#222":"#333";
+    ctx.textAlign='left';
+    ctx.textBaseline='middle';
+    for(var i=0;i<meta0.data.length;i++){
+      var a0=meta0.data[i];
+      var a1=(meta1&&meta1.data&&meta1.data[i])?meta1.data[i]:null;
+      if(!a0) continue;
+      var x=a0.x;
+      if(a1&&a1.x>x) x=a1.x;
+      var y=a0.y;
+      var v0=(ds0[i]!=null)?ds0[i]:0;
+      var v1=(ds1[i]!=null)?ds1[i]:0;
+      var txt=nocFmtBarNum(v0,isAmt)+' / '+nocFmtBarNum(v1,isAmt);
+      ctx.fillText(txt, x+(isAmt?15:30), y);
+    }
+    ctx.restore();
+  }
+  function bar(id,a,b,isAmt){
+    var labelPlugin={id:'nocBarEnd_'+id,afterDatasetsDraw:function(chart){nocDrawBarEndLabels(chart,!!isAmt);}};
+    new Chart(document.getElementById(id),{type:'bar',data:{labels:smLabels,datasets:[{label:labelOld,data:a,backgroundColor:'#379ADA',barThickness:32,categoryPercentage:0.9,barPercentage:0.85},{label:labelNew,data:b,backgroundColor:'#F0A202',barThickness:32,categoryPercentage:0.9,barPercentage:0.85}]},plugins:[labelPlugin],options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,layout:{padding:{right:isAmt?120:90}},plugins:{legend:{display:false}},scales:{x:{stacked:true,grid:{display:!!isAmt},ticks:{callback:function(v){return isAmt?Number(v/1e6).toLocaleString():v;}}},y:{stacked:true,ticks:{font:{family:"Lato, 'Noto Sans KR', sans-serif",size:14,weight:'bold',lineHeight:2},padding:8}}}}});
+  }
+  var showAmt="0"==="1";
+  if(window.Chart){
+    var barRowH=54;
+    var barH=Math.max(380, Math.max(smLabels.length,1)*barRowH+80);
+    var tallBoxes=document.querySelectorAll('.noc-chart-box.tall');
+    for(var ti=0;ti<tallBoxes.length;ti++){ tallBoxes[ti].style.height=barH+'px'; }
+    donut('c1',cntLabels,cntData,false);
+    bar('c3',smOldCnt,smNewCnt,false);
+    if(showAmt){
+      donut('c2',amtLabels,amtData,true);
+      bar('c4',smOldAmt,smNewAmt,true);
+    }
+  }
+  try{ var h=parent.document.getElementById('content-header'); if(h) h.innerHTML='\uB300\uC2DC\uBCF4\uB4DC'; }catch(e){}
+})();
+</script>
+<script type="text/javascript">
+(function(){
+  function pad(n){ return (n<10?'0':'')+n; }
+  function parseYmd(s){
+    s = String(s||'').replace(/^\s+|\s+$/g,'');
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if(!m) return null;
+    var d = new Date(parseInt(m[1],10), parseInt(m[2],10)-1, parseInt(m[3],10));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function fmtYmd(d){
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  }
+  function getForm(){ return document.getElementById('nocFilterForm'); }
+  function getSE(){
+    var s = document.getElementById('nocSdate');
+    var e = document.getElementById('nocEdate');
+    return {s:s, e:e, d0:s?parseYmd(s.value):null, d1:e?parseYmd(e.value):null};
+  }
+  window.nocOnRangeChange = function(el){
+    var s = document.getElementById('nocSdate');
+    var e = document.getElementById('nocEdate');
+    var isCustom = el && String(el.value||'') === 'custom';
+    if(!isCustom) {
+      if(s) s.disabled = true;
+      if(e) e.disabled = true;
+    }
+    if(el && el.form) el.form.submit();
+  };
+  window.nocShiftRange = function(dir){
+    var btn = document.getElementById(dir<0?'nocPrevRange':'nocNextRange');
+    if(btn && (btn.disabled || btn.classList.contains('is-disabled'))) return;
+    var se = getSE();
+    if(!se.d0 || !se.d1) return;
+    var span = Math.round((se.d1.getTime()-se.d0.getTime())/86400000)+1;
+    if(span<1) span=1;
+    var step = span*dir;
+    se.d0.setDate(se.d0.getDate()+step);
+    se.d1.setDate(se.d1.getDate()+step);
+    se.s.value = fmtYmd(se.d0);
+    se.e.value = fmtYmd(se.d1);
+    var f = getForm();
+    if(f) {
+      var custom = f.querySelector('input[name="range"][value="custom"]');
+      if(custom) custom.checked = true;
+      f.submit();
+    }
+  };
+  var nocActiveField = 's';
+  function nocSetActiveField(which){
+    nocActiveField = (which === 'e') ? 'e' : 's';
+    var iS = document.getElementById('nocInlineS');
+    var iE = document.getElementById('nocInlineE');
+    if(iS) iS.classList.toggle('is-active', nocActiveField === 's');
+    if(iE) iE.classList.toggle('is-active', nocActiveField === 'e');
+  }
+  function nocClosePopover(){
+    var pop = document.getElementById('nocDatePopover');
+    var btn = document.getElementById('nocRangeBtn');
+    if(pop) pop.classList.remove('noc-date-popover--open');
+    if(btn){ btn.classList.remove('noc-range-btn--open'); btn.setAttribute('aria-expanded','false'); }
+  }
+  function nocOpenPopover(){
+    var pop = document.getElementById('nocDatePopover');
+    var btn = document.getElementById('nocRangeBtn');
+    var s = document.getElementById('nocSdate');
+    var e = document.getElementById('nocEdate');
+    var iS = document.getElementById('nocInlineS');
+    var iE = document.getElementById('nocInlineE');
+    if(iS && s) iS.value = s.value;
+    if(iE && e) iE.value = e.value;
+    nocSetActiveField('s');
+    if(pop) pop.classList.add('noc-date-popover--open');
+    if(btn){ btn.classList.add('noc-range-btn--open'); btn.setAttribute('aria-expanded','true'); }
+    if(window.jQuery && jQuery.fn.datepicker){
+      try {
+        var $cal = jQuery('#nocDatePopoverCal');
+        if(s && s.value) $cal.datepicker('setDate', s.value);
+        $cal.datepicker('refresh');
+      } catch(err) {}
+    }
+  }
+  function nocTogglePopover(){
+    var pop = document.getElementById('nocDatePopover');
+    if(pop && pop.classList.contains('noc-date-popover--open')) nocClosePopover();
+    else nocOpenPopover();
+  }
+  function nocApplyPopover(){
+    var iS = document.getElementById('nocInlineS');
+    var iE = document.getElementById('nocInlineE');
+    var s = document.getElementById('nocSdate');
+    var e = document.getElementById('nocEdate');
+    if(!iS || !iE || !s || !e) return;
+    var sv = String(iS.value||'').replace(/^\s+|\s+$/g,'');
+    var ev = String(iE.value||'').replace(/^\s+|\s+$/g,'');
+    if(!parseYmd(sv) || !parseYmd(ev)) return;
+    if(sv > ev){ var t=sv; sv=ev; ev=t; }
+    s.value = sv; e.value = ev;
+    var f = getForm();
+    if(f){
+      var custom = f.querySelector('input[name="range"][value="custom"]');
+      if(custom) custom.checked = true;
+      f.submit();
+    }
+  }
+  function nocInitDatePopover(){
+    var btn = document.getElementById('nocRangeBtn');
+    var pop = document.getElementById('nocDatePopover');
+    var ap = document.getElementById('nocDateApplyBtn');
+    var ca = document.getElementById('nocDateCancelBtn');
+    var iS = document.getElementById('nocInlineS');
+    var iE = document.getElementById('nocInlineE');
+    if(btn) btn.onclick = function(ev){ if(ev){ ev.preventDefault(); ev.stopPropagation(); } nocTogglePopover(); return false; };
+    if(ap) ap.onclick = function(ev){ if(ev){ ev.preventDefault(); } nocApplyPopover(); return false; };
+    if(ca) ca.onclick = function(ev){ if(ev){ ev.preventDefault(); } nocClosePopover(); return false; };
+    if(iS){
+      iS.onclick = function(ev){ if(ev){ ev.preventDefault(); ev.stopPropagation(); } nocSetActiveField('s'); return false; };
+      iS.onfocus = function(){ nocSetActiveField('s'); };
+    }
+    if(iE){
+      iE.onclick = function(ev){ if(ev){ ev.preventDefault(); ev.stopPropagation(); } nocSetActiveField('e'); return false; };
+      iE.onfocus = function(){ nocSetActiveField('e'); };
+    }
+    if(pop){
+      pop.onclick = function(ev){ if(ev) ev.stopPropagation(); };
+    }
+    document.addEventListener('click', function(){ nocClosePopover(); });
+    nocSetActiveField('s');
+    if(!(window.jQuery && jQuery.fn.datepicker)) return;
+    var locale = {
+      dayNamesMin: ['\uc77c','\uc6d4','\ud654','\uc218','\ubaa9','\uae08','\ud1a0'],
+      monthNames: ['1\uc6d4','2\uc6d4','3\uc6d4','4\uc6d4','5\uc6d4','6\uc6d4','7\uc6d4','8\uc6d4','9\uc6d4','10\uc6d4','11\uc6d4','12\uc6d4'],
+      monthNamesShort: ['1\uc6d4','2\uc6d4','3\uc6d4','4\uc6d4','5\uc6d4','6\uc6d4','7\uc6d4','8\uc6d4','9\uc6d4','10\uc6d4','11\uc6d4','12\uc6d4'],
+      showMonthAfterYear: true, yearSuffix: ''
+    };
+    jQuery('#nocDatePopoverCal').datepicker(jQuery.extend({}, locale, {
+      dateFormat: 'yy-mm-dd',
+      changeMonth: true,
+      changeYear: true,
+      showOtherMonths: true,
+      selectOtherMonths: true,
+      onSelect: function(dateText){
+        var ymd = String(dateText||'').replace(/^\s+|\s+$/g,'');
+        var iS2 = document.getElementById('nocInlineS');
+        var iE2 = document.getElementById('nocInlineE');
+        if(!iS2 || !iE2 || !ymd) return;
+        if(nocActiveField === 'e'){
+          iE2.value = ymd;
+        } else {
+          iS2.value = ymd;
+          nocSetActiveField('e');
+        }
+        try { jQuery('#nocDatePopoverCal').datepicker('refresh'); } catch(eR) {}
+      },
+      beforeShowDay: function(date){
+        var iS2 = document.getElementById('nocInlineS');
+        var iE2 = document.getElementById('nocInlineE');
+        var y = date.getFullYear(), m = date.getMonth()+1, d = date.getDate();
+        var ymd = y + '-' + (m<10?'0':'') + m + '-' + (d<10?'0':'') + d;
+        var s = iS2 ? String(iS2.value||'').replace(/^\s+|\s+$/g,'') : '';
+        var e = iE2 ? String(iE2.value||'').replace(/^\s+|\s+$/g,'') : '';
+        var cls = [];
+        if(ymd && (ymd === s || ymd === e)) cls.push('ui-datepicker-current-day');
+        return [true, cls.join(' '), ''];
+      }
+    }));
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', nocInitDatePopover);
+  } else {
+    nocInitDatePopover();
+  }
+})();
+</script>
+</body></html>

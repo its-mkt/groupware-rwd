@@ -1,0 +1,352 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="img/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>네이버-구글 비교</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<style type="text/css">
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+div#wrap { width:95%; margin:30px auto 10px; font-family:'Noto Sans KR',sans-serif;}
+div#wrap h2 {margin:10px auto 20px;text-align:center;}
+thead td { border-top:3px solid #666666; border-bottom:1px solid #aaa; border-left:1px solid #ccc; height:60px; text-align:center; color:#000;background:#ebebeb;}
+thead td:first-child { border-left:none;}
+tbody button { border:1px solid #ccc; padding:1px 10px;font-family:'Noto Sans KR',sans-serif; font-size:12px;}
+tbody button:hover { border:1px solid #222; background:#333; color:#fff;}
+tbody td { border-left:1px solid #ccc; height:50px; border-bottom:1px solid #ccc; text-align:center; font-family:'Roboto',sans-serif;}
+tbody td:first-child { border-left:none; }
+tbody td a { font-family:'Roboto',sans-serif;}
+tbody td a.bd0 { color:#333333;}
+tbody td a.bd:hover { text-decoration:underline; text-underline-position: under; color:#000000;}
+tbody td a.bd0:hover { text-decoration:underline; text-underline-position: under; color:#000000;}
+tbody td.left { text-align:left; padding-left:10px; }
+tbody td.right{ text-align:right; padding-right:10px; }
+tbody td.lato { font-family:'Roboto',sans-serif; color:000; font-size:12px; }
+tbody td.tdcolor { background:#b4fffe; }
+thead td.tdcolor1 { border-left:2px solid #999999; }
+thead td.tdcolor3 { background:; }
+tbody td.tdcolor2 { border-left:2px solid #999999; }
+tbody td.tdcolor1 { background:; }
+select.sel { padding:5px; border:1px solid #bbbbbb; }
+div#descript { padding:0px 20px 20px 20px; overflow:hidden; font-family:'Noto Sans KR',sans-serif; font-size:12px; color:#555;}
+div#descript p { padding-bottom:10px; font-size:13px; color:#444; }
+div#descript dt { padding:10px 10px 10px 0px; font-size:12px; color:#0076bd; }
+div#descript dd { padding:0px 10px 3px 20px; font-size:12px; color:#777;line-height:1.5; }
+</style>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function keyWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"keyWin",'width=500,height=300,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+//-->
+</script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap">
+	<h2><a href="naver_google.html"><img src="img/naver_google_title.png" border="0"></a></h2> 
+<div style="text-align:right;margin-bottom:10px;overflow:hidden;">
+   <ul>
+	<li style="width:45%;float:left;text-align:left">
+	</li>
+	<li style="width:55%;float:right">
+        <form name="frm" id="frm" enctype="multipart/form-data" method="get">
+
+        <select class="sel" name="s_y" id="s_y">
+                        <option value="2026" selected>2026</option>
+<option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026'>2026</option>        </select>
+        <select class="sel" name="s_m" id="s_m">
+			<option value="01" selected>01</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option>        </select>
+~
+        <select class="sel" name="e_y" id="e_y">
+                        <option value="2026" selected>2026</option>
+<option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026'>2026</option>        </select>
+        <select class="sel" name="e_m" id="e_m">
+			<option value="12" selected>12</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option>        </select> &nbsp;
+
+        <input type="image" src="img/btn_search.png" alt="submit">
+
+	</form>
+	</li>
+   <ul>
+</div>
+<table id="tbl" width="100%" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="100px" />
+		<col width="110px" />
+		<col width="110px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="70px" />
+		<col width="70px" />
+		<col width="70px" />
+		<col width="70px" />
+		<col width="70px" />
+		<col width="70px" />
+		<col width="70px" />
+		<col width="70px" />
+	<colgroup>
+	<thead>
+	   <tr>
+		<td>기간</td>
+		<td class="tdcolor1 tdcolor3">네이버<br>광고비</td>
+		<td class="tdcolor3">구글<br>광고비</td>
+		<td class="tdcolor1">네이버<br>노출수</td>
+		<td>구글<br>노출수</td>
+		<td class="tdcolor1">PPS<br><네이버></td>
+		<td>PPS<br><구글></td>
+		<td class="tdcolor1 tdcolor3">네이버<br>클릭수</td>
+		<td class="tdcolor3">구글<br>클릭수</td>
+		<td class="tdcolor1 tdcolor3">네이버<br>클릭율</td>
+		<td class="tdcolor3">구글<br>클릭율</td>
+		<td class="tdcolor1">PPC<br>(네이버)</td>
+		<td>PPC<br>(구글)</td>
+	   </tr>
+	</thead>
+	<tbody>
+	   <tr>
+		<td><a href="naver_google_keyword.html?s_date=2026.01.01&e_date=2026.01.31">2026년 01월</a></td>
+		<td class="right tdcolor1 tdcolor2"><a href="naver_google_teamcost.html?s_date=2026.01.01&e_date=2026.01.31" class="bd" style="font-size:">5,543,348원</a></td>
+		<td class="right tdcolor1"><a href="naver_google_teamcost.html?s_date=2026.01.01&e_date=2026.01.31" class="bd" style="font-size:13px;color:#0076bd">1,668,121원</a></td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">2,032,137</td>
+		<td class="right" style="font-size:">736,683</td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">2</td>
+		<td class="right" style="font-size:">31</td>
+		<td class="right tdcolor1 tdcolor2"  style="font-size:">2,528</td>
+		<td class="right tdcolor1"  style="font-size:13px;color:#0076bd">8,053</td>
+                <td class="tdcolor1 tdcolor2"   style="font-size:">0.14</td>
+                <td class="tdcolor1" style="font-size:13px;color:#0076bd">3.17</td>
+		<td class="right tdcolor2"  style="font-size:13px;color:#0076bd">3,711</td>
+		<td class="right" style="font-size:">972</td>
+	   </tr>
+	   <tr>
+		<td><a href="naver_google_keyword.html?s_date=2026.02.01&e_date=2026.02.31">2026년 02월</a></td>
+		<td class="right tdcolor1 tdcolor2"><a href="naver_google_teamcost.html?s_date=2026.02.01&e_date=2026.02.31" class="bd" style="font-size:13px;color:#0076bd">4,231,430원</a></td>
+		<td class="right tdcolor1"><a href="naver_google_teamcost.html?s_date=2026.02.01&e_date=2026.02.31" class="bd" style="font-size:">1,102,248원</a></td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">157,918</td>
+		<td class="right" style="font-size:">665,120</td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">3</td>
+		<td class="right" style="font-size:">19</td>
+		<td class="right tdcolor1 tdcolor2"  style="font-size:">4,331</td>
+		<td class="right tdcolor1"  style="font-size:13px;color:#0076bd">8,275</td>
+                <td class="tdcolor1 tdcolor2"   style="font-size:">0.16</td>
+                <td class="tdcolor1" style="font-size:13px;color:#0076bd">2.50</td>
+		<td class="right tdcolor2"  style="font-size:13px;color:#0076bd">6,749</td>
+		<td class="right" style="font-size:">751</td>
+	   </tr>
+	   <tr>
+		<td><a href="naver_google_keyword.html?s_date=2026.03.01&e_date=2026.03.31">2026년 03월</a></td>
+		<td class="right tdcolor1 tdcolor2"><a href="naver_google_teamcost.html?s_date=2026.03.01&e_date=2026.03.31" class="bd" style="font-size:13px;color:#0076bd">6,377,159원</a></td>
+		<td class="right tdcolor1"><a href="naver_google_teamcost.html?s_date=2026.03.01&e_date=2026.03.31" class="bd" style="font-size:">5,797,438원</a></td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">254,683</td>
+		<td class="right" style="font-size:">473,382</td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">9</td>
+		<td class="right" style="font-size:">20</td>
+		<td class="right tdcolor1 tdcolor2"  style="font-size:">3,133</td>
+		<td class="right tdcolor1"  style="font-size:13px;color:#0076bd">9,300</td>
+                <td class="tdcolor1 tdcolor2"   style="font-size:">0.28</td>
+                <td class="tdcolor1" style="font-size:13px;color:#0076bd">2.45</td>
+		<td class="right tdcolor2"  style="font-size:13px;color:#0076bd">6,922</td>
+		<td class="right" style="font-size:">816</td>
+	   </tr>
+	   <tr>
+		<td><a href="naver_google_keyword.html?s_date=2026.04.01&e_date=2026.04.31">2026년 04월</a></td>
+		<td class="right tdcolor1 tdcolor2"><a href="naver_google_teamcost.html?s_date=2026.04.01&e_date=2026.04.31" class="bd" style="font-size:">6,683,925원</a></td>
+		<td class="right tdcolor1"><a href="naver_google_teamcost.html?s_date=2026.04.01&e_date=2026.04.31" class="bd" style="font-size:13px;color:#0076bd">9,603,630원</a></td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">337,573</td>
+		<td class="right" style="font-size:">834,867</td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">8</td>
+		<td class="right" style="font-size:">25</td>
+		<td class="right tdcolor1 tdcolor2"  style="font-size:">5,990</td>
+		<td class="right tdcolor1"  style="font-size:13px;color:#0076bd">2,959</td>
+                <td class="tdcolor1 tdcolor2"   style="font-size:">0.25</td>
+                <td class="tdcolor1" style="font-size:13px;color:#0076bd">2.42</td>
+		<td class="right tdcolor2"  style="font-size:13px;color:#0076bd">2,026</td>
+		<td class="right" style="font-size:">7,530</td>
+	   </tr>
+	   <tr>
+		<td><a href="naver_google_keyword.html?s_date=2026.05.01&e_date=2026.05.31">2026년 05월</a></td>
+		<td class="right tdcolor1 tdcolor2"><a href="naver_google_teamcost.html?s_date=2026.05.01&e_date=2026.05.31" class="bd" style="font-size:">8,550,416원</a></td>
+		<td class="right tdcolor1"><a href="naver_google_teamcost.html?s_date=2026.05.01&e_date=2026.05.31" class="bd" style="font-size:13px;color:#0076bd">8,298,120원</a></td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">527,631</td>
+		<td class="right" style="font-size:">755,143</td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">8</td>
+		<td class="right" style="font-size:">14</td>
+		<td class="right tdcolor1 tdcolor2"  style="font-size:">925</td>
+		<td class="right tdcolor1"  style="font-size:13px;color:#0076bd">5,836</td>
+                <td class="tdcolor1 tdcolor2"   style="font-size:">0.22</td>
+                <td class="tdcolor1" style="font-size:13px;color:#0076bd">1.49</td>
+		<td class="right tdcolor2"  style="font-size:13px;color:#0076bd">6,616</td>
+		<td class="right" style="font-size:">963</td>
+	   </tr>
+	   <tr>
+		<td><a href="naver_google_keyword.html?s_date=2026.06.01&e_date=2026.06.31">2026년 06월</a></td>
+		<td class="right tdcolor1 tdcolor2"><a href="naver_google_teamcost.html?s_date=2026.06.01&e_date=2026.06.31" class="bd" style="font-size:">3,117,521원</a></td>
+		<td class="right tdcolor1"><a href="naver_google_teamcost.html?s_date=2026.06.01&e_date=2026.06.31" class="bd" style="font-size:13px;color:#0076bd">7,743,291원</a></td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">952,094</td>
+		<td class="right" style="font-size:">477,178</td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">6</td>
+		<td class="right" style="font-size:">24</td>
+		<td class="right tdcolor1 tdcolor2"  style="font-size:">8,852</td>
+		<td class="right tdcolor1"  style="font-size:13px;color:#0076bd">1,973</td>
+                <td class="tdcolor1 tdcolor2"   style="font-size:">0.23</td>
+                <td class="tdcolor1" style="font-size:13px;color:#0076bd">2.69</td>
+		<td class="right tdcolor2"  style="font-size:13px;color:#0076bd">3,048</td>
+		<td class="right" style="font-size:">897</td>
+	   </tr>
+	   <tr>
+		<td><a href="naver_google_keyword.html?s_date=2026.07.01&e_date=2026.07.31">2026년 07월</a></td>
+		<td class="right tdcolor1 tdcolor2"><a href="naver_google_teamcost.html?s_date=2026.07.01&e_date=2026.07.31" class="bd" style="font-size:">1,547,054원</a></td>
+		<td class="right tdcolor1"><a href="naver_google_teamcost.html?s_date=2026.07.01&e_date=2026.07.31" class="bd" style="font-size:13px;color:#0076bd">7,899,486원</a></td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">678,476</td>
+		<td class="right" style="font-size:">697,578</td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">4</td>
+		<td class="right" style="font-size:">22</td>
+		<td class="right tdcolor1 tdcolor2"  style="font-size:">2,752</td>
+		<td class="right tdcolor1"  style="font-size:13px;color:#0076bd">8,555</td>
+                <td class="tdcolor1 tdcolor2"   style="font-size:">0.17</td>
+                <td class="tdcolor1" style="font-size:13px;color:#0076bd">2.67</td>
+		<td class="right tdcolor2"  style="font-size:13px;color:#0076bd">5,775</td>
+		<td class="right" style="font-size:">835</td>
+	   </tr>
+	   <tr>
+		<td><a href="naver_google_keyword.html?s_date=2026.08.01&e_date=2026.08.31">2026년 08월</a></td>
+		<td class="right tdcolor1 tdcolor2"><a href="naver_google_teamcost.html?s_date=2026.08.01&e_date=2026.08.31" class="bd" style="font-size:">1,547,406원</a></td>
+		<td class="right tdcolor1"><a href="naver_google_teamcost.html?s_date=2026.08.01&e_date=2026.08.31" class="bd" style="font-size:13px;color:#0076bd">9,682,193원</a></td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">686,610</td>
+		<td class="right" style="font-size:">122,862</td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">6</td>
+		<td class="right" style="font-size:">28</td>
+		<td class="right tdcolor1 tdcolor2"  style="font-size:">8,161</td>
+		<td class="right tdcolor1"  style="font-size:13px;color:#0076bd">6,043</td>
+                <td class="tdcolor1 tdcolor2"   style="font-size:">0.19</td>
+                <td class="tdcolor1" style="font-size:13px;color:#0076bd">3.20</td>
+		<td class="right tdcolor2"  style="font-size:13px;color:#0076bd">4,858</td>
+		<td class="right" style="font-size:">890</td>
+	   </tr>
+	   <tr>
+		<td><a href="naver_google_keyword.html?s_date=2026.09.01&e_date=2026.09.31">2026년 09월</a></td>
+		<td class="right tdcolor1 tdcolor2"><a href="naver_google_teamcost.html?s_date=2026.09.01&e_date=2026.09.31" class="bd" style="font-size:">3,041,751원</a></td>
+		<td class="right tdcolor1"><a href="naver_google_teamcost.html?s_date=2026.09.01&e_date=2026.09.31" class="bd" style="font-size:13px;color:#0076bd">7,266,581원</a></td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">604,918</td>
+		<td class="right" style="font-size:">589,520</td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">7</td>
+		<td class="right" style="font-size:">33</td>
+		<td class="right tdcolor1 tdcolor2"  style="font-size:">6,698</td>
+		<td class="right tdcolor1"  style="font-size:13px;color:#0076bd">29,037</td>
+                <td class="tdcolor1 tdcolor2"   style="font-size:">0.31</td>
+                <td class="tdcolor1" style="font-size:13px;color:#0076bd">6.50</td>
+		<td class="right tdcolor2"  style="font-size:13px;color:#0076bd">7,392</td>
+		<td class="right" style="font-size:">513</td>
+	   </tr>
+	   <tr>
+		<td><a href="naver_google_keyword.html?s_date=2026.10.01&e_date=2026.10.31">2026년 10월</a></td>
+		<td class="right tdcolor1 tdcolor2"><a href="naver_google_teamcost.html?s_date=2026.10.01&e_date=2026.10.31" class="bd" style="font-size:">1,091,684원</a></td>
+		<td class="right tdcolor1"><a href="naver_google_teamcost.html?s_date=2026.10.01&e_date=2026.10.31" class="bd" style="font-size:13px;color:#0076bd">4,109,898원</a></td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">9,998,271</td>
+		<td class="right" style="font-size:">981,183</td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">4</td>
+		<td class="right" style="font-size:">37</td>
+		<td class="right tdcolor1 tdcolor2"  style="font-size:">3,038</td>
+		<td class="right tdcolor1"  style="font-size:13px;color:#0076bd">2,973</td>
+                <td class="tdcolor1 tdcolor2"   style="font-size:">0.10</td>
+                <td class="tdcolor1" style="font-size:13px;color:#0076bd">4.59</td>
+		<td class="right tdcolor2"  style="font-size:13px;color:#0076bd">5,591</td>
+		<td class="right" style="font-size:">797</td>
+	   </tr>
+	   <tr>
+		<td><a href="naver_google_keyword.html?s_date=2026.11.01&e_date=2026.11.31">2026년 11월</a></td>
+		<td class="right tdcolor1 tdcolor2"><a href="naver_google_teamcost.html?s_date=2026.11.01&e_date=2026.11.31" class="bd" style="font-size:">1,814,044원</a></td>
+		<td class="right tdcolor1"><a href="naver_google_teamcost.html?s_date=2026.11.01&e_date=2026.11.31" class="bd" style="font-size:13px;color:#0076bd">2,843,305원</a></td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">509,744</td>
+		<td class="right" style="font-size:">195,480</td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">5</td>
+		<td class="right" style="font-size:">26</td>
+		<td class="right tdcolor1 tdcolor2"  style="font-size:">3,286</td>
+		<td class="right tdcolor1"  style="font-size:13px;color:#0076bd">2,782</td>
+                <td class="tdcolor1 tdcolor2"   style="font-size:">0.11</td>
+                <td class="tdcolor1" style="font-size:13px;color:#0076bd">2.70</td>
+		<td class="right tdcolor2"  style="font-size:13px;color:#0076bd">1,952</td>
+		<td class="right" style="font-size:">966</td>
+	   </tr>
+	   <tr>
+		<td><a href="naver_google_keyword.html?s_date=2026.12.01&e_date=2026.12.31">2026년 12월</a></td>
+		<td class="right tdcolor1 tdcolor2"><a href="naver_google_teamcost.html?s_date=2026.12.01&e_date=2026.12.31" class="bd" style="font-size:">645,521원</a></td>
+		<td class="right tdcolor1"><a href="naver_google_teamcost.html?s_date=2026.12.01&e_date=2026.12.31" class="bd" style="font-size:13px;color:#0076bd">867,963원</a></td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">433,227</td>
+		<td class="right" style="font-size:">70,036</td>
+		<td class="right tdcolor2" style="font-size:13px;color:#0076bd">3</td>
+		<td class="right" style="font-size:">19</td>
+		<td class="right tdcolor1 tdcolor2"  style="font-size:">170</td>
+		<td class="right tdcolor1"  style="font-size:13px;color:#0076bd">2,752</td>
+                <td class="tdcolor1 tdcolor2"   style="font-size:">0.10</td>
+                <td class="tdcolor1" style="font-size:13px;color:#0076bd">2.22</td>
+		<td class="right tdcolor2"  style="font-size:13px;color:#0076bd">7,371</td>
+		<td class="right" style="font-size:">834</td>
+	   </tr>
+	   <tr>
+		<td class="tdcolor">합계</td>
+		<td class="right lato tdcolor tdcolor2">93,846,562원</td>
+		<td class="right lato tdcolor">85,975,620원</td>
+		<td class="right lato tdcolor tdcolor2">6,665,463</td>
+		<td class="right lato tdcolor">9,093,103</td>
+		<td class="right lato tdcolor tdcolor2">5</td>
+		<td class="right lato tdcolor">25</td>
+		<td class="right lato tdcolor tdcolor2">54,198</td>
+		<td class="right lato tdcolor">31,437</td>
+		<td class="lato tdcolor tdcolor2">0.18</td>
+		<td class="lato tdcolor">2.99</td>
+		<td class="right lato tdcolor tdcolor2">5,969</td>
+		<td class="right lato tdcolor">823</td>
+	   </tr>
+	
+	</tbody>
+	<tfoot>
+	    <tr>
+		<th colspan="13" style="border-bottom:1px solid #999"></th>
+	    </tr>
+	</tfoot>
+</table>
+	<div style="margin:40px auto 10px;text-align:center;">
+			<a href="javascript:history.go(-1);"><img src="img/btn_beforepage.png" border="0"></a> &nbsp; &nbsp; &nbsp;
+			<a href="javascript:window.close();"><img src="img/btn_winclosesmall.png" border="0"></a>
+	</div>
+	<div id="descript">
+	<dl>
+		<dt>용어설명</dt>
+		<dd>1) PPS : Price Per Showup 노출당 소요금액</dd>
+		<dd>2) PPC : Price Per Click 클릭당 소요금액</dd>
+		<dt>광고효과 비교</dt>
+		<dd>1) 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니</dd>
+		<dd>2) 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되</dd>
+		<dd>3) 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내</dd>
+	</dl>
+	</div>
+</div>
+</body>
+</html>

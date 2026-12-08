@@ -1,0 +1,185 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="img/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>키워드 상세정보</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<style type="text/css">
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+
+div#wrap { width:95%; margin:30px 20px; font-family:'Noto Sans KR',sans-serif;}
+div#wrap h2 {font-family:'Noto Sans KR',sans-serif; font-size:20px; font-weight:500; text-align:center; margin-bottom:20px;}
+
+#tbl1 tbody th,td { border-top:1px solid #ccc; border-left:1px solid #ccc; height:35px; background:#f0f0f0;}
+#tbl1 tbody td { border-bottom:none; background:none;}
+#tbl1 tbody td:last-child { border-right:1px solid #ccc;}
+
+#tbl2 thead th { border-top:1px solid #ccc; border-left:1px solid #ccc; height:40px; border-bottom:1px solid #ccc; background:#F0F0F0;border-bottom:1px solid #ccc;}
+#tbl2 thead th:last-child { border-right:1px solid #ccc;}
+#tbl2 tbody td { border-top:none; border-bottom:1px solid #ccc; border-left:1px solid #ccc; height:35px; background:#fff; text-align:center;}
+#tbl2 tbody td:last-child { border-right:1px solid #ccc;}
+#tbl2 tbody td.right { text-align:right; padding-right:15px;}
+#tbl2 tbody td.left  { text-align:left; padding-left:20px;}
+#tbl2 tbody td.left a:hover { text-decoration:underline; text-underline-position: under;}
+#tbl2 tbody td.b4fffe { height:45px; background:#b4fffe;}
+
+div#btn { width:90%; overflow:hidden; margin:30px; text-align:center;}
+div#btn button.close { width:130px; padding:5px 0px 7px; border:1px solid #555; background:#666; color:#f0f0f0;}
+div#btn button.close:hover { border:1px solid #000; background:#222222; color:#fff; font-weight:bold;}
+
+select.sel { padding:5px 2px; border:1px solid #bbb; }
+
+div#descript { padding:0px 20px 20px 20px; overflow:hidden; font-family:'Noto Sans KR',sans-serif; font-size:12px; color:#555;}
+div#descript p { padding-bottom:10px; font-size:15px; color:#000; }
+div#descript dt { padding:10px 10px 10px 0px; font-size:12px; color:#0076bd; }
+div#descript dd { padding:0px 10px 3px 20px; font-size:12px; color:#777;line-height:1.5; }
+
+</style>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function keyWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"keyWin",'width=500,height=300,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+//-->
+</script>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap">
+	<h2 style="text-align:center;padding:10px 0px;"><img src="img/group_detail_title.png" border="0"></h2>
+<div>
+	<ul>
+	<li style="width:37%;float:left;font-size:13px;padding-top:5px">그룹명 : <font color="#0076bd">�二쇱�ㅼ�</font> / 관리부서 :  <font color="#0076bd"></font></li>
+	<li style="width:63%;float:left;text-align:right;padding-bottom:10px">
+        <form name="frm" id="frm" enctype="multipart/form-data" method="get">
+        <input type="hidden" name="group_name" value="�二쇱�ㅼ�">
+
+        <select class="sel" name="s_y" id="s_y">
+                        <option value="2026" selected>2026</option>
+<option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026'>2026</option>        </select>
+        <select class="sel" name="s_m" id="s_m">
+                        <option value="12" selected>12</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option>        </select>
+        <select class="sel" name="s_d" id="s_d">
+                        <option value="01" selected>01</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option><option value='24'>24</option><option value='25'>25</option><option value='26'>26</option><option value='27'>27</option><option value='28'>28</option><option value='29'>29</option><option value='30'>30</option><option value='31'>31</option>        </select>
+
+~
+
+        <select class="sel" name="e_y" id="e_y">
+                        <option value="2026" selected>2026</option>
+<option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026'>2026</option>        </select>
+        <select class="sel" name="e_m" id="e_m">
+                        <option value="12" selected>12</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option>        </select>
+        <select class="sel" name="e_d" id="e_d">
+                        <option value="07" selected>07</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option><option value='24'>24</option><option value='25'>25</option><option value='26'>26</option><option value='27'>27</option><option value='28'>28</option><option value='29'>29</option><option value='30'>30</option><option value='31'>31</option>        </select> &nbsp;
+
+        <input type="image" src="img/btn_search.png" alt="submit">
+        </form>
+
+	</li>
+	</ul>
+</div>
+
+<table id="tbl2" width="100%" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="50px" />
+		<col width="200px" />
+		<col width="110px" />
+		<col width="80px" />
+		<col width="70px" />
+		<col width="70px" />
+		<col width="80px" />
+		<col width="80px" />
+		<col width="80px" />
+		<col />
+	<colgroup>
+	<thead>
+	   <tr>
+		<th>순서</th>
+		<th><a href="google_group_detail.html?s_date=2026.12.01&e_date=2026.12.07&group_name=%EF%BF%BD%C2%98%C2%86%E4%BA%8C%EC%87%B1%C2%9A%C2%94%EF%BF%BD%C2%82%E3%85%BC%C2%9B%C2%8C%EF%BF%BD%C2%93%C2%9C&group_by=group_name&orderby=keyword">키워드</a></th>
+		<th><a href="google_group_detail.html?s_date=2026.12.01&e_date=2026.12.07&group_name=%EF%BF%BD%C2%98%C2%86%E4%BA%8C%EC%87%B1%C2%9A%C2%94%EF%BF%BD%C2%82%E3%85%BC%C2%9B%C2%8C%EF%BF%BD%C2%93%C2%9C&group_by=group_name&orderby=cost">총비용▼</a></th>
+		<th>노출수</th>
+		<th>클릭수</th>
+		<th>클릭률</th>
+		<th>클릭당비용</th>
+		<th>평균순위</th>
+		<th>견적요청</th>
+		<th>비고</th>
+	   </tr>
+	</thead>
+	<tbody>
+	   <tr>
+		<th colspan="9" style="padding:20px;text-align:center;border-left:1px solid #ccc;border-right:1px solid #ccc; border-bottom:1px solid #ccc;">등록된 키워드가 없습니다.</th>
+	   </tr>
+	   <tr>
+		<td class="b4fffe"></td>
+		<td class="b4fffe">계</td>
+		<td class="right b4fffe" style="font-family:'Lato',sans-serif;font-size:14px">0</td>
+		<td class="right b4fffe" style="font-family:'Lato',sans-serif;font-size:14px">0</td>
+		<td class="right b4fffe" style="font-family:'Lato',sans-serif;font-size:14px">0</td>
+		<td class="right b4fffe" style="font-family:'Lato',sans-serif;font-size:14px">0.00</td>
+		<td class="b4fffe"></td>
+		<td class="b4fffe"></td>
+		<td class="b4fffe"></td>
+		<td class="b4fffe"></td>
+	   </tr>
+	</tbody>
+</table>
+
+	<div id="btn">
+		<ul><li>
+		<img src="img/btn_beforepage.png" border="0" onClick="javascript:history.go(-1);" style="cursor:pointer"> &nbsp; &nbsp;
+		<img src="img/btn_winclosesmall.png" onClick="javascript:window.close();" style="cursor:pointer">
+		</li></ul>
+	</div>
+
+        <div id="descript">
+                <p>광고데이터 분석시 참고사항</p>
+                <dl>
+                        <dt>1. 총비용</dt>
+                                <dd>- 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용</dd>
+                                <dd>- 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다.</dd>
+                        <dt>2. 클릭수</dt>
+                                <dd>- 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입</dd>
+                        <dt>3. 평균순위</dt>
+                                <dd>- 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니</dd>
+                                <dd>- 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다</dd>
+                        <dt>4. 키워드 작명방법</dt>
+                                <dd>- 구매자가 상품을 찾을때 떠올릴 수 있는 키워드를 찾는다. 복잡하면 그만큼 검색어로 입력가능성이 줄어든다. 그러나 너무 범위가 넓은 의미의 키워드는 조심해야 한다.<br> &nbsp;  검색목적이 구매와 관계가 없을 가능성이 높기때문이다.</dd>
+                                <dd>- 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니</dd>
+                                <dd>- 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트</dd>
+                </dl>
+        </div>
+
+
+</div>
+</body>
+</html>

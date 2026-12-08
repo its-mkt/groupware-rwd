@@ -1,0 +1,304 @@
+<html>
+<head><title>휴일/야간근무계획등록</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../css/style.css" type="text/css">
+<link rel="stylesheet" href="../css/wisenut.css" type="text/css">
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<script>
+<!--
+$(function() {
+    $("#datepicker1, #datepicker2, #datepicker3").datepicker({
+        dateFormat: "yy년 mm월 dd일",  // 기본 형식, 실제로는 사용하지 않음
+        onSelect: function() {
+            var daysOfWeek = ["일", "월", "화", "수", "목", "금", "토"];
+            var date = $(this).datepicker("getDate");
+
+            var year = date.getFullYear(); // 2024년 형식으로 변환
+            var month = (date.getMonth() + 1).toString().padStart(2, '0'); // 월 (두 자리)
+            var day = date.getDate().toString().padStart(2, '0'); // 일 (두 자리)
+            var dayName = daysOfWeek[date.getDay()]; // 요일
+
+            var formattedDate = year + "년 " + month + "월 " + day + "일(" + dayName + ")";
+
+            // 선택된 날짜를 입력 필드에 설정
+            $(this).val(formattedDate);
+
+            // trip_date2 입력 시 검증
+            validateDates();
+        }
+    });
+    // trip_date2 필드가 변경될 때마다 검증 수행
+    $("#datepicker3").change(function() {
+        validateDates();
+    });
+
+    // trip_date1 필드가 변경될 때도 trip_date2를 검증
+    $("#datepicker2").change(function() {
+        validateDates();
+    });
+});
+
+// 날짜 검증 함수
+function validateDates() {
+    var trip_date1 = $('#datepicker2').val().trim();
+    var trip_date2 = $('#datepicker3').val().trim();
+
+    if (trip_date1 !== "" && trip_date2 !== "") {
+        // 날짜 포맷을 YYYY-MM-DD로 변환
+        var parsedDate1 = parseDate(trip_date1);
+        var parsedDate2 = parseDate(trip_date2);
+
+        if (parsedDate2 < parsedDate1) {
+            alert('출장종료일자가 잘못되었습니다.');
+            $('#datepicker3').val("");  // 잘못된 날짜를 초기화
+            $('#datepicker3').focus();
+            return false;
+        }
+    }
+}
+
+// '24년 8월 10일(수)' 형식의 문자열을 'YYYY-MM-DD' 형식으로 변환
+function parseDate(dateStr) {
+    var dateParts = dateStr.replace(/년|월|일|\(.*?\)/g, '').trim().split(' ');
+    var year = '20' + dateParts[0];  // '24' -> '2024'
+    var month = dateParts[1].padStart(2, '0'); // 8 -> 08
+    var day = dateParts[2].padStart(2, '0'); // 10 -> 10
+
+    return new Date(year + '-' + month + '-' + day);
+}
+
+//-->
+</script>
+<script>
+    $(document).ready(function() {
+        let rowCount = 1; // 초기 rowspan 값
+
+        // "추가" 버튼 클릭 시 새로운 row 추가
+        $(document).on("click", ".addRow", function() {
+            rowCount++; // row 카운트 증가
+            // 현재 .todoRow의 마지막 행 뒤에 새 행 추가
+            $(".todoRow:last").length ? $(".todoRow:last").after(newRow()) : $(this).closest("tr").after(newRow());
+            updateRowspan();
+        });
+
+        // "삭제" 버튼 클릭 시 row 삭제
+        $(document).on("click", ".deleteRow", function() {
+            $(this).closest("tr").remove(); // 해당 행 삭제
+            rowCount--; // row 카운트 감소
+            updateRowspan();
+        });
+
+        // rowspan 업데이트 함수
+        function updateRowspan() {
+            $("th[rowspan]").attr("rowspan", rowCount); // rowspan 업데이트
+        }
+
+        // 새 행 생성 함수
+        function newRow() {
+            return `
+                <tr class="todoRow">
+                    <td><input type="text" name="todo[]" class="inp_txt_600 todo"></td>
+                    <td><button type="button" class="deleteRow">삭제</button></td>
+                </tr>
+            `;
+        }
+    });
+</script>
+<script language=javascript>
+<!--
+function checkForm() {
+    var f = document.form1;
+
+    if (f.wdate.value === "") {
+        alert('작성일자를 입력하세요!');
+        f.wdate.focus();
+        return false;
+    }
+    if (f.deptname.value === "") {
+        alert('작성부서를 입력하세요!');
+        f.deptname.focus();
+        return false;
+    }
+    if (f.wname.value === "") {
+        alert('작성자를 입력하세요!');
+        f.wname.focus();
+        return false;
+    }
+    if (f.s_date.value === "" || f.e_date.value === "") {
+        alert('근무일자를 입력하세요!');
+        f.s_date.focus();
+        return false;
+    }
+    if (f.worktime.value === "") {
+        alert('근무시간을 입력하세요!');
+        f.worktime.focus();
+        return false;
+    }
+    if (f.company.value === "") {
+        alert('방문업체명(들) 을 입력하세요!');
+        f.company.focus();
+        return false;
+    }
+    if (f.asistants.value === "") {
+        alert('근무직원명을 입력하세요!');
+        f.asistants.focus();
+        return false;
+    }
+
+    return true; // 유효성 검사 통과 시 폼 제출 허용
+}
+//-->
+</script>
+<script type="text/javascript">
+<!--
+function signBox(ref) {
+        var window_left = (screen.width-640)/2;
+        var window_top = (screen.height-480)/2;
+        window.open(ref,"signWin",'width=400,height=300,scrollbars=no,status=yes,top=0,left=0');
+}
+//-->
+</script>
+<style type="text/css">
+<!--
+a  {text-decoration:none; color:#000080; font-size: 9pt;}
+a:link {color:#202020;text-decoration:none;}
+a:visited {color:#202020; text-decoration:none;}
+a:hover {color:#CE0202; text-decoration:underline;}
+.data1 {padding:7 0 5 10;font-family:dotum;font-size:12px;color: #5E5E5E}
+.data2 {padding:7 0 5 0;font-family:dotum;font-size:12px;color:#FF5500;font-weight:bold}
+.subm {padding:10 0 8 10;font-family:dotum;font-size:12px;color:#888888;font-weight:bold;background-color:#F2F4F7}
+.subm1 {padding:10 0 8 7;font-family:dotum;font-size:11px;color:#333333;font-weight:bold;background-color:#F2F4F7}
+.subd {padding:8 0 8 10;font-family:dotum;font-size:11px;color:#333333;background-color:#FFFFFF}
+div#title { width:100%; padding:20px 0px; overflow:hidden; text-align:center; font-family:'Batang',sans-serif; font-size:32px; color:#333; font-weight:bold; }
+td { color:#3B3B3B; font-family: "돋움"; font-size: 9pt;}
+Body {scrollbar-face-color: #FFFFFF; scrollbar-shadow-color: #999999;
+scrollbar-highlight-color: #FFFFFF; scrollbar-3dlight-color: #BBBBBB;
+scrollbar-darkshadow-color: #FFFFFF; scrollbar-track-color: #FFFFFF;
+scrollbar-arrow-color: #333333;}
+table#head1 { border-top:2px solid #333;}
+table#head1 tr td { border-left:2px solid #333; text-align:center;font-weight:bold;font-size:13px; font-family:'바탕',batang}
+table#head1 tr th.bigtitle { font-family:'batang';font-size:16px;font-weight:bold; padding:10px 0px 7px; border-top:2px solid #333; border-bottom:2px solid #333;}
+table.stbl { width:100%;}
+table.stbl tr th { height:23px; text-align:center;font-weight:bold;font-size:13px; font-family:'바탕',batang;border-bottom:1px solid #333;}
+table.stbl tr td.tdstamp { height:80px; text-align:center;border-left:0px solid #000 !important;}
+table#data_tb tr th { height:36px; border-right:1px solid #333; border-bottom:1px solid #333; font-size:14px; text-align:center; }
+table#data_tb tr td { height:36px; border-bottom:1px solid #333; font-size:13px; text-align:left; font-family:batang; font-weight:bold; padding:9px 0px 9px 10px;}
+table#desc { font-family:'batang',sans-serif;}
+table#desc tr th { height:37px; border-bottom:1px solid #333;font-family:'Batang',sans-serif;font-size:13px;}
+table#desc tr td { text-align:left; height:37px; padding-left:10px; border-left:1px solid #333; border-bottom:1px solid #333; font-family:'Batang',sans-serif;font-size:13px;}
+table#desc tr:last-child th { border-bottom:none;}
+table#desc tr:last-child td { border-bottom:none; }
+table#desc tr td input.inp_txt_200 { width:200px; font-family: 'NanumSquare','sans-serif'; font-size:13px; font-weight:bold; text-align:left; padding:5px; border:1px solid #ccc; background-color:#FDFDFD; }
+
+
+table#data_tb tr th { font-family:'Batang',sans-serif; font-size:13px; }
+table#data_tb tr td input#filet { width:200px; }
+table#data_tb tr td input.inp_txt_200 { width:200px; font-family: 'NanumSquare','sans-serif'; font-size:13px; font-weight:bold; text-align:left; padding:5px; border:1px solid #ccc; background-color:#FDFDFD; }
+table#data_tb tr td input.inp_txt_300 { width:300px; font-family: 'NanumSquare','sans-serif'; font-size:13px; font-weight:bold; text-align:left; padding:5px; border:1px solid #ccc; background-color:#FDFDFD; }
+table#data_tb tr td input.inp_txt_400 { width:400px; font-family: 'NanumSquare','sans-serif'; font-size:13px; font-weight:bold; text-align:left; padding:5px; border:1px solid #ccc; background-color:#FDFDFD; }
+table#data_tb tr td input.inp_txt_600 { width:600px; font-family: 'NanumSquare','sans-serif'; font-size:13px; font-weight:bold; text-align:left; padding:5px; border:1px solid #ccc; background-color:#FDFDFD; }
+
+button.noline { border:none; background-color:none; }
+
+.filebox label { width:80px; text-align:center; display: inline-block; padding: .9em .75em; color: #FFF; font-size: inherit; line-height: normal; vertical-align: middle; background-color: #337AB7; cursor: pointer; border: 1px solid #2E6DA4; border-bottom-color: #e2e2e2; border-radius: .25em; } .filebox input[type="file"] { /* 파일 필드 숨기기 */ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip:rect(0,0,0,0); border: 0; }
+.filebox label:hover { width:80px; text-align:center; display: inline-block; padding: .9em .75em; color: #FFF; font-size: inherit; line-height: normal; vertical-align: middle; background-color: #1F4F78; cursor: pointer; border: 1px solid #1A3F5F; border-bottom-color: #e2e2e2; border-radius: .25em; } .filebox input[type="file"] { /* 파일 필드 숨기기 */ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip:rect(0,0,0,0); border: 0; }
+.hwhy { border:1px solid #999; height:30px; }
+-->
+</style>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body  style="margin:0;padding:20px 0px 28px 0px;background-color:#FFFFFF">
+<form name="form1" action="#" method="post" enctype="multipart/form-data" onsubmit="return checkForm();">
+<div style="width:940px;margin:0 auto;overflow:hidden;border:3px solid #333;background-color:#FFF">
+    <div id="title">휴일/연장근무 계획서</div>
+    <table id="head1" width="100%" border="0" cellpadding="0" cellspacing="0">
+	<tr>
+		<th width="420px">
+			<table id="desc" width="100%" border="0" cellpadding="0" cellspacing="0">
+				<colgroup>
+					<col width="140px" />
+					<col />
+				</colgroup>
+				<tr>
+					<th>작 성 일 자</th>
+					<td><input type="text" id="datepicker1" name="wdate" class="inp_txt_200" value="" autocomplete="off"></td>
+				</tr>
+				<tr>
+					<th>작 성 부 서</th>
+					<td><input type="text" name="deptname" class="inp_txt_200" value="마케팅팀"></td>
+				</tr>
+				<tr>
+					<th>작 &nbsp; 성 &nbsp; 자</th>
+					<td><input type="text" name="wname" class="inp_txt_200" value="정두빈"></td>
+				</tr>
+			</table>
+		</th>
+		<td width="25px" height="110px">결<br><br>재</td>
+		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>담당</th></tr><tr><td class="tdstamp"><img src="../its2/img/member/user043_stamp.jpg" width="75px" style="border:none"></td></tr></table></td>
+		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>팀장</th></tr><tr><td class="tdstamp"><img src="../its2/img/member/blank_stamp.jpg" width="76px" style="border:none"></td></tr></table></td>
+		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>부장</th></tr><tr><td class="tdstamp"><img src="../its2/img/member/slash_stamp.jpg" width="76px" style="border:none"></td></tr></table></td>
+		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>본부장</th></tr><tr><td class="tdstamp"><img src="../its2/img/member/blank_stamp.jpg" width="76px" style="border:none"></td></tr></table></td>
+		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>부사장</th></tr><tr><td class="tdstamp"><img src="../its2/img/member/slash_stamp.jpg" width="76px" style="border:none"></td></tr></table></td>
+		<td width="80px"><table class="stbl" border="0" cellpadding="0" cellspacing="0"><tr><th>대표이사</th></tr><tr><td class="tdstamp"><img src="../its2/img/member/slash_stamp.jpg" width="76px" style="border:none"></td></tr></table></td>
+	</tr>
+	<tr>
+		<th colspan="8" class="bigtitle">아래와 같이 휴일/연장 근무를 신청합니다.</th>
+	</tr>
+    </table>
+    <table id="data_tb" width="100%" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="15%"></col>
+		<col></col>
+		<col width="7%"></col>
+	</colgroup>
+         <tr>
+		<th>근 무 일 자</th>
+		<td colspan="2"><input type="text" id="datepicker2" name="s_date" class="inp_txt_200" value="" autocomplete="off"> ~ <input type="text" id="datepicker3" name="e_date" class="inp_txt_200" value="" autocomplete="off"></td>
+	 </tr>
+         <tr>
+		<th>근 무 시 간</th>
+		<td colspan="2"><input type="text" name="worktime" class="inp_txt_600"></td>
+	 </tr>
+         <tr>
+		<th>방문 업체명</th>
+		<td colspan="2"><input type="text" name="company" class="inp_txt_600"></td>
+	 </tr>
+         <tr>
+		<th rowspan="1">업 무 내 용</th>
+		<td><input type="text" name="todo[]" class="inp_txt_600 todo"></td>
+		<td><button type="button" class="addRow">추가</button></td>
+	 </tr>
+         <tr>
+		<th>첨 부 서 류</th>
+		<td colspan="2">
+			<input type="file" id="ex_file" name="fname1">
+		</td>
+	 </tr>
+         <tr>
+		<th>근 무 직 원</th>
+		<td colspan="2"><input type="text" name="asistants" class="inp_txt_300"> &nbsp;  <span style="color:red">※ 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표</span></td>
+	 </tr>
+    </table>
+</div>
+	<div style="text-align:center; padding:30px 0px 10px;">
+    <div style="text-align:center; padding:30px 0px 10px;">
+        <button class="noline" type="button" onclick="window.close();">
+            <img src="image/btn/btn_schedcancel.gif" border="0" alt="취소">
+        </button>
+        &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+        <button class="noline" type="submit">
+            <img src="image/btn/btn_schedsave.gif" border="0" alt="저장">
+        </button>
+    </div>
+	</div>
+         </form>
+</body>
+</html>

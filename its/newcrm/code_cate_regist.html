@@ -1,0 +1,301 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>New CRM</title>
+<link type="text/css" rel="stylesheet" href="css/inner_style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" />
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<script>
+<!--
+$(function() {
+    $("#datepicker1, #datepicker2, #datepicker3").datepicker({
+        dateFormat: "yyyy-mm-dd",
+        dayNamesMin: ["일", "월", "화", "수", "목", "금", "토"], // 한글 한 글자 요일 설정
+        monthNames: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"], // 월 이름
+        showMonthAfterYear: true, // "2024년 3월" 형태로 표시
+        yearSuffix: "년", // 년도 뒤에 "년" 붙이기
+        beforeShow: function(input, inst) {
+            setTimeout(function() {
+                inst.dpDiv.css({
+                    "font-size": "11px",
+                    "width": "180px",
+                    "left": (inst.dpDiv.offset().left - 10) + "px"
+                });
+            }, 0);
+        },
+        onSelect: function() {
+            var daysOfWeek = ["일", "월", "화", "수", "목", "금", "토"];
+            var date = $(this).datepicker("getDate");
+
+            var year = date.getFullYear(); // '2025' 형식
+            var month = (date.getMonth() + 1).toString().padStart(2, '0');
+            var day = date.getDate().toString().padStart(2, '0');
+            var dayName = daysOfWeek[date.getDay()]; // 한글 한 글자 요일
+
+            var formattedDate = year + "-" + month + "-" + day;
+            $(this).val(formattedDate);
+        }
+    });
+});
+
+-->
+</script>
+<style>
+/* 전체 달력 크기 조절 */
+.ui-datepicker {
+    width: 260px; /* 달력 전체 크기 조절 */
+    font-size: 11px; /* 폰트 크기 조절 */
+}
+
+.ui-datepicker table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* 각 테두리에서 겹치는 부분을 제거 */
+.ui-datepicker td:first-child {
+    border-left: none !important;
+}
+
+.ui-datepicker td:last-child {
+    border-right: none !important;
+}
+
+.ui-datepicker tr:first-child td {
+    border-top: none !important;
+}
+
+.ui-datepicker tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* 날짜 칸 크기 조절 */
+.ui-datepicker table tbody tr td {
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 15px !important;
+    padding: 1 !important;
+}
+
+/* 헤더(이전/다음 버튼 영역) 크기 조절 */
+.ui-datepicker-header {
+    font-size: 11px;
+    padding: 2px 0;
+}
+/* 날짜 폰트 크기 */
+.ui-datepicker {
+    font-size: 11px;
+}
+
+/* 네비게이션(월/연도 선택) 폰트 크기 */
+.ui-datepicker-title {
+    font-size: 12px;
+}
+
+/* 요일(일~토) 폰트 크기 */
+.ui-datepicker th {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 날짜 숫자 크기 */
+.ui-datepicker td span,
+.ui-datepicker td a {
+    font-size: 11px;
+    padding: 2px;
+}
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', '맑은 고딕', Dotum, '돋움', sans-serif;
+}
+
+#side-menu { transform: translateX(-100%); transition: transform .25s; }
+#side-menu.is-open { transform: translateX(0); }
+
+#content { margin-left: 0; transition: margin-left .25s; }
+#content.is-shifted { margin-left: 200px; }
+
+
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>품목그룹등록</title>
+<style type="text/css">
+body {
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+  font-size: 12px;
+  margin: 0;
+  padding: 20px 24px;
+  color: #333;
+  box-sizing: border-box;
+}
+h1 {
+  font-size: 18px;
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #1B6EA3;
+  font-weight: 700;
+  color: #333;
+}
+h1 .title-cate {
+  color: #1B6EA3;
+  font-weight: 700;
+}
+table.form-tbl { width: 100%; max-width: 720px; border-collapse: collapse; }
+table.form-tbl th {
+  width: 120px;
+  text-align: left;
+  padding: 10px 8px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+table.form-tbl th,
+table.form-tbl td {
+  border: none;
+}
+table.form-tbl td { padding: 10px 6px; }
+table.form-tbl input[type="text"],
+table.form-tbl select {
+  box-sizing: border-box;
+  height: 32px;
+  border: 1px solid #bbb;
+  padding: 4px 8px;
+}
+table.form-tbl select.sel-class {
+  width: 100%;
+  max-width: 200px;
+}
+table.form-tbl input.inp-code {
+  width: 100%;
+  max-width: 200px;
+}
+table.form-tbl input.inp-cate {
+  width: 80%;
+  max-width: 320px;
+}
+.hint { font-size: 11px; color: #777; margin-top: 4px; }
+.btn-area { text-align: center; margin-top: 28px; }
+.btn-area button {
+  min-width: 90px;
+  height: 34px;
+  margin: 0 6px;
+  border: 1px solid #888;
+  background: #f5f5f5;
+  cursor: pointer;
+  font-size: 13px;
+}
+.btn-area button.primary {
+  background: #1B6EA3;
+  border-color: #1A6697;
+  color: #fff;
+  font-weight: bold;
+}
+</style>
+<script type="text/javascript">
+function onClassCdChange() {
+  var sel = document.forms['regForm'].class_cd;
+  if (!sel || !sel.value) return;
+  var cur = 'cate1';
+  if (sel.value === cur) return;
+  location.href = 'code_cate_regist.html?cate=' + encodeURIComponent(sel.value);
+}
+
+function trimInput(v) {
+  return String(v || '').replace(/\u3000/g, ' ').replace(/^\s+|\s+$/g, '');
+}
+
+function submitCodeCate() {
+  var f = document.forms['regForm'];
+  var code = trimInput(f.code.value);
+  var cate = trimInput(f.cate.value);
+  if (code === '') {
+    alert('ERP품목그룹코드를 입력하세요.');
+    f.code.focus();
+    return false;
+  }
+  if (code.length > 5) {
+    alert('ERP품목그룹코드는 5자리 이하로 입력하세요.');
+    f.code.focus();
+    return false;
+  }
+  if (!/^[0-9A-Za-z]+$/.test(code)) {
+    alert('ERP품목그룹코드는 영문·숫자만 입력할 수 있습니다.');
+    f.code.focus();
+    return false;
+  }
+  if (cate === '') {
+    alert('ERP품목그룹명을 입력하세요.');
+    f.cate.focus();
+    return false;
+  }
+  f.code.value = code;
+  f.cate.value = cate;
+  return true;
+}
+</script>
+</head>
+<body>
+<h1>품목그룹등록 : <span class="title-cate" id="title_cate_label">품목그룹1(CATE1)</span></h1>
+
+<form name="regForm" method="post" action="#" target="_self" onsubmit="return submitCodeCate();">
+  <input type="hidden" name="id" value="" />
+  <input type="hidden" name="reload_cate" value="cate1" />
+  <table class="form-tbl" border="0" cellpadding="0" cellspacing="0">
+    <tr>
+      <th>구분</th>
+      <td>
+        <select name="class_cd" class="sel-class" onchange="onClassCdChange();">
+          <option value="cate1" selected>품목그룹1(CATE1)</option>
+          <option value="cate2">품목그룹2(CATE2)</option>
+          <option value="cate3">품목그룹3(CATE3)</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <th>ERP품목그룹코드</th>
+      <td>
+        <input type="text" name="code" id="inp_code" class="inp-code" maxlength="5" value="" autocomplete="off" />
+        <div class="hint">ERP에서 넘어오는 품목그룹 코드 (최대 5자)</div>
+      </td>
+    </tr>
+    <tr>
+      <th>ERP품목그룹명</th>
+      <td>
+        <input type="text" name="cate" class="inp-cate" maxlength="50" value="" />
+        <div class="hint">ERP품목그룹명</div>
+      </td>
+    </tr>
+  </table>
+
+  <div class="btn-area">
+    <button type="button" onclick="window.close();">닫기</button>
+    <button type="submit" class="primary">저장</button>
+  </div>
+</form>
+</body>
+</html>

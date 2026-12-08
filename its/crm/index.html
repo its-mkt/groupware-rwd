@@ -1,0 +1,1164 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>CRM</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<!--<script type="text/javascript" src="../naver/js/jquery.min.js"></script>-->
+
+<link rel="stylesheet" href="http://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" media="all" />
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="http://code.jquery.com/ui/1.8.18/jquery-ui.min.js" type="text/javascript"></script>
+<script>
+<!--
+$(function() {
+        $( "#datepicker1, #datepicker2" ).datepicker({
+                dateFormat: 'yy-mm-dd',
+                prevText: '이전 달',
+                nextText: '다음 달',
+                monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                dayNames: ['일','월','화','수','목','금','토'],
+                dayNamesShort: ['일','월','화','수','목','금','토'],
+                dayNamesMin: ['일','월','화','수','목','금','토'],
+                showMonthAfterYear: true,
+                yearSuffix: '년'
+        });
+});
+//-->
+</script>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function openWin(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"openWin",'width=1320,height=1000,scrollbars=yes,status=no,top=10,left=' + window_left + '');
+}
+//-->
+</script>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function openWinB(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"openWin",'width=1500,height=1000,scrollbars=yes,status=no,top=10,left=' + window_left + '');
+}
+function changeSM(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"openWin",'width=500,height=300,scrollbars=yes,status=no,top=10,left=' + window_left + '');
+}
+//-->
+</script>
+
+<style>
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
+#topwrap { }
+#topwrap #topmenu { }
+#wrap { }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function checkBox(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"checkBoxWin",'width=600,height=500,scrollbars=yes,status=no,top=30,left=' + window_left + '');
+}
+
+function idxno_click(f)
+{
+        if(f.num.checked)
+        {
+                var str= document.viewForm.select_str.value;
+                str = f.num.value + "/" + str;
+                document.viewForm.select_str.value = str;
+
+		// 버튼색깔변경
+                let elem = document.getElementById('allbtn');
+                elem.style.backgroundColor="#ffc97b";
+        }
+        else // 체크해제시 해당 내용 제거 ( '/' 문자열 체크)
+        {
+                var str="";
+                var formno="";
+                var transnum_str="";
+                for (var i=0; i<document.forms.length; i++) // 본 다큐먼트의 모든 form의 길이를 의미함
+                {
+                        var formname = document.forms[i].name;
+                        var formname_str = formname.substring(0,13);
+                        if (formname_str == "custlist_form")
+                        {
+                                for (var j=0;j<document.forms[i].elements.length -1 ;j++)
+                                {
+                                        if (document.forms[i].elements[j].name == "num")
+                                        {
+                                                if (document.forms[i].elements["num"].checked == true)
+                                                {
+                                                        str = document.forms[i].elements["num"].value + "/" + str; // 현재 체크된 form만 다시 리스트 만듬
+                                                }
+                                        }
+                                }
+                        }
+                }
+                document.viewForm.select_str.value = str;
+
+		if(document.viewForm.select_str.value.length == 0) {
+			// 버튼컬러변경
+			let elem = document.getElementById('allbtn');
+			elem.style.backgroundColor="#ebebeb";
+		}
+        }
+}
+
+//선택한 상품을 삭제
+function deleteAll()
+{
+     var window_left = (screen.width-640)/2;
+     var window_top = (screen.height-480)/2;
+
+        if(document.viewForm.select_str.value=="") {
+                alert("검색할 업체명을 입력하세요.");
+        } else {
+                window.open('#' + document.viewForm.select_str.value + ' ','Plan','top='+window_top+',left='+window_left+',width=300, height=200');
+        }
+}
+
+
+//-->
+</script>
+
+<style>
+
+#notice_tbl { margin:0px 0px 0px 0px; }
+#notice_tbl thead th { text-align:center; font-family:'dotum',sans-serif; font-weight:700; color:#000; border-top:2px solid #0076bd; border-bottom:1px solid #bbb; border-left:1px solid #ccc; background:#F4F4F4; }
+#notice_tbl thead th:last-child { border-right:1px solid #ccc; }
+#notice_tbl thead th a { text-decoration:underline; color:#000000; text-underline-position: under; }
+#notice_tbl thead th a:hover { text-decoration:underline; color:#0076BD; }
+#notice_tbl tbody tr { height:35px;}
+#notice_tbl tbody td { padding-left:10px; border-bottom:1px solid #ddd; border-left:1px solid #ddd; color:#000;  }
+#notice_tbl tbody td:last-child { border-right:1px solid #ddd;  }
+#notice_tbl tbody td.center { text-align:center}
+#notice_tbl tbody td.num { font-family:'Lato',sans-serif; font-weight:700; color:#000; font-size:10pt;}
+#notice_tbl tbody td a.black { color:#000;}
+#notice_tbl tbody td a.black:hover,active { text-decoration: underline; text-decoration-position:under; }
+#notice_tbl tfoot td { border-bottom:1px solid #ccc; border-left:1px solid #ccc; height:50px; background:#b4fffe; font-size:14px; font-family:'Lato',sans-serif; text-align:center;}
+#notice_tbl tfoot td:last-child { border-right:1px solid #ccc;  }
+#notice_tbl tfoot td.left { text-align:left;padding-left:10px;}
+#notice_tbl tfoot td.right { text-align:right; padding-right:5px;}
+
+#keyword_table { border:0px solid #bbb; }
+#keyword_table select.sel { padding:5px 3px; border:1px solid #bbb; }
+#keyword_table input.selbtn { padding:5px 20px; border-radius:0px; background:#333333;border:1px solid #222; color:#eee;font-weight:bold;}
+#keyword_table input.selbtn:hover { background:#0076bd;color:#fff; border:1px solid #0f5985;}
+#keyword_table  a.title { font-size:32px; color:#4b4b4b; font-weight:700; }
+#keyword_table  a.seemanager { color:#0076bd; }
+#keyword_table  a.seemanager:hover { color:#000000; text-decoration:underline; text-underline-position: under; }
+#keyword_table  a.update { color:#666666; text-decoration:underline; text-underline-position:under; }
+#keyword_table  a.update:hover { color:#0076bd; }
+#keyword_table  a.rank { color:#666666; }
+#keyword_table  a.rank:hover { color:#0076bd; }
+#keyword_table  input#searchbox { height:27px; border:1px solid #bbb; padding-left:5px; }
+#keyword_table  input#searchbox:active,focus { border:1px solid #0076bd; color:#000; }
+a.round { color:#26A8E3; font-size:18px; }
+a.round:visited { color:#0076BD; }
+a.round:hover,active { color:#FF0000; font-weight:bold; }
+#keyword_table  a.ranking { display: inline-block; width:26px;height:22px;padding-top:4px; border:1px solid #0076bd; color:#fff; background:#26a8e3; border-radius:14px;  }
+a.pagenation { display:inline-block;border:1px solid #bbb;width:26px;height:22px; color:#888; padding-top:5px;}
+a.pagenation:hover,active { border:1px solid #bbb;color:#333; background:#EBEBEB;}
+a.pagenation_cur { display:inline-block;border:1px solid #bbb;width:26px;height:22px; color:#ff0000; padding-top:5px; }
+button#allbtn { border:1px solid #bbb; padding:3px 10px; font-family:'malgun gothic',sans-serif; font-size:12px;}
+button#allbtn:hover,active { color:#000; padding:3px 10px; }
+select#s_opt { border:1px solid #bbb; height:27px; }
+span#salesdata { border:1px solid #bbb; padding:3px 10px;  font-family:'malgun gothic',sans-serif; font-size:12px; background:#f0f0f0;}
+span#salesdata:hover,active { color:#000; font-weight:bold;}
+
+div.gocust { width:1700px; text-align:right; margin:5px auto; }
+div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5px 10px; }
+
+</style>
+
+<body>
+<div id="topwrap">
+        <div id="topmenu">
+                <ul>
+                <li style="width:70%; float:left; padding:8px 0px 8px 20px;">
+                        <a href="acc_log.html">*</a> &nbsp; <a href="../index.html">그룹웨어홈</a>
+                </li>
+                <li style="width:30%; float:right; text-align:right; padding:8px 10px 8px 0px">
+                                        정두빈님 &nbsp; &nbsp;
+                        <a href="#">로그아웃</a>
+                                </li>
+                </ul>
+        </div>
+</div>
+<div class="gocust">
+	<ul>
+	   <li style="width:49%;text-align:left;float:left;padding-top:9px">
+		<span>거래업체수 : 총 4,864개</span>
+	   </li>
+	   <li style="width:50%; text-align:right;float:right">
+                <a href="index.html" class="gocustomer">고객사</a>
+                <a href="sale_list.html" class="gocustomer">매출현황</a>
+                <a href="customer_sale_list.html" class="gocustomer">고객사별 매출정보</a>
+                <a href="#" class="gocustomer">고객사별 연간매출</a>
+                <a href="#" class="gocustomer">연도별 거래고객정보 <span style="color:red;font-weight:bold">&#9733;</span></a>
+                <a href="salesman_yearly.html" class="gocustomer">영업대표별 연간매출</a>
+	   </li>
+	</ul>
+</div>
+<div id="wrap">
+		    <table id="keyword_table" width="100%" border="0" cellpadding="0" cellspacing="0">
+			<colgroup>
+				<col width="50%" />
+				<col width="50%" />
+			</colgroup>
+                        <tr><td colspan="2" style="padding:0px 0px 20px 0px; text-align:center"><a href="index.html" class="title">고객사</a></td></tr>
+			<form name="cForm" action="index.html" method="post" enctype="multipart/form-data">
+			<tr><td width="60%">
+                                <a href="#">
+                                <img src="img/exel.jpg" border="0" width="20px">
+                                </a>
+
+				</td>
+				<td style="width:40%;text-align:right;padding-bottom:10px">
+				<select name="s_opt" id="s_opt">
+					<option value="">선택</option>
+					<option value="company">고객사</option>
+					<option value="salesman">영업대표</option>
+					<option value="address">영업장주소</option>
+				</select>
+				<input type="text" id="searchbox" name="s_con" size="12" placeholder="검색어" value="">
+				<input type="image" src="../naver/img/btn_search.png" alt="submit">
+				&nbsp; &nbsp;
+                                최종 업데이트된 날짜 : <font color="#0076bd">2026.12.07 19:43:56</font> &nbsp; &nbsp;
+			</td></tr>
+			</form>
+     <form name="viewForm" method="post">
+            <input type="hidden" name="select_str" value="">
+     </form>
+			<tr><td valign="top" colspan="2">
+				<table id="notice_tbl" width="1700px" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed">
+				<colgroup>
+					<col width="35px" />
+					<col width="60px" />
+					<col width="220px" />
+					<col width="80px" />
+                                        <col width="110px" />
+                                        <col width="80px" />
+					<col width="120px" />
+					<col width="120px" />
+					<col width="180px" />
+					<col width="100px" />
+                                        <col width="150px" />
+					<col />
+				</colgroup>
+				<thead>
+                                   <tr height="45">
+                                        <th>선택</th>
+                                        <th>번호</th>
+                                        <th><a href="index.html?orderby=company" class="order">고객사명</a></th>
+                                        <th>대표</th>
+                                        <th>고객사 담당</th>
+                                        <th>영업대표</th>
+                                        <th>전화번호</th>
+                                        <th>핸드폰</th>
+                                        <th>이메일</th>
+                                        <th>최종거래일</th>
+                                        <th><a href="index.html?orderby=wdate" class="order">최종등록/수정</a></th>
+                                        <th>주소</th>
+                                   </tr>
+				</thead>
+				<tbody>
+				<form name="custlist_form679" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="679" disabled></td>
+                                        <td class="center">4519</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플협회004&syear=2019&eyear=2026');">샘플협회004</a></td>
+                                        <td class="center">최하은</td>
+                                        <td>조구준</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플협회004');">임부은</a></td>
+                                        <td class="center">02-0000-0001</td>
+                                        <td class="center">010-0000-0002</td>
+                                        <td>user001@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2025-08-22</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 154</td>
+                                </tr>
+				</form>
+				<form name="custlist_form3306" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="3306" disabled></td>
+                                        <td class="center">4518</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업008&syear=2019&eyear=2026');">샘플기업008</a></td>
+                                        <td class="center">장파린</td>
+                                        <td></td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업008');">박카진</a></td>
+                                        <td class="center">010-0000-0003</td>
+                                        <td class="center"></td>
+                                        <td>user002@example.com</td>
+                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 387</td>
+                                </tr>
+				</form>
+				<form name="custlist_form2917" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="2917" disabled></td>
+                                        <td class="center">4517</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업011&syear=2019&eyear=2026');">샘플기업011</a></td>
+                                        <td class="center">임바빈</td>
+                                        <td></td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업011');">강오지</a></td>
+                                        <td class="center">02-0000-0004</td>
+                                        <td class="center"></td>
+                                        <td>user003@example.com</td>
+                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울 금천 서부샛길 606</td>
+                                </tr>
+				</form>
+				<form name="custlist_form2014" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="2014" disabled></td>
+                                        <td class="center">4516</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플협회001&syear=2019&eyear=2026');">샘플협회001</a></td>
+                                        <td class="center">조조린</td>
+                                        <td></td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플협회001');">박카진</a></td>
+                                        <td class="center">02-000-0005</td>
+                                        <td class="center"></td>
+                                        <td>user004@example.com</td>
+                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 863</td>
+                                </tr>
+				</form>
+				<form name="custlist_form8110" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="8110" disabled></td>
+                                        <td class="center">4515</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업097&syear=2019&eyear=2026');">샘플기업097</a></td>
+                                        <td class="center">박모아</td>
+                                        <td>최오하</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업097');">최로윤</a></td>
+                                        <td class="center"></td>
+                                        <td class="center">010-0000-0006</td>
+                                        <td>user005@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2026-11-14</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td></td>
+                                </tr>
+				</form>
+				<form name="custlist_form686" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="686" disabled></td>
+                                        <td class="center">4514</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플협회002&syear=2019&eyear=2026');">샘플협회002</a></td>
+                                        <td class="center">강바율</td>
+                                        <td>윤아연</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플협회002');">조파하</a></td>
+                                        <td class="center">010-0000-0007</td>
+                                        <td class="center">010-0000-0007</td>
+                                        <td>user006@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2023-12-11</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 561</td>
+                                </tr>
+				</form>
+				<form name="custlist_form5435" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="5435" disabled></td>
+                                        <td class="center">4513</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업004&syear=2019&eyear=2026');">샘플기업004</a></td>
+                                        <td class="center">정파아</td>
+                                        <td></td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업004');">김무윤</a></td>
+                                        <td class="center"></td>
+                                        <td class="center"></td>
+                                        <td>user007@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2019-06-12</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>경기 화성 양감면 정문송산로93번길 10-1 A,B동</td>
+                                </tr>
+				</form>
+				<form name="custlist_form8742" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="8742" disabled></td>
+                                        <td class="center">4512</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업009&syear=2019&eyear=2026');">샘플기업009</a></td>
+                                        <td class="center">임루인</td>
+                                        <td>임루인</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업009');">김무윤</a></td>
+                                        <td class="center">062-000-0008</td>
+                                        <td class="center"></td>
+                                        <td>user008@example.com</td>
+                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 864</td>
+                                </tr>
+				</form>
+				<form name="custlist_form11155" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="11155" disabled></td>
+                                        <td class="center">4511</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업070&syear=2019&eyear=2026');">샘플기업070</a></td>
+                                        <td class="center">최타율</td>
+                                        <td>조주온</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업070');">조파하</a></td>
+                                        <td class="center">062-000-0009</td>
+                                        <td class="center">010-0000-0010</td>
+                                        <td>user009@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2025-07-11</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 875</td>
+                                </tr>
+				</form>
+				<form name="custlist_form10247" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="10247" disabled></td>
+                                        <td class="center">4510</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업041&syear=2019&eyear=2026');">샘플기업041</a></td>
+                                        <td class="center">최보윤</td>
+                                        <td></td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업041');">박카진</a></td>
+                                        <td class="center">010-0000-0011</td>
+                                        <td class="center"></td>
+                                        <td>user010@example.com</td>
+                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>경남 창원 성산 상남로71 창원코아6층 (상남동)</td>
+                                </tr>
+				</form>
+				<form name="custlist_form10618" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="10618" disabled></td>
+                                        <td class="center">4509</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업121&syear=2019&eyear=2026');">샘플기업121</a></td>
+                                        <td class="center">최아온</td>
+                                        <td></td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업121');">김무윤</a></td>
+                                        <td class="center">063-000-0012</td>
+                                        <td class="center"></td>
+                                        <td>user011@example.com</td>
+                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>전북 익산 왕궁면 광암리 1371</td>
+                                </tr>
+				</form>
+				<form name="custlist_form9964" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="9964" disabled></td>
+                                        <td class="center">4508</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업098&syear=2019&eyear=2026');">샘플기업098</a></td>
+                                        <td class="center">임우수</td>
+                                        <td></td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업098');">박카진</a></td>
+                                        <td class="center">051-000-0013</td>
+                                        <td class="center"></td>
+                                        <td>user012@example.com</td>
+                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 621</td>
+                                </tr>
+				</form>
+				<form name="custlist_form4140" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="4140" disabled></td>
+                                        <td class="center">4507</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업099&syear=2019&eyear=2026');">샘플기업099</a></td>
+                                        <td class="center">조카하</td>
+                                        <td>윤누솔</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업099');">조파하</a></td>
+                                        <td class="center">010-0000-0014</td>
+                                        <td class="center">010-0000-0014</td>
+                                        <td>user013@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2025-02-20</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 641</td>
+                                </tr>
+				</form>
+				<form name="custlist_form11055" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="11055" disabled></td>
+                                        <td class="center">4506</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업135&syear=2019&eyear=2026');">샘플기업135</a></td>
+                                        <td class="center">최오윤</td>
+                                        <td>최오윤 대표</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업135');">강오지</a></td>
+                                        <td class="center">063-000-0015</td>
+                                        <td class="center">010-0000-0016</td>
+                                        <td>user014@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2023-05-23</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 501</td>
+                                </tr>
+				</form>
+				<form name="custlist_form8548" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="8548" disabled></td>
+                                        <td class="center">4505</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업100&syear=2019&eyear=2026');">샘플기업100</a></td>
+                                        <td class="center">임하민</td>
+                                        <td></td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업100');">임나수</a></td>
+                                        <td class="center">063-000-0017</td>
+                                        <td class="center">063-000-0017</td>
+                                        <td>user015@example.com</td>
+                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>전북 군산 산단남북로154-19</td>
+                                </tr>
+				</form>
+				<form name="custlist_form8546" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="8546" disabled></td>
+                                        <td class="center">4504</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업122&syear=2019&eyear=2026');">샘플기업122</a></td>
+                                        <td class="center">이우하</td>
+                                        <td></td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업122');">김무윤</a></td>
+                                        <td class="center"></td>
+                                        <td class="center"></td>
+                                        <td>user016@example.com</td>
+                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 928</td>
+                                </tr>
+				</form>
+				<form name="custlist_form8575" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="8575" disabled></td>
+                                        <td class="center">4503</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업071&syear=2019&eyear=2026');">샘플기업071</a></td>
+                                        <td class="center">강우현</td>
+                                        <td></td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업071');">박카진</a></td>
+                                        <td class="center">063-000-0018</td>
+                                        <td class="center"></td>
+                                        <td>user017@example.com</td>
+                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>전북 전주 덕진 금암 708-16</td>
+                                </tr>
+				</form>
+				<form name="custlist_form10174" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="10174" disabled></td>
+                                        <td class="center">4502</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업101&syear=2019&eyear=2026');">샘플기업101</a></td>
+                                        <td class="center">박주서</td>
+                                        <td>박가서</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업101');">김무윤</a></td>
+                                        <td class="center">055-000-0019</td>
+                                        <td class="center">010-0000-0020</td>
+                                        <td>user018@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2023-05-30</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 719</td>
+                                </tr>
+				</form>
+				<form name="custlist_form10489" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="10489" disabled></td>
+                                        <td class="center">4501</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업102&syear=2019&eyear=2026');">샘플기업102</a></td>
+                                        <td class="center">박다결</td>
+                                        <td>이나빈</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업102');">임부은</a></td>
+                                        <td class="center"></td>
+                                        <td class="center">010-0000-0021</td>
+                                        <td>user019@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2024-02-20</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 728</td>
+                                </tr>
+				</form>
+				<form name="custlist_form7283" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="7283" disabled></td>
+                                        <td class="center">4500</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플재단002&syear=2019&eyear=2026');">샘플재단002</a></td>
+                                        <td class="center">박사솔</td>
+                                        <td></td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플재단002');">최로윤</a></td>
+                                        <td class="center">033-000-0022</td>
+                                        <td class="center"></td>
+                                        <td>user020@example.com</td>
+                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 337</td>
+                                </tr>
+				</form>
+				<form name="custlist_form2982" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="2982" disabled></td>
+                                        <td class="center">4499</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업104&syear=2019&eyear=2026');">샘플기업104</a></td>
+                                        <td class="center">윤로서</td>
+                                        <td>김가지</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업104');">김무윤</a></td>
+                                        <td class="center">02-0000-0023</td>
+                                        <td class="center">010-0000-0024</td>
+                                        <td>user021@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2026-04-13</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 497</td>
+                                </tr>
+				</form>
+				<form name="custlist_form5856" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="5856" disabled></td>
+                                        <td class="center">4498</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플연구원002&syear=2019&eyear=2026');">샘플연구원002</a></td>
+                                        <td class="center">최차온</td>
+                                        <td>윤루진</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플연구원002');">임부은</a></td>
+                                        <td class="center"></td>
+                                        <td class="center">010-0000-0025</td>
+                                        <td>user022@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2026-06-17</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 720</td>
+                                </tr>
+				</form>
+				<form name="custlist_form9532" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="9532" disabled></td>
+                                        <td class="center">4497</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업012&syear=2019&eyear=2026');">샘플기업012</a></td>
+                                        <td class="center">박도인</td>
+                                        <td>장수율 샘플연구원005</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업012');">김무윤</a></td>
+                                        <td class="center">054-000-0026</td>
+                                        <td class="center">010-0000-0027</td>
+                                        <td>user023@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2022-12-12</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 874</td>
+                                </tr>
+				</form>
+				<form name="custlist_form4629" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="4629" disabled></td>
+                                        <td class="center">4496</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업103&syear=2019&eyear=2026');">샘플기업103</a></td>
+                                        <td class="center">이부하</td>
+                                        <td>조가온</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업103');">임부은</a></td>
+                                        <td class="center">032-000-0028</td>
+                                        <td class="center">010-0000-0029</td>
+                                        <td>user024@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2026-11-09</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 558</td>
+                                </tr>
+				</form>
+				<form name="custlist_form11138" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="11138" disabled></td>
+                                        <td class="center">4495</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업013&syear=2019&eyear=2026');">샘플기업013</a></td>
+                                        <td class="center">윤나아</td>
+                                        <td>장마하</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업013');">조파하</a></td>
+                                        <td class="center">02-0000-0030</td>
+                                        <td class="center">010-0000-0031</td>
+                                        <td>user025@example.com</td>
+                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 138</td>
+                                </tr>
+				</form>
+				<form name="custlist_form684" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="684" disabled></td>
+                                        <td class="center">4494</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플연구원004&syear=2019&eyear=2026');">샘플연구원004</a></td>
+                                        <td class="center">조무담</td>
+                                        <td>장자지</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플연구원004');">임부은</a></td>
+                                        <td class="center">010-0000-0032</td>
+                                        <td class="center">010-0000-0032</td>
+                                        <td>user026@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2025-12-24</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td></td>
+                                </tr>
+				</form>
+				<form name="custlist_form9584" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="9584" disabled></td>
+                                        <td class="center">4493</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플연구원001&syear=2019&eyear=2026');">샘플연구원001</a></td>
+                                        <td class="center">성하</td>
+                                        <td>이청환 샘플연구원005</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플연구원001');">최로윤</a></td>
+                                        <td class="center">0538193120</td>
+                                        <td class="center">01028408600</td>
+                                        <td>user027@example.com</td>
+                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 121</td>
+                                </tr>
+				</form>
+				<form name="custlist_form6085" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="6085" disabled></td>
+                                        <td class="center">4492</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플재단001&syear=2019&eyear=2026');">샘플재단001</a></td>
+                                        <td class="center">강하연</td>
+                                        <td>윤타설</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플재단001');">임부은</a></td>
+                                        <td class="center"></td>
+                                        <td class="center">010-0000-0033</td>
+                                        <td>user028@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2025-06-05</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 291</td>
+                                </tr>
+				</form>
+				<form name="custlist_form4362" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="4362" disabled></td>
+                                        <td class="center">4491</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업005&syear=2019&eyear=2026');">샘플기업005</a></td>
+                                        <td class="center">이추빈</td>
+                                        <td>정마담</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업005');">조파하</a></td>
+                                        <td class="center">02-0000-0034</td>
+                                        <td class="center">01066697949</td>
+                                        <td>user029@example.com</td>
+                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 594</td>
+                                </tr>
+				</form>
+				<form name="custlist_form8586" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="8586" disabled></td>
+                                        <td class="center">4490</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플기업014&syear=2019&eyear=2026');">샘플기업014</a></td>
+                                        <td class="center">최누지</td>
+                                        <td>박수설</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플기업014');">임나수</a></td>
+                                        <td class="center">063-000-0035</td>
+                                        <td class="center">010-0000-0036</td>
+                                        <td>user030@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2020-08-24</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 954</td>
+                                </tr>
+				</form>
+				<form name="custlist_form4355" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="4355" disabled></td>
+                                        <td class="center">4489</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=샘플연구원003&syear=2019&eyear=2026');">샘플연구원003</a></td>
+                                        <td class="center">장가윤</td>
+                                        <td>박진양 전문위원</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=샘플연구원003');">김무윤</a></td>
+                                        <td class="center">031-000-0037</td>
+                                        <td class="center">010-0000-0038</td>
+                                        <td>user031@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2022-12-01</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>경기 성남 분당 하오개로 323(운중동)</td>
+                                </tr>
+				</form>
+				<form name="custlist_form11652" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="11652" disabled></td>
+                                        <td class="center">4488</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주) M*N (엠앤엔)&syear=2019&eyear=2026');">(주)샘플기업105 (엠앤엔)</a></td>
+                                        <td class="center">이누윤</td>
+                                        <td>이누윤</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주) M*N (엠앤엔)');">임나수</a></td>
+                                        <td class="center">010-0000-0039</td>
+                                        <td class="center">010-0000-0039</td>
+                                        <td>user032@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2021-02-03</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 714</td>
+                                </tr>
+				</form>
+				<form name="custlist_form3800" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="3800" disabled></td>
+                                        <td class="center">4487</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업030&syear=2019&eyear=2026');">(주)샘플기업030</a></td>
+                                        <td class="center">허영구</td>
+                                        <td>최루빈</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업030');">장구현</a></td>
+                                        <td class="center"></td>
+                                        <td class="center">010-0000-0040</td>
+                                        <td>user033@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2026-01-30</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 999</td>
+                                </tr>
+				</form>
+				<form name="custlist_form5337" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="5337" disabled></td>
+                                        <td class="center">4486</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업015&syear=2019&eyear=2026');">(주)샘플기업015</a></td>
+                                        <td class="center">도정국</td>
+                                        <td>강라진</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업015');">임나수</a></td>
+                                        <td class="center">02-000-0041</td>
+                                        <td class="center">02-000-0041</td>
+                                        <td>user034@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2020-10-23</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 237</td>
+                                </tr>
+				</form>
+				<form name="custlist_form12345" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="12345" disabled></td>
+                                        <td class="center">4485</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업123&syear=2019&eyear=2026');">(주)샘플기업123</a></td>
+                                        <td class="center"></td>
+                                        <td>임차민</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업123');">임나수</a></td>
+                                        <td class="center">043-000-0042</td>
+                                        <td class="center">010-0000-0043</td>
+                                        <td>user035@example.com</td>
+                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td class="center">2026.11.12 15:30:27</td>
+                                        <td>서울특별시 샘플구 샘플로 536</td>
+                                </tr>
+				</form>
+				<form name="custlist_form701" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="701" disabled></td>
+                                        <td class="center">4484</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업042&syear=2019&eyear=2026');">(주)샘플기업042</a></td>
+                                        <td class="center">김경선 외</td>
+                                        <td>이차준</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업042');">장구현</a></td>
+                                        <td class="center"></td>
+                                        <td class="center">010-0000-0044</td>
+                                        <td>user036@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2026-01-29</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 638</td>
+                                </tr>
+				</form>
+				<form name="custlist_form7134" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="7134" disabled></td>
+                                        <td class="center">4483</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업124&syear=2019&eyear=2026');">(주)샘플기업124</a></td>
+                                        <td class="center">장사하</td>
+                                        <td>장사하</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업124');">조도하</a></td>
+                                        <td class="center"></td>
+                                        <td class="center">010-0000-0045</td>
+                                        <td>user037@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2026-09-30</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td></td>
+                                </tr>
+				</form>
+				<form name="custlist_form6790" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="6790" disabled></td>
+                                        <td class="center">4482</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업106&syear=2019&eyear=2026');">(주)샘플기업106</a></td>
+                                        <td class="center">임나수</td>
+                                        <td>박조아</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업106');">조파하</a></td>
+                                        <td class="center">010-0000-0046</td>
+                                        <td class="center">010-0000-0046</td>
+                                        <td>user038@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2025-06-24</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 379</td>
+                                </tr>
+				</form>
+				<form name="custlist_form6324" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="6324" disabled></td>
+                                        <td class="center">4481</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업043&syear=2019&eyear=2026');">(주)샘플기업043</a></td>
+                                        <td class="center">최하율</td>
+                                        <td>이오은</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업043');">김무윤</a></td>
+                                        <td class="center">02-000-0047</td>
+                                        <td class="center">010-0000-0048</td>
+                                        <td>user039@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2026-05-26</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 303</td>
+                                </tr>
+				</form>
+				<form name="custlist_form6556" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="6556" disabled></td>
+                                        <td class="center">4480</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업044&syear=2019&eyear=2026');">(주)샘플기업044</a></td>
+                                        <td class="center">허훈</td>
+                                        <td>강승진 실장님</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업044');">조파하</a></td>
+                                        <td class="center">028840620</td>
+                                        <td class="center">01087603217</td>
+                                        <td>user040@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2024-11-11</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 591</td>
+                                </tr>
+				</form>
+				<form name="custlist_form10175" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="10175" disabled></td>
+                                        <td class="center">4479</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업125&syear=2019&eyear=2026');">(주)샘플기업125</a></td>
+                                        <td class="center">임누인</td>
+                                        <td>최문구</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업125');">임나수</a></td>
+                                        <td class="center">010-0000-0049</td>
+                                        <td class="center">010-0000-0049</td>
+                                        <td>user041@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2025-11-10</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 972</td>
+                                </tr>
+				</form>
+				<form name="custlist_form7004" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="7004" disabled></td>
+                                        <td class="center">4478</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업045&syear=2019&eyear=2026');">(주)샘플기업045</a></td>
+                                        <td class="center">임호담</td>
+                                        <td>김자결</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업045');">임나수</a></td>
+                                        <td class="center">031-000-0050~4</td>
+                                        <td class="center">010-0000-0051</td>
+                                        <td>user042@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2020-12-04</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 306</td>
+                                </tr>
+				</form>
+				<form name="custlist_form11706" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="11706" disabled></td>
+                                        <td class="center">4477</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업046&syear=2019&eyear=2026');">(주)샘플기업046</a></td>
+                                        <td class="center">장카지</td>
+                                        <td>이상훈 연구소장</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업046');">김모진</a></td>
+                                        <td class="center"></td>
+                                        <td class="center">010-0000-0052</td>
+                                        <td>user043@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2026-06-26</td>
+                                        <td class="center">2026.06.26 16:43:25</td>
+                                        <td>서울특별시 샘플구 샘플로 862</td>
+                                </tr>
+				</form>
+				<form name="custlist_form3326" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="3326" disabled></td>
+                                        <td class="center">4476</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업072&syear=2019&eyear=2026');">(주)샘플기업072</a></td>
+                                        <td class="center">윤보민</td>
+                                        <td>강숭구</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업072');">장구현</a></td>
+                                        <td class="center"></td>
+                                        <td class="center">010-0000-0053</td>
+                                        <td>user044@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2026-01-29</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 539</td>
+                                </tr>
+				</form>
+				<form name="custlist_form761" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="761" disabled></td>
+                                        <td class="center">4475</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업047&syear=2019&eyear=2026');">(주)샘플기업047</a></td>
+                                        <td class="center">조모빈</td>
+                                        <td>조모빈</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업047');">임나수</a></td>
+                                        <td class="center">010-0000-0054</td>
+                                        <td class="center">010-0000-0054</td>
+                                        <td>user045@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2024-12-06</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 925</td>
+                                </tr>
+				</form>
+				<form name="custlist_form3211" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="3211" disabled></td>
+                                        <td class="center">4474</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업107&syear=2019&eyear=2026');">(주)샘플기업107</a></td>
+                                        <td class="center">박수서</td>
+                                        <td>장주윤 이사</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업107');">임로솔</a></td>
+                                        <td class="center">031-000-0055</td>
+                                        <td class="center">010-0000-0056</td>
+                                        <td>user046@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2025-07-31</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 980</td>
+                                </tr>
+				</form>
+				<form name="custlist_form1674" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="1674" disabled></td>
+                                        <td class="center">4473</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업019&syear=2019&eyear=2026');">(주)샘플기업019</a></td>
+                                        <td class="center">윤하서</td>
+                                        <td>윤하서</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업019');">임나수</a></td>
+                                        <td class="center">02-000-0057</td>
+                                        <td class="center">010-0000-0058</td>
+                                        <td>user047@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2019-11-12</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 852</td>
+                                </tr>
+				</form>
+				<form name="custlist_form8135" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="8135" disabled></td>
+                                        <td class="center">4472</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업073&syear=2019&eyear=2026');">(주)샘플기업073</a></td>
+                                        <td class="center">이아준</td>
+                                        <td>정도수</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업073');">임나수</a></td>
+                                        <td class="center">010-0000-0059</td>
+                                        <td class="center">010-0000-0059</td>
+                                        <td>user048@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2026-11-24</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 955</td>
+                                </tr>
+				</form>
+				<form name="custlist_form2227" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="2227" disabled></td>
+                                        <td class="center">4471</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업074&syear=2019&eyear=2026');">(주)샘플기업074</a></td>
+                                        <td class="center">조조민</td>
+                                        <td>정무민</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업074');">임나수</a></td>
+                                        <td class="center">02-000-0060</td>
+                                        <td class="center">010-0000-0061</td>
+                                        <td>user049@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2022-03-03</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 516</td>
+                                </tr>
+				</form>
+				<form name="custlist_form2584" method="post" action="">
+				<tr>
+                <td><input type="checkbox" name="num" value="2584" disabled></td>
+                                        <td class="center">4470</td>
+                                        <td><a href="javascript:openWinB('./thecompany_ym_trade.php?company=(주)샘플기업020&syear=2019&eyear=2026');">(주)샘플기업020</a></td>
+                                        <td class="center">강나진</td>
+                                        <td>강나진</td>
+                                        <td class="center"><a href="javascript:changeSM('./changeSM.php?company=(주)샘플기업020');">임로솔</a></td>
+                                        <td class="center">070-0000-0062</td>
+                                        <td class="center">010-0000-0063</td>
+                                        <td>user050@example.com</td>
+                                        <td class="center" style="color:#0076bd;">2025-04-30</td>
+                                        <td class="center">2026.06.24 13:58:40</td>
+                                        <td>서울특별시 샘플구 샘플로 619</td>
+                                </tr>
+				</form>
+				</tbody>
+                                </table>
+                            </td></tr>
+                        <tr><td colspan="2" height="15"></td></tr>
+                   	<tr>  <!-- 헤드 제목 컬럼 임 -->
+                     		<td colspan="2">
+                       			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+                         			<tr>
+                           			<td height="25">
+                             				<div align="center">
+ <a href='#' class='pagenation_cur'>1</a>  <a href='index.html?mode=&s_opt=&s_con=&page=2' class='pagenation'>2</a>  <a href='index.html?mode=&s_opt=&s_con=&page=3' class='pagenation'>3</a>  <a href='index.html?mode=&s_opt=&s_con=&page=4' class='pagenation'>4</a>  <a href='index.html?mode=&s_opt=&s_con=&page=5' class='pagenation'>5</a>  <a href='index.html?mode=&s_opt=&s_con=&page=6' class='pagenation'>6</a>  <a href='index.html?mode=&s_opt=&s_con=&page=7' class='pagenation'>7</a>  <a href='index.html?mode=&s_opt=&s_con=&page=8' class='pagenation'>8</a>  <a href='index.html?mode=&s_opt=&s_con=&page=9' class='pagenation'>9</a>  <a href='index.html?mode=&s_opt=&s_con=&page=10' class='pagenation'>10</a>    <a href='index.html?mode=&s_opt=&s_con=&page=11'><img src='../image/btn/btn_next_go.gif' border='0' align='absmiddle'></a>  <a href='index.html?mode=&s_opt=&s_con=&page=90'><img src='../image/btn/btn_last_go.gif' border='0' align='absmiddle'></a>                             				</div>
+                           			</td>
+                         			</tr>
+						<tr><td height="20"></td></tr>
+                       			</table>
+                     		</td>
+                   	</tr>
+		</table>
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:1px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:center">
+	<table width="100%"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:center">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="100%">
+		<table width="100%" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="30%" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
+				<td width="70%" valign="top" align="center">
+					<table width="100%" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

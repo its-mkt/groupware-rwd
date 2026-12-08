@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<link type="text/css" rel="stylesheet" href="css/style.css" />
+<link type="text/css" rel="stylesheet" href="css/inner_style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/pretendard.css">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@300..800&family=Bebas+Neue&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Noto+Sans+KR:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/earlyaccess/nanumgothic.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+<!-- jQuery UI Timepicker Addon 추가 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.js"></script>
+<script>
+$(function() {
+    $("#datepicker1, #datepicker2").datepicker({
+        dateFormat: 'yy-mm-dd',
+        controlType: 'select', // 드롭다운으로 시간 선택
+        oneLine: true, // 한 줄로 표시
+        prevText: '이전 달',
+        nextText: '다음 달',
+        monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        dayNames: ['일','월','화','수','목','금','토'],
+        dayNamesShort: ['일','월','화','수','목','금','토'],
+        dayNamesMin: ['일','월','화','수','목','금','토'],
+        showMonthAfterYear: true,
+        yearSuffix: '년'
+    });
+});
+</script>
+<style>
+/* 전체 달력 크기 조절 */
+.ui-datepicker {
+    width: 180px; /* 달력 전체 크기 조절 */
+    font-size: 11px; /* 폰트 크기 조절 */
+}
+
+.ui-datepicker table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* 각 테두리에서 겹치는 부분을 제거 */
+.ui-datepicker td:first-child {
+    border-left: none !important;
+}
+
+.ui-datepicker td:last-child {
+    border-right: none !important;
+}
+
+.ui-datepicker tr:first-child td {
+    border-top: none !important;
+}
+
+.ui-datepicker tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* 날짜 칸 크기 조절 */
+.ui-datepicker table tbody tr td {
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 15px !important;
+    padding: 1 !important;
+}
+
+/* 헤더(이전/다음 버튼 영역) 크기 조절 */
+.ui-datepicker-header {
+    font-size: 11px;
+    padding: 2px 0;
+}
+/* 날짜 폰트 크기 */
+.ui-datepicker {
+    font-size: 11px;
+}
+
+/* 네비게이션(월/연도 선택) 폰트 크기 */
+.ui-datepicker-title {
+    font-size: 12px;
+}
+
+/* 요일(일~토) 폰트 크기 */
+.ui-datepicker th {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 날짜 숫자 크기 */
+.ui-datepicker td span,
+.ui-datepicker td a {
+    font-size: 11px;
+    padding: 2px;
+}
+
+</style>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+}
+</style>
+<body>
+<style>
+    body {
+        font-family: 'Noto Sans KR', sans-serif;
+        background-color: #FFFFFF;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+#headtitle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;  /* 기존 설정 유지 */
+    margin: 0px;
+    padding: 10px;
+    font-family: 'Noto Sans KR', sans-serif !important;
+    font-size: 14px;
+    font-weight: bold;
+    outline: none;
+    background: #F4F4F4;
+    border-bottom: 1px solid #ebebeb;
+}
+
+#headtitle ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;  /* ?? 세로 중앙 정렬 추가 */
+    width: 100%;
+}
+
+#headtitle li {
+    display: flex;  /* ?? Flex 추가 */
+    align-items: center;  /* ?? 세로 중앙 정렬 */
+    padding: 0px 5px 5px;
+}
+
+#headtitle li.left {
+    justify-content: flex-start;
+}
+
+#headtitle li.right {
+    margin-left: auto;
+    display: flex;   /* ?? Flex 추가 */
+    align-items: center;  /* ?? 세로 중앙 정렬 */
+}
+
+/* 부모 컨테이너 전체 중앙 정렬 */
+.page-container {
+  display: flex;
+  justify-content: center;  /* 수평 중앙 정렬 */
+  align-items: center;      /* 수직 중앙 정렬 */
+  width: 100%;              /* 전체 너비 */
+  padding:0px 0px 3px;
+  box-sizing: border-box;
+}
+
+/* select 기본 스타일 수정 */
+.custom-select {
+    appearance: none; /* 기본 UI 제거 */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: white;
+    border: 1px solid #d0d0d0;
+    //border-radius: 3px;
+    padding: 2px 30px 2px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    width: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 5"><polygon fill="gray" points="2,0 4,2 0,2"/><polygon fill="gray" points="2,5 0,3 4,3"/></svg>'); /* 양쪽 화살표 */
+    background-repeat: no-repeat;
+    background-position: right 10px center; /* 위치 조정 */
+    background-size: 7px;
+	line-height:1.1;
+	height:18px;
+}
+
+/* select 옵션 줄 간격 조정 */
+.custom-select option {
+    padding: 2px 10px; /* ? 옵션 내부 여백 조정 */
+    line-height: 1.2; /* ? 옵션 줄 간격 줄이기 */
+    font-size: 12px; /* ? 폰트 크기 조정 (선택 사항) */
+}
+
+/* select focus 시 스타일 */
+.custom-select:focus {
+    border-color: #0076bd;
+    outline: none;
+	line-height:12px;
+}
+
+/* 버튼 그룹 스타일 */
+.button-container {
+  display: flex;
+  align-items: center;
+  gap: 2px;  /* 버튼 간 간격 */
+}
+
+   .button-container .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 26px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: normal;
+      cursor: pointer;
+      text-decoration: none;
+      margin: 0px 5px 3px; /* 버튼 간 간격 */
+      transition: background-color 0.3s, color 0.3s;
+      border: 1px solid transparent;
+        border-radius:none;
+    }
+
+    /* 저장 버튼 스타일 */
+    .button-container .save-button {
+      background-color: #2992eb;
+      border-color: #258de4;
+        border-radius:0;
+    }
+
+    .button-container .save-button:hover {
+      background-color: #126ebc;
+        border-color:#0f62a8;
+    }
+
+    .button-container .save-button::before {
+      content: "\2714"; /* 체크 마크 */
+      font-size: 13px;
+      margin-right: 5px;
+    }
+
+    /* 취소 버튼 스타일 */
+    .button-container .close-button {
+      background-color: #FFFFFF; /* 기본 밝은 회색 */
+      color: #666; /* 기본 글자 색상 */
+      border: 1px solid #bbb;
+        border-radius:0;
+    }
+
+    .button-container .close-button:hover {
+      background-color: #DD3300; /* 마우스 오버 시 어두운 회색 */
+      border: 1px solid #BB2200;
+      color: #FFF; /* 마우스 오버 시 글자 색상 흰색 */
+    }
+
+    .button-container .close-button::before {
+      content: "\2716"; /* X 마크 (유니코드) */
+      font-size: 13px;
+      margin-right: 5px;
+    }
+
+
+    #act_wForm {
+        width: 99%;
+        max-width: 1500px;
+        min-width: 600px;
+        margin: 10px auto;
+        background: #fff;
+        padding: 0px 15px 10px;
+    }
+
+    /* 한 줄 최대 4개 아이템, 20px 간격 */
+    .form-row {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 15px;
+        margin-bottom: 10px;
+    }
+
+/* input-group: input과 아이콘을 함께 정렬 */
+.input-group {
+    display: flex;
+    align-items: center;
+    width: 100%;
+	position: relative;
+}
+
+/* input 스타일 (너비 자동 조정) */
+.input-group input {
+    flex: 1;
+    border: 1px solid #bbb;
+    padding-right: 35px; /* 아이콘과 겹치지 않도록 오른쪽 여백 추가 */
+	background-color:#FFF6E6;
+}
+
+input.form-control {
+    border-radius: 0px;
+    box-shadow: none; /* 기본적으로 그림자 제거 */
+}
+
+input:focus.form-control {
+    border: 1px solid #2992eb;
+    outline: none;
+    box-shadow: none !important; /* 클릭 시 그림자 제거 */
+}
+/* 아이콘 버튼 스타일 */
+.icon-btn {
+    width: 36px;
+    height: 32px;
+	font-size:12px;
+    background: #e1e3e1;
+    border: 1px solid #bbb;
+    border-left: none; /* 왼쪽 경계선 제거하여 자연스러운 연결 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.icon-btn i {
+    color: #555;
+}
+
+    /* 비율 설정 */
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        height: 32px;
+        padding: 5px;
+        border: 1px solid #d0d0d0;
+        font-size: 12px;
+	background-color:#FFF6E6;
+    }
+
+    .form-group input:focus, 
+    .form-group select:focus {
+        border: 1px solid #2992eb;
+        outline: none;
+    }
+
+    .form-group label {
+        font-weight: bold;
+        color: #d9534f;
+        font-size: 12px;
+        display: block;
+        margin-bottom: 5px;
+    }
+    .form-group label.black {
+        font-weight: normal;
+        color: #444444;
+        font-size: 12px;
+        display: block;
+        margin-bottom: 5px;
+    }
+    .form-group label.blue {
+        font-weight: bold;
+        color: #2992eb;
+    }
+
+
+/* 활동 내용 영역 (100% 너비 유지, 부모 요소를 초과하지 않도록 설정) */
+#descript {
+    width: calc(100% - 2px);  /* 844px 는 괜찮음. 부모 요소의 전체 너비에 맞춤 */
+    max-width: 600px; /* 부모 요소보다 커지지 않도록 제한 */
+    min-width: 200px;  /* 최소 너비 설정 */
+	height:120px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-top: 5px;
+    resize: none;  /* 크기 조정 비활성화 */
+    overflow: hidden;  /* 초과 내용 숨김 */
+    box-sizing: border-box; /* padding 포함한 너비 조절 */
+	font-size:12px;
+}
+
+#descript:hover,active,focus {
+	outline:none;
+	border:1px solid #2992eb;
+}
+#descript:focus:not(:hover) { // focus있는 영역에서 마우스 밖으로 옮겼을때 효과
+	outline:none;
+	border:1px solid #2992eb;
+}
+
+    /* 버튼 컨테이너 */
+    .button-container {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 10px;
+    }
+
+    .button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 80px;
+        height: 36px;
+        color: #fff;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 3px;
+        transition: background 0.3s;
+        margin-left: 10px;
+    }
+
+    .save-button {
+        background-color: #2992eb;
+        border: 1px solid #258de4;
+    }
+
+    .save-button:hover {
+        background-color: #126ebc;
+    }
+
+    .close-button {
+        background-color: #888;
+        border: 1px solid #666;
+    }
+
+    .close-button:hover {
+        background-color: #666;
+    }
+
+    /* 반응형 설정 */
+    @media (max-width: 768px) {
+        .form-row {
+            flex-direction: column;
+        }
+        .form-group {
+            margin-right: 0;
+            margin-bottom: 10px;
+        }
+    }
+</style>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="headtitle"> <ul><li class="left"> &nbsp; 항목설명 신규등록</li>
+        <li class="right">
+        </li>
+        </ul>
+</div>
+
+<form name="actForm" method="post" action="#" autocomplete="on" enctype="multipart/form-data">
+    <div id="act_wForm">
+        <!-- 첫 번째 줄 -->
+        <div class="form-row">
+            <div class="form-group">
+                <label>기능(메뉴)을 선택하세요</label>
+                <select class="custom-select" name="app_name" id="app_name" onchange="updateItemOptions()">
+                    <option value="">선택</option>
+                    <option value="영업기회">영업기회</option>
+                    <option value="활동정보">활동정보</option>
+                    <option value="고객사정보">고객사정보</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>항목이름</label>
+                <select class="custom-select" name="item_name" id="item_name">
+                    <option value="">선택</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 다섯 번째 줄 (활동 내용) -->
+        <div class="form-group full">
+            <label>항목입력형식</label>
+            <div class="editor-container">
+                <textarea id="descript" class="editor-box" name="descript"></textarea>
+            </div>
+        </div>
+        <div class="button-container">
+            <button type="button" class="button close-button" onclick="window.close();">취소</button>
+            <button type="button" class="button save-button" onclick="validateAndSubmit();">저장</button>
+        </div>
+    </div>
+</form>
+
+<script>
+function updateItemOptions() {
+    const appSelect = document.getElementById("app_name");
+    const itemSelect = document.getElementById("item_name");
+    const selectedApp = appSelect.value;
+
+    // 기존 옵션 제거
+    itemSelect.innerHTML = '<option value="">선택</option>';
+
+    // "영업기회"에 해당하는 옵션 설정
+    if (selectedApp === "영업기회") {
+        const options = [
+            { text: "영업기회명 ①", value: "sc,영업기회,1,영업기회 제목" },
+            { text: "종목 ②", value: "sc,영업기회,2,종목" },
+            { text: "사업문야 ③", value: "sc,영업기회,3,사업 아이템" },
+            { text: "종료/보류 사유 ④", value: "sc,영업기회,4,종료/보류 사유" },
+            { text: "메모 ⑤", value: "sc,영업기회,5,메모" }
+        ];
+
+        options.forEach(opt => {
+            const option = document.createElement("option");
+            option.value = opt.value;
+            option.text = opt.text;
+            itemSelect.appendChild(option);
+        });
+    } else if(selectedApp === "활동정보") {
+        const options = [
+            { text: "활동정보 제목 ①", value: "act,활동정보,1,활동정보 제목" },
+            { text: "영업단계수정사유 ②", value: "act,활동정보,2,종료/보류/포기 사유" },
+            { text: "활동정보 상세입력 ③", value: "act,활동정보,3,상세활동정보" }
+        ];
+
+        options.forEach(opt => {
+            const option = document.createElement("option");
+            option.value = opt.value;
+            option.text = opt.text;
+            itemSelect.appendChild(option);
+        });
+    } else if(selectedApp === "고객사정보") {
+        const options = [
+            { text: "종목 ①", value: "cust,고객사정보,1,종목" },
+            { text: "사업분야 ②", value: "cust,고객사정보,2,사업분야" }
+        ];
+
+        options.forEach(opt => {
+            const option = document.createElement("option");
+            option.value = opt.value;
+            option.text = opt.text;
+            itemSelect.appendChild(option);
+        });
+    }
+
+    // 이후 다른 앱들에 대해서도 옵션을 추가하고 싶으면 여기에 else if 추가하면 됩니다.
+}
+
+function validateAndSubmit() {
+    // SmartEditor 내용 업데이트
+
+    let requiredFields = [
+        { id: "app_name", type: "input", message: "기능(메뉴)을 선택하세요." },
+        { id: "item_name", type: "input", message: "항목이름을 선택하세요." },
+        { id: "descript", type: "input", message: "항목입력형식을 입력하세요." }
+    ];
+
+    // 유효성 검사실시
+
+    for (let field of requiredFields) {
+        let el = document.getElementById(field.id);
+        if (!el || el.value.trim() === "") {
+            alert(field.message);
+            el.focus();
+            return;
+        }
+    }
+
+    document.actForm.submit();
+}
+
+    function close_action() {
+      if (confirm('정말로 취소하시겠습니까?')) {
+        window.close();
+        // 취소 시 실행할 로직 삽입 가능
+      }
+    }
+
+</script>
+
+</body>
+</html>
+

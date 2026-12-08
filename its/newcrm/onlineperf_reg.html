@@ -1,0 +1,297 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>FORECAST 자료입력</title>
+<link type="text/css" rel="stylesheet" href="../../its2/include/css/default.css" />
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style type="text/css">
+body, body * { letter-spacing:0; }
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+body { margin:0; background:#fff; }
+div#wrap { width:96%; margin:10px auto; font-family:'Noto Sans KR',sans-serif; }
+p.page-title { text-align:center; margin:18px auto 20px; font-size:22px; color:#333; font-weight:600; }
+p.page-title .title-month { color:#0076BD; }
+#tbl2 { width:100%; table-layout:fixed; border:1px solid #ccc; border-collapse:collapse; font-size:14px; }
+#tbl2 th, #tbl2 td { border-bottom:1px solid #bbb; height:44px; vertical-align:middle; }
+#tbl2 th { width:30%; text-align:center; color:#666; border-right:1px solid #ddd; font-weight:normal; white-space:nowrap; }
+#tbl2 td { text-align:left; padding-left:14px; color:#666; }
+#tbl2 tbody tr:last-child th,
+#tbl2 tbody tr:last-child td { border-bottom:none; }
+select.selbox { height:30px; border:1px solid #ddd; font-size:14px; min-width:180px; }
+input.txt { border:1px solid #ddd; height:28px; padding:0 6px; font-size:14px; }
+span.th-reason { font-size:13px; font-weight:normal; }
+input.reason { width:calc(100% - 10px); max-width:calc(100% - 10px); box-sizing:border-box; }
+input.num { text-align:right; font-family:'Lato',sans-serif; }
+.week-row { display:inline-block; vertical-align:middle; }
+.week-dates { font-family:'Lato',sans-serif; }
+.week-label { color:#0076bd; margin-left:6px; }
+.fc-cal-btn {
+  display:inline-block; vertical-align:middle; margin-left:8px;
+  border:1px solid #bbb; background:#f7f7f7; height:28px; padding:0 10px;
+  cursor:pointer; font-size:13px; color:#444;
+}
+.fc-cal-btn:hover { background:#eef5fb; border-color:#0076bd; color:#0076bd; }
+.btn-bar { text-align:center; margin:18px 0 10px; }
+button { border:1px solid #bbb; padding:6px 14px; font-size:14px; cursor:pointer; margin:0 4px; }
+button.btn-primary { border-color:#0076bd; background:#0076bd; color:#fff; }
+.week-field-wrap { position:relative; display:inline-flex; align-items:center; vertical-align:middle; }
+#tbl2 td.week-field-wrap { display:table-cell; vertical-align:middle; width:auto; }
+input.week-inp { width:36px; text-align:center; font-family:'Lato',sans-serif; vertical-align:middle; }
+.week-field-wrap .fc-cal-btn { vertical-align:middle; margin-left:8px; }
+</style>
+<script type="text/javascript">
+function addCommas(el) {
+  var v = String(el.value || '').replace(/,/g, '').replace(/\D/g, '');
+  el.value = v.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function onlyDigitsKey(e) {
+  var k = e.which || e.keyCode;
+  /* allow Ctrl/Meta shortcuts (Ctrl+V paste, C/A/X, etc.) */
+  if (e.ctrlKey || e.metaKey) { return true; }
+  if (k === 8 || k === 9 || k === 13 || k === 37 || k === 39 || k === 46) { return true; }
+  if (k >= 48 && k <= 57) { return true; }
+  if (k >= 96 && k <= 105) { return true; }
+  e.preventDefault();
+  return false;
+}
+function calendarWeekNo(ymd) {
+  var dt = parseYmd(ymd);
+  if (!dt) { return 0; }
+  var y = dt.getFullYear();
+  var m = dt.getMonth();
+  var d = dt.getDate();
+  var first = new Date(y, m, 1);
+  var firstDow = first.getDay();
+  var cellIndex = firstDow + d - 1;
+  var row = Math.floor(cellIndex / 7) + 1;
+  if (row < 1) { row = 1; }
+  if (row > 5) { row = 5; }
+  return row;
+}
+function parseYmd(ymd) {
+  var p = String(ymd || '').split('-');
+  if (p.length !== 3) { return null; }
+  var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+  if (!y || !m || !d) { return null; }
+  var dt = new Date(y, m - 1, d);
+  dt.setHours(0, 0, 0, 0);
+  return dt;
+}
+function fmtYmd(dt) {
+  var y = dt.getFullYear();
+  var m = (dt.getMonth() + 1);
+  var d = dt.getDate();
+  return y + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d;
+}
+function mondayOf(dt) {
+  var n = dt.getDay(); /* 0=Sun .. 6=Sat */
+  var offset = (n === 0) ? -6 : (1 - n);
+  var x = new Date(dt.getTime());
+  x.setDate(x.getDate() + offset);
+  x.setHours(0, 0, 0, 0);
+  return x;
+}
+function fridayOf(dt) {
+  var mon = mondayOf(dt);
+  var fri = new Date(mon.getTime());
+  fri.setDate(fri.getDate() + 4);
+  return fri;
+}
+function dayDiff(a, b) {
+  return Math.round((b.getTime() - a.getTime()) / 86400000);
+}
+function updateTitleMonth(sdate, edate) { /* month title removed */ }
+function onMemChange(sel) {
+  var opt = sel.options[sel.selectedIndex];
+  var hid = document.getElementById('mem_id');
+  var dept = document.getElementById('DeptCode');
+  if (!opt) {
+    if (hid) hid.value = '';
+    if (dept) dept.value = '';
+    return;
+  }
+  if (hid) hid.value = opt.getAttribute('data-id') || '';
+  if (dept) dept.value = opt.getAttribute('data-dept') || '';
+}
+function openWeekCal(ev) {
+  ev = ev || window.event;
+  var s = document.getElementById('sdate').value;
+  var e = document.getElementById('edate').value;
+  var q = '?sdate=' + encodeURIComponent(s) + '&edate=' + encodeURIComponent(e);
+  var w = 300, h = 440;
+  var left = 0, top = 0;
+  if (ev && typeof ev.screenX === 'number') {
+    left = Math.max(0, ev.screenX + 30);
+    top = Math.max(0, ev.screenY);
+  } else {
+    left = Math.max(0, Math.round((screen.width - w) / 2));
+    top = Math.max(0, Math.round((screen.height - h) / 2));
+  }
+  window.open('forecast_week_cal.html' + q, 'forecastWeekCal',
+    'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',scrollbars=yes,resizable=yes');
+}
+function onWeekDateEdit() {
+  var sEl = document.getElementById('sdate');
+  var eEl = document.getElementById('edate');
+  var s = sEl ? String(sEl.value || '').replace(/^\s+|\s+$/g, '') : '';
+  var e = eEl ? String(eEl.value || '').replace(/^\s+|\s+$/g, '') : '';
+  if (s && !/^\d{4}-\d{2}-\d{2}$/.test(s)) { alert('시작일 형식이 올바르지 않습니다.'); return; }
+  if (e && !/^\d{4}-\d{2}-\d{2}$/.test(e)) { alert('종료일 형식이 올바르지 않습니다.'); return; }
+  if (s && e && s > e) { alert('시작일이 종료일보다 더 나중입니다'); return; }
+  var base = s || e;
+  var wn = calendarWeekNo(base);
+  if (!wn) { wn = 1; }
+  var wk = document.getElementById('week');
+  if (wk) { wk.value = wn; }
+  var lab = document.getElementById('weekLabel');
+  if (lab) { lab.innerHTML = '( ' + wn + ' 주차 )'; }
+}
+function setWeekRange(sdate, edate, weekno, clickedDate) {
+  var sd = parseYmd(sdate);
+  var ed = parseYmd(edate);
+  if (sd && ed && ed < sd) {
+    ed = sd;
+    edate = sdate;
+  }
+  document.getElementById('sdate').value = sdate;
+  document.getElementById('edate').value = edate;
+  var clickEl = document.getElementById('meeting_date');
+  var baseClick = clickedDate || '';
+  if (!baseClick) { baseClick = edate || sdate; }
+  if (clickEl) { clickEl.value = baseClick; }
+  weekno = calendarWeekNo(baseClick);
+  if (!weekno) { weekno = 1; }
+  var wkEl = document.getElementById('week') || document.getElementById('weekno');
+  if (wkEl) { wkEl.value = weekno; }
+  var lab = document.getElementById('weekLabel');
+  if (lab) {
+    lab.innerHTML = '( ' + weekno + ' 주차 )';
+  }
+  updateTitleMonth(sdate, edate);
+}
+function send_reg() {
+  var f = document.form1;
+  onMemChange(f.Name);
+  if (!f.Name.value) { alert('영업대표를 선택하세요!'); f.Name.focus(); return; }
+  if (!f.mem_id.value) { alert('영업대표를 다시 선택해 주세요!'); f.Name.focus(); return; }
+  if (!f.sdate.value || !f.edate.value) { alert('적용주간을 선택하세요!'); return; }
+  if (f.sdate.value > f.edate.value) { alert('시작일이 종료일보다 더 나중입니다'); return; }
+
+  var wkEl = document.getElementById('week');
+  var wkv = wkEl ? String(wkEl.value || '').replace(/^\s+|\s+$/g, '') : '';
+  if (wkv === '' || !/^[1-5]$/.test(wkv)) {
+    alert('주차 정보가 누락되었습니다.');
+    if (wkEl) { wkEl.focus(); }
+    return;
+  }
+  var md = document.getElementById('meeting_date');
+  var mdv = md ? String(md.value || '').replace(/^\s+|\s+$/g, '') : '';
+  if (!mdv || !/^\d{4}-\d{2}-\d{2}$/.test(mdv)) {
+    alert('미팅일자를 입력하세요!');
+    if (md) { md.focus(); }
+    return;
+  }
+  if (md) { md.value = mdv; }
+
+
+  var fa = String(f.forecast_amount.value || '').replace(/,/g, '').replace(/^\s+|\s+$/g, '');
+  if (fa === '') { alert('FORECAST을 입력하세요!'); f.forecast_amount.focus(); return; }
+  if (!/^\d+$/.test(fa)) { alert('FORECAST은 반드시 숫자만 입력해야 합니다.'); f.forecast_amount.focus(); return; }
+  f.forecast_amount.value = fa;
+
+  var ra = String(f.real_amount.value || '').replace(/,/g, '').replace(/^\s+|\s+$/g, '').replace(/\D/g, '');
+  if (!ra) { ra = '0'; }
+  if (!/^\d+$/.test(ra)) { alert('실제매출은 반드시 숫자만 입력해야 합니다.'); f.real_amount.focus(); return; }
+  f.real_amount.value = ra;
+
+  f.submit();
+}
+
+</script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap">
+  <p class="page-title">온라인사업팀 FORECAST / 실적 자료입력</p>
+  <form name="form1" action="#" method="post">
+    <input type="hidden" name="popup" value="1" />
+    <input type="hidden" name="mem_id" id="mem_id" value="user043" />
+    <input type="hidden" name="DeptCode" id="DeptCode" value="mkt" />
+    
+    <table id="tbl2" border="0" cellpadding="0" cellspacing="0">
+      <colgroup><col width="30%" /><col width="70%" /></colgroup>
+      <tbody>
+        <tr>
+          <th>영업대표</th>
+          <td>
+            <select name="Name" id="Name" class="selbox" onchange="onMemChange(this);">
+              <option value="" data-id="" data-dept="">선택</option>
+<option value="임로솔" data-id="user027" data-dept="obz">임로솔 팀장</option><option value="윤우인" data-id="user005" data-dept="obz">윤우인 차장</option><option value="오픈마켓" data-id="online" data-dept="obz">오픈마켓</option><option value="이보온" data-id="user011" data-dept="bst">이보온 팀장</option><option value="정두서" data-id="user019" data-dept="smc">정두서 본부장</option><option value="기술지원본부" data-id="tek" data-dept="tek">기술지원본부</option>            </select>
+          </td>
+        </tr>
+                <tr>
+          <th>고객사</th>
+          <td>
+            <select name="customer" id="customer" class="selbox" style="min-width:120px;">
+              <option value="">선택</option>
+              <option value="(주)샘플기업117">(주)샘플기업117</option>
+              <option value="네이버파이낸셜">네이버파이낸셜</option>
+              <option value="쿠팡">쿠팡</option>
+            </select>
+            <input type="text" name="customer1" id="customer1" class="txt" size="18" value="" autocomplete="off" placeholder="선택에 없는이름 입력" style="margin-left:20px;" />
+          </td>
+        </tr>
+        <tr>
+          <th>적용주간</th>
+          <td>
+            <span class="week-row week-dates"><input type="text" name="sdate" id="sdate" class="txt week-dates" size="12" value="2026-12-07" onchange="onWeekDateEdit();" autocomplete="off" /> ~ <input type="text" name="edate" id="edate" class="txt week-dates" size="12" value="2026-12-11" onchange="onWeekDateEdit();" autocomplete="off" /> <span class="week-label" id="weekLabel">( 2 주차 )</span></span>
+            <button type="button" class="fc-cal-btn" onclick="openWeekCal(event);" title="주간선택">달력</button>
+          </td>
+        </tr>
+        <tr>
+          <th>주차</th>
+          <td class="week-field-wrap">
+            <input type="text" name="week" id="week" class="txt num week-inp" maxlength="1" value="2" inputmode="numeric" autocomplete="off" onkeydown="onlyDigitsKey(event)" />
+          </td>
+        </tr>
+        <tr>
+          <th>미팅일자</th>
+          <td>
+            <input type="text" name="meeting_date" id="meeting_date" class="txt week-dates" size="14" value="2026-12-08" />
+          </td>
+        </tr>
+        <tr>
+          <th>FORECAST</th>
+          <td><input type="text" name="forecast_amount" class="txt num" size="18" value="" inputmode="numeric" autocomplete="off" onkeydown="onlyDigitsKey(event)" oninput="addCommas(this)" /></td>
+        </tr>
+        <tr>
+          <th><span class="th-reason">FORECAST 등락이유</span></th>
+          <td><input type="text" name="reason" class="txt reason" size="60" maxlength="90" value="" autocomplete="off" /></td>
+        </tr>
+        <tr>
+          <th>실제매출</th>
+          <td><input type="text" name="real_amount" class="txt num" size="18" value="" inputmode="numeric" autocomplete="off" onkeydown="onlyDigitsKey(event)" oninput="addCommas(this)" /></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="btn-bar">
+      <button type="button" onclick="window.close();">등록취소</button>
+      <button type="button" class="btn-primary" onclick="send_reg();">등록</button>
+    </div>
+  </form>
+</div>
+<script type="text/javascript">
+(function () {
+  var sel = document.form1.Name;
+  if (sel) { onMemChange(sel); }
+  updateTitleMonth(document.getElementById('sdate').value, document.getElementById('edate').value);
+})();
+</script>
+</body>
+</html>

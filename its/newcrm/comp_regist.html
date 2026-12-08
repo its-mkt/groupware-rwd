@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<link type="text/css" rel="stylesheet" href="css/style.css" />
+<link type="text/css" rel="stylesheet" href="css/inner_style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/pretendard.css">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@300..800&family=Bebas+Neue&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Noto+Sans+KR:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/earlyaccess/nanumgothic.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+<!-- jQuery UI Timepicker Addon 추가 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.js"></script>
+<script>
+$(function() {
+    $("#datepicker1, #datepicker2").datepicker({
+        dateFormat: 'yy-mm-dd',
+        controlType: 'select', // 드롭다운으로 시간 선택
+        oneLine: true, // 한 줄로 표시
+        prevText: '이전 달',
+        nextText: '다음 달',
+        monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        dayNames: ['일','월','화','수','목','금','토'],
+        dayNamesShort: ['일','월','화','수','목','금','토'],
+        dayNamesMin: ['일','월','화','수','목','금','토'],
+        showMonthAfterYear: true,
+        yearSuffix: '년'
+    });
+});
+</script>
+<style>
+/* 전체 달력 크기 조절 */
+.ui-datepicker {
+    width: 180px; /* 달력 전체 크기 조절 */
+    font-size: 11px; /* 폰트 크기 조절 */
+}
+
+.ui-datepicker table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* 각 테두리에서 겹치는 부분을 제거 */
+.ui-datepicker td:first-child {
+    border-left: none !important;
+}
+
+.ui-datepicker td:last-child {
+    border-right: none !important;
+}
+
+.ui-datepicker tr:first-child td {
+    border-top: none !important;
+}
+
+.ui-datepicker tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* 날짜 칸 크기 조절 */
+.ui-datepicker table tbody tr td {
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 15px !important;
+    padding: 1 !important;
+}
+
+/* 헤더(이전/다음 버튼 영역) 크기 조절 */
+.ui-datepicker-header {
+    font-size: 11px;
+    padding: 2px 0;
+}
+/* 날짜 폰트 크기 */
+.ui-datepicker {
+    font-size: 11px;
+}
+
+/* 네비게이션(월/연도 선택) 폰트 크기 */
+.ui-datepicker-title {
+    font-size: 12px;
+}
+
+/* 요일(일~토) 폰트 크기 */
+.ui-datepicker th {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 날짜 숫자 크기 */
+.ui-datepicker td span,
+.ui-datepicker td a {
+    font-size: 11px;
+    padding: 2px;
+}
+
+</style>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+}
+</style>
+<body>
+<script language="JavaScript">
+<!--
+// 전송 단추 클릭 시 호출
+    function close_action() {
+      if (confirm('정말로 취소하시겠습니까?')) {
+        window.close();
+        // 취소 시 실행할 로직 삽입 가능
+      }
+    }
+
+
+function highlightQuotedTextInSmartEditor() {
+    const editorHtml = oEditors.getById["detail"].getIR();
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(editorHtml, "text/html");
+
+    // 1단계: 기존 하이라이트된 span 태그 제거
+    const yellowSpans = doc.querySelectorAll('span[style*="background-color: yellow"]');
+    yellowSpans.forEach(span => {
+        // span 안의 텍스트만 남기고 span 제거
+        const textNode = document.createTextNode(span.textContent);
+        span.parentNode.replaceChild(textNode, span);
+    });
+
+    // 2단계: 인용부호 안 텍스트를 다시 하이라이트
+    function processNode(node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+            const text = node.nodeValue;
+            const regex = /(["'])(.+?)\1/g;
+            if (regex.test(text)) {
+                const wrapper = document.createElement("span");
+                wrapper.innerHTML = text.replace(regex, (match, quote, inner) => {
+                    return `${quote}<span style="background-color: yellow;">${inner}</span>${quote}`;
+                });
+                node.parentNode.replaceChild(wrapper, node);
+            }
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+            Array.from(node.childNodes).forEach(child => processNode(child));
+        }
+    }
+
+    processNode(doc.body);
+    oEditors.getById["detail"].exec("SET_IR", [doc.body.innerHTML]);
+}
+
+
+// submit 값 validation
+
+
+function splitDamdangjaPos() {
+  var titles = ['샘플연구원005','부사장','연구원','팀원','팀장','부장','이사','사장','과장','대표','고문','사원','주임','대리','프로'];
+  var damEl = document.getElementById('damdangja');
+  var posEl = document.getElementById('pos');
+  if (!damEl) return;
+  var raw = String(damEl.value || '').replace(/^\s+|\s+$/g, '');
+  if (!raw) return;
+  for (var i = 0; i < titles.length; i++) {
+    var t = titles[i];
+    if (raw.length <= t.length) continue;
+    if (raw.substring(raw.length - t.length) !== t) continue;
+    var before = raw.substring(0, raw.length - t.length);
+    var namePart = before.replace(/[ \u00a0\t]+$/g, '');
+    if ((before.length - namePart.length) > 5) continue;
+    if (!namePart) continue;
+    damEl.value = namePart;
+    if (posEl && !String(posEl.value || '').replace(/^\s+|\s+$/g, '')) posEl.value = t;
+    return;
+  }
+}
+
+function validateAndSubmit() {
+    splitDamdangjaPos();
+    // SmartEditor 내용 업데이트
+
+    if (typeof oEditors !== 'undefined' && oEditors.length > 0) {
+        oEditors.getById["detail"].exec("UPDATE_CONTENTS_FIELD", []);
+    }
+
+    let requiredFields = [
+        { id: "company", type: "input", message: "업체명을 입력해주세요." },
+        { id: "custType", type: "select", message: "고객유형을 선택해주세요." },
+        { id: "NewOld", type: "select", message: "기존/신규 고객사구분을 선택해주세요." },
+        { id: "customer_from", type: "select", message: "고객사의 최초접촉경로를 선택해주세요." },
+        { id: "damdangja", type: "input", message: "구매담당자의 이름을 입력해주세요." },
+    ];
+
+    // 유효성 검사실시
+
+    for (let field of requiredFields) {
+        let el = document.getElementById(field.id);
+        if (!el || el.value.trim() === "") {
+            alert(field.message);
+            el.focus();
+            return;
+        }
+    }
+
+    let phoneEl = document.getElementById("phone");
+    let hphoneEl = document.getElementById("hphone");
+    let emailEl = document.getElementById("email");
+    let phoneVal = phoneEl ? phoneEl.value.trim() : "";
+    let hphoneVal = hphoneEl ? hphoneEl.value.trim() : "";
+    let emailVal = emailEl ? emailEl.value.trim() : "";
+
+    if (phoneVal === "" && hphoneVal === "" && emailVal === "") {
+        alert("대표전화, 문의자 핸드폰(또는 회사전화번호), 문의자 이메일주소 중 하나는 반드시 입력해주세요.");
+        if (phoneEl) phoneEl.focus();
+        return;
+    }
+
+    if (hphoneVal !== "") {
+        let hpPattern = /^(01[016789]-?\d{3,4}-?\d{4}|\d{2,4}-?\d{3,4}-?\d{4})$/;
+        if (!hpPattern.test(hphoneVal)) {
+            alert("유효한 전화번호를 입력해주세요. 예: 010-0000-0066 또는 02-0000-0067");
+            hphoneEl.focus();
+            return;
+        }
+    }
+
+    if (emailVal !== "") {
+        let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(emailVal)) {
+            alert("유효한 이메일 주소를 입력해주세요.");
+            emailEl.focus();
+            return;
+        }
+    }
+
+    if (phoneVal !== "") {
+        let telPattern = /^\d{2,4}-\d{3,4}-\d{4}$/;
+        if (!telPattern.test(phoneVal)) {
+            alert("유효한 대표전화 번호를 입력해주세요. 예: 02-0000-0067");
+            phoneEl.focus();
+            return;
+        }
+    }
+
+    // ? 선택적 유효성 검사: 홈페이지 (입력되었을 경우만)
+    let homepageEl = document.getElementById("homepage");
+    if (homepageEl && homepageEl.value.trim() !== "") {
+        let urlPattern = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/.*)?$/i;
+        if (!urlPattern.test(homepageEl.value.trim())) {
+            alert("유효한 홈페이지 주소를 입력해주세요. 예: https://www.example.com");
+            homepageEl.focus();
+            return;
+        }
+    }
+
+    // 인용부호 검사 대상 필드들
+
+let quoteCheckFields = ["homepage", "jongmok", "biz_category", "address", "detail"];
+
+for (let id of quoteCheckFields) {
+    if (id === "detail") {
+        if (typeof oEditors !== 'undefined' && oEditors.length > 0) {
+            let content = oEditors.getById["detail"].getIR();
+            let hasQuote = /["']([^"']+)["']/.test(content);
+
+            if (hasQuote) {
+                highlightQuotedTextInSmartEditor(); // ? 새 함수로 교체
+                alert("회사소개 내용에 인용부호 (' 또는 \")가 포함되어 있습니다.\n하이라이트된 부분을 확인해주세요.");
+                return;
+            }
+        }
+    } else {
+        let el = document.getElementById(id);
+        if (el) {
+            let value = el.value;
+            let match = value.match(/['"]/);
+            if (match) {
+                el.style.backgroundColor = "yellow";
+                let position = value.indexOf(match[0]);
+                alert(`인용부호 (${match[0]}) 가 ${position + 1}번째 문자에 포함되어 있습니다.\n해당 문자를 제거하거나 수정해주세요.`);
+                el.focus();
+                return;
+            } else {
+                el.style.backgroundColor = "";
+            }
+        }
+    }
+}
+
+    // ? 폼 제출 시 경고 제거
+    window.onbeforeunload = null;
+    // 유효성 검사 통과 시 폼 제출
+    document.actForm.submit();
+}
+
+</script>
+
+
+<style>
+    body {
+        font-family: 'Pretendard','Noto Sans KR', sans-serif !important;
+        background-color: #FFFFFF;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+#headtitle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;  /* 기존 설정 유지 */
+    margin: 0px;
+    padding: 0px;
+    font-family: 'Pretendard','Noto Sans KR', sans-serif !important;
+    font-size: 16px;
+    font-weight: 500;
+    color:#F6F6F6;
+    outline: none;
+    background: #1B62A3;
+    border-bottom: 1px solid #1B6797;
+}
+
+#headtitle ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;  /* ?? 세로 중앙 정렬 추가 */
+    width: 100%;
+}
+
+#headtitle li {
+    display: flex;  /* ?? Flex 추가 */
+    align-items: center;  /* ?? 세로 중앙 정렬 */
+    padding: 0px 5px 5px;
+}
+
+#headtitle li.left {
+    justify-content: flex-start;
+}
+#headtitle li.left span.desc {
+	font-size:12px;
+	font-weight:400;
+	color:#ddd;
+}
+
+#headtitle li.right {
+    margin-left: auto;
+    display: flex;   /* ?? Flex 추가 */
+    align-items: center;  /* ?? 세로 중앙 정렬 */
+}
+
+/* 부모 컨테이너 전체 중앙 정렬 */
+.page-container {
+  display: flex;
+  justify-content: center;  /* 수평 중앙 정렬 */
+  align-items: center;      /* 수직 중앙 정렬 */
+  width: 100%;              /* 전체 너비 */
+  padding:0px 0px 3px;
+  box-sizing: border-box;
+}
+
+/* select 기본 스타일 수정 */
+.custom-select {
+    appearance: none; /* 기본 UI 제거 */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: white;
+    border: 1px solid #d0d0d0;
+    //border-radius: 3px;
+    padding: 2px 30px 2px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    width: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 5"><polygon fill="gray" points="2,0 4,2 0,2"/><polygon fill="gray" points="2,5 0,3 4,3"/></svg>'); /* 양쪽 화살표 */
+    background-repeat: no-repeat;
+    background-position: right 10px center; /* 위치 조정 */
+    background-size: 7px;
+	line-height:1.1;
+	height:18px;
+}
+
+/* select 옵션 줄 간격 조정 */
+.custom-select option {
+    padding: 2px 10px; /* ? 옵션 내부 여백 조정 */
+    line-height: 1.2; /* ? 옵션 줄 간격 줄이기 */
+    font-size: 12px; /* ? 폰트 크기 조정 (선택 사항) */
+}
+
+/* select focus 시 스타일 */
+.custom-select:focus {
+    border-color: #0076bd;
+    outline: none;
+	line-height:12px;
+}
+
+/* 버튼 그룹 스타일 */
+.button-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+  gap: 30px;  /* 버튼 간 간격 */
+}
+
+   .button-container .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 80px;
+      height: 36px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: normal;
+      cursor: pointer;
+      text-decoration: none;
+      margin: 10px 0 3px; /* 버튼 간 간격 */
+      transition: background-color 0.3s, color 0.3s;
+      border: 1px solid transparent;
+        border-radius:none;
+    }
+
+    /* 저장 버튼 스타일 */
+    .button-container .save-button {
+      background-color: #2992EB;
+      border-color: #258DE4;
+        border-radius:0;
+	color:#EEE;
+    }
+
+    .button-container .save-button:hover {
+      background:#444;
+      border:1px solid #222;
+      color:#FFF;
+    }
+
+    .button-container .save-button::before {
+      content: "\2714"; /* 체크 마크 */
+      font-size: 13px;
+      margin-right: 5px;
+    }
+
+    /* 취소 버튼 스타일 */
+    .button-container .close-button {
+      background-color: #FFFFFF; /* 기본 밝은 회색 */
+      color: #666; /* 기본 글자 색상 */
+      border: 1px solid #bbb;
+        border-radius:0;
+    }
+
+    .button-container .close-button:hover {
+      background:#444;
+      border:1px solid #222;
+      color:#FFF;
+    }
+
+    .button-container .close-button::before {
+      content: "\2716"; /* X 마크 (유니코드) */
+      font-size: 13px;
+      margin-right: 5px;
+    }
+
+
+    /* 되돌아가기 버튼 스타일 */
+    .button-container .before-button {
+      width:90px;
+      height:26px;
+      background-color: #FFFFFF; /* 기본 밝은 회색 */
+      color: #666; /* 기본 글자 색상 */
+      border: 1px solid #bbb;
+        border-radius:0;
+    }
+
+    .button-container .before-button:hover {
+      background-color: #2992EB;
+      border-color: #258DE4;
+      color: #FFF; /* 마우스 오버 시 글자 색상 흰색 */
+    }
+
+    .button-container .before-button::before {
+      content: "\2B05"; /* X 마크 (유니코드) */
+      font-size: 13px;
+      margin-right: 5px;
+    }
+
+
+    #act_wForm {
+        width: 99%;
+        max-width: 1500px;
+        min-width: 600px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 0px 15px 10px;
+    }
+
+    /* 한 줄 최대 4개 아이템, 20px 간격 */
+    .form-row {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 15px;
+        margin-bottom: 10px;
+    }
+    .form-row-prodcate{
+        align-items:flex-end;
+    }
+    .form-row-prodcate .prodcate-col{
+        flex:1;
+        min-width:0;
+    }
+    .form-row-prodcate .prodcate-label-row{
+        display:flex;
+        align-items:flex-end;
+        gap:0;
+        margin-bottom:6px;
+        min-height:25px;
+    }
+    .form-row-prodcate .prodcate-label-row label{
+        margin:0;
+        white-space:nowrap;
+        line-height:1.2;
+        display:inline-block;
+        height:auto;
+        padding-bottom:1px;
+        position:relative;
+        top:2px;
+    }
+    .form-row-prodcate .btn-cate-select{
+        margin-left:20px;
+        position:relative;
+        top:-4px;
+        height:25px;
+        padding:4px 10px 3px 10px;
+        border:1px solid #BBB;
+        border-radius:2px;
+        background:#f5f5f5;
+        cursor:pointer;
+        font-size:11px;
+        line-height:1;
+        white-space:nowrap;
+        flex-shrink:0;
+        box-sizing:border-box;
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+    }
+    .form-row-prodcate .btn-cate-select:hover{
+        border:1px solid #333;
+        background:#555;
+        color:#FFF;
+    }
+    .form-row-prodcate .prodcate-col input{
+        width:100%;
+    }
+
+/* input-group: input과 아이콘을 함께 정렬 */
+.input-group {
+    display: flex;
+    align-items: center;
+    width: 100%;
+	position: relative;
+}
+
+/* input 스타일 (너비 자동 조정) */
+.input-group input {
+    flex: 1;
+    border: 1px solid #bbb;
+    padding-right: 35px; /* 아이콘과 겹치지 않도록 오른쪽 여백 추가 */
+	background-color:#FFF6E6;
+}
+
+input.form-control {
+    border-radius: 0px;
+    box-shadow: none; /* 기본적으로 그림자 제거 */
+}
+
+input:focus.form-control {
+    border: 1px solid #2992eb;
+    outline: none;
+    box-shadow: none !important; /* 클릭 시 그림자 제거 */
+}
+/* 아이콘 버튼 스타일 */
+.icon-btn {
+    width: 36px;
+    height: 32px;
+	font-size:12px;
+    background: #e1e3e1;
+    border: 1px solid #bbb;
+    border-left: none; /* 왼쪽 경계선 제거하여 자연스러운 연결 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.icon-btn i {
+    color: #555;
+}
+
+    /* 기본 form-group 스타일 */
+    .form-group {
+        flex: 1;
+        min-width: calc(25% - (3 * 15px / 4));  /* 4개 항목 */
+    }
+
+    /* 비율 설정 */
+    .form-group.small { flex: 0.25; min-width: calc(25% - (3 * 15px / 4));  }  /* 25% */
+    .form-group.three { flex: 0.75; min-width: calc(33.33% - (2 * 15px / 3)); }  /* 75% */
+    .form-group.half { flex: 0.5; min-width: calc(50% - (1 * 15px / 2));  }  /* 50% */
+    .form-group.full { flex: 1; width: 100%; max-width: 100%; overflow:hidden; }  /* 100% */
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        height: 32px;
+        padding: 5px;
+        border: 1px solid #d0d0d0;
+        font-size: 12px;
+	background-color:#FFF6E6;
+    }
+
+    .form-group input:focus, 
+    .form-group select:focus {
+        border: 1px solid #2992eb;
+        outline: none;
+    }
+
+    .form-group label {
+        font-weight: 500;
+        color: #444444;
+        font-size: 12px;
+        display: block;
+        margin-bottom: 5px;
+        text-align: left;
+    }
+    .form-group label.company-label {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        text-align: left;
+        white-space: nowrap;
+    }
+    .form-group label.company-label #dupleIcon {
+        flex-shrink: 0;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+    .form-group label.company-label .company-hint {
+        font-size: 11px;
+        font-weight: 400;
+        color: #666;
+        white-space: nowrap;
+    }
+    .form-group label.black {
+        font-weight: normal;
+        color: #444444;
+        font-size: 12px;
+        display: block;
+        margin-bottom: 5px;
+    }
+    .form-group label.blue {
+        font-weight: bold;
+        color: #2992eb;
+    }
+
+    /* 활동 내용 (100% 너비 유지) */
+.editor-box {
+    width: 100%;  /* 부모 요소의 전체 너비 */
+    max-width: 1000px;  /* 최대 너비 제한 */
+    min-width: 400px;  /* 최소 너비 제한 */
+    height: 150px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-top: 5px;
+    resize: horizontal; /* 너비 조정 가능 */
+}
+
+/* 활동 내용 영역 (100% 너비 유지, 부모 요소를 초과하지 않도록 설정) */
+#detail {
+    width: calc(100% - 2px);  /* 844px 는 괜찮음. 부모 요소의 전체 너비에 맞춤 */
+    max-width: 1500px; /* 부모 요소보다 커지지 않도록 제한 */
+    min-width: 200px;  /* 최소 너비 설정 */
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-top: 5px;
+    resize: none;  /* 크기 조정 비활성화 */
+    overflow: hidden;  /* 초과 내용 숨김 */
+    box-sizing: border-box; /* padding 포함한 너비 조절 */
+}
+
+/* SmartEditor가 부모를 초과하지 않도록 설정 */
+.se2_input_area {
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow: hidden;
+}
+
+/* 부모 컨테이너가 detail(활동 내용)과 file-upload를 균형 있게 배치하도록 설정 */
+.editor-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+	overflow:hidden;
+}
+
+/* 파일 업로드 영역 스타일 */
+.file-upload {
+    width: 100%;
+    height: 30px;
+    border: 1px dashed #ccc;
+    background: #f5f5f5;
+    text-align: center;
+    line-height: 30px;
+    color: #999;
+    font-size: 12px;
+    margin-top: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+}
+
+/* 파일을 드래그할 때 스타일 변경 */
+.file-upload.dragover {
+    background: #e0f7fa;
+    border-color: #0076bd;
+    color: #0076bd;
+    font-size: 12px;
+}
+
+#file-list {
+    font-size: 12px;
+    font-weight: normal;
+    color: #0076bd;
+    margin-top: 3px;
+    padding: 5px;
+    display: block;
+}
+
+/* 부모 요소 크기를 초과하지 않도록 설정 */
+    /* 버튼 컨테이너 */
+    .button-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        text-align: center;
+        gap: 30px;
+        margin-top: 10px;
+    }
+
+    .button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 80px;
+        height: 36px;
+        color: #fff;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 3px;
+        transition: background 0.3s;
+        margin-left: 0;
+    }
+
+    .save-button {
+        background-color: #2992eb;
+        border: 1px solid #258de4;
+    }
+
+    .save-button:hover {
+        background:#444;
+        border:1px solid #222;
+        color:#FFF;
+    }
+
+    .close-button {
+        background-color: #888;
+        border: 1px solid #666;
+    }
+
+    .close-button:hover {
+        background:#444;
+        border:1px solid #222;
+        color:#FFF;
+    }
+
+    /* 반응형 설정 */
+    @media (max-width: 768px) {
+        .form-row {
+            flex-direction: column;
+        }
+        .form-group {
+            margin-right: 0;
+            margin-bottom: 10px;
+        }
+    }
+
+button.duple_chk {
+    padding:5px 10px;
+    font-size:12px;
+    border:1px solid #bbb;
+    color:#666;
+}
+button.duple-popup-ok {
+    border:1px solid #666;
+    font-size:12px !important;
+    width:60px;
+    height:30px;
+    cursor:pointer;
+    background:#fff;
+    color:#333;
+}
+button.duple-popup-ok:hover {
+    background:#444;
+    border:1px solid #222;
+    color:#FFF;
+}
+button.duple_chk:hover,active {
+    border:1px solid #222;
+    background-color:#444;
+    color:#fff;
+}
+
+span.magnifier { font-size:12px; opacity:0.6;}
+span.magnifier:hover,active { opacity:1.0; color:#000; cursor:pointer; }
+
+.erp-sync{
+  display:inline-flex;              /* 같은 줄 배치 */
+  align-items:center; 
+  gap:8px;
+  justify-content:flex-start;       /* 2) 좌측 정렬 */
+  min-width:0; 
+}
+
+.erp-sync input[type="checkbox"]{
+  transform-origin: left center;    /* 왼쪽 기준으로 줄이기 */
+  margin:0;                         /* 불필요 여백 제거 */
+  vertical-align:middle;
+  /* 선택: 색상統一
+  accent-color:#016381;
+  */
+}
+
+.erp-sync .desc{
+  font-size:12px;
+  color:#DD3300;
+  white-space:nowrap;               /* 설명문 줄바꿈 방지(원하면 제거) */
+}
+
+</style>
+
+<script type="text/javascript" src="smarteditor/js/HuskyEZCreator.js" charset="utf-8"></script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="headtitle"> <ul><li class="left" style="padding:7px 0px 7px"> &nbsp; 고객사정보 신규등록 &nbsp; <span class="desc">( CRM에만 등록되므로, 추후 ERP에 등록 필요 )</span></li>
+        <li class="right">
+                <div class="page-container">
+                  <div class="button-container">
+                  </div>
+                </div>
+        </li>
+        </ul>
+</div>
+<form name="actForm" method="post" action="#" autocomplete="on" enctype="multipart/form-data">
+    <div id="act_wForm">
+        <div class="form-row">
+            <div class="form-group small">
+                <label class="company-label">
+                    <span>업체명 <font color="#DD3300">＊</font></span>
+                    <span id="dupleIcon" class="magnifier" onclick="checkCompany()">&#128269; 중복체크</span>&nbsp;&nbsp;&nbsp;<span class="company-hint" style="font-size:11px;">(개인 &#8594; 이름(개인) )</span>
+                </label>
+                <div id="duple_msg" style="margin-top:2px; margin-bottom:4px; font-size: 12px; color: #555;"></div>
+                <input type="text" name="company" id="company" value=""
+                       onkeydown="if(event.key === 'Enter') { event.preventDefault(); checkCompany(); }">
+            </div>
+            <div class="form-group small">
+                <label>고객사유형 <font color="#DD3300">＊</font></label>
+                <select class="custom-select" name="custType" id="custType">
+                    <option value="">선택</option>
+                    <option value="최종고객사">최종고객사</option>
+                    <option value="유통파트너">유통파트너</option>
+                    <option value="솔루션파트너">솔루션파트너</option>
+                    <option value="개인">개인</option>
+                    <option value="기타">기타</option>
+                </select>
+            </div>
+            <div class="form-group small">
+                <label>기존/신규 <font color="#DD3300">＊</font></label>
+                <select class="custom-select" name="NewOld" id="NewOld">
+                    <option value="신규">신규</option>
+                    <option value="">선택</option>
+                    <option value="기존">기존</option>
+                </select>
+            </div>
+            <div class="form-group small">
+                <label>고객사 최초 접촉경로 <font color="#DD3300">＊</font></label>
+                <select class="custom-select" name="customer_from" id="customer_from">
+                    <option value="">선택</option>
+                    <option value="온라인문의">온라인문의</option>
+                    <option value="협력채널">협력채널</option>
+                    <option value="지인소개">지인소개</option>
+                    <option value="직접발굴">직접발굴</option>
+                    <option value="전화문의">전화문의</option>
+                    <option value="이메일문의">이메일문의</option>
+                    <option value="챗봇문의">챗봇문의</option>
+                    <option value="기타">기타</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group small">
+                <label>대표이사</label>
+                <input type="text" name="ceo" id="ceo">
+            </div>
+            <div class="form-group small">
+                <label class="black">대표전화</label>
+                <input type="text" name="phone" id="phone">
+            </div>
+            <div class="form-group small">
+                <label>문의자 (또는 구매담당자) <font color="#DD3300">＊</font></label>
+                <input type="text" name="damdangja" id="damdangja" onblur="splitDamdangjaPos();">
+            </div>
+            <div class="form-group small">
+                <label>문의자 직책</label>
+                <input type="text" name="pos" id="pos">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group small">
+                <label>문의자 부서명</label>
+                <input type="text" name="deptname" id="deptname">
+            </div>
+            <div class="form-group three">
+                <label>문의자 주요 업무</label>
+                <input type="text" name="mainjob" id="mainjob">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group small">
+                <label>문의자 핸드폰(또는 회사전화번호)</label>
+                <input type="text" name="hphone" id="hphone">
+            </div>
+            <div class="form-group small">
+                <label>문의자 이메일주소</label>
+                <input type="text" name="email" id="email">
+            </div>
+            <div class="form-group small">
+                <label class="black">사업자번호</label>
+                <input type="text" name="bizno" id="bizno" placeholder="예: 1234567890" inputmode="numeric" autocomplete="off">
+                <div id="bizno_msg" style="margin-top:4px;font-size:12px;display:none;"></div>
+            </div>
+            <div class="form-group small">
+                <label class="black">업태</label>
+                <select class="custom-select" name="uptae" id="uptae">
+                    <option value="">선택</option>
+                    <option value="교육">교육</option>
+                    <option value="공공">공공</option>
+                    <option value="금융">금융</option>
+                    <option value="보험">보험</option>
+                    <option value="도소매">도소매</option>
+                    <option value="서비스">서비스</option>
+                    <option value="소프트웨어">소프트웨어</option>
+                    <option value="제조">제조</option>
+                    <option value="통신">통신</option>
+                    <option value="국방">국방</option>
+                    <option value="의료">의료</option>
+                    <option value="토목/건설">토목/건설</option>
+                    <option value="농업/어업/축산업">농업/어업/축산업</option>
+                    <option value="운수/창고">운수/창고</option>
+                    <option value="숙박/음식">숙박/음식</option>
+                    <option value="부동산/임대">부동산/임대</option>
+                    <option value="개인">개인</option>
+                    <option value="기타">기타</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group small">
+                <label class="black">종목</label>
+                <input type="text" name="jongmok" id="jongmok">
+            </div>
+            <div class="form-group small">
+                <label class="black">관리등급</label>
+                <select class="custom-select" name="grade" id="grade">
+                    <option value="">선택</option>
+                    <option value="R">R등급</option>
+                    <option value="D">D등급</option>
+                    <option value="A">A등급</option>
+                    <option value="E">미지정</option>
+                </select>
+            </div>
+            <div class="form-group small">
+                <label class="black">홈페이지</label>
+                <input type="text" name="homepage" id="homepage">
+            </div>
+            <div class="form-group small">
+                <label>영업대표명</label>
+                <input type="text" name="salesman" id="salesman" value="정두빈" readonly="readonly">
+            </div>
+        </div>
+
+                <!-- 주요 구매품목 카테고리 -->
+        <div class="form-row form-row-prodcate">
+            <div class="form-group prodcate-col">
+                <div class="prodcate-label-row">
+                    <label class="black">주요 구매품목 카테고리1</label>
+                    <button type="button" class="btn-cate-select" onclick="openCompCatePopup();">카테고리선택</button>
+                </div>
+                <input type="text" name="cate1" id="cate1" value="">
+            </div>
+            <div class="form-group prodcate-col">
+                <div class="prodcate-label-row">
+                    <label class="black">주요 구매품목 카테고리2</label>
+                </div>
+                <input type="text" name="cate2" id="cate2" value="">
+            </div>
+            <div class="form-group prodcate-col">
+                <div class="prodcate-label-row">
+                    <label class="black">주요 구매품목 카테고리3</label>
+                </div>
+                <input type="text" name="cate3" id="cate3" value="">
+            </div>
+        </div>
+
+<div class="form-row">
+            <div class="form-group three">
+                <label class="black">사업장주소</label>
+                <div class="input-group">
+                <input type="text" name="address" id="address" class="form-control" style="width:500px !important"> &nbsp; &nbsp;
+                <button type="button" style="font-size:12px; border:1px solid #bbb;padding:9px 10px" onclick="execDaumPostcode()">주소검색</button>
+                </div>
+                <div class="contact-one-hint" style="margin-top:6px;font-size:12px;line-height:1.5;text-align:left;"><span style="color:#DD3300;font-weight:bold;">※</span><span style="color:#000;font-weight:normal;"> 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않</span></div>
+            </div>
+        </div>
+
+<!-- 카카오 주소검색 iframe이 뜰 영역 -->
+<div id="wrap" style="display:none;position:relative;width:100%;height:400px;margin-top:10px;"><button type="button" onclick="closeDaumPostcode()" style="position:absolute; top:55px; right:20px;padding:0px 15px; z-index:10;font-size:12px; border:1px solid #bbb; height:32px">닫기</button></div>
+
+<!-- 카카오 API 스크립트 -->
+<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+
+<!-- 주소 검색 실행 함수 -->
+<script>
+function openCompCatePopup() {
+  var w = 1150, h = 750;
+  var left = Math.round((screen.width - w) / 2);
+  var top = Math.round((screen.height - h) / 6);
+  var url = '#';
+  window.open(url, 'insertCompCateWin',
+    'width=' + w + ',height=' + h + ',left=' + left + ',top=' + top + ',scrollbars=yes,resizable=yes');
+}
+function applyCompCate(cate1, cate2, cate3) {
+  function normCate(v) {
+    if (v == null || v === undefined) return '';
+    v = String(v).replace(/^\s+|\s+$/g, '');
+    if (v === '' || v === 'CATE1' || v === 'CATE2' || v === 'CATE3') return '';
+    return v;
+  }
+  var el1 = document.getElementById('cate1');
+  var el2 = document.getElementById('cate2');
+  var el3 = document.getElementById('cate3');
+  if (el1) el1.value = normCate(cate1);
+  if (el2) el2.value = normCate(cate2);
+  if (el3) el3.value = normCate(cate3);
+}
+
+function execDaumPostcode(e) {
+    if (e) e.preventDefault(); // form 전송 막기
+
+    // 주소 검색 UI 띄우기
+    var element_wrap = document.getElementById('wrap');
+    element_wrap.style.display = 'block';
+
+    new daum.Postcode({
+        oncomplete: function(data) {
+            var fullAddr = data.address;
+            var extraAddr = '';
+
+            if (data.addressType === 'R') {
+                if (data.bname !== '') extraAddr += data.bname;
+                if (data.buildingName !== '') {
+                    extraAddr += (extraAddr !== '' ? ', ' : '') + data.buildingName;
+                }
+                if (extraAddr !== '') {
+                    fullAddr += ' (' + extraAddr + ')';
+                }
+            }
+
+            var fullWithPostcode = '(' + data.zonecode + ') ' + fullAddr;
+            document.getElementById("address").value = fullWithPostcode;
+            element_wrap.style.display = 'none';
+        },
+        width: '100%',
+        height: '100%'
+    }).embed(element_wrap);
+}
+function closeDaumPostcode() {
+    document.getElementById('wrap').style.display = 'none';
+}
+</script>
+
+	    <!-- 고객유형 -->
+	</div>
+        <!-- 다섯 번째 줄 (활동 내용) -->
+	<!--<div class="form-group full">
+	    <label class="black">회사소개</label>
+	    <div class="editor-container">
+		<textarea id="detail" class="editor-box" name="detail"></textarea>
+	    </div>
+	</div>
+    -->
+<script type="text/javascript">
+    var oEditors = [];  // SmartEditor 객체 배열
+
+    // 에디터 초기화
+    nhn.husky.EZCreator.createInIFrame({
+        oAppRef: oEditors,
+        elPlaceHolder: "detail",  // textarea의 id
+        sSkinURI: "./smarteditor/SmartEditor2Skin.html",  // SmartEditor 스킨 경로
+        fCreator: "createSEditor2"
+    });
+
+</script>
+    <!-- 버튼 -->
+        <div class="button-container">
+        <button type="button" class="button close-button" onclick="window.close();">닫기</button>
+		<button type="button" class="button save-button" onclick="validateAndSubmit();">저장</button>
+        </div>
+</div>
+</form>
+<div id="duplePopup" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%);
+     width:350px; height:150px; box-sizing:border-box;
+     background:#fff; border:1px solid #ccc; padding:20px; z-index:9999; box-shadow: 2px 2px 10px rgba(0,0,0,0.2); font-family: '맑은 고딕', sans-serif; text-align:center;
+     flex-direction:column; align-items:center; justify-content:center;">
+  <div id="duplePopupMsg" style="margin-bottom: 15px; font-size:12px; color:#333; line-height:1.5;"></div>
+  <button type="button" class="duple-popup-ok" onclick="closeDuplePopup()">확인</button>
+</div>
+<div id="duplePopupOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+     background:rgba(0,0,0,0.4); z-index:9998;"></div>
+
+<script>
+
+let isPopupOpen = false;  // ? 팝업 상태 체크 변수
+
+function showDuplePopup(msg) {
+    isPopupOpen = true;
+    const popup = document.getElementById('duplePopup');
+    const overlay = document.getElementById('duplePopupOverlay');
+    const msgEl = document.getElementById('duplePopupMsg');
+    const companyEl = document.getElementById('company');
+    const company = companyEl ? String(companyEl.value || '').replace(/^\s+|\s+$/g, '') : '';
+    function escHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    var html;
+    if (company && msg.indexOf(company) === 0) {
+      html = '<span style="color:#0076BD;">' + escHtml(company) + '</span>' + escHtml(msg.substring(company.length));
+    } else if (company && msg.indexOf(company) >= 0) {
+      var pos = msg.indexOf(company);
+      html = escHtml(msg.substring(0, pos)) + '<span style="color:#0076BD;">' + escHtml(company) + '</span>' + escHtml(msg.substring(pos + company.length));
+    } else {
+      html = escHtml(msg);
+    }
+    var okPhrase = '\uC0AC\uC6A9 \uAC00\uB2A5\uD55C';
+    var ngPhrase = '\uB4F1\uB85D\uB41C \uC5C5\uCCB4\uBA85';
+    if (html.indexOf(okPhrase) >= 0) {
+      html = html.split(okPhrase).join('<span style="color:#48ad34;">' + okPhrase + '</span>');
+    }
+    if (html.indexOf(ngPhrase) >= 0) {
+      html = html.split(ngPhrase).join('<span style="color:#f33939;">' + ngPhrase + '</span>');
+    }
+    msgEl.innerHTML = html;
+    popup.style.display = 'flex';
+    overlay.style.display = 'block';
+
+    document.addEventListener('keydown', handlePopupKey);
+}
+
+function closeDuplePopup() {
+    isPopupOpen = false;
+    document.getElementById('duplePopup').style.display = 'none';
+    document.getElementById('duplePopupOverlay').style.display = 'none';
+
+    document.removeEventListener('keydown', handlePopupKey);
+
+    // ? 다시 입력창에 포커스
+    document.getElementById('company').focus();
+}
+
+function checkCompany() {
+  if (isPopupOpen) return;
+
+  const company = document.getElementById('company').value.trim();
+  if (!company) {
+    alert("업체명을 입력해주세요.");
+    document.getElementById('company').focus();
+    return;
+  }
+
+  // UTF-8로 전송
+  const body = new URLSearchParams({ company });
+
+  fetch('#', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+      'Accept': 'text/plain; charset=utf-8'
+    },
+    body: body.toString(),
+  })
+  .then(res => res.arrayBuffer())
+  .then(buf => {
+    const msg = new TextDecoder('euc-kr').decode(buf).trim();
+    showDuplePopup(msg);
+  })
+  .catch(err => {
+    showDuplePopup("중복 확인 중 오류가 발생했습니다.");
+    console.error('중복체크 오류:', err);
+  });
+}
+
+
+function handlePopupKey(event) {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        closeDuplePopup();
+    }
+}
+</script>
+<script type="text/javascript">
+(function () {
+  var biz = document.getElementById('bizno');
+  var msg = document.getElementById('bizno_msg');
+
+  if (!biz || !msg) return;
+
+  function showMsg(text, ok) {
+    msg.style.display = text ? 'block' : 'none';
+    msg.textContent = text || '';
+    msg.style.color = ok ? '#2e7d32' : '#d32f2f'; // 초록/빨강
+  }
+
+  function validateBizno() {
+    var v = biz.value;
+    if (v === '') {                 // 아예 입력 안 하면 체크하지 않음
+      showMsg('', true);
+      return;
+    }
+    var onlyDigits = v.replace(/\D/g, '');  // 숫자만 추출
+    var hasNonDigit = /[^0-9]/.test(v);     // 숫자 외 입력 포함 여부
+
+    if (hasNonDigit) {
+      showMsg('숫자(사업자번호)를 붙여서 입력하세요.', false);
+    } else {
+      showMsg('확인되었습니다.', true);
+    }
+  }
+
+  // 입력 중 실시간 안내
+  biz.addEventListener('input', validateBizno);
+  biz.addEventListener('blur', validateBizno);
+  biz.addEventListener('focus', validateBizno);
+
+  // 폼 제출 시(값이 있을 때만) 최종 검증
+  var form = document.forms['actForm'] || biz.form;
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      var v = biz.value;
+      if (v === '') return;  // 비어 있으면 통과(요구사항대로 체크X)
+
+      var onlyDigits = v.replace(/\D/g, '');
+      if (/[^0-9]/.test(v) || onlyDigits.length !== 10) {
+        e.preventDefault();
+        alert('사업자번호는 숫자를 붙여서 10자리를 입력하세요.');
+        biz.focus();
+      } else {
+        // 서버로는 숫자 10자리만 보내고 싶다면 아래 주석 해제
+        // biz.value = onlyDigits;
+      }
+    }, false);
+  }
+})();
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,376 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>CRM</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<!--<script type="text/javascript" src="../naver/js/jquery.min.js"></script>-->
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" media="all" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://code.jquery.com/ui/1.8.18/jquery-ui.min.js" type="text/javascript"></script>
+<script>
+<!--
+$(function() {
+        $( "#datepicker1, #datepicker2" ).datepicker({
+                dateFormat: 'yy.mm.dd',
+                prevText: '이전 달',
+                nextText: '다음 달',
+                monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                dayNames: ['일','월','화','수','목','금','토'],
+                dayNamesShort: ['일','월','화','수','목','금','토'],
+                dayNamesMin: ['일','월','화','수','목','금','토'],
+                showMonthAfterYear: true,
+                yearSuffix: '년'
+        });
+});
+//-->
+</script>
+
+<style>
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
+#topwrap { }
+#topwrap #topmenu { }
+#wrap { }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function openWin(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"openWin",'width=1320,height=1000,scrollbars=yes,status=no,top=10,left=' + window_left + '');
+}
+//-->
+</script>
+
+<style>
+#wrap { width:1460px !important; overflow:hidden; }
+#notice_tbl { margin:0px 0px 0px 0px; font-family:'malgun Gothic',sans-serif; font-weight:normal; color:#000; }
+#notice_tbl thead th { text-align:center; font-family:'malgun Gothic',sans-serif; font-weight:bold; color:#333; border-top:2px solid #0076bd; border-bottom:1px solid #bbb; border-left:1px solid #ccc; background:#F4F4F4; }
+#notice_tbl thead th.year { width:80px; text-align:center; font-family:'malgun Gothic',sans-serif; font-weight:bold; color:#333; color:#000; }
+#notice_tbl thead th.month { width:80px; text-align:center; font-family:'malgun Gothic',sans-serif; font-weight:bold; color:#333; background:#F4F4F4; color:#000; }
+#notice_tbl thead th:last-child { border-right:1px solid #ccc; }
+#notice_tbl thead th a { text-decoration:underline; color:#333333; text-underline-position: under; }
+#notice_tbl thead th a:hover { text-decoration:underline; color:#0076BD; }
+#notice_tbl tbody tr { height:45px;}
+#notice_tbl tbody th { padding-left:10px; border-bottom:1px solid #ddd; border-left:1px solid #ddd; color:#000; font-family:'Lato',sans-serif; font-weight:bold; font-size:13px; background:#FFFF00; }
+#notice_tbl tbody td { padding-left:10px; border-bottom:1px solid #ddd; border-left:1px solid #ddd; color:#555; font-weight:bold;  }
+#notice_tbl tbody td:last-child { border-right:1px solid #ddd;  }
+#notice_tbl tbody td.center { text-align:center; padding-left:0px;}
+#notice_tbl tbody td.right { text-align:right; padding-right:10px; font-family:'Lato',sans-serif; font-size:13px; color:#666;}
+#notice_tbl tbody td.right a { font-family:'Lato',sans-serif; font-size:13px; color:#555;}
+#notice_tbl tbody td.num { font-family:'Lato',sans-serif; font-weight:normal; color:#000; font-size:10pt;}
+#notice_tbl tbody td a.black { color:#000;}
+#notice_tbl tbody td a.black:hover,active { text-decoration: underline; text-decoration-position:under; }
+#notice_tbl tfoot td { border-bottom:1px solid #ccc; border-left:1px solid #ccc; height:50px; background:#b4fffe; font-size:14px; font-family:'Lato',sans-serif; text-align:center;}
+#notice_tbl tfoot td:last-child { border-right:1px solid #ccc;  }
+#notice_tbl tfoot td.left { text-align:left;padding-left:10px;}
+#notice_tbl tfoot td.right { text-align:right; padding-right:7px;}
+select.s_year { width:100px; height:29px; border:1px solid #bbb; }
+
+#keyword_table { border:0px solid #bbb; font-family:'malgun gothic',sans-serif;font-weight:normal;color:#000; }
+#keyword_table select.sel { padding:5px 3px; border:1px solid #bbb; }
+#keyword_table input.selbtn { padding:5px 20px; border-radius:0px; background:#333333;border:1px solid #222; color:#eee;font-weight:bold;}
+#keyword_table input.selbtn:hover { background:#0076bd;color:#fff; border:1px solid #0f5985;}
+#keyword_table  a.title { font-size:32px; color:#4b4b4b; }
+#keyword_table  a.seemanager { color:#0076bd; }
+#keyword_table  a.seemanager:hover { color:#000000; text-decoration:underline; text-underline-position: under; }
+#keyword_table  a.update { color:#666666; text-decoration:underline; text-underline-position:under; }
+#keyword_table  a.update:hover { color:#0076bd; }
+#keyword_table  a.rank { color:#666666; }
+#keyword_table  a.rank:hover { color:#0076bd; }
+#keyword_table  input#searchbox { height:27px; border:1px solid #bbb; padding-left:5px; }
+#keyword_table  input#searchbox:active,focus { border:1px solid #0076bd; color:#000; }
+a.round { color:#26A8E3; font-size:18px; }
+a.round:visited { color:#0076BD; }
+a.round:hover,active { color:#FF0000; font-weight:bold; }
+#keyword_table  a.ranking { display: inline-block; width:26px;height:22px;padding-top:4px; border:1px solid #0076bd; color:#fff; background:#26a8e3; border-radius:14px;  }
+a.pagenation { display:inline-block;border:1px solid #bbb;width:26px;height:22px; color:#888; padding-top:5px;}
+a.pagenation:hover,active { border:1px solid #bbb;color:#333; background:#EBEBEB;}
+a.pagenation_cur { display:inline-block;border:1px solid #bbb;width:26px;height:22px; color:#ff0000; padding-top:5px; }
+button#allbtn { border:1px solid #bbb; padding:3px 10px; font-family:'malgun gothic',sans-serif; font-size:12px;}
+button#allbtn:hover,active { color:#000; padding:3px 10px; }
+select#s_opt { border:1px solid #bbb; height:27px; }
+span#salesdata { border:1px solid #bbb; padding:3px 10px;  font-family:'malgun gothic',sans-serif; font-size:12px; background:#f0f0f0;}
+span#salesdata:hover,active { color:#000; font-weight:bold;}
+div.gocust { width:1440px; overflow:hidden; text-align:right; margin:5px auto; }
+div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5px 10px; }
+table#keyword_table input.inp_txt { padding:5px 0 5px 5px; border:1px solid #bebebe; }
+table#keyword_table input.inp120 { width:120px; color:#999; }
+table#keyword_table input.inp90  { width:90px; color:#999;}
+button.cls { padding:8px 30px 10px; border:1px solid #bbb; font-weight:bold;}
+button.cls:hover,active { border:1px solid #333; background:#4B4B4B; color:#fff; font-weight:bold;}
+
+</style>
+
+<body>
+<div id="wrap">
+		    <table id="keyword_table" width="100%" border="0" cellpadding="0" cellspacing="0">
+			<colgroup>
+				<col width="50%" />
+				<col width="50%" />
+			</colgroup>
+                        <tr><td colspan="2" style="padding:30px 0px 20px 0px; text-align:center;font-size:26px; font-weight:700;color:#555"><font color="#0076bd">샘플기업001 2019 ~ 2026년</font> 월별 매출정보</td></tr>
+			<form name="cForm" action="thecompany_ym_trade.html" method="post" enctype="multipart/form-data">
+				<input type="hidden" name="company" value="샘플기업001">
+			<tr><td width="60%">
+				※ 데이터는 2019년 5월31일부터 있습니다.
+				</td>
+				<td style="width:40%;text-align:right;padding-bottom:10px">
+				기간
+				<select name="syear" class="s_year">
+<option value='2019'>2019</option>					<option value="">시작</option>
+<option value='2019'>2019</option>);<option value='2020'>2020</option>);<option value='2021'>2021</option>);<option value='2022'>2022</option>);<option value='2023'>2023</option>);<option value='2024'>2024</option>);<option value='2025'>2025</option>);<option value='2026'>2026</option>);				</select> ~
+				<select name="eyear" class="s_year">
+<option value='2026'>2026</option>					<option value="">종료</option>
+<option value='2019'>2019</option>);<option value='2020'>2020</option>);<option value='2021'>2021</option>);<option value='2022'>2022</option>);<option value='2023'>2023</option>);<option value='2024'>2024</option>);<option value='2025'>2025</option>);<option value='2026'>2026</option>);				</select>
+				<input type="image" src="../naver/img/btn_search.png" alt="submit">
+			</td></tr>
+			</form>
+     <form name="viewForm" method="post">
+            <input type="hidden" name="select_str" value="">
+     </form>
+			<tr><td valign="top" colspan="2">
+				<table id="notice_tbl" width="1460px" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed">
+				<thead>
+                                   <tr height="45">
+						<th class="year">년도</th>
+						<th class='month'>01월</th>
+						<th class='month'>02월</th>
+						<th class='month'>03월</th>
+						<th class='month'>04월</th>
+						<th class='month'>05월</th>
+						<th class='month'>06월</th>
+						<th class='month'>07월</th>
+						<th class='month'>08월</th>
+						<th class='month'>09월</th>
+						<th class='month'>10월</th>
+						<th class='month'>11월</th>
+						<th class='month'>12월</th>
+						<th class='month'>합계</th>
+                                   </tr>
+				</thead>
+				<tbody>
+					<tr>
+					<th><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.01.01&edate=2026.12.31');" class="company">2019</a></th>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.01.01&edate=2019.01.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.02.01&edate=2019.02.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.03.01&edate=2019.03.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.04.01&edate=2019.04.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.05.01&edate=2019.05.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.06.01&edate=2019.06.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.07.01&edate=2019.07.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.08.01&edate=2019.08.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.09.01&edate=2019.09.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.10.01&edate=2019.10.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.11.01&edate=2019.11.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.12.01&edate=2019.12.31');" class="company">0</a></td>
+                                        	<td class="right" style="background:#c4fff5;width:120px !important;"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.01.01&edate=2019.12.31');" class="company">0</a></td>
+                                	</tr>
+					<tr>
+					<th><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.01.01&edate=2026.12.31');" class="company">2020</a></th>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2020.01.01&edate=2020.01.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2020.02.01&edate=2020.02.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2020.03.01&edate=2020.03.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2020.04.01&edate=2020.04.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2020.05.01&edate=2020.05.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2020.06.01&edate=2020.06.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2020.07.01&edate=2020.07.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2020.08.01&edate=2020.08.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2020.09.01&edate=2020.09.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2020.10.01&edate=2020.10.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2020.11.01&edate=2020.11.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2020.12.01&edate=2020.12.31');" class="company">0</a></td>
+                                        	<td class="right" style="background:#c4fff5;width:120px !important;"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2020.01.01&edate=2020.12.31');" class="company">0</a></td>
+                                	</tr>
+					<tr>
+					<th><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.01.01&edate=2026.12.31');" class="company">2021</a></th>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2021.01.01&edate=2021.01.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2021.02.01&edate=2021.02.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2021.03.01&edate=2021.03.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2021.04.01&edate=2021.04.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2021.05.01&edate=2021.05.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2021.06.01&edate=2021.06.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2021.07.01&edate=2021.07.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2021.08.01&edate=2021.08.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2021.09.01&edate=2021.09.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2021.10.01&edate=2021.10.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2021.11.01&edate=2021.11.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2021.12.01&edate=2021.12.31');" class="company">0</a></td>
+                                        	<td class="right" style="background:#c4fff5;width:120px !important;"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2021.01.01&edate=2021.12.31');" class="company">0</a></td>
+                                	</tr>
+					<tr>
+					<th><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.01.01&edate=2026.12.31');" class="company">2022</a></th>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2022.01.01&edate=2022.01.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2022.02.01&edate=2022.02.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2022.03.01&edate=2022.03.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2022.04.01&edate=2022.04.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2022.05.01&edate=2022.05.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2022.06.01&edate=2022.06.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2022.07.01&edate=2022.07.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2022.08.01&edate=2022.08.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2022.09.01&edate=2022.09.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2022.10.01&edate=2022.10.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2022.11.01&edate=2022.11.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2022.12.01&edate=2022.12.31');" class="company">0</a></td>
+                                        	<td class="right" style="background:#c4fff5;width:120px !important;"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2022.01.01&edate=2022.12.31');" class="company">0</a></td>
+                                	</tr>
+					<tr>
+					<th><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.01.01&edate=2026.12.31');" class="company">2023</a></th>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2023.01.01&edate=2023.01.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2023.02.01&edate=2023.02.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2023.03.01&edate=2023.03.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2023.04.01&edate=2023.04.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2023.05.01&edate=2023.05.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2023.06.01&edate=2023.06.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2023.07.01&edate=2023.07.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2023.08.01&edate=2023.08.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2023.09.01&edate=2023.09.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2023.10.01&edate=2023.10.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2023.11.01&edate=2023.11.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2023.12.01&edate=2023.12.31');" class="company">0</a></td>
+                                        	<td class="right" style="background:#c4fff5;width:120px !important;"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2023.01.01&edate=2023.12.31');" class="company">0</a></td>
+                                	</tr>
+					<tr>
+					<th><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.01.01&edate=2026.12.31');" class="company">2024</a></th>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2024.01.01&edate=2024.01.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2024.02.01&edate=2024.02.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2024.03.01&edate=2024.03.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2024.04.01&edate=2024.04.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2024.05.01&edate=2024.05.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2024.06.01&edate=2024.06.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2024.07.01&edate=2024.07.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2024.08.01&edate=2024.08.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2024.09.01&edate=2024.09.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2024.10.01&edate=2024.10.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2024.11.01&edate=2024.11.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2024.12.01&edate=2024.12.31');" class="company">0</a></td>
+                                        	<td class="right" style="background:#c4fff5;width:120px !important;"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2024.01.01&edate=2024.12.31');" class="company">0</a></td>
+                                	</tr>
+					<tr>
+					<th><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.01.01&edate=2026.12.31');" class="company">2025</a></th>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2025.01.01&edate=2025.01.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2025.02.01&edate=2025.02.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2025.03.01&edate=2025.03.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2025.04.01&edate=2025.04.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2025.05.01&edate=2025.05.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2025.06.01&edate=2025.06.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2025.07.01&edate=2025.07.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2025.08.01&edate=2025.08.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2025.09.01&edate=2025.09.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2025.10.01&edate=2025.10.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2025.11.01&edate=2025.11.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2025.12.01&edate=2025.12.31');" class="company">0</a></td>
+                                        	<td class="right" style="background:#c4fff5;width:120px !important;"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2025.01.01&edate=2025.12.31');" class="company">0</a></td>
+                                	</tr>
+					<tr>
+					<th><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.01.01&edate=2026.12.31');" class="company">2026</a></th>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2026.01.01&edate=2026.01.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2026.02.01&edate=2026.02.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2026.03.01&edate=2026.03.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2026.04.01&edate=2026.04.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2026.05.01&edate=2026.05.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2026.06.01&edate=2026.06.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2026.07.01&edate=2026.07.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2026.08.01&edate=2026.08.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2026.09.01&edate=2026.09.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2026.10.01&edate=2026.10.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2026.11.01&edate=2026.11.31');" class="company">0</a></td>
+                                        	<td class="right"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2026.12.01&edate=2026.12.31');" class="company">0</a></td>
+                                        	<td class="right" style="background:#c4fff5;width:120px !important;"><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2026.01.01&edate=2026.12.31');" class="company">0</a></td>
+                                	</tr>
+				<tfoot>
+					<tr>
+						<td colspan=12 style="background:#FFFFFF"></td>
+                                        	<td colspan="2" class="right" style="background:#c4fff5;width:120px !important;">합계 : &nbsp; <a href="javascript:openWin('./thecompany_trade.php?company=샘플기업001&sdate=2019.01.01&edate=2026.12.08');" class="company">0</a></td>
+					</tr>
+				</tfoot>
+
+				</tbody>
+                                </table>
+                            </td></tr>
+                        <tr><td colspan="2" height="30"></td></tr>
+                                                <tr><td colspan="2" style="text-align:center">
+                                                        <button class="cls" onClick="javascript:history.go(-1);">이전으로</button>
+                                                                &nbsp; &nbsp;
+                                                        <button class="cls" onClick="javascript:window.close();">창닫기</button>
+                                                </td></tr>
+                                                <tr><td height="20"></td></tr>
+
+		</table>
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:1px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:center">
+	<table width="100%"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:center">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="100%">
+		<table width="100%" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="30%" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
+				<td width="70%" valign="top" align="center">
+					<table width="100%" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

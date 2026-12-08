@@ -1,0 +1,1101 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>월별 견적처리건수</title>
+<link type="text/css" rel="stylesheet" href="../../its2/include/css/default.css" />
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style type="text/css">
+@import url(https://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(https://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(https://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url(https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css);
+@import url(https://cdn.rawgit.com/moonspam/NanumSquare/master/nanumsquare.css);
+@import url(//spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css);
+div#its_wrap { width:2100px; margin:20px auto 0 auto; }
+div#its_contents { width:2100px; margin:20px; text-align:center; font-size:12px; position:relative; }
+
+table#quot_list_tbl { width:100%; margin-top:20px; border:3px solid #0076bd; font-family:'Lato',sans-serif; }
+table#quot_list_tbl thead tr th { background:#F0F0F0; padding:13px 0; font-size:12px; color:#333;border-bottom:1px solid #bbb; font-family:'Lato',sans-serif;}
+table#quot_list_tbl thead tr td { background:#F0F0F0; padding:11px 0; font-size:12px; color:#333;border-bottom:1px solid #bbb; border-left:1px solid #bbb; font-family:'Lato',sans-serif;}
+table#quot_list_tbl thead tr td.v { border-bottom:1px solid #bbb; border-left:2px solid #0076bd;}
+table#quot_list_tbl thead tr th.bot { border-bottom:1px solid #0076bd;}
+table#quot_list_tbl thead tr td.bot { border-bottom:1px solid #0076bd;}
+table#quot_list_tbl tbody tr th { height:40px; text-align:center; color:#111; border-bottom:1px solid #aaa; font-size:13px; }
+table#quot_list_tbl tbody tr td { border-bottom:1px solid #aaa; font-family:'Lato',sans-serif; font-size:13px;}
+table#quot_list_tbl tbody tr td.bg {background:#d6f7fd;  }
+table#quot_list_tbl tbody tr td.tot {border-left:1px solid #aaa; }
+table#quot_list_tbl tbody tr td.new { border-left:1px solid #aaa;  }
+table#quot_list_tbl tbody tr td.old { border-left:2px solid #0076bd;  }
+table#quot_list_tbl tbody tr td.tot1 { background:#B2F9FF; color:#000; }
+table#quot_list_tbl tfoot tr th { background:#fdf3d6; padding:10px 0; text-align:left;  font-family:'Lato',sans-serif; font-size:13px;}
+table#quot_list_tbl tfoot tr td { background:#fdf3d6; padding:18px 0; text-align:center;  font-family:'Lato',sans-serif; font-size:13px; }
+table#quot_list_tbl tfoot tr td.old { border-left:2px solid #0076bd;}
+table#quot_list_tbl tfoot tr td.new { border-left:1px solid #aaa;}
+table#quot_list_tbl tfoot tr td.tot { border-left:1px solid #aaa;}
+
+div#clear { clear:both; }
+
+div#quot_list_btn { width:100%; margin-top:20px; }
+div#quot_list_btn ul li { float:left; padding:10px 40px; background:#F7F7F7; border:1px solid #CCC; margin-right:-1px; }
+div#quot_list_btn ul li:hover,active { float:left; padding:10px 40px; background:#072C78; border:1px solid #06305F; margin-right:-1px; color:#FFF;}
+
+div#quot_list_btn2 { margin:10px 0px 0px;text-align:right; }
+div#quot_list_btn2 select.sel { padding:5px;}
+div#quot_list_btn2 input.selbtn { padding:4px 20px;}
+div#quot_list_btn2 input#quot_title { padding:5px 10px;}
+button.btn_excel { border:1px solid #bbb; font-size:12px;margin-right:10px; padding:5px 15px; background-color:#F0F0F0; color:#666; }
+button.btn_excel a:hover,active { color:#000; text-decoration:underline; font-weight:bold; }
+
+</style>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function popBox(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = 100;
+   window.open(ref,"NewWin",'width=600,height=700,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+
+<body>
+<div id="wrap_full">
+    <div id="header">
+        <div class="logo"><a href="../index.html"><img src="../../its2/img/common/img_logo.png" /></a></div>
+        <div class="quick"><a href="#" target="_blank">홈페이지 바로가기</a> <span>|</span> <a href="../ITS_memberview.html">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+     </div>
+<script src="select.js"></script>
+</head>
+<body>
+
+<div id="contents" style="width:2100px">
+     <div id="its_contents" style="margin-bottom:100px">
+	<p style="padding-top:20px; font-family:'NanumSquare',sans-serif; font-size:32px; color:#4b4b4b"><font color="#0076bd">2026년</font> 월별 견적처리건수</p>
+	<div id="clear"></div>
+		<fieldset>
+		<div id="quot_list_btn2">
+			전년도 <a href="monthly_quot.html?year=2025"><img src="../image/month_pre.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;<a href="monthly_quot.html?year=2027"><img src="../image/month_next.gif" border="0" align="absmiddle"></a> 차기년도
+					&nbsp; &nbsp; &nbsp;
+			<a href="#"><img src="../crm/img/exel.jpg" border="0" width="20px"></a>
+				&nbsp; &nbsp; &nbsp;
+			<button class="btn_excel"><a href="monthly_order.html?year=2026">수주통계</a></button>
+		</div>
+		</fieldset>
+	</form>
+
+
+	<div id="clear"></div>
+		<table id="quot_list_tbl" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="100px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col width="45px" />
+			<col />
+		</colgroup>
+		<thead>
+			<tr style="height:36px;">
+				<th rowspan="2" style="border-bottom:1px solid #0076bd">영업대표</th>
+				<td class="v" colspan="3" >1월</td>
+				<td class="v" colspan="3">2월</td>
+				<td class="v" colspan="3">3월</td>
+				<td class="v" colspan="3">4월</td>
+				<td class="v" colspan="3">5월</td>
+				<td class="v" colspan="3">6월</td>
+				<td class="v" colspan="3">7월</td>
+				<td class="v" colspan="3">8월</td>
+				<td class="v" colspan="3">9월</td>
+				<td class="v" colspan="3">10월</td>
+				<td class="v" colspan="3">11월</td>
+				<td class="v" colspan="3">12월</td>
+				<td class="v" colspan="3" style="background:#d6f7fd">연도합계</td>
+			</tr>
+			<tr style="height:33px;background-color:#F0F0F0;color:#444;font-size:11px;">
+				<td class="bot v">기존</td>
+				<td class="bot">신규</td>
+				<td class="bot">합계</td>
+				<td class="bot v">기존</td>
+				<td class="bot">신규</td>
+				<td class="bot">합계</td>
+				<td class="bot v">기존</td>
+				<td class="bot">신규</td>
+				<td class="bot">합계</td>
+				<td class="bot v">기존</td>
+				<td class="bot">신규</td>
+				<td class="bot">합계</td>
+				<td class="bot v">기존</td>
+				<td class="bot">신규</td>
+				<td class="bot">합계</td>
+				<td class="bot v">기존</td>
+				<td class="bot">신규</td>
+				<td class="bot">합계</td>
+				<td class="bot v">기존</td>
+				<td class="bot">신규</td>
+				<td class="bot">합계</td>
+				<td class="bot v">기존</td>
+				<td class="bot">신규</td>
+				<td class="bot">합계</td>
+				<td class="bot v">기존</td>
+				<td class="bot">신규</td>
+				<td class="bot">합계</td>
+				<td class="bot v">기존</td>
+				<td class="bot">신규</td>
+				<td class="bot">합계</td>
+				<td class="bot v">기존</td>
+				<td class="bot">신규</td>
+				<td class="bot">합계</td>
+				<td class="bot v">기존</td>
+				<td class="bot">신규</td>
+				<td class="bot">합계</td>
+				<td class="bot v" style="background:#d6f7fd">기존</td>
+				<td class="bot" style="background:#d6f7fd">신규</td>
+				<td class="bot" style="background:#d6f7fd">합계</td>
+			</tr>
+		</thead>
+		<tbody>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">정두서</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new bg"><a href="">0</a></td>
+		<td class="tot bg">0</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">강오지</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new bg"><a href="">0</a></td>
+		<td class="tot bg">0</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">장구현</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new bg"><a href="">0</a></td>
+		<td class="tot bg">0</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">이보온</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new bg"><a href="">0</a></td>
+		<td class="tot bg">0</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">임로솔</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new bg"><a href="">0</a></td>
+		<td class="tot bg">0</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">윤우인</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new bg"><a href="">0</a></td>
+		<td class="tot bg">0</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">박파진</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">18</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">18</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">12</a></td>
+		<td class="new"><a href="">1</a></td>
+		<td class="tot">13</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">17</a></td>
+		<td class="new"><a href="">1</a></td>
+		<td class="tot">18</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">21</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">21</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">10</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">10</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">12</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">12</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">90</a></td>
+		<td class="new bg"><a href="">2</a></td>
+		<td class="tot bg">92</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">윤차설</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">20</a></td>
+		<td class="new"><a href="">4</a></td>
+		<td class="tot">24</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">20</a></td>
+		<td class="new"><a href="">4</a></td>
+		<td class="tot">24</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">27</a></td>
+		<td class="new"><a href="">2</a></td>
+		<td class="tot">29</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">25</a></td>
+		<td class="new"><a href="">4</a></td>
+		<td class="tot">29</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">19</a></td>
+		<td class="new"><a href="">2</a></td>
+		<td class="tot">21</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">27</a></td>
+		<td class="new"><a href="">4</a></td>
+		<td class="tot">31</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">138</a></td>
+		<td class="new bg"><a href="">20</a></td>
+		<td class="tot bg">158</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">임부은</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">19</a></td>
+		<td class="new"><a href="">26</a></td>
+		<td class="tot">45</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">13</a></td>
+		<td class="new"><a href="">16</a></td>
+		<td class="tot">29</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">25</a></td>
+		<td class="new"><a href="">21</a></td>
+		<td class="tot">46</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">19</a></td>
+		<td class="new"><a href="">6</a></td>
+		<td class="tot">25</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">14</a></td>
+		<td class="new"><a href="">18</a></td>
+		<td class="tot">32</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">30</a></td>
+		<td class="new"><a href="">18</a></td>
+		<td class="tot">48</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">120</a></td>
+		<td class="new bg"><a href="">105</a></td>
+		<td class="tot bg">225</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">조파하</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">20</a></td>
+		<td class="new"><a href="">27</a></td>
+		<td class="tot">47</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">18</a></td>
+		<td class="new"><a href="">23</a></td>
+		<td class="tot">41</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">24</a></td>
+		<td class="new"><a href="">23</a></td>
+		<td class="tot">47</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">31</a></td>
+		<td class="new"><a href="">27</a></td>
+		<td class="tot">58</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">20</a></td>
+		<td class="new"><a href="">16</a></td>
+		<td class="tot">36</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">25</a></td>
+		<td class="new"><a href="">44</a></td>
+		<td class="tot">69</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">138</a></td>
+		<td class="new bg"><a href="">160</a></td>
+		<td class="tot bg">298</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">김모진</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">14</a></td>
+		<td class="new"><a href="">16</a></td>
+		<td class="tot">30</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">7</a></td>
+		<td class="new"><a href="">15</a></td>
+		<td class="tot">22</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">14</a></td>
+		<td class="new"><a href="">12</a></td>
+		<td class="tot">26</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">18</a></td>
+		<td class="new"><a href="">18</a></td>
+		<td class="tot">36</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">15</a></td>
+		<td class="new"><a href="">19</a></td>
+		<td class="tot">34</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">14</a></td>
+		<td class="new"><a href="">17</a></td>
+		<td class="tot">31</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">82</a></td>
+		<td class="new bg"><a href="">97</a></td>
+		<td class="tot bg">179</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">조도하</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new bg"><a href="">0</a></td>
+		<td class="tot bg">0</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">정마인</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new bg"><a href="">0</a></td>
+		<td class="tot bg">0</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">최로윤</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">15</a></td>
+		<td class="new"><a href="">4</a></td>
+		<td class="tot">19</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">19</a></td>
+		<td class="new"><a href="">4</a></td>
+		<td class="tot">23</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">20</a></td>
+		<td class="new"><a href="">3</a></td>
+		<td class="tot">23</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">20</a></td>
+		<td class="new"><a href="">6</a></td>
+		<td class="tot">26</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">19</a></td>
+		<td class="new"><a href="">1</a></td>
+		<td class="tot">20</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">19</a></td>
+		<td class="new"><a href="">4</a></td>
+		<td class="tot">23</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">112</a></td>
+		<td class="new bg"><a href="">22</a></td>
+		<td class="tot bg">134</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">김무윤</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">32</a></td>
+		<td class="new"><a href="">3</a></td>
+		<td class="tot">35</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">25</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">25</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">37</a></td>
+		<td class="new"><a href="">6</a></td>
+		<td class="tot">43</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">37</a></td>
+		<td class="new"><a href="">1</a></td>
+		<td class="tot">38</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">27</a></td>
+		<td class="new"><a href="">7</a></td>
+		<td class="tot">34</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">37</a></td>
+		<td class="new"><a href="">8</a></td>
+		<td class="tot">45</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">195</a></td>
+		<td class="new bg"><a href="">25</a></td>
+		<td class="tot bg">220</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">박카진</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">14</a></td>
+		<td class="new"><a href="">16</a></td>
+		<td class="tot">30</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">5</a></td>
+		<td class="new"><a href="">13</a></td>
+		<td class="tot">18</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">9</a></td>
+		<td class="new"><a href="">17</a></td>
+		<td class="tot">26</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">8</a></td>
+		<td class="new"><a href="">11</a></td>
+		<td class="tot">19</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">10</a></td>
+		<td class="new"><a href="">14</a></td>
+		<td class="tot">24</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">14</a></td>
+		<td class="new"><a href="">27</a></td>
+		<td class="tot">41</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">60</a></td>
+		<td class="new bg"><a href="">98</a></td>
+		<td class="tot bg">158</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">임나수</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">29</a></td>
+		<td class="new"><a href="">8</a></td>
+		<td class="tot">37</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">23</a></td>
+		<td class="new"><a href="">3</a></td>
+		<td class="tot">26</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">25</a></td>
+		<td class="new"><a href="">1</a></td>
+		<td class="tot">26</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">24</a></td>
+		<td class="new"><a href="">5</a></td>
+		<td class="tot">29</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">20</a></td>
+		<td class="new"><a href="">1</a></td>
+		<td class="tot">21</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">40</a></td>
+		<td class="new"><a href="">13</a></td>
+		<td class="tot">53</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">161</a></td>
+		<td class="new bg"><a href="">31</a></td>
+		<td class="tot bg">192</td>
+	</tr>
+	<tr onmouseover="highlightRow(this)" onmouseout="resetRow(this)">
+		<th style="background:#f0f0f0">오픈마켓</th>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new"><a href="">0</a></td>
+		<td class="tot">0</td>
+		<td class="old bg"><a href="javascript:popBox('./quot_detail.php?ym');">0</a></td>
+		<td class="new bg"><a href="">0</a></td>
+		<td class="tot bg">0</td>
+	</tr>
+	<tr><td colspan="41" style="height:10px !important;border-top:0px solid #000;padding:0px;"></td></tr>
+	</tbody>
+	<tfoot>
+	<tr>
+                <td style="background-color:#">합계</td>
+
+                <td class="old">181</td>
+                <td class="new">104</td>
+                <td class="tot" style="background-color:#">285</td>
+
+                <td class="old">142</td>
+                <td class="new">79</td>
+                <td class="tot" style="background-color:#">221</td>
+
+                <td class="old">198</td>
+                <td class="new">86</td>
+                <td class="tot" style="background-color:#">284</td>
+
+                <td class="old">203</td>
+                <td class="new">78</td>
+                <td class="tot" style="background-color:#">281</td>
+
+                <td class="old">154</td>
+                <td class="new">78</td>
+                <td class="tot" style="background-color:#">232</td>
+
+                <td class="old">218</td>
+                <td class="new">135</td>
+                <td class="tot" style="background-color:#">353</td>
+
+                <td class="old">0</td>
+                <td class="new">0</td>
+                <td class="tot" style="background-color:#">0</td>
+
+                <td class="old">0</td>
+                <td class="new">0</td>
+                <td class="tot" style="background-color:#">0</td>
+
+                <td class="old">0</td>
+                <td class="new">0</td>
+                <td class="tot" style="background-color:#">0</td>
+
+                <td class="old">0</td>
+                <td class="new">0</td>
+                <td class="tot" style="background-color:#">0</td>
+
+                <td class="old">0</td>
+                <td class="new">0</td>
+                <td class="tot" style="background-color:#">0</td>
+
+                <td class="old">0</td>
+                <td class="new">0</td>
+                <td class="tot" style="background-color:#">0</td>
+
+                <td class="old">1096</td>
+                <td class="new">560</td>
+                <td class="tot" style="background-color:#">1656</td>
+	</tr>
+		</tfoot>
+	</table>
+	<p style="text-align:left; color:#666; ;margin:10px 0px;">※ <font color="#e15757">견적은 해당건의 첫견적인 경우만 계산함</font>
+
+    </div>
+</div>
+    <script>
+   // 마우스 오버 시 배경색 변경
+
+	        const originalColors = new WeakMap();
+
+        // 마우스 오버 시 배경색 변경
+        function highlightRow(row) {
+            const cells = row.querySelectorAll('td, th'); // td와 th 모두 선택
+            for (let cell of cells) {
+                // 기존 배경색 저장
+                originalColors.set(cell, cell.style.backgroundColor);
+                // 배경색 변경
+                cell.style.backgroundColor = '#ffff00'; // 노란색으로 변경
+            }
+        }
+
+        // 마우스 아웃 시 배경색 복구
+        function resetRow(row) {
+            const cells = row.querySelectorAll('td, th'); // td와 th 모두 선택
+            for (let cell of cells) {
+                // 기존 배경색 복원
+                cell.style.backgroundColor = originalColors.get(cell) || '';
+            }
+        }
+
+    </script>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

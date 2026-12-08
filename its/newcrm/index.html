@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>ITS CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Outfit:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Outfit:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+<link type="text/css" rel="stylesheet" href="css/style.css" />
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+<!-- PC용 헤더 -->
+<header id="header-pc">
+    <div id="header-left">
+        <a href="#"><img src="../../its2/img/common/img_logo.png" alt="로고" id="logo"></a>
+    </div>
+
+    <div id="header-right">
+        <ul class="header-links">
+            <li><a href="https://www.itket.com" target="_blank">ITKET 바로가기</a></li>
+            <li><a href="../ITS_memberview.html?ID=user043">회원정보변경</a></li>
+            <li><a href="#">로그아웃</a></li>
+        </ul>
+    </div>
+</header>
+
+<!-- 모바일용 헤더 -->
+<header id="header-mobile">
+    <div class="m-header-left">
+        <a href="#"><img src="img/img_logom.png" alt="로고" class="m-logo"></a>
+    </div>
+    <div class="m-header-right">
+        <!-- 필요에 따라 아이콘/텍스트 배치 -->
+        <button id="menu-toggle">사이드메뉴</button>
+    </div>
+</header>
+
+<!-- 2. 메인 콘텐츠 (사이드바 + 컨텐츠) -->
+<div id="main-container">
+    <!-- 2-1. 사이드바 -->
+	<nav id="side-menu">
+	<style>
+#pic_dl {
+    text-align: center; /* ? dl 요소 내부 텍스트 중앙 정렬 */
+	margin-top:25px;
+}
+
+#picdt {
+    text-align: center; /* ? dt 내부의 콘텐츠도 중앙 정렬 */
+}
+
+#picdt img {
+    display: block; /* ? 블록 요소로 변경하여 중앙 정렬 가능하도록 설정 */
+    margin: auto; /* ? 가로 중앙 정렬 */
+}
+#name_dd {
+	padding-top:8px !important;
+    text-align: center; /* ? dt 내부의 콘텐츠도 중앙 정렬 */
+	font-size:12px;
+	color:#9d8a7c;
+}
+#name_dd a.man_name {
+	color:#9d8a7c;
+	font-size:12px;
+	text-decoration:none;
+}
+#name_dd a.man_name:hover {
+	color:#d9cdc5;
+}
+
+dl.menu { margin-top:30px;  }
+/* ?? dt(메뉴 제목) 기본 스타일 */
+.menu-title {
+    background-color: #3a3633;
+    min-height: 35px;
+    height: auto;
+    line-height: 1.35;
+    color: #bbafa6;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+    padding: 6px 28px 6px 10px;
+    width: 100%;
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+	border-top:1px solid #58534f;
+	border-bottom:1px solid #262321;
+}
+
+/* ?? 활성화된 dt (영업기회 & 활동정보) */
+.menu-title.active {
+    background-color: #22a1f2 !important;
+    color: #ffffff !important;
+	border-top:1px solid #1a92de;
+}
+
+/* dt hover 효과 */
+.menu-title:hover {
+    background-color: #504b47;
+}
+
+/* ?? dd(서브메뉴) 기본 스타일 ? 기본적으로 숨김 */
+.menu-item {
+    display: none;
+    align-items: center;
+    position: relative;
+    font-size: 12px;
+    font-weight: normal;
+    color: #C0BBB7;
+    min-height: 30px;
+    height: auto;
+    line-height: 1.35;
+    text-align: left;
+    margin: 0 !important;
+    padding: 6px 10px !important;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #3a3633;
+	border-top:1px solid #58534f;
+	border-bottom:1px solid #262321;
+}
+
+/* dd hover 효과 */
+.menu-item:hover {
+    background-color: #504b47;
+    color: #E2E2E2;
+}
+
+/* ?? 서브메뉴 a 태그 기본 스타일 */
+.menu-item a {
+    color: #C0BBB7;
+    text-decoration: none;
+    display: block;
+    padding-left: 10px;
+    width: 100%;
+}
+
+/* ?? 서브메뉴 hover 효과 */
+.menu-item:hover a {
+    color: #E2E2E2;
+}
+
+/* ?? 활성화된 서브메뉴 */
+.menu-item.active {
+    background-color: #22a1f2 !important;
+    color: #ffffff !important;
+    font-weight: bold !important;
+	border-top:1px solid #1a92de;
+}
+dl.menu .hdr-en {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    margin-left: 2px;
+    white-space: nowrap;
+}
+dl.menu .menu-en-tight {
+    letter-spacing: -0.3px;
+}
+
+/* ?? 선택된 메뉴 (메인 메뉴 - dt) */
+.menu-title.active {
+    background-color: #22a1f2 !important;
+    color: #ffffff !important;
+    position: relative; /* ? 화살표 위치 기준점 */
+}
+
+/* ?? 선택된 서브메뉴 (dd) */
+.menu-item.active {
+    background-color: #22a1f2 !important;
+    color: #ffffff !important;
+    position: relative; /* ? 화살표 위치 기준점 */
+}
+/* ?? 선택된 서브메뉴 내부의 a 태그 */
+.menu-item.active a {
+    font-weight: bold !important; /* ? 클릭 시 글자 굵게 */
+    color: #ffffff !important; /* ? 클릭 시 글자색 유지 */
+}
+/* ?? 선택된 메뉴 오른쪽 화살표 (메인 메뉴) */
+.menu-title.active::after {
+    content: "";
+    position: absolute;
+    right: 10px;
+    top: 50%; /* ? 메인 메뉴는 기존 50% 유지 */
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-right: 6px solid white;
+}
+
+/* ?? 선택된 서브메뉴 오른쪽 화살표 (서브메뉴 - dd) */
+.menu-item.active::after {
+    content: "";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-right: 6px solid white;
+}
+
+.menu-title.selected-parent {
+    background-color: #504b47 !important;
+    color: #ffffff !important;
+    border-top: 1px solid #58534f;
+    border-bottom: 1px solid #262321;
+}
+
+/* 하위메뉴(dt.has-sub) 토글: + / - 는 제목 오른쪽 */
+.menu-title.has-sub {
+    cursor: pointer;
+    padding-right: 28px;
+    position: relative;
+}
+.menu-title.has-sub::after {
+    content: "+";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+    height: auto;
+    border: none;
+    font-weight: bold;
+    font-size: 14px;
+    color: #bbafa6;
+}
+.menu-title.has-sub.open::after {
+    content: "-";
+    color: #ffffff;
+}
+.menu-title.has-sub.open,
+.menu-title.has-sub.selected-parent {
+    background-color: #504b47 !important;
+    color: #ffffff !important;
+}
+
+.menu-title.has-sub.open.active,
+.menu-title.has-sub.selected-parent.active {
+    background-color: #22a1f2 !important;
+    color: #ffffff !important;
+    border-top: 1px solid #1a92de;
+}
+
+.menu-title.has-sub.open.active::after {
+    content: "-";
+    color: #ffffff;
+    border: none;
+    width: auto;
+    height: auto;
+}
+
+.submenu-item {
+    display: none;
+    align-items: center;
+    font-size: 12px;
+    font-weight: normal;
+    color: #C0BBB7;
+    min-height: 30px;
+    height: auto;
+    line-height: 1.35;
+    text-align: left;
+    margin: 0 !important;
+    padding: 6px 20px !important;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #3a3633;
+    border-top: 1px solid #58534f;
+    border-bottom: 1px solid #262321;
+    position: relative;
+}
+
+.submenu-item:hover {
+    background-color: #504b47;
+    color: #E2E2E2;
+	cursor:pointer;
+}
+
+.submenu-item a {
+    color: #C0BBB7;
+    text-decoration: none;
+    display: block;
+    width: 100%;
+}
+
+.submenu-item:hover a {
+    color: #E2E2E2;
+}
+
+.submenu-item.active {
+    background-color: #22a1f2 !important;
+    color: #ffffff !important;
+    font-weight: bold !important;
+    border-top: 1px solid #22a1f2;
+}
+
+/* 대시보드 TREE 메뉴 */
+.menu-item.menu-depth-1 { padding-left: 10px !important; }
+.menu-item.menu-depth-2 { padding-left: 18px !important; }
+.menu-item.menu-depth-3 { padding-left: 26px !important; }
+
+.menu-item.menu-branch {
+    cursor: pointer;
+    position: relative;
+    padding-right: 23px !important;
+    white-space: normal;
+}
+
+.menu-item.menu-label {
+    cursor: pointer;
+    white-space: normal;
+    color: #a8a29c;
+}
+
+.menu-item.menu-label:hover {
+    background-color: #3a3633;
+    color: #a8a29c;
+}
+
+.menu-item.menu-label.active {
+    background-color: #22a1f2 !important;
+    color: #ffffff !important;
+    cursor: pointer;
+}
+
+.menu-item.menu-branch.has-sub-branch::after {
+    content: "+";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+    height: auto;
+    border: none;
+    font-weight: bold;
+    font-size: 14px;
+    color: #bbafa6;
+}
+
+.menu-item.menu-branch.has-sub-branch.open::after {
+    content: "-";
+    color: #ffffff;
+}
+
+.menu-item.menu-branch.open:not(.active),
+.menu-item.menu-branch.selected-parent:not(.active) {
+    background-color: #504b47 !important;
+    color: #ffffff !important;
+}
+
+.menu-item.menu-branch.active {
+    background-color: #22a1f2 !important;
+    color: #ffffff !important;
+    font-weight: bold !important;
+    border-top: 1px solid #1a92de;
+}
+
+.menu-item.menu-link {
+    cursor: pointer;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+.menu-item.menu-multiline {
+    align-items: center;
+}
+
+.menu-item-text {
+    display: block;
+    width: 100%;
+    flex: 1 1 auto;
+    min-width: 0;
+    line-height: 1.35;
+}
+
+.menu-sub-line-indent-2 {
+    display: inline-block;
+    padding-left: 2ch;
+}
+
+.submenu-item.active a {
+    font-weight: bold !important;
+    color: #ffffff !important;
+}
+.submenu-item.active::after {
+    content: "";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0px;
+    height: 0px;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-right: 6px solid #22a1f2;
+}
+
+</style>
+
+<!-- 사용자 프로필 -->
+<dl id="pic_dl">
+    <dt id="picdt">
+        <a href="javascript:ChangeImage('/its/ProfileImage_Change.php');">
+            <img src="../../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none">
+        </a>
+    </dt>
+    <dd id="name_dd">
+        <a href="../ITS_memberview.html?ID=user043" class="man_name">
+            정두빈        </a>
+    </dd>
+</dl>
+
+<!-- 사이드 메뉴 -->
+<dl class="menu">
+  <dt class="menu-title has-sub" data-title="대시보드">대시보드</dt>
+  <dd class="menu-item menu-branch menu-depth-1 has-sub-branch" data-depth="1" data-title="Executive Summary">1. Executive Summary</dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/business_summary.php" data-title="비즈니스 요약">1) <span class="menu-en-tight">비즈니스 요약</span></dd>
+  <dd class="menu-item submenu-item menu-link menu-multiline menu-depth-2" data-depth="2" data-url="/its/newcrm/estimate_actual_by_month.php" data-title="월간 FORECAST vs 실제매출"><span class="menu-item-text">2) <span class="menu-en-tight">월간 <span class="hdr-en">FORECAST vs</span> 매출</span></span></dd>
+  <dd class="menu-item menu-branch menu-depth-2 has-sub-branch" data-depth="2" data-title="주요 KPI" data-auto-first="Y">3) <span class="menu-en-tight">주요 KPI</span></dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-3" data-depth="3" data-url="/its/newcrm/kpi_quot_by_month.php" data-title="월간 견적·수주 건수">(1) <span class="menu-en-tight">월간 견적·수주 건수</span></dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-3" data-depth="3" data-url="/its/newcrm/kpi_quot_by_month.php?metric=amt" data-title="월간 견적·수주 금액">(2) <span class="menu-en-tight">월간 견적·수주 금액</span></dd>
+  <dd class="menu-item submenu-item menu-link menu-multiline menu-depth-2" data-depth="2" data-url="/its/newcrm/sales_weekly.php" data-title="주간 매출자료 업데이트"><span class="menu-item-text">4) <span class="menu-en-tight">주간 매출자료 업데이트</span></span></dd>
+
+  <dd class="menu-item menu-branch menu-depth-1 has-sub-branch" data-depth="1" data-title="Sales Pipeline" data-auto-first="Y">2. Sales Pipeline</dd>
+  <dd class="menu-item submenu-item menu-link menu-multiline menu-depth-2" data-depth="2" data-url="/its/newcrm/dashboard.php?report=pipe_stage" data-title="영업기회 통계자료"><span class="menu-item-text">1) <span class="menu-en-tight">영업기회 통계자료</span></span></dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/dashboard.php?report=pipe_top10" data-title="주요 Deal List">2) <span class="menu-en-tight">주요 Deal List</span></dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/dashboard.php?report=pipe_delayed" data-title="지연된 Deal List">3) <span class="menu-en-tight">지연된 Deal List</span></dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/dashboard.php?report=pipe_forecast" data-title="월/분기별 예상매출">4) <span class="menu-en-tight">월/분기별 예상매출</span></dd>
+
+  <dd class="menu-item menu-branch menu-depth-1 has-sub-branch" data-depth="1" data-title="Account/Customer 분석">3.&nbsp;<span class="menu-en-tight">Account</span>/<span class="menu-en-tight">Customer</span> 분석</dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/top_customer_share.php" data-title="대시보드">1) <span class="menu-en-tight">Top고객 매출 비중분석</span></dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/new_old_customer.php?_v=20260917" data-title="대시보드">2) <span class="menu-en-tight">기존고객 / 신규고객 비율</span></dd>
+ <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/acct_industry.php" data-title="산업군별 매출">3) <span class="menu-en-tight">산업군 별 매출 분포</span></dd> 
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/acct_grade.php" data-title="고객 등급별 매출비교">4) <span class="menu-en-tight">고객 등급별 매출비교</span></dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/dashboard.php?report=acct_pipeline" data-title="대시보드">5) <span class="menu-en-tight">고객사별 파이프라인 보유량</span></dd>
+
+  <dd class="menu-item menu-branch menu-depth-1 has-sub-branch" data-depth="1" data-auto-first="Y" data-title="Product/Solution 성과">4. Product/Solution 성과</dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/dashboard.php?report=prod_sales" data-title="제품/솔루션별 매출">1) <span class="menu-en-tight">제품/솔루션별 매출액</span></dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/dashboard.php?report=prod_profit" data-title="제품별 수익성">2) <span class="menu-en-tight">제품별 수익성</span></dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/dashboard.php?report=prod_winrate" data-title="제품별 수주율">3) <span class="menu-en-tight">제품별 수주율</span></dd>
+
+  <dd class="menu-item menu-branch menu-depth-1 has-sub-branch" data-depth="1" data-auto-first="Y" data-title="영업조직 Performance">5. 영업조직 Performance</dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/dashboard.php?report=org_sales" data-title="대시보드">1) <span class="menu-en-tight">영업대표별 데이터 분석</span></dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/dashboard.php?report=org_achievement" data-title="목표대비 달성율">2) <span class="menu-en-tight">목표대비 달성율</span></dd>
+  <dd class="menu-item menu-branch menu-depth-2 has-sub-branch" data-depth="2" data-title="영업활동 KPI" data-auto-first="Y">3) <span class="menu-en-tight">영업활동 KPI</span></dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-3" data-depth="3" data-url="/its/newcrm/dashboard.php?report=org_kpi_sc" data-title="영업기회 통계자료">(1) <span class="menu-en-tight">영업기회 통계자료</span></dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-3" data-depth="3" data-url="/its/newcrm/dashboard.php?report=org_kpi_act" data-title="활동정보 통계자료">(2) <span class="menu-en-tight">활동정보 통계자료</span></dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/dashboard.php?report=org_ranking" data-title="영업대표별 통계자료">4) <span class="menu-en-tight">영업대표별 통계자료</span></dd>
+
+  <dd class="menu-item menu-branch menu-depth-1 has-sub-branch" data-depth="1" data-auto-first="Y" data-title="고객 활동 및 관계 건강도">6. 고객 활동 및 관계 건강도</dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/dashboard.php?report=crm_contact" data-title="고객접촉현황">1) <span class="menu-en-tight">영업대표별 고객접촉현황</span></dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/dashboard.php?report=crm_nocontact" data-title="장기 미접촉 고객">2) <span class="menu-en-tight">장기 미접촉 고객</span></dd>
+  <dd class="menu-item submenu-item menu-link menu-depth-2" data-depth="2" data-url="/its/newcrm/dashboard.php?report=crm_newcust" data-title="신규고객목록">3) <span class="menu-en-tight">영업대표별 신규고객목록</span></dd>
+
+  <dt class="menu-title" data-url="/its/newcrm/salesChance.php?reset=Y" data-title="영업기회">영업 기회</dt>
+  <dt class="menu-title" data-url="/its/newcrm/activity.php?reset=Y" data-title="활동정보">활동 정보</dt>
+  <dt class="menu-title" data-url="/its/newcrm/quot_list.php" data-title="견적서">견적서</dt>
+  <dt class="menu-title has-sub" data-title="고객사">고객사</dt>
+  <dd class="menu-item submenu-item" data-url="/its/newcrm/customer.php" data-title="고객사목록">고객사목록</dd>
+  <dd class="menu-item submenu-item" data-url="/its/newcrm/customerb.php" data-title="고객사목록B">고객사목록(항목추가-관리용)</dd>
+    <dd class="menu-item submenu-item" data-url="/its/newcrm/customer_delete_list.php" data-title="고객사 삭제/비활성/등급조정">고객사 삭제/비활성/등급조정</dd>
+  <dd class="menu-item submenu-item" data-url="/its/newcrm/compname_change_history.php" data-title="고객사명 변경이력">고객사명 변경이력</dd>
+  <!--<dt class="menu-title" data-url="/its/newcrm/prod_items.php" data-title="품목목록">ERP 품목목록</dt>
+  <dt class="menu-title" data-url="/its/newcrm/crm_items.php" data-title="CRM품목목록">CRM등록 품목목록</dt>
+  <dt class="menu-title has-sub" data-title="견적서폼 관리">견적서폼 관리</dt>
+  <dd class="menu-item submenu-item" data-url="/its/newcrm/quot_template_list.php" data-title="견적서작성">견적서 작성</dd>-->
+ <!-- <dd class="menu-item submenu-item" data-url="/its/newcrm/qna.php" data-title="개발 및 수정 요청">개발 및 수정 요청</dd>
+  <dd class="menu-item submenu-item" data-url="/its/newcrm/guide.php" data-title="작성방법">작성방법</dd>-->
+  <!--<dd class="menu-item submenu-item" data-url="/its/newcrm/esti_manage.php" data-title="견적서양식관리">견적서 양식관리</dd>
+  <dd class="menu-item submenu-item" data-url="/its/b.php" data-title="회원관리">기타</dd>
+-->
+  <dt class="menu-title has-sub" data-title="부가기능">부가기능</dt>
+  <dd class="menu-item submenu-item" data-url="/its/newcrm/dailywork_report.php" data-title="업무일지">업무일지</dd>
+  <dt class="menu-title has-sub" data-title="환경설정">환경설정</dt>
+  <dd class="menu-item submenu-item" data-url="/its/newcrm/code_cate.php?cate=cate1" data-title="품목그룹관리">품목그룹관리</dd>
+  <dd class="menu-item submenu-item" data-url="/its/newcrm/prod_items.php" data-title="품목관리">품목관리</dd>
+  <dd class="menu-item submenu-item" data-url="/its/newcrm/Target_List.php" data-title="영업대표 매출목표관리">영업대표 매출목표관리</dd>
+  <dd class="menu-item submenu-item" data-url="/its/newcrm/forecast_list.php" data-title="영업대표 FORECAST관리">영업대표 FORECAST관리</dd>
+  <dd class="menu-item submenu-item" data-url="/its/newcrm/onlineteam_list.php" data-title="온라인사업팀 실적관리">온라인사업팀 실적관리</dd>
+  <dt class="menu-title has-sub" data-title="통계">통계</dt>
+  <dd class="menu-item submenu-item" data-url="/its/newcrm/gpu_statics.php" data-title="카테고리별 영업기회 분석">카테고리별 영업기회 분석</dd>
+  <dd class="menu-item submenu-item" data-url="/its/newcrm/gpu_trend.php" data-title="카테고리별 영업 비교분석">카테고리별 영업 비교분석</dd>
+
+<!--
+  <dd class="menu-item submenu-item" data-url="/its/newcrm/qna.php" data-title="개발 및 수정 요청">개발 및 수정 요청</dd>
+  <dd class="menu-item submenu-item" data-url="/its/newcrm/guide.php" data-title="작성방법">작성방법</dd>
+  <dd class="menu-item submenu-item" data-url="/its/b.php" data-title="회원관리">기타</dd>
+-->
+</dl>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const menuTitles = document.querySelectorAll(".menu-title");
+    const allMenuItems = document.querySelectorAll(".menu-item");
+
+    const frame = parent.document.getElementById("content-frame");
+    const header = parent.document.getElementById("content-header");
+
+    collapseAllSubmenus();
+    restoreLastSelectedMenu();
+
+    function findDashboardDt() {
+        for (var i = 0; i < menuTitles.length; i++) {
+            if (isDashboardParent(menuTitles[i])) {
+                return menuTitles[i];
+            }
+        }
+        return null;
+    }
+
+    function getFirstDashboardLink(dt) {
+        var next = dt.nextElementSibling;
+        while (next && next.tagName === "DD" && isDashboardTreeItem(next)) {
+            if (getItemDepth(next) === 1) {
+                return next;
+            }
+            next = next.nextElementSibling;
+        }
+        return null;
+    }
+
+    function openFirstDashboardItem(dt, saveMenu) {
+        var first = getFirstDashboardLink(dt);
+        if (!first) {
+            return false;
+        }
+        if (first.classList.contains("menu-branch")) {
+            expandDashboardBranch(first, saveMenu);
+            return true;
+        }
+        selectDashboardItem(first, saveMenu);
+        return true;
+    }
+
+    function getFirstDirectDashboardLink(branch) {
+        if (!branch) {
+            return null;
+        }
+        var branchDepth = getItemDepth(branch);
+        var next = branch.nextElementSibling;
+        while (next && next.tagName === "DD" && isDashboardTreeItem(next)) {
+            var childDepth = getItemDepth(next);
+            if (childDepth <= branchDepth) {
+                break;
+            }
+            var childUrl = next.getAttribute("data-url") || (next.dataset ? next.dataset.url : "") || "";
+            if (childDepth === branchDepth + 1 && next.classList.contains("menu-link") && childUrl) {
+                return next;
+            }
+            next = next.nextElementSibling;
+        }
+        return null;
+    }
+
+    function branchShouldAutoFirst(branch) {
+        if (!branch) {
+            return false;
+        }
+        if (branch.getAttribute("data-auto-first") === "Y") {
+            return true;
+        }
+        if (branch.dataset && branch.dataset.title === "Executive Summary") {
+            return true;
+        }
+        return false;
+    }
+
+    function collapseDashboardBranch(branch) {
+        if (!branch) {
+            return;
+        }
+        var depth = getItemDepth(branch);
+        branch.classList.remove("open", "active", "selected-parent");
+        hideDashboardBranchChildren(branch, depth);
+    }
+
+    function isDashboardBranchOpen(branch) {
+        if (!branch) {
+            return false;
+        }
+        if (branch.classList.contains("open")) {
+            return true;
+        }
+        var depth = getItemDepth(branch);
+        var next = branch.nextElementSibling;
+        if (next && next.tagName === "DD" && isDashboardTreeItem(next) && getItemDepth(next) === depth + 1) {
+            if (next.style.display && next.style.display !== "none") {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function selectFirstChildOfBranch(branch, saveMenu) {
+        if (!branch) {
+            return false;
+        }
+        var firstLink = getFirstDirectDashboardLink(branch);
+        if (!firstLink) {
+            var n = branch.nextElementSibling;
+            if (n && n.tagName === "DD" && n.classList.contains("menu-link") && (n.getAttribute("data-url") || "")) {
+                firstLink = n;
+            }
+        }
+        if (!firstLink) {
+            return false;
+        }
+        clearDashboardItemActive();
+        branch.classList.add("open");
+        branch.classList.remove("active");
+        firstLink.classList.add("active");
+        firstLink.style.display = "flex";
+        var title = firstLink.getAttribute("data-title") || (firstLink.dataset ? firstLink.dataset.title : "") || "";
+        setDashboardHeaderTitle(title);
+        var goUrl = firstLink.getAttribute("data-url") || (firstLink.dataset ? firstLink.dataset.url : "") || "";
+        if (goUrl && frame) {
+            frame.src = goUrl;
+        }
+        if (saveMenu !== false) {
+            var ddIndex = Array.prototype.indexOf.call(allMenuItems, firstLink);
+            sessionStorage.setItem("lastSelectedMenu", JSON.stringify({
+                url: goUrl,
+                title: title,
+                type: "dd",
+                index: ddIndex
+            }));
+        }
+        return true;
+    }
+
+    function clearDashboardItemActive() {
+        allMenuItems.forEach(function (item) {
+            if (isDashboardTreeItem(item)) {
+                item.classList.remove("active");
+            }
+        });
+    }
+
+    function getAncestorBranches(el) {
+        var depth = getItemDepth(el);
+        var stack = [];
+        var prev = el.previousElementSibling;
+        while (prev && prev.tagName === "DD" && isDashboardTreeItem(prev)) {
+            if (prev.classList.contains("menu-branch") && getItemDepth(prev) < depth) {
+                stack.unshift(prev);
+                depth = getItemDepth(prev);
+            }
+            prev = prev.previousElementSibling;
+        }
+        return stack;
+    }
+
+    function ensureDashboardPathVisible(target) {
+        var dashDt = findDashboardDt();
+        if (dashDt) {
+            dashDt.classList.add("open", "selected-parent");
+            showDashboardTreeLevel1(dashDt);
+        }
+
+        getAncestorBranches(target).forEach(function (anc) {
+            anc.style.display = "flex";
+            if (!anc.classList.contains("open")) {
+                anc.classList.add("open");
+            }
+            showDashboardBranchChildren(anc, getItemDepth(anc));
+        });
+
+        if (target && target.style.display === "none") {
+            target.style.display = "flex";
+        }
+    }
+
+    function openDashboardPanel() {
+        var dashDt = findDashboardDt();
+        if (!dashDt) {
+            return null;
+        }
+        menuTitles.forEach(function (m) {
+            m.classList.remove("active");
+        });
+        allMenuItems.forEach(function (dd) {
+            if (!isDashboardTreeItem(dd)) {
+                dd.classList.remove("active");
+                dd.style.display = "none";
+            }
+        });
+        dashDt.classList.add("open", "selected-parent");
+        dashDt.classList.remove("active");
+        showDashboardTreeLevel1(dashDt);
+        return dashDt;
+    }
+
+    function selectDashboardItem(dd, saveMenu) {
+        if (!dd || !isDashboardTreeItem(dd)) {
+            return;
+        }
+        openDashboardPanel();
+        clearDashboardItemActive();
+        ensureDashboardPathVisible(dd);
+        dd.classList.add("active");
+        dd.style.display = "flex";
+
+        var title = dd.getAttribute("data-title") || (dd.dataset ? dd.dataset.title : "") || dd.textContent.trim();
+        title = String(title || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+        setDashboardHeaderTitle(title);
+        var goUrl = dd.getAttribute("data-url") || (dd.dataset ? dd.dataset.url : "") || "";
+        if (goUrl && frame) {
+            frame.src = goUrl;
+        }
+        if (saveMenu !== false) {
+            var ddIndex = Array.prototype.indexOf.call(allMenuItems, dd);
+            sessionStorage.setItem("lastSelectedMenu", JSON.stringify({
+                url: dd.dataset.url || "",
+                title: title,
+                type: "dd",
+                index: ddIndex
+            }));
+        }
+    }
+
+    function selectDashboardLink(dd, saveMenu) {
+        if (!dd || !dd.dataset.url) {
+            return;
+        }
+        selectDashboardItem(dd, saveMenu);
+    }
+
+    function expandDashboardBranch(branch, saveMenu) {
+        if (!branch) {
+            return;
+        }
+        var depth = getItemDepth(branch);
+        openDashboardPanel();
+        clearDashboardItemActive();
+        ensureDashboardPathVisible(branch);
+        branch.classList.add("open", "active");
+        showDashboardBranchChildren(branch, depth);
+
+        branch.classList.remove("active");
+        if (branchShouldAutoFirst(branch)) {
+            if (selectFirstChildOfBranch(branch, saveMenu)) {
+                return;
+            }
+        }
+        branch.classList.add("active");
+
+        if (branch.dataset.title) {
+            setDashboardHeaderTitle(branch.dataset.title);
+        }
+        if (saveMenu !== false) {
+            var branchIndex = Array.prototype.indexOf.call(allMenuItems, branch);
+            sessionStorage.setItem("lastSelectedMenu", JSON.stringify({
+                title: branch.dataset.title || branch.textContent.trim(),
+                type: "branch",
+                index: branchIndex
+            }));
+        }
+    }
+
+    function toggleDashboardBranch(branch, saveMenu) {
+        if (!branch) {
+            return;
+        }
+
+        if (isDashboardBranchOpen(branch)) {
+            collapseDashboardBranch(branch);
+            return;
+        }
+
+        expandDashboardBranch(branch, saveMenu);
+    }
+
+    function openDashboardBranch(branch, saveMenu) {
+        if (!branch) {
+            return;
+        }
+        if (!branch.classList.contains("open")) {
+            expandDashboardBranch(branch, saveMenu);
+            return;
+        }
+        openDashboardPanel();
+        clearDashboardItemActive();
+        branch.classList.add("active");
+    }
+
+    function isDashboardTreeItem(el) {
+        return el && el.dataset && el.dataset.depth;
+    }
+
+    function getItemDepth(el) {
+        return parseInt(el.dataset.depth || "1", 10);
+    }
+
+    function isDashboardParent(dt) {
+        return dt && dt.dataset && dt.dataset.title === "대시보드";
+    }
+
+    function formatDashboardHeaderTitle(title) {
+        var t = String(title || "").trim();
+        if (!t || t === "대시보드") {
+            return "대시보드";
+        }
+        if (t.indexOf("대시보드 - ") === 0) {
+            return t;
+        }
+        return "대시보드 - " + t;
+    }
+
+    function applyEnLatoHtml(text) {
+        var t = String(text || "");
+        t = t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        t = t.replace(/FORCAST vs/g, '<span class="hdr-en">FORECAST vs</span>');
+        return t;
+    }
+
+    function setDashboardHeaderTitle(title) {
+        if (header) {
+            header.innerHTML = applyEnLatoHtml(formatDashboardHeaderTitle(title));
+        }
+    }
+
+    /* 영업기회/활동정보: 메뉴 재진입 시 직전 필터 URL 유지 (reset=Y 는 첫 진입·명시적 초기화용) */
+    function resolveSalesChanceMenuurl(#) {
+        try {
+            url = String(url || '');
+            if (url.indexOf('salesChance_new.html') >= 0) {
+                /* menu data-url has reset=Y for first visit; restore last filter URL when present */
+                var scNewKey = (url.indexOf('info_ui=new') >= 0) ? 'sc_new_info_last_url' : 'sc_new_last_url';
+                var scNewLast = localStorage.getItem(scNewKey);
+                if (scNewLast && String(scNewLast).indexOf('salesChance_new.html') >= 0
+                    && String(scNewLast).indexOf('reset=Y') < 0) {
+                    if (scNewKey === 'sc_new_info_last_url' && String(scNewLast).indexOf('info_ui=new') < 0) {
+                        return url;
+                    }
+                    if (scNewKey === 'sc_new_last_url' && String(scNewLast).indexOf('info_ui=new') >= 0) {
+                        return url;
+                    }
+                    return scNewLast;
+                }
+            } else if (url.indexOf('salesChance.html') >= 0) {
+                var scSalesLast = localStorage.getItem('sc_sales_last_url');
+                if (scSalesLast && String(scSalesLast).indexOf('salesChance.html') >= 0
+                    && String(scSalesLast).indexOf('salesChance_new.html') < 0
+                    && String(scSalesLast).indexOf('reset=Y') < 0) {
+                    return scSalesLast;
+                }
+            } else if (url.indexOf('activity_new.html') >= 0) {
+                var actNewLast = localStorage.getItem('act_new_last_url');
+                if (actNewLast && String(actNewLast).indexOf('activity_new.html') >= 0
+                    && String(actNewLast).indexOf('reset=Y') < 0) {
+                    return actNewLast;
+                }
+            } else if (url.indexOf('activity.html') >= 0) {
+                var actLast = localStorage.getItem('act_last_url');
+                if (actLast && String(actLast).indexOf('activity.html') >= 0
+                    && String(actLast).indexOf('activity_new.html') < 0
+                    && String(actLast).indexOf('reset=Y') < 0) {
+                    return actLast;
+                }
+            } else if (url.indexOf('Target_List.html') >= 0) {
+                var tlLast = null;
+                try { tlLast = sessionStorage.getItem('target_list_last_url'); } catch (eTl) {}
+                if (tlLast && String(tlLast).indexOf('Target_List.html') >= 0 && String(tlLast).indexOf('?') >= 0) {
+                    return tlLast;
+                }
+            } else if (url.indexOf('customerb.html') >= 0) {
+                var cuBLast = null;
+                try { cuBLast = sessionStorage.getItem('customerb_last_url'); } catch (eCuB) {}
+                if (cuBLast && String(cuBLast).indexOf('customerb.html') >= 0) {
+                    return cuBLast;
+                }
+            } else if (url.indexOf('#') >= 0) {
+                var cuILast = localStorage.getItem('custinfo_update_last_url');
+                if (cuILast && String(cuILast).indexOf('#') >= 0) {
+                    return cuILast;
+                }
+            } else if (/(?:^|\/)customer\.php(?:\?|#|$)/.test(url)) {
+                var cuLast = null;
+                try { cuLast = sessionStorage.getItem('customer_last_url'); } catch (eCu) {}
+                if (cuLast && /(?:^|\/)customer\.php(?:\?|#|$)/.test(String(cuLast))) {
+                    return cuLast;
+                }
+            }
+        } catch (eResolveSc) {}
+        return url;
+    }
+
+    function restoreLastSelectedMenu() {
+        var gtGo = false;
+        try {
+            gtGo = /(?:^|[?&])go=/.test(String(window.location.search || ""));
+        } catch (eGtGo) {}
+        if (gtGo) {
+            var gtItem = null;
+            var gtI;
+            for (gtI = 0; gtI < allMenuItems.length; gtI++) {
+                var gtU = allMenuItems[gtI].getAttribute("data-url") || "";
+                if (gtU.indexOf("gpu_statics.html") === 0) {
+                    gtItem = allMenuItems[gtI];
+                    break;
+                }
+            }
+            if (gtItem) {
+                activateSubmenuItem(gtItem);
+                if (header && gtItem.getAttribute("data-title")) {
+                    header.innerText = gtItem.getAttribute("data-title");
+                }
+            }
+            return;
+        }
+        const saved = sessionStorage.getItem("lastSelectedMenu");
+        if (!saved) return;
+        try {
+            const parsed = JSON.parse(saved);
+                        var url = resolveSalesChanceMenuurl(#);
+            const title = parsed.title;
+            const type = parsed.type;
+            const index = parsed.index;
+
+            if (type === "branch") {
+                var branch = allMenuItems[index] || null;
+                if (branch && branch.classList.contains("menu-branch")) {
+                    expandDashboardBranch(branch, false);
+                }
+                return;
+            }
+
+            if (type === "dt" && menuTitles[index]) {
+                menuTitles.forEach(function (m) {
+                    m.classList.remove("active", "open", "selected-parent");
+                });
+                allMenuItems.forEach(function (dd) {
+                    dd.classList.remove("active");
+                    dd.style.display = "none";
+                });
+                var restoreDt = menuTitles[index];
+                if (isDashboardParent(restoreDt)) {
+                    restoreDt.classList.add("open", "active");
+                    showDashboardTreeLevel1(restoreDt);
+                    if (openFirstDashboardItem(restoreDt, false)) {
+                        return;
+                    } else if (header && title) {
+                        header.innerText = formatDashboardHeaderTitle(title);
+                    }
+                    return;
+                } else {
+                    restoreDt.classList.add("active");
+                }
+                if (frame && url) frame.src = url;
+                if (header && title) {
+                    header.innerText = isDashboardParent(restoreDt) ? formatDashboardHeaderTitle(title) : title;
+                }
+                return;
+            }
+
+            if (type === "dd") {
+                var dd = allMenuItems[index] || null;
+                if (!dd && url) {
+                    for (var i = 0; i < allMenuItems.length; i++) {
+                        if (allMenuItems[i].dataset.url === url) {
+                            dd = allMenuItems[i];
+                            break;
+                        }
+                    }
+                }
+                if (!dd && url) {
+                    var basePath = url.split("?")[0];
+                    for (var j = 0; j < allMenuItems.length; j++) {
+                        var du = allMenuItems[j].dataset.url || "";
+                        if (du.indexOf(basePath) === 0) {
+                            dd = allMenuItems[j];
+                            break;
+                        }
+                    }
+                }
+                if (dd) {
+                    if (isDashboardTreeItem(dd)) {
+                        selectDashboardItem(dd, false);
+                    } else {
+                        activateSubmenuItem(dd);
+                        if (header) {
+                            var restoreTitle = dd.dataset.title || title || "";
+                            if (restoreTitle) {
+                                header.innerText = restoreTitle;
+                            }
+                        }
+                    }
+                    if (frame && url) frame.src = url;
+                }
+            }
+        } catch (e) {}
+    }
+
+    function activateSubmenuItem(dd) {
+        allMenuItems.forEach(function (item) {
+            item.classList.remove("active");
+        });
+        menuTitles.forEach(function (dt) {
+            dt.classList.remove("active", "open", "selected-parent");
+        });
+        allMenuItems.forEach(function (item) {
+            item.style.display = "none";
+        });
+        dd.classList.add("active");
+        var parentDt = findParentDT(dd);
+        if (parentDt) {
+            parentDt.classList.add("selected-parent", "open");
+            if (isDashboardParent(parentDt)) {
+                if (dd.dataset.url) {
+                    selectDashboardLink(dd, false);
+                    return;
+                }
+                showDashboardTreeLevel1(parentDt);
+                ensureDashboardPathVisible(dd);
+            } else {
+                showSubmenus(parentDt);
+            }
+        }
+    }
+
+    function expandDashboardPathToItem(target) {
+        ensureDashboardPathVisible(target);
+    }
+
+    menuTitles.forEach((dt, dtIndex) => {
+        dt.addEventListener("click", function () {
+            const isSub = dt.classList.contains("has-sub");
+
+            if (isSub) {
+                if (isDashboardParent(dt)) {
+                    const wasOpen = dt.classList.contains("open");
+                    if (wasOpen) {
+                        dt.classList.remove("open", "selected-parent", "active");
+                        hideDashboardTreeItems(dt);
+                        return;
+                    }
+
+                    menuTitles.forEach(function (m) {
+                        m.classList.remove("active", "open", "selected-parent");
+                    });
+                    allMenuItems.forEach(function (dd) {
+                        dd.classList.remove("active");
+                        if (!isDashboardTreeItem(dd)) {
+                            dd.style.display = "none";
+                        }
+                    });
+
+                    dt.classList.add("open", "active");
+                    dt.classList.remove("selected-parent");
+                    showDashboardTreeLevel1(dt);
+
+                    if (openFirstDashboardItem(dt, true)) {
+                        return;
+                    }
+
+                    if (header) {
+                        header.innerText = dt.dataset.title || "대시보드";
+                    }
+
+                    sessionStorage.setItem("lastSelectedMenu", JSON.stringify({
+                        title: dt.dataset.title || "대시보드",
+                        type: "dt",
+                        index: dtIndex
+                    }));
+                    return;
+                }
+
+                const wasOpen = dt.classList.contains("open");
+                if (wasOpen) {
+                    dt.classList.remove("open", "selected-parent");
+                    hideSubmenus(dt);
+                    return;
+                }
+
+                menuTitles.forEach(m => m.classList.remove("active", "open", "selected-parent"));
+                allMenuItems.forEach(dd => {
+                    dd.classList.remove("active", "open", "selected-parent");
+                    dd.style.display = "none";
+                });
+
+                dt.classList.add("open", "selected-parent");
+                showSubmenus(dt);
+
+                const firstDd = getFirstSubmenu(dt);
+                if (firstDd) {
+                    firstDd.classList.add("active");
+                    const url = firstDd.dataset.url;
+                    const title = firstDd.dataset.title;
+                    if (url && frame) frame.src = url;
+                    if (title && header) header.innerText = title;
+                    const ddIndex = Array.prototype.indexOf.call(allMenuItems, firstDd);
+                    sessionStorage.setItem("lastSelectedMenu", JSON.stringify({
+                        url: url || "",
+                        title: title || "",
+                        type: "dd",
+                        index: ddIndex
+                    }));
+                }
+                return;
+            }
+
+            menuTitles.forEach(m => m.classList.remove("active", "open", "selected-parent"));
+            allMenuItems.forEach(dd => {
+                dd.classList.remove("active", "open", "selected-parent");
+                dd.style.display = "none";
+            });
+            dt.classList.add("active");
+
+            var url = resolveSalesChanceMenuurl(#);
+            const title = dt.dataset.title;
+            if (frame) frame.src = url;
+            if (header) header.innerText = title;
+
+            sessionStorage.setItem("lastSelectedMenu", JSON.stringify({
+                url: url || "", title: title || "", type: 'dt', index: dtIndex
+            }));
+        });
+    });
+
+    allMenuItems.forEach((dd, ddIndex) => {
+        dd.addEventListener("click", function (e) {
+            e.stopPropagation();
+
+            if (dd.classList.contains("menu-branch") && dd.classList.contains("has-sub-branch")) {
+                if (!isDashboardTreeItem(dd)) {
+                    return;
+                }
+                toggleDashboardBranch(dd);
+                return;
+            }
+
+            if (dd.classList.contains("menu-label")) {
+                if (isDashboardTreeItem(dd)) {
+                    selectDashboardItem(dd);
+                }
+                return;
+            }
+
+            if (isDashboardTreeItem(dd)) {
+                selectDashboardItem(dd);
+                return;
+            }
+
+            if (!dd.dataset.url) {
+                return;
+            }
+
+            activateSubmenuItem(dd);
+
+            var url = resolveSalesChanceMenuurl(#);
+            const title = dd.dataset.title;
+            if (frame) frame.src = url;
+            if (header) header.innerText = title;
+
+            sessionStorage.setItem("lastSelectedMenu", JSON.stringify({
+                url: url || "", title: title || "", type: 'dd', index: ddIndex
+            }));
+        });
+    });
+
+    function collapseAllSubmenus() {
+        menuTitles.forEach(function (dt) {
+            dt.classList.remove("open", "selected-parent", "active");
+        });
+        allMenuItems.forEach(function (dd) {
+            dd.classList.remove("active", "open", "selected-parent");
+            dd.style.display = "none";
+        });
+    }
+
+    function showSubmenus(dt) {
+        let next = dt.nextElementSibling;
+        while (next && next.tagName === "DD" && next.classList.contains("submenu-item")) {
+            if (!isDashboardTreeItem(next)) {
+                next.style.display = "flex";
+            }
+            next = next.nextElementSibling;
+        }
+    }
+
+    function hideSubmenus(dt) {
+        let next = dt.nextElementSibling;
+        while (next && next.tagName === "DD" && next.classList.contains("menu-item")) {
+            if (isDashboardTreeItem(next)) {
+                break;
+            }
+            if (next.classList.contains("submenu-item")) {
+                next.style.display = "none";
+                next.classList.remove("active");
+            }
+            next = next.nextElementSibling;
+        }
+        if (isDashboardParent(dt)) {
+            hideDashboardTreeItems(dt);
+        }
+    }
+
+    function showDashboardTreeLevel1(dt) {
+        let next = dt.nextElementSibling;
+        while (next && next.tagName === "DD" && isDashboardTreeItem(next)) {
+            if (getItemDepth(next) === 1) {
+                next.style.display = "flex";
+            }
+            next = next.nextElementSibling;
+        }
+    }
+
+    function hideDashboardTreeItems(dt) {
+        let next = dt.nextElementSibling;
+        while (next && next.tagName === "DD" && isDashboardTreeItem(next)) {
+            next.style.display = "none";
+            next.classList.remove("active", "open", "selected-parent");
+            next = next.nextElementSibling;
+        }
+    }
+
+    function showDashboardBranchChildren(branchEl, depth) {
+        let next = branchEl.nextElementSibling;
+        while (next && next.tagName === "DD" && isDashboardTreeItem(next)) {
+            const nd = getItemDepth(next);
+            if (nd <= depth) {
+                break;
+            }
+            if (nd === depth + 1) {
+                next.style.display = "flex";
+                if (next.classList.contains("menu-branch") && next.classList.contains("open")) {
+                    showDashboardBranchChildren(next, nd);
+                }
+                let sub = next.nextElementSibling;
+                while (sub && sub.tagName === "DD" && isDashboardTreeItem(sub)) {
+                    const sd = getItemDepth(sub);
+                    if (sd <= depth + 1) {
+                        break;
+                    }
+                    if (sd === depth + 2 && sub.classList.contains("menu-label")) {
+                        sub.style.display = "flex";
+                        sub = sub.nextElementSibling;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            next = next.nextElementSibling;
+        }
+    }
+
+    function hideDashboardBranchChildren(branchEl, depth) {
+        let next = branchEl.nextElementSibling;
+        while (next && next.tagName === "DD" && isDashboardTreeItem(next)) {
+            const nd = getItemDepth(next);
+            if (nd <= depth) {
+                break;
+            }
+            next.style.display = "none";
+            next.classList.remove("active", "open", "selected-parent");
+            next = next.nextElementSibling;
+        }
+    }
+
+    function findParentDT(ddElement) {
+        let el = ddElement.previousElementSibling;
+        while (el) {
+            if (el.tagName === "DT") {
+                return el;
+            }
+            el = el.previousElementSibling;
+        }
+        return null;
+    }
+
+    function getFirstSubmenu(dt) {
+        let next = dt.nextElementSibling;
+        while (next && next.tagName === "DD" && next.classList.contains("menu-item")) {
+            if (next.dataset.url) {
+                return next;
+            }
+            next = next.nextElementSibling;
+            if (next && next.tagName === "DT") {
+                break;
+            }
+            if (next && !isDashboardTreeItem(next) && next.classList.contains("submenu-item")) {
+                return next;
+            }
+        }
+        return null;
+    }
+});
+</script>
+
+	</nav>
+
+	<!-- 2-2. 콘텐츠 -->
+	<main id="content">
+	<div id="content-header"> &nbsp; </div>
+	<div id="content-body">
+	    <iframe id="content-frame" src="salesChance.html"></iframe>
+	</div>
+	</main>
+</div>
+
+<!-- 3. footer -->
+<footer id="footer">
+    &copy; ITKET CRM SYSTEM
+</footer>
+
+<script>
+function loadPage(url) {
+    document.getElementById("content-frame").src = url;
+}
+
+// 햄버거 메뉴 기능
+document.addEventListener('DOMContentLoaded', function () {
+    const toggle  = document.getElementById('menu-toggle');
+    const side    = document.getElementById('side-menu');
+    const content = document.getElementById('content');
+    const iframe  = document.getElementById('content-frame');
+    if (!toggle || !side || !content) return;
+
+    function updateToggleLabel() {
+        if (side.classList.contains('is-open')) {
+            toggle.textContent = '사이드메뉴 감추기';
+        } else {
+            toggle.textContent = '사이드메뉴 보기';
+        }
+    }
+
+    // 최초 상태
+    document.body.classList.toggle('menu-open', side.classList.contains('is-open'));
+    updateToggleLabel();
+
+    toggle.addEventListener('click', function () {
+        const opened = side.classList.toggle('is-open');
+        content.classList.toggle('is-shifted', opened);
+        document.body.classList.toggle('menu-open', opened);
+        updateToggleLabel();
+
+        // ★ iframe에게도 상태 알려주기
+        if (iframe && iframe.contentWindow) {
+            iframe.contentWindow.postMessage({
+                type: 'menu-toggle',
+                opened: opened
+            }, '*');
+        }
+    });
+});
+</script>
+<script>
+function applyContentHeaderTitle(title) {
+    var el = document.getElementById("content-header");
+    if (!el) return;
+    var t = String(title == null ? "" : title);
+    t = t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    t = t.replace(/FORCAST vs/g, '<span class="hdr-en">FORCAST vs</span>');
+    el.innerHTML = t;
+}
+function loadPage(url, title) {
+    document.getElementById("content-frame").src = url;
+    applyContentHeaderTitle(title);
+}
+
+window.addEventListener("message", function(event) {
+    if (event.data && event.data.title) {
+        applyContentHeaderTitle(event.data.title);
+    }
+}, false);
+</script>
+</body>
+</html>
+

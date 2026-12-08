@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>견적붙여넣기</title>
+<link type="text/css" rel="stylesheet" href="css/quot_style.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/pretendard.css">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@300..800&family=Bebas+Neue&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Noto+Sans+KR:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+<style>
+body{
+    font-family:'Noto Sans KR',sans-serif;
+    margin:0;
+    padding:10px;
+    text-align:center;
+}
+
+h2{
+    margin-top:0px;
+    margin-bottom:10px;
+    font-size:24px;
+}
+
+.desc-text{
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+textarea{
+    font-family:'Noto Sans KR',sans-serif;
+    width:960px;
+    height:700px;
+    font-size:13px;
+    font-weight:500;
+    color:#222;
+    padding:10px;
+    box-sizing:border-box;
+    resize:none;
+    border:5px solid #EEE;
+}
+textarea:focus{
+    border:5px solid #109fda;
+    outline:none;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    font-size:15px;
+    border:1px solid #CCC;
+    background:#EBEBEB;
+    color:#222;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#009ccc;
+    border-color:#0197C5;
+    color:#FFF;
+}
+</style>
+
+<script>
+function sendToParent(){
+
+    var content = document.getElementById("quot_content").value;
+
+    if(!content.trim()){
+        alert("붙여넣기 내용이 없습니다.");
+        return;
+    }
+
+    if(!window.opener || window.opener.closed){
+        alert("부모창을 찾을 수 없습니다.");
+        return;
+    }
+
+    // ★ 부모창 textarea 또는 특정 위치에 내용 전달
+    // 일단 bigo_desc 에 넣는 예시
+    var target = window.opener.document.getElementById("bigo_desc");
+
+    if(target){
+        target.value = content;
+    }else{
+        alert("부모창 대상 요소를 찾을 수 없습니다.");
+        return;
+    }
+
+    window.close();
+}
+</script>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+<h2>견적붙여넣기</h2>
+
+<div class="desc-text">
+실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍
+</div>
+
+<form name="qform" method="post" action="#">
+    <textarea name="quot_content" id="quot_content"></textarea>
+
+    <br>
+
+    <button type="button" onclick="window.close();">창닫기</button> &nbsp; &nbsp; &nbsp; &nbsp;
+    <button type="submit">견적서 폼에 입력</button>
+
+</form>
+</body>
+</html>

@@ -1,0 +1,474 @@
+body {
+    margin: 0;
+    padding: 6px;
+    max-height: calc(100% - 10px);
+    display: flex;
+    flex-direction: column;
+}
+/* sales Chance style정의 */
+#sc-content {
+	max-width: 100%;
+	padding:0;
+	height:100%;
+	box-sizing: border-box;
+	overflow:visible;
+}
+
+@media (max-width: 768px) {
+    .table {
+        display: block;
+        overflow-x: auto; /* 작은 화면에서 가로 스크롤 가능하게 */
+    }
+}
+
+
+/** sc summary  start ****************************************/
+
+#sc-content #listForm {
+	height:20px;
+	line-height:20px;
+	padding:0px 0px 5px;
+	margin:0;
+}
+
+#sc-content #summary ul {
+    display: flex;
+    gap: 10px; /* 항목 간격 */
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    align-items: center; /* 세로 중앙 정렬 */
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#sc-content #summary ul .choice-item {
+    display: flex;
+    align-items: center; /* 수직 중앙 정렬 */
+    gap: 8px; /* 체크 아이콘과 버튼 사이 간격 */
+    cursor: pointer;
+    user-select: none; /* 텍스트 선택 방지 */
+}
+
+/* 기본 체크 아이콘 스타일 (미선택 상태) */
+#sc-content #summary ul .choice-item .check-icon {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #ccc; /* 체크박스 테두리 */
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 18px;
+    color: transparent; /* 기본 상태에서 투명 */
+}
+
+/* 체크된 상태 */
+#sc-content #summary ul .choice-item.checked .check-icon {
+    color: #2580ef; /* 체크된 상태에서 색상 변경 */
+    border-color: #2580ef; /* 체크된 상태에서 테두리 색 변경 */
+}
+
+/* 버튼 스타일 */
+#sc-content #summary ul #bulk_btn {
+    padding: 3px 5px 4px;
+    background-color: #F5F5F5;
+    border: 1px solid #bbb;
+    color: #333;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    text-align: center;
+    min-width: 80px;
+}
+
+/* Hover 및 Active 상태 */
+#sc-content #summary ul #bulk_btn:hover,
+#sc-content #summary ul #bulk_btn:active {
+    background-color: #22a1f2;
+    border-color: #1e93de;
+    color: #ffffff;
+    font-weight:normal;
+}
+
+#sc-content #summary .item {
+    padding: 0px;
+    background: none;
+    border-radius: 5px;
+}
+
+#sc-content #summary .choice-item {
+}
+
+#sc-content #summary .wide-item {
+    flex-grow: 2; /* 더 넓은 크기 부여 */
+    background: white;
+    padding: 0px;
+    border-radius: 0px;
+	text-align:right;
+	max-width: calc(100% - 330px);
+    font-weight:normal;
+}
+#sc-content #summary .wide-item input.inp_txt120 {
+	border:1px solid #bbb;
+	height:27px;
+	font-size:12px;
+	width:120px;
+}
+#sc-content #summary .wide-item input.inp_txt150 {
+	border:1px solid #bbb;
+	height:27px;
+	font-size:12px;
+	width:150px;
+	vertical-align:middle;
+}
+#sc-content #summary button.reset {
+	margin-left:5px;
+	border:1px solid #bbb;
+	height:26px;
+	font-size:12px;
+	background:#F5F5F5;
+	color:#333;
+	vertical-align:middle;
+}
+#sc-content #summary button.reset:hover,
+#sc-content #summary button.reset:active {
+	border:1px solid #1e93de;
+	background:#22a1f2;
+	color:#FFF;
+}
+
+#sc-content #summary .wide-item select.sel {
+	border:1px solid #bbb;
+	height:26px;
+	font-size:12px;
+	font-family:'Noto Sans KR',sans-serif;
+	background:#FFFFFF;
+	color:#333;
+}
+
+#sc-content #summary .right-item {
+    margin-left: auto; /* 오른쪽 정렬 */
+
+    width: 830px; /* 기존보다 100px 늘린 경우, 예시값 */
+    min-width: 430px;
+    max-width: 830px;
+
+    padding: 0px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center; /* 수직 정렬 */
+    justify-content: flex-end; /* ? 내부 콘텐츠 오른쪽 정렬 */
+    gap: 5px; /* 입력 필드 간 간격 */
+}
+
+#sc-content #summary .right-item select.sel {
+    border:1px solid #bbb !important;
+    height:26px;
+    font-size:12px;
+    font-family:'Noto Sans KR',sans-serif;
+    background:#FFFFFF;
+    color:#333;
+}
+
+
+#sc-content #summary li.right-item input.inp_txt_90 {
+    width: 90px;
+    height: 26px;
+    border: 1px solid #bbb;
+    color: #333;
+    text-align: center;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+}
+
+#sc-content #summary li.right-item input.inp_txt_120 {
+    width: 120px;
+    height: 26px;
+    border: 1px solid #bbb;
+    color: #333;
+    text-align: center;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+}
+
+#sc-content #summary li.right-item input.inp_txt_150 {
+    width: 150px;
+    height: 26px;
+    border: 1px solid #bbb;
+    color: #333;
+    text-align: center;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px;
+}
+
+#sc-content #summary .item_add {
+    margin-left: 10px; /* 검색 필드와의 간격 */
+}
+
+#sc-content #summary .item_add .btn_add {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #1B6EA3;
+    border: 1px solid #1B6797;
+    color: #F5F5F5;
+    padding: 5px 20px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#sc-content #summary .item_add .btn_add .plus-icon {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    position: relative;
+}
+
+#sc-content #summary .item_add .btn_add .plus-icon::before,
+#sc-content #summary .item_add .btn_add .plus-icon::after {
+    content: "";
+    position: absolute;
+    background: #F5F5F5;
+}
+
+#sc-content #summary .item_add .btn_add .plus-icon::before {
+    width: 9px;
+    height: 3px;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+}
+
+#sc-content #summary .item_add .btn_add .plus-icon::after {
+    width: 3px;
+    height: 9px;
+    top: 5px;
+    left: 3px;
+    transform: translateY(-50%);
+}
+
+/**********************************************************/
+#sc-content #summary .item_add .btn_add:hover {
+    background: #22A1F2;
+    border: 1px solid #2197E3;
+    color: #fff; /* 가독성을 위해 텍스트 색상도 변경 권장 */
+}
+
+#sc-content #summary .item_add .btn_add:hover .plus-icon::before,
+#sc-content #summary .item_add .btn_add:hover .plus-icon::after {
+    background: #fff; /* 아이콘도 흰색으로 바꿔야 잘 보임 */
+}
+
+#sc-content #summary .item_add .btn_add {
+    transition: background 0.2s ease, border 0.2s ease, color 0.2s ease;
+}
+/***********************************************************/
+
+#summary li.right-item .search-btn {
+    background: #F5F5F5; /* 버튼 배경색 */
+    color: #333; /* 텍스트 색상 */
+    border:1px solid #bbb;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight:normal;
+    cursor: pointer;
+}
+
+#summary li.right-item .search-btn:hover {
+    background: #22A1F2; /* 호버 시 색상 변경 */
+	border:1px solid #1E93DE;
+	color:#fff;
+}
+
+/** sc_search end ****************************************/
+
+table#salesTable {
+    border-collapse: collapse;
+    width: auto; /* 컬럼이 확장되면 테이블도 확장됨 */
+    min-width: 100%; /* 최소 너비는 부모 div 크기만큼 유지 */
+    font-family:'Noto Sans KR',sans-serif;
+}
+
+table#salesTable thead th,
+table#salesTable td {
+    border: 1px solid #DDD;
+    padding: 8px 0px 10px !important;
+    text-align: left;
+    position: relative;
+    min-width: 100px; /* 컬럼 최소 크기 설정 */
+    white-space: nowrap; /* 줄바꿈 방지 */
+}
+
+table#salesTable thead th {
+    background: #1b6ea3;
+    cursor: pointer;
+    height:40px;
+    font-family:'Noto Sans KR',sans-serif;
+    font-size:13px;
+    position: relative;
+    color:#FAFAFA;
+    font-weight:normal;
+    box-sizing:border-box;
+}
+
+table#salesTable thead th a {
+    color:#F5F5F5 !important;
+    text-underline-offset: 5px;
+
+}
+table#salesTable tbody td {
+    border: 1px solid #DDD;
+    padding: 6px;
+    text-align: left;
+    position: relative;
+    min-width: 100px; /* 컬럼 최소 크기 설정 */
+    box-sizing:border-box;
+    white-space: nowrap; /* 줄바꿈 방지 */
+    font-family:'Noto Sans KR',sans-serif;
+}
+
+table#salesTable tbody td a {
+	text-decoration:none;
+	color:#000;
+    font-weight:normal;
+}
+/* 컬럼 크기 조절 핸들러 */
+table#salesTable .resize-handle {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    cursor: ew-resize;
+    background: transparent;
+}
+
+table#salesTable .resize-handle:hover {
+    background: #aaa;
+}
+
+
+#sc-content #sc_list {
+	display: block; /* 블록 요소로 설정하여 가로 확장 가능하도록 */
+	white-space: nowrap; /* 컬럼 자동 줄바꿈 방지 */
+	margin-top:10px;
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box; /* padding과 border 포함해서 크기 계산 */
+	 overflow-x: auto; /* 컬럼 확장 시 가로 스크롤 생성 */
+
+	table-layout: fixed;
+}
+
+#sc-content #sc_list #salesTable {
+    width: 100%;         /* 부모 요소의 너비에 맞춤 */
+    border-collapse: collapse; /* 테이블 경계 병합 */
+      table-layout: fixed;  /* 고정 테이블 레이아웃 사용 */
+}
+
+#sc-content #sc_list #salesTable thead {
+	font-size:12px;
+}
+
+#sc-content #sc_list #salesTable thead th {
+	text-align:center;
+}
+#sc-content #sc_list #salesTable tbody th {
+        text-align:center;
+        font-size:12px !important;
+        color:#333;
+        height:100%;
+	border-bottom:1px solid #ddd;
+	border-right:1px solid #DDD;
+}
+#sc-content #sc_list #salesTable tbody td
+{
+	text-align:center;
+	font-size:12px !important;
+	color:#333;
+    box-sizing:border-box;
+}
+#sc-content #sc_list #salesTable tbody td.left { text-align:left;padding-left:10px !important; word-wrap: break-word !important; overflow-wrap: break-word !important; white-space:normal; }
+#sc-content #sc_list #salesTable tbody td.right { text-align:right;padding-right:10px !important; }
+#sc-content #sc_list #salesTable tbody td:last-child { border-right:none; }
+#sc-content #sc_list #salesTable tbody td.bold { color:#000; font-weight:bold;  }
+#sc-content #sc_list #salesTable tbody td.data { text-align:right;padding-right:10px; background:#FFF;color:#333; }
+#sc-content #sc_list #salesTable tbody td.sum  { border-left:none; }
+#sc-content #sc_list #salesTable tbody td.sc_title { white-space: nowrap;overflow: hidden;max-width: 100%; max-height:100%; display: table-cell; vertical-align:middle;  border-bottom:0px solid #DDD; }
+#sc-content #sc_list #salesTable tfoot th { background:#F5F5F5; border-left:none; border-right:none; border-bottom:1px solid #e2e2e2; }
+#sc-content #sc_list #salesTable tfoot td { background:#F5F5F5; border-left:none; border-right:none; border-bottom:1px solid #e2e2e2; }
+#sc-content #sc_list #salesTable tfoot td:last-child { border-right:1px solid #DDD; }
+#sc-content #sc_list #salesTable tfoot th.left { text-align:left; padding:7px 10px; font-size:12px; border-left:0px solid #DDD; }
+#sc-content #sc_list #salesTable tfoot td.right { text-align:right;padding-right:10px; border-right:none; }
+#sc-content #sc_list #salesTable tfoot th .sel { text-align:center; padding:3px 5px; color:#333;  border:1px solid #DDD; }
+
+/****  act(ivity) css ********************************/
+
+
+/* tbody 내부에서 선택된 행(tr)의 th, td만 배경색 변경 */
+tbody .selected-row th,
+tbody .selected-row td {
+   // background-color: #cbf7fd !important; /* 엷은 바닷물색 */
+}
+
+div#page_navi { clear:both; overflow:visible; text-align:right; padding-right:2px; font-family:'Noto Sans KR',sans-serif;}
+/* 목록 tfoot: 검색건수(왼쪽) + 페이지네이션(같은 줄, 바 전체 정중앙) */
+#salesTable tfoot tr.list-tfoot-bar td.list-tfoot-bar-cell {
+  padding: 7px 10px !important;
+  text-align: left;
+}
+#salesTable tfoot tr.list-tfoot-bar .list-tfoot-bar-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+  min-height: 24px;
+}
+#salesTable tfoot tr.list-tfoot-bar .list-tfoot-left {
+  grid-column: 1;
+  justify-self: start;
+  text-align: left;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#salesTable tfoot tr.list-tfoot-bar .list-tfoot-left .sel {
+  text-align: center;
+  padding: 3px 5px;
+  color: #333;
+  border: 1px solid #DDD;
+}
+#salesTable tfoot tr.list-tfoot-bar #page_navi {
+  grid-column: 2;
+  justify-self: center;
+  text-align: center !important;
+  padding-right: 0;
+  clear: none;
+}
+div#page_navi span { display: inline-block; width:24px; height:24px; font-size:11px;text-align: center;line-height: 24px;vertical-align: middle; background:#fff;}
+div#page_navi span.cbox {
+	margin-right: -1px;
+    border: 1px solid #ccc;
+	background:#C7E9FF;
+	color:#333;
+}
+div#page_navi span.box {
+margin-right: -1px;
+    border: 1px solid #ddd;
+}
+div#page_navi span.prev {
+	margin-right: -1px;
+    border: 1px solid #ddd;
+}
+div#page_navi span.next {
+margin-right: -1px;
+    border: 1px solid #ddd;
+}
+/* 마지막 페이지/화살표: -1px 여백 제거 → 오른쪽 border 노출 */
+div#page_navi > span:last-child,
+div#page_navi > a:last-child span {
+  margin-right: 0;
+}
+
+

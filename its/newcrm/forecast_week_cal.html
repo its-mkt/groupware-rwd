@@ -1,0 +1,259 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>주간선택</title>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" />
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<style type="text/css">
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+body, body * { letter-spacing:0; }
+body { margin:8px 20px; font-family:'Noto Sans KR',sans-serif; font-size:13px; color:#333; background:#fff; }
+.row { margin:6px 0 10px; white-space:nowrap; }
+label.week-lbl { display:inline-block; width:auto; color:#555; margin-right:4px; vertical-align:middle; }
+input.date {
+  width:90px; height:26px; border:1px solid #bbb; padding:0 4px;
+  font-family:'Lato',sans-serif; font-size:12px; vertical-align:middle;
+  box-sizing:border-box;
+}
+.week-sep { display:inline-block; margin:0 4px; color:#555; vertical-align:middle; font-size:12px; }
+.weekno-row { margin:2px 0 10px; white-space:nowrap; color:#555; font-size:13px; }
+.weekno-row .weekno-val { color:#0076bd; font-weight:600; }
+#calBox { margin:8px 0 12px; }
+.ui-datepicker { width:100% !important; font-size:12px; }
+.ui-datepicker .ui-datepicker-title {
+  display:flex; align-items:center; justify-content:center; flex-wrap:nowrap;
+  line-height:1.4; white-space:nowrap;
+}
+.ui-datepicker .ui-datepicker-title select {
+  margin:0 2px; font-size:11px; height:22px; vertical-align:middle;
+}
+.ui-datepicker select.ui-datepicker-year { width:52px; margin-right:2px; }
+.ui-datepicker select.ui-datepicker-month { width:48px; margin-left:20px; }
+/* Tuesday: inner date box only */
+.ui-datepicker-calendar tbody tr td:nth-child(3) { background:transparent; }
+.ui-datepicker-calendar tbody tr td:nth-child(3) a.ui-state-default {
+  background:#febdff !important;
+  background-image:none !important;
+}
+.ui-datepicker-calendar tbody tr td:nth-child(3) a.ui-state-hover,
+.ui-datepicker-calendar tbody tr td:nth-child(3) a.ui-state-active,
+.ui-datepicker-calendar tbody tr td:nth-child(3) a.ui-state-highlight {
+  background:#febdff !important;
+  background-image:none !important;
+}
+#btn { text-align:center; margin-top:8px; }
+#btn button { padding:5px 14px; margin:0 4px; cursor:pointer; font-family:'Noto Sans KR',sans-serif; }
+button.btn-primary { border:1px solid #0076bd; background:#0076bd; color:#fff; }
+.hint { color:#888; font-size:12px; margin:4px 0 8px; }
+.active-field { background:#eef6fc !important; border-color:#0076bd !important; }
+</style>
+<script type="text/javascript">
+var activeField = 'sdate';
+var lastClickedDate = '';
+var pickMode = 'week'; /* week: first click fills Mon-Fri; field: edit active start/end only */
+function calendarWeekNo(ymd) {
+  var dt = parseYmd(ymd);
+  if (!dt) { return 0; }
+  var y = dt.getFullYear();
+  var m = dt.getMonth();
+  var d = dt.getDate();
+  var first = new Date(y, m, 1);
+  var firstDow = first.getDay();
+  var cellIndex = firstDow + d - 1;
+  var row = Math.floor(cellIndex / 7) + 1;
+  if (row < 1) { row = 1; }
+  if (row > 5) { row = 5; }
+  return row;
+}
+function parseYmd(ymd) {
+  var p = String(ymd || '').split('-');
+  if (p.length !== 3) { return null; }
+  var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+  if (!y || !m || !d) { return null; }
+  var dt = new Date(y, m - 1, d);
+  dt.setHours(0, 0, 0, 0);
+  return dt;
+}
+function fmtYmd(dt) {
+  var y = dt.getFullYear();
+  var m = (dt.getMonth() + 1);
+  var d = dt.getDate();
+  return y + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d;
+}
+function mondayOf(dt) {
+  var n = dt.getDay();
+  var offset = (n === 0) ? -6 : (1 - n);
+  var x = new Date(dt.getTime());
+  x.setDate(x.getDate() + offset);
+  x.setHours(0, 0, 0, 0);
+  return x;
+}
+function fridayOf(dt) {
+  var mon = mondayOf(dt);
+  var fri = new Date(mon.getTime());
+  fri.setDate(fri.getDate() + 4);
+  return fri;
+}
+function dayDiff(a, b) {
+  return Math.round((b.getTime() - a.getTime()) / 86400000);
+}
+function normalizeWeekRange(s, e) {
+  var sd = parseYmd(s);
+  var ed = parseYmd(e);
+  if (!sd && !ed) { return { s: '', e: '' }; }
+  if (sd && !ed) {
+    return { s: fmtYmd(mondayOf(sd)), e: fmtYmd(fridayOf(sd)) };
+  }
+  if (!sd && ed) {
+    return { s: fmtYmd(mondayOf(ed)), e: fmtYmd(fridayOf(ed)) };
+  }
+  sd = mondayOf(sd);
+  ed = fridayOf(ed);
+  if (dayDiff(sd, ed) > 7 || ed < sd) {
+    ed = fridayOf(sd);
+  }
+  return { s: fmtYmd(sd), e: fmtYmd(ed) };
+}
+function setActive(which) {
+  activeField = which;
+  $('#sdateInput, #edateInput').removeClass('active-field');
+  $('#' + which + 'Input').addClass('active-field');
+}
+function updateWeekNoLabel(ymd) {
+  var wn = calendarWeekNo(ymd);
+  var el = document.getElementById('weekNoLabel');
+  if (!el) { return; }
+  if (!wn) { el.innerHTML = '-'; return; }
+  el.innerHTML = String(wn);
+}
+function updateMeetingDateLabel(ymd) {
+  var el = document.getElementById('meetingDateLabel');
+  if (!el) { return; }
+  el.innerHTML = ymd ? String(ymd) : '-';
+}
+function applyToParent() {
+  var s = $.trim($('#sdateInput').val());
+  var e = $.trim($('#edateInput').val());
+  if (!s || !e) {
+    alert('시작일이 종료일보다 더 나중입니다');
+    return;
+  }
+  if (s > e) {
+    alert('시작일이 종료일보다 더 나중입니다');
+    return;
+  }
+  if (!lastClickedDate) {
+    /* 적용 직전 클릭이 없으면 종료일(금)을 클릭일로 간주 */
+    lastClickedDate = e || s;
+  }
+  var weekno = calendarWeekNo(lastClickedDate);
+  try {
+    if (window.opener && !window.opener.closed && typeof window.opener.setWeekRange === 'function') {
+      window.opener.setWeekRange(s, e, weekno, lastClickedDate);
+    }
+  } catch (ex) {}
+  window.close();
+}
+$(function () {
+  /* Keep opener values as-is (do not force Mon-Fri on open). */
+  setActive('sdate');
+  var _sInit = $.trim($('#sdateInput').val());
+  var _eInit = $.trim($('#edateInput').val());
+  pickMode = (_sInit && _eInit) ? 'field' : 'week';
+  $('#sdateInput').on('focus click', function () { setActive('sdate'); pickMode = 'field'; });
+  $('#edateInput').on('focus click', function () { setActive('edate'); pickMode = 'field'; });
+  $.datepicker.regional['ko'] = {
+    closeText: 'close',
+    prevText: 'prev',
+    nextText: 'next',
+    currentText: 'today',
+    monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+    monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+    dayNames: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+    dayNamesShort: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+    dayNamesMin: ['일','월','화','수','목','금','토'],
+    weekHeader: 'Wk',
+    dateFormat: 'yy-mm-dd',
+    firstDay: 0,
+    isRTL: false,
+    showMonthAfterYear: true,
+    yearSuffix: '년'
+  };
+  $.datepicker.setDefaults($.datepicker.regional['ko']);
+  $('#calBox').datepicker({
+    dateFormat: 'yy-mm-dd',
+    changeMonth: true,
+    changeYear: true,
+    showMonthAfterYear: true,
+    yearSuffix: '년',
+    showOtherMonths: true,
+    selectOtherMonths: true,
+    onSelect: function (dateText) {
+      lastClickedDate = dateText;
+      updateWeekNoLabel(dateText);
+      updateMeetingDateLabel(dateText);
+      if (pickMode === 'week') {
+        var nr = normalizeWeekRange(dateText, dateText);
+        $('#sdateInput').val(nr.s);
+        $('#edateInput').val(nr.e);
+        pickMode = 'field';
+        setActive('sdate');
+        return;
+      }
+      if (activeField === 'edate') {
+        var s0 = $.trim($('#sdateInput').val());
+        if (s0 && dateText < s0) {
+          alert('\uC885\uB8CC\uC77C\uC740 \uC2DC\uC791\uC77C \uC774\uD6C4\uC5EC\uC57C \uD569\uB2C8\uB2E4.');
+          return;
+        }
+        $('#edateInput').val(dateText);
+        setActive('edate');
+        return;
+      }
+      var e0 = $.trim($('#edateInput').val());
+      if (e0 && dateText > e0) {
+        alert('\uC2DC\uC791\uC77C\uC740 \uC885\uB8CC\uC77C \uC774\uC804\uC774\uC5B4\uC57C \uD569\uB2C8\uB2E4.');
+        return;
+      }
+      $('#sdateInput').val(dateText);
+      setActive('sdate');
+    }
+  });
+  var initYmd = lastClickedDate || $('#edateInput').val() || $('#sdateInput').val();
+  if (initYmd) {
+    updateWeekNoLabel(initYmd);
+    updateMeetingDateLabel(lastClickedDate || initYmd);
+  }
+});
+</script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+  <div class="hint">화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표</div>
+  <div class="row">
+    <label class="week-lbl">주간 :</label>
+    <input type="text" id="sdateInput" class="date" value="2026-12-07" />
+    <span class="week-sep">~</span>
+    <input type="text" id="edateInput" class="date" value="2026-12-11" />
+  </div>
+  <div class="weekno-row">
+    <label class="week-lbl">주차 :</label>
+    <span class="weekno-val"><span id="weekNoLabel">-</span> 주차</span>
+  </div>
+  <div class="weekno-row">
+    <label class="week-lbl">미팅일자 :</label>
+    <span class="weekno-val" id="meetingDateLabel">-</span>
+  </div>
+  <div id="calBox"></div>
+  <div id="btn">
+    <button type="button" onclick="window.close();">입력취소</button>
+    <button type="button" class="btn-primary" onclick="applyToParent();">적용</button>
+  </div>
+</body>
+</html>

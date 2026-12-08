@@ -1,0 +1,402 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="img/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>키워드 상세정보</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<style type="text/css">
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+
+div#wrap { width:96%; margin:30px 20px; font-family:'Noto Sans KR',sans-serif;}
+div#wrap h2 {font-family:'Noto Sans KR',sans-serif; font-size:20px; font-weight:500; text-align:center; margin-bottom:20px;}
+
+#tbl1 tbody th,td { border-top:1px solid #ccc; border-left:1px solid #ccc; height:35px; background:#f0f0f0;}
+#tbl1 tbody td { border-bottom:none; background:none;}
+#tbl1 tbody td:last-child { border-right:1px solid #ccc;}
+
+#tbl2 thead th { border-top:1px solid #ccc; border-left:1px solid #ccc; height:40px; border-bottom:1px solid #ccc; background:#F0F0F0;border-bottom:1px solid #ccc;}
+#tbl2 thead th a:hover,active { text-decoration:underline; text-underline-position: under; }
+#tbl2 thead th:last-child { border-right:1px solid #ccc;}
+#tbl2 tbody td { border-top:none; border-bottom:1px solid #ccc; border-left:1px solid #ccc; height:35px; background:#fff; text-align:center;}
+#tbl2 tbody td:last-child { border-right:1px solid #ccc;}
+#tbl2 tbody td.right { text-align:right; padding-right:15px;}
+#tbl2 tbody td.tdcolor { height:45px; color:#000; background:#b4fffe; font-family:'Lato',sans-serif; font-size:15px;}
+#tbl2 tbody td.tdcolor2 { background:#ffff00; font-style:italic; font-weight:bold;}
+#tbl2 tfoot td { background:#FFFFFF; text-align:center;}
+#tbl2 tfoot th { background:#FFFFFF; text-align:center; border-bottom:1px solid #ccc; border-top:1px solid #ccc; height:40px; border-left:1px solid #ccc;}
+#tbl2 tfoot td:last-child { border-right:1px solid #ccc;}
+#tbl2 tfoot th:last-child { border-right:1px solid #ccc;}
+#tbl2 tfoot td.header { background:#F9DEFF; font-weight:bold; height:50px; line-height:1.5;}
+#tbl2 tfoot td.rank { text-align:left;padding-left:10px;}
+#tbl2 tfoot th.rank { text-align:left;padding-left:10px;}
+#tbl2 tfoot td.right { text-align:right;padding-right:15px;}
+#tbl2 tfoot th.right { text-align:right;padding-right:15px;}
+#tbl2 tfoot th.sum { height:50px; background-color:#ffff00; font-size:15px; font-family:'Lato',sans-serif; }
+
+div#btn { width:90%; overflow:hidden; margin:30px; text-align:center;}
+div#btn button.close { padding:5px 30px 7px; border:1px solid #555; background:#666; color:#f0f0f0;}
+div#btn button.close:hover { border:1px solid #000; background:#222222; color:#fff; font-weight:bold;}
+
+select.sel { padding:5px 2px; border:1px solid #bbb; }
+
+div#descript { padding:0px 20px 20px 20px; overflow:hidden; font-family:'Noto Sans KR',sans-serif; font-size:12px; color:#555;}
+div#descript p { padding-bottom:10px; font-size:15px; color:#000; }
+div#descript dt { padding:10px 10px 10px 0px; font-size:12px; color:#0076bd; }
+div#descript dd { padding:0px 10px 3px 20px; font-size:12px; color:#777;line-height:1.5; }
+
+</style>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function keyWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"keyWin",'width=500,height=300,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+//-->
+</script>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap">
+	<h2 style="text-align:left">( <font color="#0076bd">AI�멸났吏��</font> ) 키워드 운영정보</h2>
+<table id="tbl1" width="100%" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="15%" />
+		<col width="35%" />
+		<col width="15%" />
+		<col width="35%" />
+	</colgroup>
+	<tbody>
+	<tr>
+		<th>캠페인</th>
+		<td style="text-align:left;padding-left:20px"></td>
+		<th>그룹명</th>
+		<td style="text-align:left;padding-left:20px"></td>
+	</tr>
+	<tr>
+		<th style="border-bottom:1px solid #ccc">관리팀(자)</th>
+		<td colspan="3" style="background:#ffffff;text-align:left;padding-left:20px;border-bottom:1px solid #ccc"></td>
+	</tr>
+	</tbody>
+</table>
+<br><br><br>
+        <form name="frm" id="frm" enctype="multipart/form-data" method="get">
+<div style="margin-bottom:10px">
+	<ul>
+	<li style="width:62%; float:left; padding:0px 0px 10px 5px; font-family:'Noto Sans KR',sans-serif;font-size:16px;font-weight:666;font-weight:500">
+	키워드(<font color="#0076bd">AI�멸났吏��</font>) 날짜별 운영현황 &nbsp; <a href="key_monthly_report.html?keyword=AI%EF%BF%BD%C2%9D%EB%A9%B8%EB%82%AC%EF%A7%9E%C2%80%EF%BF%BD%C2%8A%EF%BF%BD&s_date=2026.12.01&e_date=2026.12.07"><img src="img/btn_key_month.gif" border="0"></a>
+	&nbsp; &nbsp;
+	<span style="font-size:12px">
+	<input type="radio" name="weekend" value="y"  checked  onChange="this.form.submit();";>주말포함 &nbsp;
+	<input type="radio" name="weekend" value="n"   onChange="this.form.submit();">주말제외
+	</span>
+	</li>
+	<li style="width:38%; float:left;text-align:right;padding-bottom:10px">
+	<input type="hidden" name="keyword" value="AI�멸났吏��">
+
+        <select class="sel" name="s_y" id="s_y">
+                        <option value="2026" selected>2026</option>
+<option value='2022'>2022년</option><option value='2023'>2023년</option><option value='2024'>2024년</option><option value='2025'>2025년</option><option value='2026'>2026년</option>        </select>
+        <select class="sel" name="s_m" id="s_m">
+                        <option value="12" selected>12</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option>        </select>
+        <select class="sel" name="s_d" id="s_d">
+                        <option value="01" selected>01</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option><option value='24'>24</option><option value='25'>25</option><option value='26'>26</option><option value='27'>27</option><option value='28'>28</option><option value='29'>29</option><option value='30'>30</option><option value='31'>31</option>        </select>
+
+~
+
+        <select class="sel" name="e_y" id="e_y">
+                        <option value="2026" selected>2026</option>
+<option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026'>2026</option>        </select>
+        <select class="sel" name="e_m" id="e_m">
+                        <option value="12" selected>12</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option>        </select>
+        <select class="sel" name="e_d" id="e_d">
+                        <option value="07" selected>07</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option><option value='24'>24</option><option value='25'>25</option><option value='26'>26</option><option value='27'>27</option><option value='28'>28</option><option value='29'>29</option><option value='30'>30</option><option value='31'>31</option>        </select> &nbsp;
+
+        <input type="image" src="img/btn_search.png" alt="submit">
+	</li>
+	</ul>
+</div>
+	</form>
+<table id="tbl2" width="100%" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="130px" />
+		<col width="150px" />
+		<col width="110px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="130px" />
+		<col />
+	<colgroup>
+	<thead>
+	   <tr>
+		<th><a href="google_key_detail.html?keyword=AI%EF%BF%BD%C2%9D%EB%A9%B8%EB%82%AC%EF%A7%9E%C2%80%EF%BF%BD%C2%8A%EF%BF%BD&s_date=2026.12.01&e_date=2026.12.07&orderby=report_date">날짜 ▼</a></th>
+		<th><a href="google_key_detail.html?keyword=AI%EF%BF%BD%C2%9D%EB%A9%B8%EB%82%AC%EF%A7%9E%C2%80%EF%BF%BD%C2%8A%EF%BF%BD&s_date=2026.12.01&e_date=2026.12.07&orderby=cost&weekend=">키워드</a></th>
+		<th>기기종류</th>
+		<th><a href="google_key_detail.html?keyword=AI%EF%BF%BD%C2%9D%EB%A9%B8%EB%82%AC%EF%A7%9E%C2%80%EF%BF%BD%C2%8A%EF%BF%BD&s_date=2026.12.01&e_date=2026.12.07&orderby=cost&weekend=">소요비용 ▼</a></th>
+		<th><a href="google_key_detail.html?keyword=AI%EF%BF%BD%C2%9D%EB%A9%B8%EB%82%AC%EF%A7%9E%C2%80%EF%BF%BD%C2%8A%EF%BF%BD&s_date=2026.12.01&e_date=2026.12.07&orderby=showup&weekend=">노출수 ▼</a></th>
+		<th><a href="google_key_detail.html?keyword=AI%EF%BF%BD%C2%9D%EB%A9%B8%EB%82%AC%EF%A7%9E%C2%80%EF%BF%BD%C2%8A%EF%BF%BD&s_date=2026.12.01&e_date=2026.12.07&orderby=rank&weekend=">평균순위 ▲</a></th>
+		<th><a href="google_key_detail.html?keyword=AI%EF%BF%BD%C2%9D%EB%A9%B8%EB%82%AC%EF%A7%9E%C2%80%EF%BF%BD%C2%8A%EF%BF%BD&s_date=2026.12.01&e_date=2026.12.07&orderby=click&weekend=">클릭수 ▼</a></th>
+		<th>클릭률</th>
+		<th>클릭당비용</th>
+		<th>견적요청</th>
+		<th colspan="2">비고</th>
+	   </tr>
+	</thead>
+	<tbody>
+	   <tr>
+		<th colspan="11" style="padding:20px;text-align:center">지정한 기간 (<font color="#0076bd">2026.12.01 ~ 2026.12.07</font> ) 에 조건에 맞는 데이터가 없습니다.</th>
+	   </tr>
+	   <tr>
+		<td class="tdcolor">합계</td>
+		<td class="tdcolor"></td>
+		<td class="tdcolor"></td>
+		<td class="right tdcolor">0</td>
+		<td class="right tdcolor">0</td>
+		<td class="tdcolor"></td>
+		<td class="tdcolor">0</td>
+		<td class="right tdcolor">0.00</td>
+		<td class="right tdcolor">0</td>
+		<td class="tdcolor">0</td>
+		<td class="tdcolor" colspan="3"></td>
+	   </tr>
+	
+	</tbody>
+	<tfoot>
+	   <tr>
+		<th colspan="10" style="border:none;height:80px !important;padding:30px 0px 0px 0px;text-align:center !important">
+			<p style="color:#0076BD;font-family:'Noto Sans KR',sans-serif; font-size:24px;text-align:center;font-weight:500;">가장 효과적인 순위는? 그때의 입찰금액은? 예상되는 총 광고비는?</p>
+		</th>
+	   </tr>
+	   <tr>
+		<td class="header">광고진행기간</td>
+		<td class="header">소요비용</td>
+		<td class="header">노출수</td>
+		<td class="header">순위</td>
+		<td class="header" colspan="2">총일수/클릭일수<br>/클릭수</td>
+		<td class="header">클릭율</td>
+		<td class="header">클릭당 금액</td>
+		<td class="header">클릭율적용시<br>예상 클릭수</td>
+		<td class="header">예상 광고비</td>
+		<td class="header">점유일수(%)</td>
+		<td class="header" >일평균 노출수</td>
+	   </tr>
+		   <tr>
+		<td rowspan="11" style="border-bottom:0px solid #ccc;text-align:center;">
+			<p style="padding-bottom:20px;color:#666">키워드</p>
+			<p style="color:#0076bd;font-family:'Noto Sans KR',sans-serif;font-size:17px">AI�멸났吏��</p><br><br>
+			2026 . 12 . 01 <br>~ <br>2026 . 12 . 07		</td>
+		<td class="right">0</td>
+		<td class="right">0</td>
+		<td class="rank"><font color="#0076bd">1위</font></td>
+		<td colspan="2" style="background-color:"> /  / </td>
+		<td>0.00</td>
+		<td class="right">0</td>
+		<td>0</td>
+		<td class="right">0</td>
+		<td>0.0</td>
+		<td class="right">0</td>
+	   </tr>
+		   <tr>
+		<td class="right">0</td>
+		<td class="right">0</td>
+		<td class="rank"><font color="#0076bd">2위</font> (1.1~2.0)</td>
+		<td colspan="2" style="background-color:"> /  / </td>
+		<td>0.00</td>
+		<td class="right">0</td>
+		<td>0</td>
+		<td class="right">0</td>
+		<td>0.0</td>
+		<td class="right">0</td>
+	   </tr>
+		   <tr>
+		<td class="right">0</td>
+		<td class="right">0</td>
+		<td class="rank"><font color="#0076bd">3위</font> (2.1~3.0)</td>
+		<td colspan="2" style="background-color:"> /  / </td>
+		<td>0.00</td>
+		<td class="right">0</td>
+		<td>0</td>
+		<td class="right">0</td>
+		<td>0.0</td>
+		<td class="right">0</td>
+	   </tr>
+		   <tr>
+		<td class="right">0</td>
+		<td class="right">0</td>
+		<td class="rank"><font color="#0076bd">4위</font> (3.1~4.0)</td>
+		<td colspan="2" style="background-color:"> /  / </td>
+		<td>0.00</td>
+		<td class="right">0</td>
+		<td>0</td>
+		<td class="right">0</td>
+		<td>0.0</td>
+		<td class="right">0</td>
+	   </tr>
+		   <tr>
+		<td class="right">0</td>
+		<td class="right">0</td>
+		<td class="rank"><font color="#0076bd">5위</font> (4.1~5.0)</td>
+		<td colspan="2" style="background-color:"> /  / </td>
+		<td>0.00</td>
+		<td class="right">0</td>
+		<td>0</td>
+		<td class="right">0</td>
+		<td>0.0</td>
+		<td class="right">0</td>
+	   </tr>
+		   <tr>
+		<td class="right">0</td>
+		<td class="right">0</td>
+		<td class="rank"><font color="#0076bd">6위</font> (5.1~6.0)</td>
+		<td colspan="2" style="background-color:"> /  / </td>
+		<td>0.00</td>
+		<td class="right">0</td>
+		<td>0</td>
+		<td class="right">0</td>
+		<td>0.0</td>
+		<td class="right">0</td>
+	   </tr>
+		   <tr>
+		<td class="right">0</td>
+		<td class="right">0</td>
+		<td class="rank"><font color="#0076bd">7위</font> (6.1~7.0)</td>
+		<td colspan="2" style="background-color:"> /  / </td>
+		<td>0.00</td>
+		<td class="right">0</td>
+		<td>0</td>
+		<td class="right">0</td>
+		<td>0.0</td>
+		<td class="right">0</td>
+	   </tr>
+		   <tr>
+		<td class="right">0</td>
+		<td class="right">0</td>
+		<td class="rank"><font color="#0076bd">8위</font> (7.1~8.0)</td>
+		<td colspan="2" style="background-color:"> /  / </td>
+		<td>0.00</td>
+		<td class="right">0</td>
+		<td>0</td>
+		<td class="right">0</td>
+		<td>0.0</td>
+		<td class="right">0</td>
+	   </tr>
+		   <tr>
+		<td class="right">0</td>
+		<td class="right">0</td>
+		<td class="rank"><font color="#0076bd">9위</font> (8.1~9.0)</td>
+		<td colspan="2" style="background-color:"> /  / </td>
+		<td>0.00</td>
+		<td class="right">0</td>
+		<td>0</td>
+		<td class="right">0</td>
+		<td>0.0</td>
+		<td class="right">0</td>
+	   </tr>
+		   <tr>
+		<td class="right">0</td>
+		<td class="right">0</td>
+		<td class="rank"><font color="#0076bd">10위</font> (9.1~10)</td>
+		<td colspan="2" style="background-color:"> /  / </td>
+		<td>0.00</td>
+		<td class="right">0</td>
+		<td>0</td>
+		<td class="right">0</td>
+		<td>0.0</td>
+		<td class="right">0</td>
+	   </tr>
+		   <tr>
+		<td class="right">0</td>
+		<td class="right">0</td>
+		<td class="rank"><font color="#0076bd">10위 이상</font></td>
+		<td colspan="2" style="background-color:"> /  / </td>
+		<td>0.00</td>
+		<td class="right">0</td>
+		<td>0</td>
+		<td class="right">0</td>
+		<td>0.0</td>
+		<td class="right">0</td>
+	   </tr>
+	   <tr>
+		<th class="sum">계 / 평균</th>
+		<th class="right sum">0</th>
+		<th class="right sum">0</th>
+		<th class="rank sum" style="color:#0076bd">2위 (0)</th>
+		<th colspan="2" class="sum">0 /  / 0</th>
+		<th class="sum">0.00</th>
+		<th class="sum right">0</th>
+		<th class="sum right">-</th>
+		<th class="sum right">-</th>
+		<th class="sum">-</th>
+		<th class="sum">-</th>
+	   </tr>
+	</tfoot>
+</table>
+
+	<div id="btn">
+		<ul><li>
+		<img src="img/btn_beforepage.png" border="0" onClick="javascript:history.go(-1);" style="cursor:pointer"> &nbsp; &nbsp;
+		<img src="img/btn_winclosesmall.png" border="0" onClick="javascript:window.close();" style="cursor:pointer">
+		</li></ul>
+	</div>
+
+        <div id="descript">
+                <p>특정 키워드에 대한 광고운영 결과 분석</p>
+                <dl>
+                        <dt>1. 최고의 순서 정하는법</dt>
+                                <dd>- ① 클릭율이 높은순위</dd>
+                                <dd>- 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다</dd>
+                                <dd>- 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하</dd>
+                                <dd>- 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용</dd>
+                        <dt>2. 총비용</dt>
+                                <dd>- 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부</dd>
+                                <dd>- 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신</dd>
+                        <dt>3. 평균순위</dt>
+                                <dd>- 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다.</dd>
+                                <dd>- 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세</dd>
+                        <dt>4. 효과적인 광고운영 방법</dt>
+                                <dd>- 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더</dd>
+                                <dd>- 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트</dd>
+                                <dd>- 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다</dd>
+                                <dd>- 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다.</dd>
+                                <dd>- 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인</dd>
+                                <dd>- 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다.</dd>
+                </dl>
+        </div>
+
+
+</div>
+</body>
+</html>

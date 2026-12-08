@@ -1,0 +1,145 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>키워드 입찰금액 수정</title>
+<link type="text/css" rel="stylesheet" href="../../its2/include/css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style type="text/css">
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+
+div#wrap100 { width:95%; margin:0px auto 0px; font-family:'Noto Sans KR',sans-serif; padding:20px 0px;}
+div#wrap100 h2 {font-family:'Noto Sans KR',sans-serif; font-size:20px; font-weight:500; text-align:center; margin-bottom:20px;}
+th { height:40px; background:#ffffff; text-align:center;}
+td { height:40px; background:#ffffff; text-align:left; padding-left:10px;}
+td input { height:25px; background:#ffffff; border:1px solid #0076bd; font-family:'Noto Sans KR',sans-serif; }
+tfoot th { height:80px; }
+tfoot th input  { border:1px solid #bbb; padding:5px 20px; font-family:'Noto Sans KR',sans-serif; font-size:15px; font-weight:500;}
+tfoot th input:hover  { border:1px solid #333; background:#444; color:#fff; cursor:pointer;}
+tfoot th button#cancel  { border:1px solid #bbb; padding:5px 20px; font-family:'Noto Sans KR',sans-serif; font-size:15px; font-weight:500; margin-right:40px;}
+tfoot th button#cancel:hover  { border:1px solid #994400; background:#dd3300; color:#fff; cursor:pointer;}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+	-webkit-appearance:none;
+	margin:0;
+	padding-right:5px;
+}
+
+
+</style>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function keyWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"keyWin",'width=600,height=300,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+function cTime() {
+
+ var cudate = document.getElementById("cudate"); // 기존 cdate를 가져옴
+ var udate  = document.getElementById("udate");
+ var checkbox = document.getElementById("cdate");
+ var ctime = document.getElementById("ctime");
+
+ if(checkbox.checked) {
+	udate.value = cudate.value;
+ } else {
+	udate.value = ctime.value;
+ }
+
+
+
+}
+//-->
+</script>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap100">
+	<h2>키워드 (<font color="#0076BD">A100</font>) 2026-12-08 입찰금액 관리상황</h2>
+<table id="tbl" width="100%" border="0" cellpadding="0" cellspacing="1" style="background:#bebebe";>
+	<colgroup>
+		<col width="190px" />
+		<col >
+	<colgroup>
+	<tbody>
+	<form name="form1" method="post" action="#" enctype='multipart/form-data'>
+		<input type="hidden" name="num" value="22285">
+		<input type="hidden" id="cudate" name="cudate" value="2024-03-26 13:41:12">
+		<input type="hidden" id="ctime" name="ctime" value="2026-12-08 10:56:01">
+	   <tr>
+		<th>번호</th>
+		<td>22285</td>
+	   </tr>
+	   <tr>
+		<th>광고일자</th>
+		<td>2026.12.07</td>
+	   </tr>
+	   <tr>
+		<th>최종 체크일자</th>
+		<td>2024-03-26 13:41:12</td>
+	   </tr>
+	   <tr>
+		<th>체크 및 수정일시</th>
+		<td>
+		    <input type="text" id="udate" name="udate" size="15" style="text-align:center" value="2026-12-08 10:56:01">
+			&nbsp; &nbsp; 최종체크시간으로 &nbsp;
+			<input type="checkbox" id="cdate" name="cdate" value="Y"  onChange="javascript:cTime();"; >
+		</td>
+	   </tr>
+	   <tr>
+		<th>입찰금액 및 순위 수정내용</th>
+		<td>
+		  현재 <input type="number" name="bef" style="width:70px; text-align:right" maxlength="6" value="3500" placeholder="현재"> &nbsp; &nbsp; &nbsp;
+		  수정 <input type="number" name="aft" style="width:70px; text-align:right" maxlength="6" value="3500" placeholder="수정"> &nbsp; &nbsp; &nbsp;
+		  순위 <input type="number" name="ranking" style="width:30px; text-align:right" maxlength="2" value="1" placeholder="순위"> 
+		</td>
+	   </tr>
+	   <tr>
+		<th>추후 후속작업</th>
+		<td>
+		    <input type="text" name="policy" size="40" style="text-align:left" value=""></td>
+		</td>
+	   </tr>
+	   <tr>
+		<th>논의</th>
+		<td>
+		    <input type="checkbox" name="att" value="Y" > &nbsp; ( 논의필요시 체크 )</td>
+		</td>
+	   </tr>
+	</tbody>
+	<tfoot>
+	    <tr>
+		<th colspan="2">
+			<button id="cancel" onCLick="javascript:window.close();">창닫기</button>
+			<input type="submit" value="저장" class="submit">
+		</th>
+	    </tr>
+	</tfoot>
+	</form>
+</table>
+</div>
+</body>
+</html>

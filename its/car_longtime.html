@@ -1,0 +1,199 @@
+<html>
+<head><title>차량장기등록</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../css/style.css" type="text/css">
+<link rel="stylesheet" href="../css/wisenut.css" type="text/css">
+<style type="text/css">
+<!--
+a  {text-decoration:none; color:#000080; font-size: 9pt;}
+a:link {color:#202020;text-decoration:none;}
+a:visited {color:#202020; text-decoration:none;}
+a:hover {color:#CE0202; text-decoration:underline;}
+.data1 {padding:7 0 5 10;font-family:dotum;font-size:12px;color: #5E5E5E}
+.data2 {padding:7 0 5 0;font-family:dotum;font-size:12px;color:#FF5500;font-weight:bold}
+.subm {padding:10 0 8 10;font-family:dotum;font-size:12px;color:#888888;font-weight:bold;background-color:#F2F4F7}
+.subm1 {padding:10 0 8 7;font-family:dotum;font-size:11px;color:#333333;font-weight:bold;background-color:#F2F4F7}
+.subd {padding:8 0 8 10;font-family:dotum;font-size:11px;color:#333333;background-color:#FFFFFF}
+
+td { color:#3B3B3B; font-family: "돋움"; font-size: 9pt;}
+Body {scrollbar-face-color: #FFFFFF; scrollbar-shadow-color: #999999;
+scrollbar-highlight-color: #FFFFFF; scrollbar-3dlight-color: #BBBBBB;
+scrollbar-darkshadow-color: #FFFFFF; scrollbar-track-color: #FFFFFF;
+scrollbar-arrow-color: #333333;}
+-->
+</style>
+<script language=javascript>
+<!--
+function checkForm() {
+   var f=document.form1;
+	
+
+
+		if(!f.ID.value) {
+			alert('운행자를 선택하세요!');
+			f.ID.focus();
+			return;
+		}
+		if(!f.sdate.value) {
+			alert('기간을 입력하세요!');
+			f.sdate.focus();
+			return;
+		}
+		if(!f.schedule.value) {
+			alert('외근목적을 입력하세요!');
+			f.schedule.focus();
+			return;
+		}
+		if(!f.detail.value) {
+			alert('상세내용을 입력하세요!');
+			f.detail.focus();
+			return;
+		}
+		if(!f.via.value) {
+			alert('목적지를 입력하세요!');
+			f.via.focus();
+			return;
+		}
+                if(!f.dur1_sh.value || !f.dur1_sm.value || !f.dur1_eh.value || !f.dur1_em.value) {
+                        alert('외출시간을 선택하세요!');
+                        f.dur1_sh.focus();
+                        return;
+                }
+		if(!f.car.value) {
+			alert('이용차량을 선택하세요!');
+			f.car.focus();
+			return;
+		}
+		if(!f.company.value) {
+			alert('방문업체명을 입력하세요!');
+			f.company.focus();
+			return;
+		}
+
+   f.submit();
+}
+//-->
+</script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body  marginwidth="0" marginheight="0" leftmargin="0" topmargin="0" style="background-color:#FAFAFA">
+<center>
+<table width="840" border="0" cellpadding="0" cellspacing="0">
+    <tr><td height="30"></td></tr>
+    <tr><td height="20" align="center" style="font-family:malgun gothic,dotum;font-size:18px;font-weight:bold">차량 장기 일괄등록</td></tr>
+    <tr><td height="30"></td></tr>
+    <tr><td style="color:#0076BD; font-weight:bold">
+		세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다.
+	</td></tr>
+    <tr><td height="10"></td></tr>
+    <form name="form1" action="#" method="post" enctype="multipart/form-data">
+    <tr><td width="840" valign="top" align="center">
+	    <table width="840" border="0" cellpadding="0" cellspacing="1" bgcolor="#DADADA">
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="15%" align="center" bgcolor="#F0F0F0"><b>운행자</b></td>
+			<td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+				<select name="ID">
+			<option value='ghkang'>김가연</option><option value='gskang'>최아현</option><option value='user037'>조도하</option><option value='user011'>이보온</option><option value='user043'>정두빈</option><option value='user032'>임부은</option><option value='user007'>박다민</option><option value='user031'>장모결</option><option value='user030'>정주준</option><option value='user028'>윤바수</option><option value='user001'>조무준</option><option value='user002'>임나수</option><option value='user035'>장구현</option><option value='sykim'>정마담</option><option value='user046'>김소진</option><option value='user016'>이라린</option><option value='user025'>최추결</option><option value='jhkim'>조사은</option><option value='tskim'>장다윤</option><option value='user013'>조파하</option><option value='hskim2'>임오담</option><option value='hskim'>박무설</option><option value='khnoh'>이로온</option><option value='user005'>윤우인</option><option value='user012'>김마서</option><option value='user033'>강아율</option><option value='user042'>장도린</option><option value='smpark'>이호은</option><option value='sjpark'>윤라아</option><option value='user008'>조두준</option><option value='user022'>장조현</option><option value='user017'>윤차설</option><option value='user004'>김모진</option><option value='user024'>박파진</option><option value='user015'>강오지</option><option value='user023'>장무온</option><option value='user038'>최우린</option><option value='user009'>조마은</option><option value='kcyang'>윤호솔</option><option value='ysyeom'>임보담</option><option value='online'>오픈마켓</option><option value='mkok'>정조설</option><option value='user029'>윤부진</option><option value='user003'>최로윤</option><option value='user044'>박마솔</option><option value='user040'>강타연</option><option value='sunjin'>장소준</option><option value='user041'>이루수</option><option value='ymlee'>최호하</option><option value='user026'>임라설</option><option value='user018'>박카진</option><option value='user021'>강보지</option><option value='cmlee'>최부린</option><option value='user045'>윤오결</option><option value='user010'>김무윤</option><option value='user027'>임로솔</option><option value='user006'>박구연</option><option value='user034'>정소설</option><option value='shcho'>임호인</option><option value='yjj7272'>장카린</option><option value='user036'>이보은</option><option value='user019'>정두서</option><option value='sychoi'>임부아</option><option value='user014'>정주솔</option><option value='user039'>김파현</option><option value='user047'>정마인</option><option value='user020'>윤타지</option><option value='hnhwang'>김소온</option>				</select>
+			</td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="15%" align="center" bgcolor="#F0F0F0"><b>기간</b></td>
+			<td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+				<input type="text" name="sdate" size="11" maxlength="10" value="2026-12-08"> ~
+				<input type="text" name="edate" size="11" maxlength="10" value="2026-12-08">
+			</td>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="15%" align="center" bgcolor="#F0F0F0"><b>외출종류</b></td>
+			<td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+				<select name="holiday">
+					<option value="">선택</option>
+					<option value="5">A/S</option>
+					<option value="6">교육/행사</option>
+					<option value="7">납품</option>
+					<option value="9">기타</option>
+				</select>&nbsp;&nbsp;&nbsp;&nbsp;기타사유
+				<input type="text" name="holiday3" size="30">
+			</td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="15%" align="center" bgcolor="#F0F0F0"><b>외근목적</b></td>
+			<td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+				<input type="text" name="schedule" size="66" maxlength="64" value="" style="height:22px;border:solid 1px #BBBBBB;color:#333333"> (50자 이내)
+			</td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="15%" align="center" bgcolor="#F0F0F0"><b>상세내용</b></td>
+			<td width="85%" bgcolor="#FFFFFF" style="padding:10px 10px 10px 10px">
+				<textarea name="detail" cols="65" rows="5" style="border:solid 1px #BBBBBB;padding:10px 10px 10px 10px;font-family:dotum;font-size:12px;color:#333333"></textarea>
+			</td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="15%" align="center" bgcolor="#F0F0F0"><b>목적지(경유지)</b></td>
+			<td width="85%" bgcolor="#FFFFFF" style="padding:7px 0px 7px 10px">
+				<input type="text" name="via" size="66" value="" maxlength="64" style="height:22px;border:solid 1px #BBBBBB;color:#333333"> (상세 목적지)<br><img src="../image/space.gif" border="0" width="1" height="5px"><br>※ 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시
+			</td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="15%" align="center" bgcolor="#F0F0F0"><b>외근 예상시간</b></td>
+			<td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+				<select name="dur1_sh">
+					<option value="">선택</option>
+				<option value='0'>0</option><option value='1'>1</option><option value='2'>2</option><option value='3'>3</option><option value='4'>4</option><option value='5'>5</option><option value='6'>6</option><option value='7'>7</option><option value='8'>8</option><option value='9'>9</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option>				</select>시
+				<select name="dur1_sm">
+					<option value="">선택</option>
+				<option value='0'>0</option><option value='10'>10</option><option value='20'>20</option><option value='30'>30</option><option value='40'>40</option><option value='50'>50</option>				</select>분 ~ &nbsp;
+				<select name="dur1_eh">
+					<option value="">선택</option>
+				<option value='0'>0</option><option value='1'>1</option><option value='2'>2</option><option value='3'>3</option><option value='4'>4</option><option value='5'>5</option><option value='6'>6</option><option value='7'>7</option><option value='8'>8</option><option value='9'>9</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option>				</select>시
+				<select name="dur1_em">
+					<option value="">선택</option>
+				<option value='0'>0</option><option value='10'>10</option><option value='20'>20</option><option value='30'>30</option><option value='40'>40</option><option value='50'>50</option>				</select>분
+
+			</td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="15%" align="center" bgcolor="#F0F0F0"><b>이용차량</b></td>
+			<td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+				<select name="car" style="font-size:12px;color:#333;height:25px">
+					<option value="">선택</option>
+					<option value="레이 16너1006" style="font-weight:bold;color:EE2200">레이 16너1006 (추천)</option>
+					<option value="레이 17더1007">레이 17더1007</option>
+					<!--<option value="스타렉스">스타렉스</option>-->
+					<option value="카니발 18러1008">카니발 18러1008</option>
+					<option value="프라이드 19머1009">프라이드 19머1009</option>
+					<option value="자가">자가</option>
+					<option value="대중교통">대중교통</option>
+					<option value="기타">기타</option>
+				</select>
+				( 반드시 선택 )
+			</td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="15%" align="center" bgcolor="#F0F0F0"><b>동행직원</b></td>
+			<td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+				<input type="text" name="others" value="" size="46" style="height:22px;border:solid 1px #BBBBBB;color:#333333"> ( 작성법 예 : 강로지 부장)
+			</td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="15%" align="center" bgcolor="#F0F0F0"><b><font color=red>*</font> 방문업체명</b></td>
+			<td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+				<input type="text" name="company" value="" size="20" style="height:22px;border:solid 1px #BBBBBB;color:#333"> ( -  작성법 예 : KB생명 여러업체방문시 콤마(,)로 구분)
+			</td>
+		</tr>
+	    </table>
+	</td></tr>
+	<tr><td height="30px"></td></tr>
+	<tr><td height="20" align="center">
+               	<a href="javascript:window.close();"><img src="image/btn/btn_schedcancel.gif" border="0"></a>&nbsp;&nbsp;
+               	<a href="javascript:checkForm()"><img src="image/btn/btn_schedsave.gif" border="0"></a>
+	</td></tr>
+	<tr><td height="20"></td></tr>
+    </form>
+</table>
+</center>
+</body>
+</html>

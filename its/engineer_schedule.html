@@ -1,0 +1,901 @@
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>ITS신규서버  그룹웨어</title>
+<link type="text/css" rel="stylesheet" href="../its2/include/css/default.css" />
+<script type="text/javascript" src="../its2/include/js/lib/jquery.min.js"></script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+<script type="text/javascript">
+<!--
+function calendarBox(ref) {
+	var ua = navigator.userAgent || '';
+	var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+	var w = null;
+	if (mobile) {
+		w = window.open(ref, '_blank');
+	} else {
+		if (typeof calendarWinCount === 'undefined') calendarWinCount = 0;
+		calendarWinCount++;
+		var window_left = (screen.width - 1150) / 2;
+		var window_top = (screen.height - 950) / 2;
+		if (!window_left || window_left < 0 || isNaN(window_left)) window_left = 0;
+		if (!window_top || window_top < 0 || isNaN(window_top)) window_top = 0;
+		w = window.open(ref, 'calendarWin_' + calendarWinCount, 'width=1150,height=950,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left);
+	}
+	if (!w) {
+		location.href = ref;
+	}
+	return false;
+}
+
+function calendarRede(today) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open("calendar_read.html?mydate="+today+"&param=$para1","calendarWin",'width=1000,height=900,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+
+//-->
+</script>
+<div id="wrap_full">
+	<div id="header">
+		<div class="logo"><a href="index.html"><img src="../its2/img/common/img_logo.png" /></a></div>
+		<div class="quick"><a href="#" target="_blank">홈페이지 바로가기</a> <span>|</span> <a href="ITS_memberview.html">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+	</div>
+	<div id="side">
+	</div>
+
+
+
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function AS_BOX(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2-50;
+   window.open(ref,"ASWin",'width=1100,height=700,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+div { font-weight:normal1; }
+table tr td { font-weight:normal1; }
+a#as_button { text-decoration: none; }
+a#as_button:hover,active { text-decoration: underline; color:#0076BD; }
+</style>
+<div style="width:100%;padding:10px 0px 0px 0px; background:#FFF;" align="left">
+	<table width="2400px" border="0" cellpadding="0" cellspacing="0">
+       	    <tr>
+            	<td  valign="top">
+            		<table width="100%" border="0" cellpadding="0" cellspacing="0">
+
+           <tr><td height="30"></td></tr>
+           <tr><td align="center"><a href="engineer_schedule.html"><img src="image/title/engineer_schedule.png" border="0"></a></td></tr>
+           <tr><td height="4"></td></tr>
+           <tr><td align="center">
+                <table width="100%" border="0" cellpadding="0" cellspacing="0">
+		    <tr><td width="100%">
+
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td height="4" colspan="3"></td>
+</tr>
+<form name="form1" method="post" action="">
+<tr style="height:35px">
+<td width="80" style="padding:9px 0px 0px 20px"><a href="engineer_schedule.html?J_Year=2026&J_Mon=11"><img src="image/month_pre.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;<a href="engineer_schedule.html?J_Year=2027&J_Mon=1"><img src="image/month_next.gif" border="0" align="absmiddle"></a></td>
+<td width="500"><a href="car_reservation.html?month=2026-12" target="new"><font style="font-size:17px"><b>2026년 12월</b></font></a> &nbsp; &nbsp; &nbsp; 
+<a href="javascript:AS_BOX('ascompany_list.php');" style="cursor:pointer;font-size:15px" id="as_button">♠ 유지보수업체 현황 ♠</a>
+</td>
+<td align="right"><div align="right">
+<select name="CurYYYY" style="font-size:12px;font-family:dotum;color:#333333">
+<option value="2024" >
+2024년</option>
+<option value="2025" >
+2025년</option>
+<option value="2026" selected>
+2026년</option>
+<option value="2027" >
+2027년</option>
+</select>
+<select name="CurMM" style="font-size:12px;font-family:dotum;color:#333333"  onChange="SetCal()">
+<option value="1" >
+1월</option>
+<option value="2" >
+2월</option>
+<option value="3" >
+3월</option>
+<option value="4" >
+4월</option>
+<option value="5" >
+5월</option>
+<option value="6" >
+6월</option>
+<option value="7" >
+7월</option>
+<option value="8" >
+8월</option>
+<option value="9" >
+9월</option>
+<option value="10" >
+10월</option>
+<option value="11" >
+11월</option>
+<option value="12" selected>
+12월</option>
+</select>
+<script language="javascript">
+function SetCal() {
+document.location = "engineer_schedule.html?aca=&J_Year=" + form1.CurYYYY.options[form1.CurYYYY.selectedIndex].value + "&J_Mon=" + form1.CurMM.options[form1.CurMM.selectedIndex].value;
+ }
+</script>
+<style>
+table#schedule_tb { background-color:#C8C8C8;}
+table#schedule_tb thead th { background-color:#EBEBEB; height:30px; text-align:center; font-family:'malgun gothic'; font-size:13px; color:#000; font-weight:bold;}
+
+table#schedule_tb thead tr th:first-child { border-right: none; }
+table#schedule_tb thead tr th:last-child { border-right: none; }
+</style>
+<!-- <img src="image/btn_srchdate.gif" width="33" height="19" border="0" align="absmiddle" style="cursor:hand " onClick="SetCal()">--></div></td>
+ </tr>
+<tr>
+<td height="3" colspan="3"><input type="hidden" name="AllDay" value="31"></td>
+ </tr>
+<tr>
+<td colspan="3" align="left" valign="top" style="padding-left:20px">
+        <table  id="schedule_tb" width="100%" border="0" align="center" cellpadding="0" cellspacing="1">
+		<thead>
+                <tr>
+                <th width="10%">일</th>
+                <th width="15%">월</th>
+                <th width="15%">화</th>
+                <th width="15%">수</th>
+                <th width="15%">목</th>
+                <th width="15%">금</th>
+                <th width="15%">토</th>
+</tr>
+		</thead>
+		<tbody>
+<tr>
+<td  align="right" valign="top" style="background:#FFFFFF"><p align="right"> </p></td>
+ <td  align="right" valign="top" style="background:#FFFFFF"><p align="right"> </p></td>
+ <td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/1</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-01','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30378&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				이보은&nbsp; 
+				09:00~16:00&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_ascha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="신인천빛드림본부 방화벽 다운그레이드 작업">
+				&nbsp;&nbsp;
+				신인천빛드림본부
+
+</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30383&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				장조현&nbsp; 
+				09:00~17:08&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_ascha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="Rocky Linux -> NVIDIA driver load">
+				&nbsp;&nbsp;
+				이지스택
+
+</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30384&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				조무준&nbsp; 
+				10:00~11:30&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_ascha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="DL20 IP 부여">
+				&nbsp;&nbsp;
+				대양화재특송
+
+</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30238&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">정주준&nbsp; 08:40~16:27&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_meecha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플기업146기술 - 라오스 공안 병원 PJT 기술 관련 미팅">
+
+				&nbsp;&nbsp;
+				샘플기업146기술</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30383&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">윤타지&nbsp; 09:00~17:08&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_ascha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="Rocky Linux -> NVIDIA driver load">
+
+				&nbsp;&nbsp;
+				이지스택</td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/2</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-02','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30373&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">이보은&nbsp; 11:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플대학교008 GPU 서버 납품">
+
+				&nbsp;&nbsp;
+				샘플대학교008</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30385&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">임라설&nbsp; 09:00~17:23&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="위플랫, 샘플협회005 서버 납품">
+
+				&nbsp;&nbsp;
+				위플랫,샘플협회005</td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/3</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-03','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30371&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				장조현&nbsp; 
+				15:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_selcha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="DS925neo+ 2대 1차 설치">
+				&nbsp;&nbsp;
+				웹와치
+
+</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30333&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">조무준<br>임라설&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="HPE DL380 Gen12 6507P 8c 1P 2x32GB-R 8SFF NS204i-u">
+
+				&nbsp;&nbsp;
+				세원화성</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30371&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">김소진&nbsp; 15:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="DS925neo+ 2대 1차 설치">
+
+				&nbsp;&nbsp;
+				웹와치</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30374&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">이보은&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플대학교008 GPU 서버 납품">
+
+				&nbsp;&nbsp;
+				샘플대학교008</td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/4</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-04','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30294&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				박카진&nbsp; 
+				09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_selcha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="샘플기업146기술 - 라오스 공안 병원 스토리지 & 네트워크 장비 셋팅">
+				&nbsp;&nbsp;
+				샘플기업146기술
+
+</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30313&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				윤타지&nbsp; 
+				09:00~16:00&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_educha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="베이넥스 서버 교육">
+				&nbsp;&nbsp;
+				베이넥스
+
+</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30400&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				조무준&nbsp; 
+				14:00~15:17&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_selcha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="Synology DiskStation DS925+ 1대 외 설치">
+				&nbsp;&nbsp;
+				원하이텍
+
+</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30413&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				윤오결&nbsp; 
+				10:00~13:00&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_educha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="HPE 서버 OJT 교육">
+				&nbsp;&nbsp;
+				베이넥스
+
+</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30417&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				장조현&nbsp; 
+				09:00~11:16&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_ascha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="웹와치 Hyper backup 복원 작업">
+				&nbsp;&nbsp;
+				웹와치
+
+</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30294&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">정주솔&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플기업146기술 - 라오스 공안 병원 스토리지 & 네트워크 장비 셋팅">
+
+				&nbsp;&nbsp;
+				샘플기업146기술</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30313&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">김소진&nbsp; 09:00~16:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_educha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="베이넥스 서버 교육">
+
+				&nbsp;&nbsp;
+				베이넥스</td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+</tr>
+<tr>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/7</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-07','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30390&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				정주준&nbsp; 
+				09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_meecha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="[샘플기업146] 스토리지 및 FC 스위치 방화벽 셋팅작업">
+				&nbsp;&nbsp;
+				샘플기업146
+
+</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30396&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				윤타지&nbsp; 
+				09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_educha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="베이넥스 서버 교육">
+				&nbsp;&nbsp;
+				베이넥스
+
+</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30390&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">장조현&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_meecha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="[샘플기업146] 스토리지 및 FC 스위치 방화벽 셋팅작업">
+
+				&nbsp;&nbsp;
+				샘플기업146</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30396&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">김소진&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_educha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="베이넥스 서버 교육">
+
+				&nbsp;&nbsp;
+				베이넥스</td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFF44A">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #6F3C00;font-weight:bold" align="center">
+						<font style='color:#FFFFFF;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/8</font> 			&nbsp;&nbsp;<font color=white><b>TODAY</b></font>&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-08','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30391&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				정주준&nbsp; 
+				09:00~13:00&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_yuji.gif" style="cursor:pointer" border="0" align="absmiddle" alt="[샘플기업145] 유지보수 서버 점검">
+				&nbsp;&nbsp;
+				샘플기업145
+
+</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30407&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				장조현&nbsp; 
+				09:00~10:08&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_yuji.gif" style="cursor:pointer" border="0" align="absmiddle" alt="샘플센터001 PC 정기점검">
+				&nbsp;&nbsp;
+				샘플센터001
+
+</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30320&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">장조현&nbsp; 13:00~16:30&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_etccha2.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="OMNIDESK MINI AI  M05-0000kr 설치및 방문">
+
+				&nbsp;&nbsp;
+				샘플병원002</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30367&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">김소진&nbsp; 10:30~12:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="[샘플기업127] HPE DL20 G11 1EA 외 납품 및 설치">
+
+				&nbsp;&nbsp;
+				샘플기업127</td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/9</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-09','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30365&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				정주준&nbsp; 
+				09:00~13:00&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_meecha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="[샘플기업147] 나스 위탁관리 요청 유지보수 미팅">
+				&nbsp;&nbsp;
+				샘플기업147
+
+</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30368&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				이보은&nbsp; 
+				11:00~17:00&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_ascha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="티투엘 방화벽 장애 점검">
+				&nbsp;&nbsp;
+				티투엘
+
+</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30352&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">조무준<br>정주솔&nbsp; 13:10~17:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="한국미쓰비시전기오토메이션 - HPE DL380 G11 1대 납품 설치">
+
+				&nbsp;&nbsp;
+				한국미쓰비시전기오토메이션</td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/10</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-10','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30403&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				윤타지&nbsp; 
+				13:00~16:00&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_selcha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="[샘플조합002] Synology DS925neo+ 1EA 설치 방문">
+				&nbsp;&nbsp;
+				샘플조합002
+
+</td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30353&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">조무준&nbsp; 10:00~17:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="샘플대학교009 -HPE DL380 G11 2대 납품 설치">
+
+				&nbsp;&nbsp;
+				샘플대학교009</td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/11</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-11','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30418&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')"><font color=red>기술지원요청</font>&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="샘플기업146기술 - 라오스 공안 병원 스토리지 & 네트워크 장비 셋팅">
+
+				&nbsp;&nbsp;
+				샘플기업146기술</td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+</tr>
+<tr>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/14</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-14','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/15</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-15','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30432&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')"><font color=red>기술지원요청</font>&nbsp; 10:00~17:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer" border="0" align="absmiddle" alt="[브이엠] HP Z4 G5 1EA 외 납품, 설치">
+
+				&nbsp;&nbsp;
+				브이엠</td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/16</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-16','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;vertical-align:top" onClick="res=window.open('calendar_view.html?mydate=&num=30402&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">장조현<br>임라설&nbsp; 09:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src="image/ico_selcha.gif" style="cursor:pointer;vspace:0" border="0" align="absmiddle" alt="GPU서버 납품 및 설치">
+
+				&nbsp;&nbsp;
+				테크밸리</td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/17</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-17','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+		<tr><td style="padding:4px 0px 4px 8px;cursor:hand;color:#333;" onClick="res=window.open('calendar_view.html?mydate=&num=30433&param=2','Plan','width=900, height=850,scrollbars=yes');res.focus();" onmouseover="javascript:changeTrColor(this, '#ECF0F9', '#657FAE')">
+				장조현&nbsp; 
+				15:00~18:00&nbsp;&nbsp;&nbsp;&nbsp;
+				<img src="image/ico_yuji.gif" style="cursor:pointer" border="0" align="absmiddle" alt="샘플의원001">
+				&nbsp;&nbsp;
+				샘플의원001
+
+</td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/18</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-18','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+</tr>
+<tr>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/21</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-21','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/22</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-22','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/23</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-23','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/24</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-24','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/25</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-25','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+</tr>
+<tr>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/28</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-28','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/29</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-29','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/30</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-30','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						<font style='color:#4B4B4B;font-family:malgun gothic;dotum;font-size:11px;font-weight:bold'>12/31</font> 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-31','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 			&nbsp;&nbsp;&nbsp;&nbsp;<img src="img/add_sched.gif" border="0" align="absmiddle" onClick="res=window.open('calendar_write.html?mydate=2026-12-00','Plan','width=900, height=850,scrollbars=yes');" style="cursor:pointer" >
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+<td height="160" align="right" valign="top" style="background:#FFFFFF">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+     		<tr><td width="100%" height="28" valign="middle"  style=" BACKGROUND-COLOR: #FFF0DC" align="center">
+						
+					</td></tr>
+     		<tr><td width="100%" height="1" style="background:#BBBBBB"></td></tr>
+     		<tr><td width="100%" height="7"></td></tr>
+
+     		<tr><td width="100%" height="5"></td></tr>
+
+		</tbody>
+	</table>
+</td>
+</tr>
+</table>
+<br></td>
+</tr>
+</form>
+<tr><td colspan="7" height="30px"></td></tr>
+<style>
+table#statics td { font-size:18px; color:#0076BD; }
+</style>
+<tr><td colspan="7" align="center">
+<!--<p style="font-size:25px">실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다.</p><br><br><br>-->
+<table id="statics" width="90%" border="0" cellpadding"0" cellspacing="0">
+	<tr>
+		<td>
+		</td>
+	</tr>
+</table>
+</td></tr>
+<tr><td height="50px"></td></tr>
+</table>
+
+
+			</td></tr>
+                </table>
+                </td></tr>
+
+                         </table>
+                </td>
+	    </tr>
+	</table>
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

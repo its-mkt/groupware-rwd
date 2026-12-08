@@ -1,0 +1,747 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>그룹웨어</title>
+<!-- 1) Google Fonts 로딩 최적화 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- 2) 기본 CSS -->
+<link rel="stylesheet" href="../../its2/include/css/default.css" />
+
+<!-- 3) Google Fonts 통합 (Lato, Roboto, Noto Sans KR, Asap Condensed, Oswald, Lobster, Poppins) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Lato:wght@300;400;700
+        &family=Roboto:wght@300;400;500;700
+        &family=Noto+Sans+KR:wght@300;400;500;700;900
+        &family=Asap+Condensed:ital,wght@0,400;0,600;1,400
+        &family=Oswald:wght@300;500;700
+        &family=Lobster
+        &family=Poppins:ital,wght@0,300;1,200;1,300
+        &display=swap">
+
+<!-- 4) 나눔 계열 (earlyaccess → 최신 css2 방식으로 변경) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Nanum+Gothic:wght@400;700;800
+        &family=Nanum+Gothic+Coding:wght@400;700
+        &family=Nanum+Myeongjo:wght@400;700;800
+        &display=swap">
+
+<!-- 5) NanumSquare (jsDelivr 하나만 유지) -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
+
+<!-- Digital-7: 이 URL은 실제로는 폰트가 안 나올 가능성이 큼 (Google Fonts에 없음) -->
+<!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Digital-7&display=swap"> -->
+
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style>
+div.quick a.jisi {
+    color: #333 !important;
+}
+div.quick a.jisi:hover,
+div.quick a.jisi:active {
+    color: #0076BD !important;
+}
+.gw-mobile-banner {
+    display:inline-block;
+    width:500px;
+    height:60px;
+    border:1px solid #000;
+    background-color:#fdec31;
+    margin:0px 0px 10px 60px;
+    line-height:60px;       /* 글자 세로 가운데 정렬 */
+    font-family:'Noto Sans KR',sans-serif;
+    font-size:40px;
+    text-align:center;      /* 가로 가운데 정렬 */
+    vertical-align:middle;  /* 로고와 수직 정렬 맞추기 */
+    cursor:pointer;         /* 마우스 올리면 손가락 커서 */
+}
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<script type="text/javascript">
+function signCheckBOX(ref, event) {
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+    var options = 'width=550,height=400,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+    window.open(ref, "signCheckBoxWin", options);
+}
+function signCheckBOXB(ref, event) {
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+    var options = 'width=550,height=390,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+    window.open(ref, "signCheckBoxWin", options);
+}
+</script>
+<script type="text/javascript">
+<!--
+function calendarBox(ref) {
+	var ua = navigator.userAgent || '';
+	var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+	var w = null;
+	if (mobile) {
+		w = window.open(ref, '_blank');
+	} else {
+		if (typeof calendarWinCount === 'undefined') calendarWinCount = 0;
+		calendarWinCount++;
+		var window_left = (screen.width - 1150) / 2;
+		var window_top = (screen.height - 950) / 2;
+		if (!window_left || window_left < 0 || isNaN(window_left)) window_left = 0;
+		if (!window_top || window_top < 0 || isNaN(window_top)) window_top = 0;
+		w = window.open(ref, 'calendarWin_' + calendarWinCount, 'width=1150,height=950,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left);
+	}
+	if (!w) {
+		location.href = ref;
+	}
+	return false;
+}
+function calendarRede(today) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open("../calendar_read.html?mydate="+today+"&param=$para1","calendarWin",'width=1150,height=900,scrollbars=yes,status=no,top=0,left=0,location=yes');
+}
+
+//-->
+</script>
+<div id="wrap"><!-- 현재 1820px : 2023.02.08 -->
+	<div id="header" style="width:1320px">
+		<div class="gw-santa" data-duration="10" data-size="170" style="position:absolute;left:200px;top:8px;width:672px;height:64px;z-index:5"></div>
+		<script type="text/javascript" src="../../its2/include/js/gw-santa.js?v=261207c" defer></script>
+		<div class="logo">
+                <a href="../index.html"><img src="../../its2/img/common/img_logo.png" /></a>
+        </div>
+		<div class="quick">
+			<ul><li>
+					<a href="javascript:void(0);" class="jisi" onclick="signCheckBOX('../epay/signCheck.html?tot_lamp=0', event);"><b>전자결재 미결재건 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u><span><a href="javascript:void(0);" class="jisi" onclick="signCheckBOXB('../epay/signCheckn.html?tot_lamp=0', event);">|</a></span>
+				 <a href="https://www.itket.com/" target="_blank">ITKET 바로가기</a> <span>|</span> <a href="../ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+			</li></ul>
+	</div>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function Box1000(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"Win1000",'width=1000,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+a.jej { color:#0786d3 !important; }
+a.jej:hover,active { color:#FF3300; }
+a.under_dev { color:#aaa !important; }
+</style>
+<style>
+ #side dl dt {
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    position: relative;
+    cursor: pointer;
+    padding-right: 25px;
+    font-weight:500;
+  }
+
+ #side .toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 2px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+ #side dl dd {
+    display: none;
+    padding-left: 10px;
+    border-top:1px solid #eee !important;
+    padding:7px 7px 8px 7px !important;
+    transition: background-color 0.3s ease;
+  }
+ #side dl dd:hover,active {
+    background-color:#EBEBEB !important;
+  }
+ #side dl dd:hover,active a {
+    color:#000 !important;
+  }
+
+ #side dl dd a  {
+        color:#555 !important;
+  }
+ #side dl dd a:hover,active  {
+        color:#000 !important;
+  }
+
+ #side dl.active dd {
+    display: block;
+  }
+
+#side dl#pic_dl dd {
+    display: block !important;
+}
+#side dl#pic_dl dd:hover,active a {
+    text-decoration:underline;
+    background-color:#FFF !important;
+    text-underline-offset: 4px; /* 기본값은 auto, px나 em 가능 */
+    text-decoration-thickness: 1px; /* 기본 auto */
+    text-decoration-color: #0076bd;
+}
+
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd id="name_id">
+			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
+				정두빈 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
+					</dd>
+				</dl>
+			</li>
+			<li style="padding-bottom:20px;">
+				<dl style="border:1px solid #d8dcdd;">
+					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+						
+					<dd style="border-right:none"><a href="../todaywork_list.html">업무일지</a></dd>
+						
+					<dd style="border-right:none"><a href="../mkt/index.html">디자인요청서</a></dd>
+						
+					<dd style="border-right:none"><a href="../monthly/index.html">월례회의</a></dd>
+						
+					<dd style="border-right:none"><a href="index.html">영업본부 주간회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../schedule.html">외부일정 및 휴가</a></dd>
+						
+					<dd style="border-right:none"><a href="../huga_list.html">휴가신청</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its2/quotation/quot_list2.html">ITKET 견적문의 통계</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+                                        <dd><a href="../dissent_list.html" class="user019">소통합시다</a></dd>
+					<dd><a href="../todaywork_list.html">업무일지</a></dd>
+					<dd><a href="../newcrm/index.html">CRM</a></dd>
+					<dd><a href="../purchase/index.html">물품구매요청</a></dd>
+					<dd><a href="../../its2/delivery/index.html">배송요청</a></dd>
+					<dd><a href="../mkt/index.html">디자인요청서</a></dd>
+					<dd><a href="../setting_list.html">셋팅일지(구)</a></dd>
+					<dd><a href="../setask_list.html">셋팅요청서</a></dd>
+					<dd><a href="../quot/index.html">영업실적보고서</a></dd>
+					<dd><a href="../form/form_list.html">업무양식</a></dd>
+					<dd><a href="../docu/index.html">서류발급신청</a></dd>
+					<dd><a href="../epay/epay_listn.html">전자결재</a></dd>
+					<dd><a href="../phonequot/phone_log.html">전화상담접수</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dd><a href="../monthly/index.html">월례회의</a></dd>
+					<dd><a href="index.html">영업본부 주간회의</a></dd>
+					<dd><a href="../tech/index.html">기술지원본부  주간회의</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dd><a href="../car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
+					<dd><a href="../../its2/car/cardrive_daily.html">차량운행일지</a></dd>
+					<dd><a href="../schedule.html">외부일정 및 휴가</a></dd>
+					<!--<dd><a href="javascript:calendarBox('/its/car_longtime.php');">차량장기일괄등록</a></dd>-->
+					<dd><a href="../../its2/work/leave.html">직원 휴가관리</a></dd>
+					<dd><a href="../huga_list.html" class="user019">휴가신청</a></dd>
+					<dd><a href="../salesman_sche_list.html">영업대표 외출통계</a></dd>
+					<dd><a href="../engineer_schedule.html">엔지니어 외출일정</a></dd>
+					<dd><a href="../engineer_sche_list.html">엔지니어 월간 외출통계</a></dd>
+					<dd><a href="../schedule_list.html">주요일정 정보관리</a></dd>
+					<dd><a href="../../its2/mroom/mroom_list.html">회의실 예약</a></dd>
+				</dl>
+			</li>
+            <li>
+                <dl>
+                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+					<dd><a href="../notice_list.html">사내공지</a></dd>
+					<dd><a href="../free_list.html">칭찬합시다</a></dd>
+                    <dd><a href="../jean_list.html">제안/아이디어</a></dd>
+					<dd><a href="../board/vote_list.html">이벤트게시판</a> <img src="../image/ico/n_icon22.gif" border="0" width="14px"></dd>
+                 </dl>
+            </li>
+			<li>
+				<dl>
+					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dd><a href="#">직원 비상 연락망</a></dd>
+					<dd><a href="../PCinfo.html">직원 PC 사양</a></dd>
+					<dd><a href="../../its2/work/sawoo_dues.html">사우회비관리</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dd><a href="../ad-insight/index.html">광고인사이트</a></dd>
+					<dd><a href="../../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
+					<dd><a href="../naver/index.html">키워드광고 분석</a></dd>
+                                        <dd><a href="../crm/index.html">매출정보</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dd><a href="../hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
+					<dd><a href="../mbr/member_list.html">직원정보관리</a></dd>
+				</dl>
+			</li>
+		</ul>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+document.addEventListener('DOMContentLoaded', function () {
+  // ?? 이 줄을 추가하면 새로고침 시 모든 메뉴 열림 상태 초기화
+  Object.keys(localStorage).forEach(function(key) {
+    if (key.startsWith('menuOpen_')) {
+      localStorage.removeItem(key);
+    }
+  });
+
+  const dls = document.querySelectorAll('dl');
+
+  dls.forEach(function(dl, index) {
+    const dt = dl.querySelector('dt');
+    const btn = dt.querySelector('.toggle-btn');
+
+    // 예외 처리
+    if (dt.id === 'picdt' || dt.id === 'qmenu') {
+      if (dt.id === 'qmenu') dl.classList.add('active');
+      return;
+    }
+
+    // ?? 아래 복원 코드는 이제 필요 없음 (초기화되었으니까)
+    // const isOpen = localStorage.getItem('menuOpen_' + index);
+    // if (isOpen === 'true') {
+    //   dl.classList.add('active');
+    //   if (btn) btn.textContent = '-';
+    // }
+
+    dt.addEventListener('click', function () {
+      dl.classList.toggle('active');
+      const isNowOpen = dl.classList.contains('active');
+      if (btn) btn.textContent = isNowOpen ? '-' : '+';
+      localStorage.setItem('menuOpen_' + index, isNowOpen);
+    });
+  });
+});
+-->
+</script>
+	</div>
+
+
+
+
+<script type="text/javascript">
+	var fnPrint = function() {
+		document.body.innerHTML = selectArea.innerHTML;
+		window.print();
+	};
+</script>
+<style type="text/css">
+div#header { width:1660px !important;}
+div#selectArea { width:1660px;}
+table#sales_tbl_view { width:1500px; background:#bbbbbb; font-size:12px; border:2px solid #bbbbbb;}
+table#sales_tbl_view thead tr th { font-size:16px; background:#EBEBEB; padding:20px 0; }
+table#sales_tbl_view tbody tr th { font-size:13px; background:#F7F7F7; padding:10px 0; }
+table#sales_tbl_view tbody tr td { color:#000; background:#FFF; padding:10px; text-align:left; line-height:160%; }
+table#sales_tbl_view tbody tr td.divide { height:50px; text-align:center; background-color:#fff9b9; font-family:'Noto Sans KR',sans-serif; font-size:20px; }
+table#sales_tbl_view tbody tr.mkt th { background:#f0d5f8; }
+table#sales_tbl_view tbody tr.bst th { background:#d1eaae; }
+table#sales_tbl_view tbody tr.isr th { background:#c5fcdf; }
+table#sales_tbl_view tbody tr.obz th { background:#b2daa2; }
+table#sales_tbl_view tbody tr.inf th { background:#f8ebcb; }
+table#sales_tbl_view tbody tr.dsc th { background:#efe5b0; }
+table#sales_tbl_view tbody tr.tss th { background:#f3ccb6; }
+table#sales_tbl_view tbody tr.sas th { background:#DFFFF9; }
+table#sales_tbl_view tbody tr.onc th { background:#ECDCFF; }
+
+table#sales_tbl_view tbody tr td.amount { padding:0; line-height:100%; }
+div#sales_prt { width:1660px; position:relative; }
+
+div.sales_prt_left { width:100%; margin-left:150px; position:relative; height:80px; }
+div.sales_prt_left div.title { font-family:'Noto Sans KR',sans-serif; font-size:32px; text-align:center; color:#000000;}
+div.sales_prt_left div.sdate { position:absolute; bottom:10px; left:50px; font-weight:bold; }
+div.sales_prt_left div.stitle { position:absolute; bottom:10px; left:200px; font-weight:bold; }
+div.sales_prt_right { position:absolute; bottom:10px; right:0px; }
+table.sales_prt_right_tbl { width:200px; background:#CCC; border:1px solid #777; }
+table.sales_prt_right_tbl tbody tr td { background:#FFF; text-align:center; }
+button.go_btn { border:1px solid #bbb; padding:5px 10px; width:100px;  }
+button.go_btn:hover,active { border:1px solid #444; color:#fff; background-color:#555; }
+div.sales_prt_right a.attfile { color:#00b0f0; }
+
+.se2_inputarea p[align="center"] {
+  text-align: left !important;
+}
+</style>
+<input type="button" value="프린트" onClick="fnPrint()" />
+<div id="selectArea">
+<style type="text/css" media="print">  
+@page{ size:auto; padding : 15mm;  }
+</style>
+
+<div id="sales_prt">
+	<div class="sales_prt_left">
+		<div class="title"><h3><font style="font-family:'NanumSquare',sans-serif;">2026년 12월 08일 (2</font>週次) 영업본부 주간 회의자료</h3></div>
+	</div>
+		<div class="sales_prt_right" style="padding-right:20px">
+요약파일 : 미등록 	</div>
+</div>
+<table id="sales_tbl_view" border="0" cellpadding="0" cellspacing="1" style="margin-left:155px;table-layout: fixed;">
+<colgroup>
+	<col width="110px" />
+	<col width="110px" />
+	<col width="450px" />
+	<col width="440px" />
+	<col width="180px" />
+</colgroup>
+<thead>
+	<tr>
+		<th>팀명</th>
+		<th>이름</th>
+		<th>지난주 주요 진행업무</th>
+		<th>금주 주요 진행예정업무</th>
+		<th>비고</th>
+	</tr>
+</thead>
+<tbody>
+		<tr><td colspan="5" class="divide">영업본부</td></tr>
+		<tr class="sas">
+	<th rowspan='1'>영업기획/기술영업</th>				<th>장구현</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p>1. 중점 추진 사항</p><p>화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실</p><p>&nbsp; &nbsp; (1) 정보보안팀 강부결 매니저 업무 협의</p><p>더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용</p><p>&nbsp; 2) 구매팀 정다담 대리 업무 협의</p><p>실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다.</p><p>2. 이슈 사항</p><p><span style="color: rgb(0, 117, 200);">3. 공유 사항</span></p><p><span style="color: rgb(0, 117, 200);">화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다.</span></p><p>&nbsp; &nbsp; (1) (변경전) Unified Threat Protection(UTP) Bundle</p><p>&nbsp; &nbsp; (2) (변경후) Next Generation Fire Wall(NGFW) Service</p><p>&nbsp; &nbsp; (3) 가격과 기능은 동일 함</p><p>4. 건의 사항</p><p>&nbsp; &nbsp; (4) 건의 사항</p>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p>1. 중점 추진 사항</p><p>&nbsp; 1) 영업본부, HP 구축 사례 등록 프로세스 확립</p><p>세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확</p><p>&nbsp; &nbsp; (2) 구축 사례 누락 방지를 위한 배송 목록 확인 및 등록 여부 관리</p><p><span style="color: rgb(0, 117, 200);">&nbsp; &nbsp; (3) 2016년도 주요 구축 사례 별도 선별 및 추가 작성</span></p><p><span style="color: rgb(0, 117, 200);">2. 이슈 사항</span></p><p><span style="color: rgb(0, 117, 200);">&nbsp; 1) CJ 4DPLEX, 중국향 납품 방화벽 로그 반출 이슈</span></p><p>실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다</p><p>3. 공유 사항</p><p>&nbsp; 1) 영업대표님별 그룹웨어 배송요청 건, 구축 사례 작성 및 공유</p><p><span style="color: rgb(0, 117, 200);">더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부</span></p><p>&nbsp; &nbsp; (2) AI 활용 작성된 구축 사례 내용 및 사진 팀즈를 통해 공유</p><p>4. 건의 사항</p></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>							 <br><br>
+				첨부파일 :<br> <a href="#" style="text-decoration:underline">sgkim_20261207_1208_Proj_Case_Rev1.html<br><br>
+				
+						</td>
+		</tr>
+			<tr class="mkt">
+	<th rowspan='4'>마케팅팀</th>				<th>최우린</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p>&nbsp;<span style="letter-spacing: -0.3px; color: rgb(51, 51, 51); font-family: &quot;malgun Gothic&quot;, sans-serif; font-weight: 700;">1. 마케팅 업무</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="letter-spacing: -0.3px;">&nbsp; 1) 구글,네이버광고</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="letter-spacing: -0.3px;">&nbsp; &nbsp; (1) HPE MDF 전액 소진 및 캠페인 운영 중단</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="letter-spacing: -0.3px;">&nbsp; &nbsp; &nbsp; - 자사 비용 캠페인 운영 및 키워드 입찰가 조정</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="letter-spacing: -0.3px;">2. 디자인 업무</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="letter-spacing: -0.3px;">&nbsp; 1) HP M-M 노트북 / 5G 특화망 노트북 랜딩페이지 디자인 수정</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="letter-spacing: -0.3px;">3. 기타 업무</span></p>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p>&nbsp;<span style="letter-spacing: -0.3px; color: rgb(51, 51, 51); font-family: &quot;malgun Gothic&quot;, sans-serif; font-weight: 700;">1. 마케팅 업무</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="letter-spacing: -0.3px;">&nbsp; 1) 구글,네이버광고</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="letter-spacing: -0.3px;">더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="letter-spacing: -0.3px;">2. 디자인 업무</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="letter-spacing: -0.3px;">더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다.</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="letter-spacing: -0.3px;">3. 기타 업무</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="letter-spacing: -0.3px;">&nbsp; 1) 아이티켓</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="letter-spacing: -0.3px;">화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다.</span></p></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="mkt">
+					<th>최추결</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p>1. 마케팅 업무</p><p>&nbsp; 1) 아이티켓</p><p>&nbsp; &nbsp; (1) 회사소개&gt;인증/수상, 가족친화기업 인증서 업로드 완료</p><p>&nbsp; 2) Huawei 프로모션</p><p>실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더</p><p>&nbsp; &nbsp; (2) Google SA/DA 광고 키워드 및 소재 등록 완료</p><p>&nbsp; 3) 캐드코리아</p><p>&nbsp; &nbsp; (1) GstarCAD 프로모션 eDM 2차 발송 완료(12/1)</p><p>&nbsp; 4) 온코어</p><p>화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용</p><p>&nbsp; 5) Chat GPT Ads</p><p>화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장</p><p>2. 디자인 업무</p><p>&nbsp; 1) 온코어</p><p>더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용</p><p>3. 기타 업무</p>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p>1. 마케팅 업무</p><p>&nbsp; 1) 아이티켓</p><p>&nbsp; &nbsp; (1) Ads 키워드 및 광고 소재 업데이트 작업 예정</p><p>&nbsp; 2) 온코어</p><p>&nbsp; &nbsp; (1) Lenovo TechDay’26 발표 카드뉴스 포스팅 예정</p><p>2. 디자인 업무</p><p>&nbsp; 1) 아이티켓</p><p>&nbsp; &nbsp; (1) Dell PowerEdge Tower 서버 상세페이지 제작 예정</p><p>3. 기타 업무</p></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="mkt">
+					<th>정두빈</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p style="font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); font-weight: 700;"><span style="letter-spacing: -0.3px;">1. 마케팅 업무</span></p><p style="font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51);"><span style="letter-spacing: -0.3px;">&nbsp; 1) 아이티켓</span></p><p style="font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51);"><span style="letter-spacing: -0.3px;">&nbsp; &nbsp; (1) 광고 인사이트</span></p><p style="font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51);"><span style="letter-spacing: -0.3px;">&nbsp; &nbsp; &nbsp; - 그룹웨어 로그인 전환·사내 서버(cafe24) 이전 완료<br>&nbsp; &nbsp; &nbsp; - 유입·전환 통계·고객 설문 신설·PDF/엑셀 보고서 개편 완료</span></p><p style="font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); font-weight: 700;"><span style="letter-spacing: -0.3px;">2. 디자인 업무</span></p><p style="font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51);"><span style="letter-spacing: -0.3px;">&nbsp; 1) 아이티켓</span></p><p style="font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51);"><span style="letter-spacing: -0.3px;">&nbsp; &nbsp; (1) 아이티켓 메인 구축사례 탭 개편 운영 반영 완료<br>더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다</span></p><p style="font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); font-weight: 700;"><span style="letter-spacing: -0.3px;">3. 기타 업무</span></p><p style="font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51);"><span style="letter-spacing: -0.3px;">실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습</span></p>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p style="font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); font-weight: 700;"><span style="letter-spacing: -0.3px;">1. 마케팅 업무</span></p><p style="font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51);"><span style="letter-spacing: -0.3px;">&nbsp; 1) 아이티켓</span></p><p style="font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51);"><span style="letter-spacing: -0.3px;">&nbsp; &nbsp; (1) 광고 인사이트 개편 화면 결과 점검·AI 요약 정상화 확인<br></span><span style="letter-spacing: -0.3px;">&nbsp; &nbsp; (2) 광고 인사이트 뉴스레터 데이터 통계 페이지 추가</span><span style="letter-spacing: -0.3px;"></span></p><p style="font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); font-weight: 700;"><span style="letter-spacing: -0.3px;">2. 디자인 업무</span></p><p style="font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); font-weight: 700;"><span style="letter-spacing: -0.3px;">3. 기타 업무</span></p><p style="font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51);"><span style="letter-spacing: -0.3px;">더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시</span></p></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="mkt">
+					<th>이루수</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<div>1. 마케팅 업무</div><div><div>&nbsp; 1) 아이티켓, 블로그 및 SNS(인스타그램 및 페이스북)</div><div>더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않</div></div><div>화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장</div><div><div>실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트</div></div><div>2. 디자인 업무</div><div>&nbsp; 1) 사내 업무</div><div><div>&nbsp; &nbsp; (1) 2026년 아이티스정보통신 송년의 밤 초대장 제작 완료</div><div>3. 기타 업무</div></div>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><div>1. 마케팅 업무</div><div><div>&nbsp; 1) 아이티켓, 블로그 및 SNS(인스타그램 및 페이스북)</div><div>화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대</div></div><div><div>더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하</div></div><div><div>&nbsp; &nbsp; (3) 기업소식 : 가족친화기업 선정 블로그 포스팅 예정</div></div><div><div>&nbsp; 2) 아이티켓 정기 뉴스레터</div><div>&nbsp; &nbsp; (1) 12월호 뉴스레터 발송 예정</div></div><div>2. 디자인 업무</div><div><div>&nbsp; 1) 아이티켓 정기 뉴스레터</div><div>&nbsp; &nbsp; (1) 12월호 뉴스레터 디자인 예정</div></div><div><div>3. 기타 업무</div></div><div><div>&nbsp; 1) 아이티켓</div><div>&nbsp; &nbsp; (1) 납품사례 페이지 제작 예정</div></div><div><div>&nbsp; 2) 아이티켓 견적문의&nbsp;</div><div>세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면</div></div></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="bst">
+	<th rowspan='3'>영업지원팀</th>				<th>이보온</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p>1. DWS Z2 G1i ,MWS ZBook X G2i 재고 입고&nbsp;</p>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p>1. 재고실사</p></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>1. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부</p><p>업데이트 내용이 없어두 없다! 라고 회신 부탁드립니다.&nbsp;</p>						</td>
+		</tr>
+			<tr class="bst">
+					<th>장도린</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p>1. LG전자 수주 요청 건</p><p>실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않</p><p>&nbsp; &nbsp; (1) 12월 3일 수주 요청, 5일 배송 요청 (배송 완료)</p>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p>1. HP Curiocity 10월분 클레임 청구</p><p>2. 재고 조사</p></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="bst">
+					<th>이라린</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p>1. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구</p><p>2. Z2 MINI G1i, G1a 외 재고장 추가</p>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p>1. 재고 조사</p></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="obz">
+	<th rowspan='4'>온라인사업팀</th>				<th>임로솔</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<div><font color="#0076bd">&nbsp;1. 중점추진사항</font></div><div><span style="color: rgb(0, 118, 189);">&nbsp; 1) 컴퓨존 12월 프로모션 제안 및 검토중</span></div><div><span style="color: rgb(0, 118, 189);">&nbsp; &nbsp; (1)&nbsp;</span><span style="color: rgb(0, 118, 189);">260 G9 BF9Q9AT SRP 5만원 인상 / 244,113</span></div><div><span style="color: rgb(0, 118, 189);">&nbsp; &nbsp; (2)&nbsp;</span><span style="color: rgb(0, 118, 189);">MWS 구매시 24인치 모니터 증정 (724PF)</span></div><div><span style="color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);">2. 견적</span></div><div><font color="#0076bd"><span style="background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);">3. 수주</span></font></div><div><span style="color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);">&nbsp; 1) 청심아이티(기존) : [BPC] 4 G1i (DJ8E8PT) 40EA 발주</span></div><div><font color="#0076bd"><span style="background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);">4. 납품</span></font></div><div><font color="#0076bd"><span style="background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);">5. 기타</span></font></div><div><span style="color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);">&nbsp; 1) 오우션테크놀러지 김파솔 이사 방문미팅&nbsp;</span></div><div><span style="color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);">&nbsp; &nbsp; - 벨킨 주변기기 번들행사 활용 협의 (미드마켓용 BNB 활용)</span></div>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p><font color="#0076bd">1. 중점추진사항</font></p><p><font color="#0076bd">&nbsp; 1) 260 G9 구매왕 프로모션 진행 (31일까지)</font></p><p><font color="#0076bd">더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되</font></p><p>2. 견적<br>3. 수주<br>4. 납품<br>5. 기타</p><p>&nbsp; 1) 3DX-700115 SpaceMouse Wireless 제품 입고 (특별단가지원)</p><p>세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성</p></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="obz">
+					<th>윤우인</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p><font color="#0076bd">1. 중점추진사항</font><br>2. 견적<br>3. 수주<br>4. 납품</p><p>&nbsp; 1) (주)샘플기업026(기존) : HP 260 G9 MINI BF9Q9AT / 18 EA / 59,284,425<br>5. 기타</p><p>&nbsp; 1) 제품 운영 및 확대 전략&nbsp;</p><p>&nbsp; &nbsp; (1) 쿠팡로켓&nbsp;</p><p>&nbsp; &nbsp; &nbsp; - 금주 매출금액 : 65,891,359<span style="white-space:pre">	</span></p><p>&nbsp; &nbsp; &nbsp; - 세금계산서 승인 : 24,267,866</p><p>&nbsp; &nbsp; (2) 스마트스토어</p><p>&nbsp; &nbsp; &nbsp; - 중복상품 전체적으로 수정 및 삭제 진행 (어뷰징 관리)</p><p>&nbsp; 2) 현재 라이브 중인 HP BNB 제품군 아이티켓 등록 진행중&nbsp;</p><p>&nbsp;</p>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p><font color="#0076bd">1. 중점추진사항</font><br>2. 견적<br>3. 수주</p><p><span style="font-family: Gulim, sans-serif; font-size: 13px;">&nbsp; 1) (주)샘플기업075</span><span class="dw-act-newold" data-dw-act-ixno="10161" style="font-family: Gulim, sans-serif; font-size: 13px; color: rgb(0, 118, 189) !important;">(기존) : </span><span style="font-family: Gulim, sans-serif; font-size: 13px;">MS SURFACE PRO12 EP2-54677 / 16 EA / 51,481,143</span><br>4. 납품<br>5. 기타</p></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="obz">
+					<th>박마솔</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p><font color="#0076bd">1. 중점추진사항</font><br>2. 견적<br>3. 수주<br>4. 납품<br>5. 기타</p><p>&nbsp; 1) 네이버스마트스토어</p><p>&nbsp; &nbsp; (1) 12월 메인 프로모션 이미지 업데이트 등록</p><p>&nbsp; &nbsp; &nbsp; - BPC,BNB : 포인트 적립 및 사은품 증정</p><p>&nbsp; &nbsp; &nbsp; - MWS,DWS : 모니터 사은품 증정</p><p>&nbsp; &nbsp; &nbsp; - 모니터 : 포인트적립</p><p>&nbsp; &nbsp; (2) 서버, HPE 카테고리 추가 및 제품 등록</p><p>&nbsp; &nbsp; &nbsp; - HPE DL20 Gen11 2SFF,4LFF</p><p>&nbsp; &nbsp; &nbsp; - HPE DL360 Gen12 8SFF</p><p>&nbsp; 2) 오픈마켓</p><p>&nbsp; &nbsp; (1) HP OMEN Vector Essential 제품 등록</p><p>&nbsp; &nbsp; &nbsp; - 네이버,쿠팡,이베이,11번가,롯데온 해당 제품 등록</p>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p><font color="#0076bd">1. 중점추진사항</font><br>2. 견적<br>3. 수주<br>4. 납품<br>5. 기타</p><p>&nbsp; 1) 네이버스마트스토어</p><p>&nbsp; &nbsp; (1) 아이티스 재고장 확인 후 등록지 않은 제품 리스트 체크 및 등록</p><p>&nbsp; &nbsp; (2) 네이버 CPC 광고 입찰가 조정</p><p>&nbsp; 2) 오픈마켓</p><p>&nbsp; &nbsp; (1) 온라인 운영하는 전제품 SRP 금액 체크</p><p>&nbsp; &nbsp; &nbsp; - DWD,MWS,BPC,모니터</p></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="obz">
+					<th>김마서</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p><font color="#0076bd">1. 중점추진사항</font></p><p>2. 견적<br>3. 수주<br>4. 납품<br>5. 기타</p><p>&nbsp; 1)&nbsp;<span style="background-color: rgb(255, 255, 255); color: rgb(51, 51, 51); font-family: &quot;malgun Gothic&quot;, sans-serif; font-weight: 700; letter-spacing: -0.3px;">하이마트 위수탁 12월말 계약종료 확인 및 재계약요청</span></p><p><span style="background-color: rgb(255, 255, 255); color: rgb(51, 51, 51); font-family: &quot;malgun Gothic&quot;, sans-serif; font-weight: 700; letter-spacing: -0.3px;">&nbsp; 2) 네이버 스마트스토어</span></p><p><span style="background-color: rgb(255, 255, 255); color: rgb(51, 51, 51); font-family: &quot;malgun Gothic&quot;, sans-serif; font-weight: 700; letter-spacing: -0.3px;">&nbsp; &nbsp; (1) 리뷰현황 체크 및 판매자 답글 입력</span></p>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p><font color="#0076bd">1. 중점추진사항</font><br>2. 견적<br>3. 수주<br>4. 납품<br>5. 기타</p><p>&nbsp; 1) 오픈마켓</p><p>&nbsp; &nbsp; (1) 아이티스 재고장 운영제품 SRP 변동체크</p><p>&nbsp; &nbsp; &nbsp; &nbsp;- 네이버 스마트스토어, 쿠팡, 이베이</p></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="isr">
+	<th rowspan='7'>ISR팀</th>				<th>박파진</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><font color="#0076bd">1. 중점추진사항</font></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="color: rgb(0, 118, 189); letter-spacing: -0.3px;">실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="font-family: 돋움, Dotum, Helvetica, sans-serif;">2. 견적</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="font-family: 돋움, Dotum, Helvetica, sans-serif;">3. 수주</span></p>4. 납품<br>5. 기타			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><font color="#0076bd">1. 중점추진사항</font></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="color: rgb(0, 118, 189); letter-spacing: -0.3px;">&nbsp; 1) 샘플기업086(신규) : HP EliteDesk 800 G1i Tower 1EA, 올인원 데스크탑 2EA 진행상황 체크</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="font-family: 돋움, Dotum, Helvetica, sans-serif;">2. 견적</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="font-family: 돋움, Dotum, Helvetica, sans-serif;">3. 수주</span></p>4. 납품<br>5. 기타</td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="isr">
+					<th>윤차설</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p><span style="color: rgb(0, 117, 200);">1.&nbsp;중점추진사항</span></p><p><span style="color: rgb(0, 117, 200);">&nbsp;&nbsp;1)&nbsp;샘플기업089(기존)</span></p><p><span style="color: rgb(0, 117, 200);">&nbsp;&nbsp;&nbsp;&nbsp;(1)&nbsp;원익머트리얼즈&nbsp;OA장비&nbsp;도입&nbsp;건&nbsp;진행</span></p><p><span style="color: rgb(0, 117, 200);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;HP&nbsp;ProBook&nbsp;4&nbsp;G2i&nbsp;14&nbsp;:&nbsp;100EA&nbsp;/&nbsp;HP&nbsp;ProDesk&nbsp;4&nbsp;G1i&nbsp;:&nbsp;38EA&nbsp;/&nbsp;HP&nbsp;327pf&nbsp;:&nbsp;97EA&nbsp;수량&nbsp;확정</span></p><p><span style="color: rgb(0, 117, 200);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;동일&nbsp;조건에서&nbsp;삼성&nbsp;제품들과&nbsp;비교하여&nbsp;재&nbsp;검토&nbsp;중</span></p><p>&nbsp;&nbsp;<span style="color: rgb(0, 117, 200);">2)&nbsp;스마티(기존)</span></p><p><span style="color: rgb(0, 117, 200);">&nbsp;&nbsp;&nbsp;&nbsp;(1)&nbsp;강남구청&nbsp;드론관제용&nbsp;GPU&nbsp;서버&nbsp;도입&nbsp;건&nbsp;일정&nbsp;F/U</span></p><p><span style="color: rgb(0, 117, 200);">실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다.</span></p><p><span style="color: rgb(0, 117, 200);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;26.12&nbsp;도입&nbsp;완료&nbsp;예정</span></p><p>2.&nbsp;견적</p><p>3.&nbsp;수주</p><p>4.&nbsp;납품</p><p>5.&nbsp;기타</p>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p><font color="#0076bd">1. 중점추진사항</font></p><p><font color="#0076bd">&nbsp; 1) 샘플기업089(기존)</font></p><p><font color="#0076bd">&nbsp; &nbsp; (1) 원익큐엔씨 HP EliteBook 6 G1i 23EA 세팅 및 납품 준비</font></p><p><font color="#0076bd">&nbsp; &nbsp; &nbsp; - 경북 구미 / 검수과정 생략 / 배송팀 납품 진행 예정</font></p>2. 견적<br>3. 수주<br>4. 납품<br>5. 기타<br></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="isr">
+					<th>임부은</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<font color="#0076bd">1. 중점추진사항</font><br>2. 견적<br>3. 수주<br>4. 납품<br>5. 기타<br>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p><font color="#0076bd">1. 중점추진사항</font></p><p><font color="#0076bd">&nbsp; 1) 지에스테크 UNIN208 10대, UNI610H 5대&nbsp;</font><span style="color: rgb(0, 118, 189);">납품일정 확인</span></p><p><span style="color: rgb(0, 118, 189);">세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다.</span></p>2. 견적<br>3. 수주<br>4. 납품<br>5. 기타<br></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="isr">
+					<th>조파하</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p><font color="#0076bd">1. 중점추진사항</font></p>2. 견적<br>3. 수주<br>4. 납품<br>5. 기타<br>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p><font color="#0076bd">1. 중점추진사항</font></p><p><font color="#0076bd">&nbsp; 1) 12월 8일 (화) 샘플기업062 HPE DL360 G11 3EA 납품 - 97,718,325</font></p><p>2. 견적<br>3. 수주<br>4. 납품</p><p>&nbsp; 1) (주)샘플기업062(신규) : HPE ProLiant DL360 Gen11 AP Server / 3 EA / 97,718,325<br>5. 기타</p></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="isr">
+					<th>김모진</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p><font color="#0076bd">1. 중점추진사항</font></p><p><font color="#0076bd">&nbsp; 1) 위플랫 , 샘플협회006 서버 납품 - 에티버스 소개 건</font></p>2. 견적<br>3. 수주<br>4. 납품<br>5. 기타			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p><font color="#0076bd">1. 중점추진사항</font></p><p><font color="#0076bd">&nbsp; 1) 지엠디소프트 해외사업부 데모장비 관련 내용 정리 예정</font></p>2. 견적<br>3. 수주<br>4. 납품<br>5. 기타<br></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="isr">
+					<th>조도하</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p><font color="#0076bd">1. 중점추진사항</font></p><p><font color="#0076bd">더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다.</font></p>2. 견적<br>3. 수주<br>4. 납품<br>5. 기타<br>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p><font color="#0076bd">1. 중점추진사항</font></p><p><font color="#0076bd">화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지</font></p>2. 견적<br>3. 수주<br>4. 납품<br>5. 기타<br></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="isr">
+					<th>정마인</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<font color="#0076bd">1. 중점추진사항</font><br>2. 견적<br>3. 수주<br>4. 납품<br>5. 기타<br>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p><font color="#0076bd">1. 중점추진사항</font><br>2. 견적<br>3. 수주<br>4. 납품<br>5. 기타</p><p><span style="font-size: 12px;">&nbsp; 1) GstarCAD 등록 만료 예정 고객사 재등록 진행</span></p></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="dsc">
+	<th rowspan='4'>DataScience팀</th>				<th>최로윤</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><font color="#0076bd">1. 중점추진사항</font></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="font-weight: 700; margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; letter-spacing: -0.3px; color: rgb(0, 118, 189); box-sizing: border-box;">&nbsp; 1) ZGX Fury G1n AI Station 판매 전략 :&nbsp; &nbsp;AI&nbsp; 50 업체 및 주요 고객사 e-DM 발송 / </span><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; letter-spacing: -0.3px; color: rgb(0, 118, 189); box-sizing: border-box;"><b>방문 업체 List 업데이트</b>&#8203;</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><font color="#0076bd">&nbsp; 2) 한국선급 : ZGX Nano G1n&nbsp; 20EA 외&nbsp; UPS&nbsp; 계약 서류 완료&nbsp;</font></p><p>2. 견적</p><p>3. 수주<b></b></p>4. 납품<br>5. 기타<br>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><font color="#0076bd">1. 중점추진사항</font></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; font-weight: 700; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; letter-spacing: -0.3px; color: rgb(0, 118, 189); box-sizing: border-box;">&nbsp; 1) ZGX Fury G1n AI Station 판매 전략 :&nbsp; &nbsp;AI&nbsp; 50 업체 및 주요 고객사 e-DM 발송 / ZGX Fury G1n AI Station&nbsp;</span><span style="margin: 0px; padding: 0px; border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; letter-spacing: -0.3px; color: rgb(0, 118, 189); box-sizing: border-box;">방문 업체 - 샘플대학교006(시스템공학과)</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="font-family: 돋움, Dotum, Helvetica, sans-serif;">2. 견적</span></p><p style="border: 0px; outline: 0px; list-style: none; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-family: &quot;malgun Gothic&quot;, sans-serif; letter-spacing: -0.3px; color: rgb(51, 51, 51); box-sizing: border-box;"><span style="font-family: 돋움, Dotum, Helvetica, sans-serif;">3. 수주</span></p><p>4. 납품</p><p>&nbsp; 1)테크밸리 : ASUS ESC8000-E12 2식 납품 및 설치 / 118,738,182<br>5. 기타</p></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="dsc">
+					<th>김무윤</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p><font color="#0076bd">1. 중점추진사항</font><br>2. 견적<br>3. 수주</p><p>&nbsp;1) 한국체육대학(신규) : HP Z8 G5 1대 / 27,884,200<br>4. 납품<br>5. 기타</p>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p><font color="#0076bd">1. 중점추진사항</font><br>2. 견적<br>3. 수주</p><p>더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문<br>4. 납품<br>5. 기타</p></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="dsc">
+					<th>박카진</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<font color="#0076bd">1. 중점추진사항</font><br><p><span style="color: rgb(81, 143, 187);">세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 </span><span style="color: rgb(81, 143, 187);">네트워크 랙 입고</span></p><p><span style="color: rgb(81, 143, 187);">실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용</span></p>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><font color="#0076bd">1. 중점추진사항</font><br><p><span style="color: rgb(81, 143, 187);">실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다.</span></p><p><span style="color: rgb(81, 143, 187);">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;12/09 -&nbsp;</span><span style="color: rgb(81, 143, 187);">원산지 증명서, 검수 확인서등&nbsp; 요청 자료 전달</span></p><p><span style="color: rgb(81, 143, 187);">세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시</span></p><p><span style="color: rgb(37, 37, 37);">&nbsp; (2) 유호전기공업 : HPE DL380 G11 6대외 납품 / 639,728,607</span></p><p><span style="color: rgb(37, 37, 37);">&nbsp; (3) 샘플대학교009 : HPE DL380 G11 2대외 납품 / 20,408,421</span></p><p><span style="color: rgb(37, 37, 37);">실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습</span></p><p><span style="color: rgb(81, 143, 187);">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</span></p></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr class="dsc">
+					<th>임나수</th>
+					<td width="450px" class="bigo1"  style="word-break: break-all" valign="top">
+				<p><font color="#0076bd">1. 중점추진사항</font></p><p><font color="#0076bd">&nbsp; 1) 샘플대학교003(신규) : ASUS ESC8000A-E13 / 1 EA / 42,357,577 부산 납품 진행 완료</font></p>			</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p><font color="#0076bd">1. 중점추진사항</font></p><p><font color="#0076bd">화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다.</font></p><p><font color="#0076bd">&nbsp; 2) 에너토크 제품 셋팅 정보 확인 셋팅 후 출고</font></p><p><font color="#0076bd"></font></p><p><font color="#0076bd">세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지</font></p><br></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">
+					<p>&nbsp;</p>						</td>
+		</tr>
+			<tr><td colspan="5" class="divide">온코어</td></tr>
+		<tr class="onc">
+<th rowspan='5'>온코어</th>			<th style="line-height:1.8">마케팅팀</th>
+			<td width="450px" class="bigo1" style="word-break: break-all" valign="top"><font color="#0076bd">1. 중점추진사항</font><br>
+세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><font color="#0076bd">1. 중점추진사항</font><br>
+세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미<br>
+&nbsp;&nbsp;2. - 조달청 식별번호 등 정식 계약 이후 정보 업데이트 예정</td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top"></td>
+		</tr>
+		<tr class="onc">
+			<th style="line-height:1.8">영업지원팀</th>
+			<td width="450px" class="bigo1" style="word-break: break-all" valign="top"><font color="#0076bd">1. 중점추진사항</font><br>
+&nbsp;&nbsp;1. 온코어 재고장 공유<br>
+더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제<br>
+화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용<br>
+&nbsp;&nbsp;4. 온코어 Lenovo 판매데이타 작성 후 보고 _매주 금요일</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><font color="#0076bd">1. 중점추진사항</font><br>
+&nbsp;&nbsp;1. 온코어 재고장 공유<br>
+더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제<br>
+화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용<br>
+&nbsp;&nbsp;4. 온코어 Lenovo 판매데이타 작성 후 보고 _매주 금요일</td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top"></td>
+		</tr>
+		<tr class="onc">
+			<th style="line-height:1.8">온라인사업팀</th>
+			<td width="450px" class="bigo1" style="word-break: break-all" valign="top"><font color="#0076bd">1. 중점추진사항</font><br>
+&nbsp;&nbsp;1. 납품 : (주)샘플기업115 - ASUS ExpertCenter D7 MT U7_1EA / 택배발송<br>
+&nbsp;&nbsp;2. 수주 : (주)샘플기업133 - ASUS ExpertCenter D7 SFF U5_1EA / 5,871,144<br>
+&nbsp;&nbsp;3. 쿠팡<br>
+&nbsp;&nbsp;1) Lenovo ThinkStation L16 G1 14세대 박스 라벨컷 작업<br>
+더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미<br>
+&nbsp;&nbsp;2) 11월12일(목) Intel AI Summit Seoul 2026행사 설문조사 응대 리스트 체크<br>
+&nbsp;&nbsp;&nbsp;&nbsp;(1) 제3자 동의한 고객 리스트 정보 체크 (1순위 대기업)<br>
+&nbsp;&nbsp;4. ASUS BPC FCST 검토·배분 수량 조정(에티버스이비티)<br>
+화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대<br>
+&nbsp;&nbsp;6. 네이버<br>
+화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><font color="#0076bd">1. 중점추진사항</font><br>
+&nbsp;&nbsp;1. 납품 : 디에스테크 - Lenovo ThinkStation P5 TWR_1EA / 직접전달<br>
+더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제<br>
+&nbsp;&nbsp;2. 쿠팡<br>
+&nbsp;&nbsp;1) Lenovo ThinkCentre M75s 라벨컷 작업<br>
+더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미<br>
+화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제<br>
+화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표</td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top">1. ASUS BPC 수입일정: 2월중(설 이후)<br>
+2. LENOVO SPIF 11/1~12/31까지 진행중, 온라인 25,285원, 아웃바운드 19,141원</td>
+		</tr>
+		<tr class="onc">
+			<th style="line-height:1.8">ISR팀</th>
+			<td width="450px" class="bigo1" style="word-break: break-all" valign="top"><font color="#0076bd">1. 중점추진사항</font><br>
+&nbsp;&nbsp;1) 브이엠솔루션 DL360 G11_4대_납품완료</td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><font color="#0076bd">1. 중점추진사항</font></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top"></td>
+		</tr>
+		<tr class="onc">
+			<th style="line-height:1.8">온코어</th>
+			<td width="450px" class="bigo1" style="word-break: break-all" valign="top"><p><font color="#0076bd">1. 중점추진사항</font></p><p><font color="#0076bd">&nbsp;1) 파트너사 조달 관련 가격 및 프로모션 자료 배포(85개 업체)&nbsp;</font></p><div>2. 제안검토(규격, 가격의뢰)</div><div>실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실</div><div>3. 견적<br>&nbsp; 1) 영림원 견적 협의 중(양사간 전략적 접근 검토 중)</div><div>4. 기타</div><div>화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표</div><div>화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플</div><div>세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예</div><div>실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내</div></td>
+			<td width="440px" class="bigo2" style="word-break: break-all;" valign="top"><p><font color="#0076bd">1. 중점추진사항</font></p><p><font color="#0076bd">&nbsp; 1) 조달파트너 전용 홈페이지 리뷰 테스트 진행</font></p><p><font color="#0076bd"></font></p><p><font color="#0076bd">더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시</font></p><div>2. 제안검토(규격, 가격의뢰)</div><div>3. 견적</div><div>4. 기타</div><div>&nbsp; 1) 12/07(월) : 조은아이앤에스(조인준 ES) 미팅</div><div>화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입</div><div>더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다</div><div>&nbsp; 3) 12/10(목) : 구로구청 스마트환경국(이미근 국장) 방문 예정</div><div>&nbsp; 4) 영남 출장 방문 파트너 개별 요청사항 정리 후 전달 예정</div><div>&nbsp; 5) 조달 파트너 지속 접촉 및 방문 협의</div></td>
+			<td width="180px" class="bigo3" style="word-break: break-all;" valign="top"><p>조달용 카다로그 제작 예정<br>26년 12월 중 제작 완료 목표<br>(27년 1월26일(화) 레노버 조달 세미나(부산) 예정)</p></td>
+		</tr>
+</tbody>
+</table>
+</div>
+<div style="width:1500px; margin:30px;text-align:center">
+	<a href="index.html"><button class="go_btn">이전페이지</button></a> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+</div>
+<div style="text-align:center;margin:20px auto"></div>
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>
+

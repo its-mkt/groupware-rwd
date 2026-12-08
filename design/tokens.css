@@ -1,0 +1,153 @@
+/* ==========================================================================
+   그룹웨어 RWD 클론 디자인 토큰 (tokens.json 과 같은 값)
+   - primitive : 실제 그룹웨어에서 쓰이는 값
+   - semantic  : 역할별 표준. 새로 만드는 스타일은 semantic 을 먼저 쓴다
+   근거·규칙: design/DESIGN-RULES.md
+   ========================================================================== */
+:root {
+  /* ---- primitive: gray ---- */
+  --gw-white: #ffffff;
+  --gw-black: #000000;
+  --gw-gray-50: #f7f7f7;
+  --gw-gray-75: #f4f4f4;
+  --gw-gray-100: #f0f0f0;
+  --gw-gray-150: #ebebeb;
+  --gw-gray-200: #dddddd;
+  --gw-gray-300: #cccccc;
+  --gw-gray-400: #bbbbbb;
+  --gw-gray-450: #aaaaaa;
+  --gw-gray-500: #999999;
+  --gw-gray-550: #888888;
+  --gw-gray-600: #666666;
+  --gw-gray-700: #555555;
+  --gw-gray-750: #444444;
+  --gw-gray-800: #333333;
+
+  /* ---- primitive: brand blue ---- */
+  --gw-blue-50: #e0f1fd;
+  --gw-blue-100: #dbf1ff;
+  --gw-blue-200: #c5f2ff;
+  --gw-blue-400: #2893d7;
+  --gw-blue-500: #0076bd;
+  --gw-blue-550: #1681be;
+  --gw-blue-600: #1b6ea3;
+  --gw-blue-700: #0f5985;
+  --gw-blue-800: #073c78;
+  --gw-blue-900: #06305f;
+
+  /* ---- primitive: 사이드 메뉴 분류색 ---- */
+  --gw-cat-quick: #028a80;
+  --gw-cat-work: #df862e;
+  --gw-cat-meeting: #278aca;
+  --gw-cat-schedule: #bb4695;
+  --gw-cat-board: #32a56d;
+  --gw-cat-member: #837b3b;
+  --gw-cat-customer: #0296b6;
+  --gw-cat-stats: #d56e08;
+  --gw-cat-admin: #769204;
+  --gw-cat-epay: #ffd8d9;
+
+  /* ---- primitive: 상태 ---- */
+  --gw-red: #ff0000;
+  --gw-red-strong: #dd3300;
+  --gw-orange: #ff3300;
+  --gw-blue-day: #0000ff;
+  --gw-yellow: #ffff00;
+  --gw-yellow-soft: #fafad2;
+  --gw-green-today: #abff8e;
+  --gw-green-soft: #f0fff0;
+  --gw-cyan-soft: #f9ffff;
+  --gw-pink-holiday: #ffc9cb;
+  --gw-beige-head: #f7e6bd;
+
+  /* ---- primitive: 글꼴 ---- */
+  --gw-font-legacy: 'Malgun Gothic', sans-serif;
+  --gw-font-noto: 'Noto Sans KR', sans-serif;
+  --gw-font-pretendard: 'Pretendard', 'Noto Sans KR', sans-serif;
+  --gw-font-numeric: 'Lato', 'Noto Sans KR', sans-serif;
+  --gw-font-display: 'NanumSquare', sans-serif;
+
+  --gw-fs-11: 11px;
+  --gw-fs-12: 12px;
+  --gw-fs-13: 13px;
+  --gw-fs-14: 14px;
+  --gw-fs-15: 15px;
+  --gw-fs-16: 16px;
+  --gw-fs-18: 18px;
+  --gw-fs-20: 20px;
+  --gw-fs-26: 26px;
+  --gw-fs-32: 32px;
+  --gw-fs-36: 36px;
+
+  --gw-fw-regular: 400;
+  --gw-fw-medium: 500;
+  --gw-fw-bold: 700;
+
+  --gw-lh-tight: 1.2;
+  --gw-lh-normal: 1.4;
+  --gw-lh-relaxed: 1.6;
+  --gw-ls-default: -0.3px;
+
+  /* ---- primitive: 간격 (5px 단위 + 2·7 보조) ---- */
+  --gw-space-2: 2px;
+  --gw-space-5: 5px;
+  --gw-space-7: 7px;
+  --gw-space-10: 10px;
+  --gw-space-15: 15px;
+  --gw-space-20: 20px;
+  --gw-space-30: 30px;
+  --gw-space-40: 40px;
+
+  /* ---- primitive: 모서리 ---- */
+  --gw-radius-none: 0;
+  --gw-radius-sm: 3px;
+  --gw-radius-md: 4px;
+  --gw-radius-lg: 6px;
+  --gw-radius-xl: 10px;
+  --gw-radius-full: 999px;
+
+  /* ---- primitive: 그림자 ---- */
+  --gw-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.18);
+  --gw-shadow-md: 0 6px 20px rgba(0, 0, 0, 0.32);
+  --gw-shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.35);
+
+  /* ---- primitive: 크기 ---- */
+  --gw-control-sm: 24px;
+  --gw-control-md: 28px;
+  --gw-control-lg: 35px;
+  --gw-row-height: 36px;
+  --gw-header-height: 80px;
+  --gw-side-width: 140px;
+  --gw-content-md: 1150px;
+  --gw-content-lg: 1320px;
+
+  /* ==== semantic ==== */
+  --gw-text: var(--gw-gray-800);
+  --gw-text-strong: var(--gw-black);
+  --gw-text-muted: var(--gw-gray-600);
+  --gw-text-subtle: var(--gw-gray-450);
+  --gw-text-inverse: var(--gw-white);
+  --gw-text-link: var(--gw-blue-500);
+  --gw-text-link-hover: var(--gw-blue-550);
+  --gw-text-danger: var(--gw-red);
+
+  --gw-bg-page: var(--gw-white);
+  --gw-bg-subtle: var(--gw-gray-50);
+  --gw-bg-section: var(--gw-gray-150);
+  --gw-bg-table-head: var(--gw-blue-50);
+  --gw-bg-highlight: var(--gw-yellow);
+  --gw-bg-brand: var(--gw-blue-500);
+
+  --gw-border: var(--gw-gray-400);
+  --gw-border-light: var(--gw-gray-300);
+  --gw-border-accent: var(--gw-blue-500);
+
+  --gw-font-base: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --gw-fs-caption: var(--gw-fs-11);
+  --gw-fs-body: var(--gw-fs-12);
+  --gw-fs-body-lg: var(--gw-fs-13);
+  --gw-fs-subtitle: var(--gw-fs-16);
+  --gw-fs-section: var(--gw-fs-20);
+  --gw-fs-page: var(--gw-fs-26);
+  --gw-fs-display: var(--gw-fs-36);
+}

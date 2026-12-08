@@ -1,0 +1,1193 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>CRM</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<!--<script type="text/javascript" src="../naver/js/jquery.min.js"></script>-->
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" media="all" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://code.jquery.com/ui/1.8.18/jquery-ui.min.js" type="text/javascript"></script>
+<script>
+<!--
+$(function() {
+        $( "#datepicker1, #datepicker2" ).datepicker({
+                dateFormat: 'yy.mm.dd',
+                prevText: '이전 달',
+                nextText: '다음 달',
+                monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                dayNames: ['일','월','화','수','목','금','토'],
+                dayNamesShort: ['일','월','화','수','목','금','토'],
+                dayNamesMin: ['일','월','화','수','목','금','토'],
+                showMonthAfterYear: true,
+                yearSuffix: '년'
+        });
+});
+//-->
+</script>
+
+<style>
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
+#topwrap { }
+#topwrap #topmenu { }
+#wrap { }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function checkBox(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"checkBoxWin",'width=500,height=500,scrollbars=yes,status=no,top=30,left=' + window_left + '');
+}
+function viewBox(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"checkBoxWin",'width=700,height=500,scrollbars=yes,status=no,top=30,left=' + window_left + '');
+}
+//-->
+</script>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function openWin(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"openWin",'width=1320,height=1000,scrollbars=yes,status=no,top=10,left=' + window_left + '');
+}
+//-->
+</script>
+
+<style>
+
+#notice_tbl { margin:0px 0px 0px 0px; }
+#notice_tbl thead th { text-align:center; font-family:'malgun Gothic',sans-serif; font-weight:700; color:#000; border-top:2px solid #0076bd; border-bottom:1px solid #bbb; border-left:1px solid #ccc; background:#F4F4F4; }
+#notice_tbl thead th:last-child { border-right:1px solid #ccc; }
+#notice_tbl thead th a { text-decoration:underline; color:#000; text-underline-position: under; }
+#notice_tbl thead th a:hover { text-decoration:underline; color:#0076BD; }
+#notice_tbl tbody tr { height:35px;}
+#notice_tbl tbody td { padding-left:10px; border-bottom:1px solid #ddd; border-left:1px solid #ddd; color:#000;  }
+#notice_tbl tbody td:last-child { border-right:1px solid #ddd;  }
+#notice_tbl tbody td.center { text-align:center; padding-left:0px;}
+#notice_tbl tbody td.right { text-align:right; padding-right:10px;}
+#notice_tbl tbody td.num { font-family:'Lato',sans-serif; font-weight:normal; color:#000; font-size:10pt;}
+#notice_tbl tbody td a.black { color:#000;}
+#notice_tbl tbody td a.black:hover,active { text-decoration: underline; text-decoration-position:under; }
+#notice_tbl tfoot td { border-bottom:1px solid #ccc; border-left:1px solid #ccc; height:50px; background:#b4fffe; font-size:14px; font-family:'Lato',sans-serif; text-align:center;}
+#notice_tbl tfoot td:last-child { border-right:1px solid #ccc;  }
+#notice_tbl tfoot td.left { text-align:left;padding-left:10px;}
+#notice_tbl tfoot td.right { text-align:right; padding-right:7px;}
+
+#keyword_table { border:0px solid #bbb; }
+#keyword_table select.sel { padding:5px 3px; border:1px solid #bbb; }
+#keyword_table input.selbtn { padding:5px 20px; border-radius:0px; background:#333333;border:1px solid #222; color:#eee;font-weight:bold;}
+#keyword_table input.selbtn:hover { background:#0076bd;color:#fff; border:1px solid #0f5985;}
+#keyword_table  a.title { font-size:32px; color:#4b4b4b; }
+#keyword_table  a.seemanager { color:#0076bd; }
+#keyword_table  a.seemanager:hover { color:#000000; text-decoration:underline; text-underline-position: under; }
+#keyword_table  a.update { color:#666666; text-decoration:underline; text-underline-position:under; }
+#keyword_table  a.update:hover { color:#0076bd; }
+#keyword_table  a.rank { color:#666666; }
+#keyword_table  a.rank:hover { color:#0076bd; }
+#keyword_table  input#searchbox { height:27px; border:1px solid #bbb; padding-left:5px; }
+#keyword_table  input#searchbox:active,focus { border:1px solid #0076bd; color:#000; }
+a.round { color:#26A8E3; font-size:18px; }
+a.round:visited { color:#0076BD; }
+a.round:hover,active { color:#FF0000; font-weight:bold; }
+a.yearly { display: inline-block; padding:5px 15px; border:1px solid #0076bd; background:#0076bd; color:#fff;  }
+a.yearly:hover,active { border:1px solid #333333; background:#4b4b4b; color:#fff;font-weight:bold;  }
+#keyword_table  a.ranking { display: inline-block; width:26px;height:22px;padding-top:4px; border:1px solid #0076bd; color:#fff; background:#26a8e3; border-radius:14px;  }
+a.pagenation { display:inline-block;border:1px solid #bbb;width:26px;height:22px; color:#888; padding-top:5px;}
+a.pagenation:hover,active { border:1px solid #bbb;color:#000; background:#EBEBEB;}
+a.pagenation_cur { display:inline-block;border:1px solid #bbb;width:26px;height:22px; color:#ff0000; padding-top:5px; }
+button#allbtn { border:1px solid #bbb; padding:3px 10px; font-family:'malgun gothic',sans-serif; font-size:12px;}
+button#allbtn:hover,active { color:#000; padding:3px 10px; }
+select#s_opt { border:1px solid #bbb; height:27px; }
+span#salesdata { border:1px solid #bbb; padding:3px 10px;  font-family:'malgun gothic',sans-serif; font-size:12px; background:#f0f0f0;}
+span#salesdata:hover,active { color:#000; font-weight:bold;}
+div.gocust { width:1700px; text-align:right; margin:5px auto; }
+div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5px 10px; }
+table#keyword_table input.inp_txt { padding:5px 0 5px 5px; border:1px solid #bebebe; }
+table#keyword_table input.inp120 { width:120px; color:#999; }
+table#keyword_table input.inp90  { width:90px; color:#999;}
+
+</style>
+
+<body>
+<div id="topwrap">
+        <div id="topmenu">
+                <ul>
+                <li style="width:70%; float:left; padding:8px 0px 8px 20px;">
+                        &bull; <a href="../index.html">그룹웨어홈</a>
+                </li>
+                <li style="width:30%; float:right; text-align:right; padding:8px 10px 8px 0px">
+                                        정두빈님 &nbsp; &nbsp;
+                        <a href="#">로그아웃</a>
+                                </li>
+                </ul>
+        </div>
+</div>
+<div class="gocust">
+	<ul>
+	   <li style="width:49%;text-align:left;float:left;padding-top:9px">
+		<span>거래업체수 : 총 2,752개</span>
+	   </li>
+	   <li style="width:50%; text-align:right;float:right">
+                <a href="index.html" class="gocustomer">고객사</a>
+                <a href="sale_list.html" class="gocustomer">매출현황</a>
+                <a href="customer_sale_list.html" class="gocustomer">고객사별 매출정보</a>
+                <a href="#" class="gocustomer">고객사별 연간매출</a>
+                <a href="#" class="gocustomer">연도별 거래고객정보 <span style="color:red;font-weight:bold">&#9733;</span></a>
+                <a href="salesman_yearly.html" class="gocustomer">영업대표별 연간매출</a>
+	   </li>
+	</ul>
+</div>
+<div id="wrap">
+		    <table id="keyword_table" width="100%" border="0" cellpadding="0" cellspacing="0">
+			<colgroup>
+				<col width="80%" />
+				<col width="20%" />
+			</colgroup>
+                        <tr><td colspan="2" style="padding:0px 0px 20px 0px; text-align:center"><a href="sale_list.html" class="title">매출현황</a></td></tr>
+			<form name="cForm" action="sale_list.html" method="post" enctype="multipart/form-data">
+			<tr><td width="80%">
+                                DB데이터 : <font color="#0076bd">2019.05.31 ~ 2026.12.07</font> &nbsp; &nbsp;
+				기간 <input type="text" id="datepicker1" name="sdate" class="inp90 inp_txt" value="2026.12.01" /> ~ <input type="text" name="edate" class="inp90 inp_txt" id="datepicker2" value="2026.12.08" />
+                                &nbsp;
+                                <a href="thismonth_report.html" class="yearly">이번달 일자별 매출추이</a>
+                                &nbsp;
+                                <a href="yearly_salesreport.html" class="yearly">연도별 월별 매출추이</a>
+                                &nbsp;
+                                <a href="#" class="yearly">고객사별 연간매출</a>
+                                &nbsp;
+                                <a href="daily_by_month.html" class="yearly">일간매출분석</a>
+                                &nbsp;
+                                <a href="month_by_all_salesman.html" class="yearly">월간매출분석</a>
+                                &nbsp;
+                                <a href="salesman_yearly.html" class="yearly">영업대표 연간매출</a>
+                                &nbsp;
+
+                                <a href="#">
+                                <img src="img/exel.jpg" border="0" width="20px">
+                                </a>
+
+				</td>
+				<td style="width:20%;text-align:right;padding-bottom:10px">
+				<select name="s_opt" id="s_opt">
+					<option value="">선택</option>
+					<option value="company">고객사</option>
+					<option value="salesman">영업대표</option>
+					<option value="item">품목</option>
+				</select>
+				<input type="text" id="searchbox" name="s_con" size="12" placeholder="검색어" value="">
+				<input type="image" src="../naver/img/btn_search.png" alt="submit">
+			</td></tr>
+			</form>
+     <form name="viewForm" method="post">
+            <input type="hidden" name="select_str" value="">
+     </form>
+			<tr><td valign="top" colspan="2">
+				<table id="notice_tbl" width="1700px" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed">
+				<colgroup>
+					<col width="60px" />
+					<col width="120px" />
+					<col width="80px" />
+                                        <col width="220px" />
+                                        <col width="610px" />
+					<col width="120px" />
+					<col width="120px" />
+					<col width="120px" />
+					<col width="100px" />
+					<col width="150px" />
+				</colgroup>
+				<thead>
+                                   <tr height="45">
+                                        <th>번호</th>
+                                        <th>등록번호</th>
+                                        <th>영업대표</th>
+                                        <th>고객사</th>
+                                        <th>품목</th>
+                                        <th>공급가</th>
+                                        <th>부가세</th>
+                                        <th>금액합계</th>
+                                        <th>계산서발행일</th>
+                                        <th>DB등록일</th>
+                                   </tr>
+				</thead>
+				<tbody>
+				<form name="custlist_form119351" method="post" action="">
+				<tr>
+                                        <td class="center">62</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119351');">2026/12/07 -9</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>HP 260 G9 MINI (i5_FD)</td>
+                                        <td class="right">22,892,833</td>
+                                        <td class="right">8,517,075</td>
+                                        <td class="right">20,525,337</td>
+                                        <td class="center">2026.12.07</td>
+                                        <td class="center">2026.12.07 19:21:21</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119350" method="post" action="">
+				<tr>
+                                        <td class="center">61</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119350');">2026/12/07 -8</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>3Dconnexion CADMOUSE COMPACT</td>
+                                        <td class="right">235,086</td>
+                                        <td class="right">59,856</td>
+                                        <td class="right">517,986</td>
+                                        <td class="center">2026.12.07</td>
+                                        <td class="center">2026.12.07 19:21:21</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119349" method="post" action="">
+				<tr>
+                                        <td class="center">60</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119349');">2026/12/07 -7</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업063&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업063</a></td>
+                                        <td>HP ProDesk 4 G1i TWR 외 12건</td>
+                                        <td class="right">66,377,522</td>
+                                        <td class="right">4,119,886</td>
+                                        <td class="right">68,307,866</td>
+                                        <td class="center">2026.12.07</td>
+                                        <td class="center">2026.12.07 19:21:20</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119348" method="post" action="">
+				<tr>
+                                        <td class="center">59</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119348');">2026/12/07 -5</a></td>
+                                        <td class="center">박파진</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업069&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업069</a></td>
+                                        <td>LCD HP S5 PRO 524PN WUXGA</td>
+                                        <td class="right">698,118</td>
+                                        <td class="right">23,591</td>
+                                        <td class="right">128,330</td>
+                                        <td class="center">2026.12.07</td>
+                                        <td class="center">2026.12.07 19:21:20</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119347" method="post" action="">
+				<tr>
+                                        <td class="center">58</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119347');">2026/12/07 -4</a></td>
+                                        <td class="center">김모진</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업096&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업096</a></td>
+                                        <td>HP Z2 Tower G1i 외 1건</td>
+                                        <td class="right">8,712,483</td>
+                                        <td class="right">131,898</td>
+                                        <td class="right">6,836,980</td>
+                                        <td class="center">2026.12.07</td>
+                                        <td class="center">2026.12.07 19:21:20</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119346" method="post" action="">
+				<tr>
+                                        <td class="center">57</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119346');">2026/12/07 -3</a></td>
+                                        <td class="center">김무윤</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업029&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업029</a></td>
+                                        <td>삼성 DM501THA-UR512_U5 (16GB) 외 3건</td>
+                                        <td class="right">8,448,562</td>
+                                        <td class="right">958,583</td>
+                                        <td class="right">9,236,753</td>
+                                        <td class="center">2026.12.07</td>
+                                        <td class="center">2026.12.07 19:21:20</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119353" method="post" action="">
+				<tr>
+                                        <td class="center">56</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119353');">2026/12/07 -11</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>HP 260 G9 MINI (i5_FD)</td>
+                                        <td class="right">9,937,577</td>
+                                        <td class="right">947,978</td>
+                                        <td class="right">2,412,340</td>
+                                        <td class="center">2026.12.07</td>
+                                        <td class="center">2026.12.07 19:21:21</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119352" method="post" action="">
+				<tr>
+                                        <td class="center">55</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119352');">2026/12/07 -10</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>HP 260 G9 MINI (i5_FD)</td>
+                                        <td class="right">201,946</td>
+                                        <td class="right">25,399</td>
+                                        <td class="right">707,112</td>
+                                        <td class="center">2026.12.07</td>
+                                        <td class="center">2026.12.07 19:21:21</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119345" method="post" action="">
+				<tr>
+                                        <td class="center">54</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119345');">2026/12/07 -1</a></td>
+                                        <td class="center">조파하</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업027&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업027</a></td>
+                                        <td>HP EliteDesk 8 G1i TWR_(2604) 외 2건</td>
+                                        <td class="right">8,276,240</td>
+                                        <td class="right">676,167</td>
+                                        <td class="right">7,988,491</td>
+                                        <td class="center">2026.12.07</td>
+                                        <td class="center">2026.12.07 19:21:20</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119344" method="post" action="">
+				<tr>
+                                        <td class="center">53</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119344');">2026/12/05 -1</a></td>
+                                        <td class="center">조무준</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업028&sdate=2026.12.01&edate=2026.12.08');">샘플기업028</a></td>
+                                        <td>전산장비 유지보수료 (샘플기업028)</td>
+                                        <td class="right">475,331</td>
+                                        <td class="right">27,737</td>
+                                        <td class="right">304,214</td>
+                                        <td class="center">2026.12.05</td>
+                                        <td class="center">2026.12.07 19:21:20</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119339" method="post" action="">
+				<tr>
+                                        <td class="center">52</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119339');">2026/12/04 -9</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>3Dconnexion CADMOUSE PRO</td>
+                                        <td class="right">873,098</td>
+                                        <td class="right">17,209</td>
+                                        <td class="right">878,842</td>
+                                        <td class="center">2026.12.04</td>
+                                        <td class="center">2026.12.07 19:21:20</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119338" method="post" action="">
+				<tr>
+                                        <td class="center">51</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119338');">2026/12/04 -8</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>3Dconnexion CADMOUSE PRO WIRELESS USB-C</td>
+                                        <td class="right">944,069</td>
+                                        <td class="right">62,922</td>
+                                        <td class="right">433,776</td>
+                                        <td class="center">2026.12.04</td>
+                                        <td class="center">2026.12.07 19:21:20</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119337" method="post" action="">
+				<tr>
+                                        <td class="center">50</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119337');">2026/12/04 -7</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>LCD HP S5 PRO 524PN WUXGA</td>
+                                        <td class="right">369,688</td>
+                                        <td class="right">31,031</td>
+                                        <td class="right">608,946</td>
+                                        <td class="center">2026.12.04</td>
+                                        <td class="center">2026.12.07 19:21:20</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119336" method="post" action="">
+				<tr>
+                                        <td class="center">49</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119336');">2026/12/04 -6</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>LCD HP S5 PRO 524PN WUXGA</td>
+                                        <td class="right">516,849</td>
+                                        <td class="right">30,668</td>
+                                        <td class="right">400,861</td>
+                                        <td class="center">2026.12.04</td>
+                                        <td class="center">2026.12.07 19:21:20</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119335" method="post" action="">
+				<tr>
+                                        <td class="center">48</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119335');">2026/12/04 -5</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>HP Z2 Tower G1i 외 4건</td>
+                                        <td class="right">5,630,471</td>
+                                        <td class="right">895,635</td>
+                                        <td class="right">2,406,017</td>
+                                        <td class="center">2026.12.04</td>
+                                        <td class="center">2026.12.07 19:21:19</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119334" method="post" action="">
+				<tr>
+                                        <td class="center">47</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119334');">2026/12/04 -4</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>HP Z2 Tower G1i 외 4건</td>
+                                        <td class="right">5,642,450</td>
+                                        <td class="right">329,449</td>
+                                        <td class="right">28,925,550</td>
+                                        <td class="center">2026.12.04</td>
+                                        <td class="center">2026.12.07 19:21:19</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119333" method="post" action="">
+				<tr>
+                                        <td class="center">46</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119333');">2026/12/04 -3</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>HP 260 G9 MINI (i5_FD)</td>
+                                        <td class="right">2,565,610</td>
+                                        <td class="right">201,946</td>
+                                        <td class="right">8,256,990</td>
+                                        <td class="center">2026.12.04</td>
+                                        <td class="center">2026.12.07 19:21:19</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119332" method="post" action="">
+				<tr>
+                                        <td class="center">45</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119332');">2026/12/04 -2</a></td>
+                                        <td class="center">조파하</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업119&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업119</a></td>
+                                        <td>HP-HDD 1TB SAS 7.2K 6G SAS 2.5 HDD</td>
+                                        <td class="right">958,583</td>
+                                        <td class="right">79,733</td>
+                                        <td class="right">659,048</td>
+                                        <td class="center">2026.12.04</td>
+                                        <td class="center">2026.12.07 19:21:19</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119343" method="post" action="">
+				<tr>
+                                        <td class="center">44</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119343');">2026/12/04 -14</a></td>
+                                        <td class="center">김모진</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=샘플조합001&sdate=2026.12.01&edate=2026.12.08');">샘플조합001</a></td>
+                                        <td>HPE DL360 G11 서버 구매 26년도</td>
+                                        <td class="right">7,219,321</td>
+                                        <td class="right">719,077</td>
+                                        <td class="right">27,369,231</td>
+                                        <td class="center">2026.12.04</td>
+                                        <td class="center">2026.12.07 19:21:20</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119342" method="post" action="">
+				<tr>
+                                        <td class="center">43</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119342');">2026/12/04 -13</a></td>
+                                        <td class="center">김모진</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=샘플조합001&sdate=2026.12.01&edate=2026.12.08');">샘플조합001</a></td>
+                                        <td>HPE DL360 G11 서버 구매 26년도</td>
+                                        <td class="right">7,219,321</td>
+                                        <td class="right">719,077</td>
+                                        <td class="right">27,369,231</td>
+                                        <td class="center">2026.12.04</td>
+                                        <td class="center">2026.12.07 19:21:20</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119330" method="post" action="">
+				<tr>
+                                        <td class="center">42</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119330');">2026/12/03 -6</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>LCD HP S5 PRO 524PN WUXGA</td>
+                                        <td class="right">1,873,628</td>
+                                        <td class="right">152,453</td>
+                                        <td class="right">7,101,881</td>
+                                        <td class="center">2026.12.03</td>
+                                        <td class="center">2026.12.07 19:21:19</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119329" method="post" action="">
+				<tr>
+                                        <td class="center">41</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119329');">2026/12/03 -5</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>HP 260 G9 MINI (i5_FD)</td>
+                                        <td class="right">201,946</td>
+                                        <td class="right">25,399</td>
+                                        <td class="right">707,112</td>
+                                        <td class="center">2026.12.03</td>
+                                        <td class="center">2026.12.07 19:21:19</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119328" method="post" action="">
+				<tr>
+                                        <td class="center">40</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119328');">2026/12/03 -4</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>HP 260 G9 MINI (i5_FD)</td>
+                                        <td class="right">201,946</td>
+                                        <td class="right">25,399</td>
+                                        <td class="right">707,112</td>
+                                        <td class="center">2026.12.03</td>
+                                        <td class="center">2026.12.07 19:21:19</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119327" method="post" action="">
+				<tr>
+                                        <td class="center">39</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119327');">2026/12/03 -3</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>HP 260 G9 MINI (i3_FD)_2607 외 2건</td>
+                                        <td class="right">1,128,559</td>
+                                        <td class="right">772,700</td>
+                                        <td class="right">3,671,194</td>
+                                        <td class="center">2026.12.03</td>
+                                        <td class="center">2026.12.07 19:21:19</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119341" method="post" action="">
+				<tr>
+                                        <td class="center">38</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119341');">2026/12/03 -25</a></td>
+                                        <td class="center">임나수</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=샘플대학교003 산학협력단&sdate=2026.12.01&edate=2026.12.08');">샘플대학교003 산학협력단</a></td>
+                                        <td>ASUS ESC8000A E13</td>
+                                        <td class="right">11,220,770</td>
+                                        <td class="right">7,413,567</td>
+                                        <td class="right">546,510,589</td>
+                                        <td class="center">2026.12.03</td>
+                                        <td class="center">2026.12.07 19:21:19</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119340" method="post" action="">
+				<tr>
+                                        <td class="center">37</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119340');">2026/12/03 -24</a></td>
+                                        <td class="center">윤차설</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업065&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업065</a></td>
+                                        <td>DELL PowerEdge R360 Server</td>
+                                        <td class="right">94,127,695</td>
+                                        <td class="right">8,946,851</td>
+                                        <td class="right">90,086,214</td>
+                                        <td class="center">2026.12.03</td>
+                                        <td class="center">2026.12.07 19:21:19</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119326" method="post" action="">
+				<tr>
+                                        <td class="center">36</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119326');">2026/12/03 -2</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>HP 260 G9 MINI (i3_FD)_2607 외 2건</td>
+                                        <td class="right">880,903</td>
+                                        <td class="right">68,155</td>
+                                        <td class="right">1,840,321</td>
+                                        <td class="center">2026.12.03</td>
+                                        <td class="center">2026.12.07 19:21:19</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119331" method="post" action="">
+				<tr>
+                                        <td class="center">35</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119331');">2026/12/03 -14</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>HP EliteBook 6 G1i 16_(2608) 외 3건</td>
+                                        <td class="right">6,349,293</td>
+                                        <td class="right">176,192</td>
+                                        <td class="right">7,869,317</td>
+                                        <td class="center">2026.12.03</td>
+                                        <td class="center">2026.12.07 19:21:19</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119325" method="post" action="">
+				<tr>
+                                        <td class="center">34</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119325');">2026/12/03 -1</a></td>
+                                        <td class="center">임부은</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업093&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업093</a></td>
+                                        <td>IPTIME SG24000A 스위치허브</td>
+                                        <td class="right">687,900</td>
+                                        <td class="right">78,815</td>
+                                        <td class="right">676,500</td>
+                                        <td class="center">2026.12.03</td>
+                                        <td class="center">2026.12.07 19:21:19</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119321" method="post" action="">
+				<tr>
+                                        <td class="center">33</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119321');">2026/12/02 -9</a></td>
+                                        <td class="center">강오지</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업039&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업039</a></td>
+                                        <td>HP 260 G9 MINI (i3_FD)_2607 외 2건</td>
+                                        <td class="right">576,393</td>
+                                        <td class="right">44,072</td>
+                                        <td class="right">4,413,163</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center">2026.12.07 19:21:18</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119320" method="post" action="">
+				<tr>
+                                        <td class="center">32</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119320');">2026/12/02 -8</a></td>
+                                        <td class="center">강오지</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업095&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업095</a></td>
+                                        <td>IPTIME AX2000T-UA 무선랜카드</td>
+                                        <td class="right">243,736</td>
+                                        <td class="right">54,582</td>
+                                        <td class="right">452,367</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center">2026.12.07 19:21:18</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119319" method="post" action="">
+				<tr>
+                                        <td class="center">31</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119319');">2026/12/02 -7</a></td>
+                                        <td class="center">조파하</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업120&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업120</a></td>
+                                        <td>3Dconnexion CADMOUSE COMPACT WIRELESS</td>
+                                        <td class="right">-3,129,779</td>
+                                        <td class="right">-104,349</td>
+                                        <td class="right">-7,318,091</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center">2026.12.07 19:21:18</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119318" method="post" action="">
+				<tr>
+                                        <td class="center">30</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119318');">2026/12/02 -6</a></td>
+                                        <td class="center">김무윤</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업092&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업092</a></td>
+                                        <td>SYNOLOGY DS425+ 외 1건</td>
+                                        <td class="right">2,488,934</td>
+                                        <td class="right">800,658</td>
+                                        <td class="right">1,902,466</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center">2026.12.07 19:21:18</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119317" method="post" action="">
+				<tr>
+                                        <td class="center">29</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119317');">2026/12/02 -5</a></td>
+                                        <td class="center">임부은</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=온코어 주식회사&sdate=2026.12.01&edate=2026.12.08');">온코어 주식회사</a></td>
+                                        <td>삼성 NT760VJT-A51A (1TB/W11H) 외 3건</td>
+                                        <td class="right">2,571,931</td>
+                                        <td class="right">622,953</td>
+                                        <td class="right">5,007,823</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center">2026.12.07 19:21:18</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119316" method="post" action="">
+				<tr>
+                                        <td class="center">28</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119316');">2026/12/02 -3</a></td>
+                                        <td class="center">조파하</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업094&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업094</a></td>
+                                        <td>HP-HDD 1.2TB 10K 12G SAS 2.5 Ent HDD (중고)</td>
+                                        <td class="right">752,638</td>
+                                        <td class="right">43,899</td>
+                                        <td class="right">736,595</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center">2026.12.07 19:21:18</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119324" method="post" action="">
+				<tr>
+                                        <td class="center">27</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119324');">2026/12/02 -22</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업144&sdate=2026.12.01&edate=2026.12.08');">샘플기업144</a></td>
+                                        <td>LENOVO P2 TWR Gen2 (30JQS0B900) 외 1건</td>
+                                        <td class="right">3,727,290</td>
+                                        <td class="right">537,578</td>
+                                        <td class="right">5,763,714</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center">2026.12.07 19:21:18</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119315" method="post" action="">
+				<tr>
+                                        <td class="center">26</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119315');">2026/12/02 -2</a></td>
+                                        <td class="center">임부은</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업090&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업090</a></td>
+                                        <td>HP Z2 Tower G1i (2610) 외 7건</td>
+                                        <td class="right">6,860,512</td>
+                                        <td class="right">736,595</td>
+                                        <td class="right">9,528,589</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center">2026.12.07 19:21:18</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119323" method="post" action="">
+				<tr>
+                                        <td class="center">25</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119323');">2026/12/02 -12</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>HP EliteBook 6 G1i 16_(2608) 외 4건</td>
+                                        <td class="right">1,204,547</td>
+                                        <td class="right">581,661</td>
+                                        <td class="right">1,293,602</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center">2026.12.07 19:21:18</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119322" method="post" action="">
+				<tr>
+                                        <td class="center">24</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119322');">2026/12/02 -11</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>HP EliteBook 6 G1i 16_(2608) 외 5건</td>
+                                        <td class="right">8,080,138</td>
+                                        <td class="right">310,113</td>
+                                        <td class="right">1,293,602</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center">2026.12.07 19:21:18</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119314" method="post" action="">
+				<tr>
+                                        <td class="center">23</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119314');">2026/12/02 -1</a></td>
+                                        <td class="center">임부은</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업064&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업064</a></td>
+                                        <td>DELL PowerEdge R470 Server 외 6건</td>
+                                        <td class="right">83,396,025</td>
+                                        <td class="right">3,079,098</td>
+                                        <td class="right">84,563,404</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center">2026.12.07 19:21:18</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119299" method="post" action="">
+				<tr>
+                                        <td class="center">22</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119299');">2026/12/01 -9</a></td>
+                                        <td class="center">조도하</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=NTC&sdate=2026.12.01&edate=2026.12.08');">NTC</a></td>
+                                        <td>HP 260 G9 MINI (i5_W11P) 외 1건</td>
+                                        <td class="right">7,051,909</td>
+                                        <td class="right">451,676</td>
+                                        <td class="right">6,374,814</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:16</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119298" method="post" action="">
+				<tr>
+                                        <td class="center">21</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119298');">2026/12/01 -7</a></td>
+                                        <td class="center">조도하</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업118&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업118</a></td>
+                                        <td>HP EliteDesk 8 G1i TWR_(2604) 외 1건</td>
+                                        <td class="right">9,699,845</td>
+                                        <td class="right">854,863</td>
+                                        <td class="right">2,265,400</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:16</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119297" method="post" action="">
+				<tr>
+                                        <td class="center">20</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119297');">2026/12/01 -6</a></td>
+                                        <td class="center">임나수</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업067&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업067</a></td>
+                                        <td>HP ZBOOK X G2i 16_(2611) 외 1건</td>
+                                        <td class="right">2,840,358</td>
+                                        <td class="right">977,661</td>
+                                        <td class="right">4,659,603</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:16</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119296" method="post" action="">
+				<tr>
+                                        <td class="center">19</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119296');">2026/12/01 -5</a></td>
+                                        <td class="center">강오지</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업068&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업068</a></td>
+                                        <td>HP 260 G9 MINI (i3_FD)_2607 외 1건</td>
+                                        <td class="right">434,795</td>
+                                        <td class="right">25,619</td>
+                                        <td class="right">821,174</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:16</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119295" method="post" action="">
+				<tr>
+                                        <td class="center">18</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119295');">2026/12/01 -4</a></td>
+                                        <td class="center">조파하</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업091&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업091</a></td>
+                                        <td>HP 260 G9 MINI (W11P) 외 1건</td>
+                                        <td class="right">3,696,429</td>
+                                        <td class="right">687,750</td>
+                                        <td class="right">1,069,071</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:16</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119313" method="post" action="">
+				<tr>
+                                        <td class="center">17</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119313');">2026/12/01 -35</a></td>
+                                        <td class="center">윤차설</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업089&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업089</a></td>
+                                        <td>EZNET NEXT-362DCP EX 유선랜카드</td>
+                                        <td class="right">18,823</td>
+                                        <td class="right">7,070</td>
+                                        <td class="right">94,295</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:18</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119312" method="post" action="">
+				<tr>
+                                        <td class="center">16</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119312');">2026/12/01 -34</a></td>
+                                        <td class="center">윤차설</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업089&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업089</a></td>
+                                        <td>HP EliteDesk 8 G1i TWR 외 3건</td>
+                                        <td class="right">6,774,341</td>
+                                        <td class="right">829,944</td>
+                                        <td class="right">4,569,790</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:17</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119311" method="post" action="">
+				<tr>
+                                        <td class="center">15</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119311');">2026/12/01 -33</a></td>
+                                        <td class="center">윤차설</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업089&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업089</a></td>
+                                        <td>HP EliteDesk 8 G1i TWR 외 6건</td>
+                                        <td class="right">3,074,958</td>
+                                        <td class="right">310,886</td>
+                                        <td class="right">7,642,222</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:17</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119310" method="post" action="">
+				<tr>
+                                        <td class="center">14</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119310');">2026/12/01 -32</a></td>
+                                        <td class="center">윤차설</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업089&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업089</a></td>
+                                        <td>HP EliteDesk 8 G1i TWR 외 7건</td>
+                                        <td class="right">25,891,166</td>
+                                        <td class="right">3,350,607</td>
+                                        <td class="right">56,453,098</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:17</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119309" method="post" action="">
+				<tr>
+                                        <td class="center">13</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119309');">2026/12/01 -31</a></td>
+                                        <td class="center">윤차설</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업089&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업089</a></td>
+                                        <td>HP EliteDesk 8 G1i TWR 외 7건</td>
+                                        <td class="right">84,820,830</td>
+                                        <td class="right">5,815,856</td>
+                                        <td class="right">61,646,355</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:17</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119308" method="post" action="">
+				<tr>
+                                        <td class="center">12</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119308');">2026/12/01 -30</a></td>
+                                        <td class="center">윤차설</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업089&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업089</a></td>
+                                        <td>HP EliteDesk 8 G1i TWR 외 8건</td>
+                                        <td class="right">4,127,284</td>
+                                        <td class="right">780,104</td>
+                                        <td class="right">5,681,103</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:17</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119294" method="post" action="">
+				<tr>
+                                        <td class="center">11</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119294');">2026/12/01 -3</a></td>
+                                        <td class="center">조파하</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업062&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업062</a></td>
+                                        <td>HPE DL360 Gen11 8SFF NC CTO Server 외 1건</td>
+                                        <td class="right">97,985,844</td>
+                                        <td class="right">1,186,013</td>
+                                        <td class="right">37,683,494</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:16</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119307" method="post" action="">
+				<tr>
+                                        <td class="center">10</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119307');">2026/12/01 -29</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>HP EliteBook 6 G1i 16_(2608) 외 3건</td>
+                                        <td class="right">90,098,193</td>
+                                        <td class="right">4,412,183</td>
+                                        <td class="right">69,574,589</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:17</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119306" method="post" action="">
+				<tr>
+                                        <td class="center">9</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119306');">2026/12/01 -28</a></td>
+                                        <td class="center">윤우인</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업026&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업026</a></td>
+                                        <td>HP 260 G9 MINI (i5_FD)</td>
+                                        <td class="right">75,144,855</td>
+                                        <td class="right">8,610,730</td>
+                                        <td class="right">37,847,068</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:17</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119293" method="post" action="">
+				<tr>
+                                        <td class="center">8</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119293');">2026/12/01 -2</a></td>
+                                        <td class="center">조무준</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업007&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업007</a></td>
+                                        <td>전산장비 유지보수료 (샘플기업145액티브코리아)</td>
+                                        <td class="right">1,247,946</td>
+                                        <td class="right">864,347</td>
+                                        <td class="right">4,577,578</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:16</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119305" method="post" action="">
+				<tr>
+                                        <td class="center">7</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119305');">2026/12/01 -16</a></td>
+                                        <td class="center">박파진</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업006&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업006</a></td>
+                                        <td>HP ZBOOK X G2i 16 외 2건</td>
+                                        <td class="right">5,852,114</td>
+                                        <td class="right">788,440</td>
+                                        <td class="right">9,545,791</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:17</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119304" method="post" action="">
+				<tr>
+                                        <td class="center">6</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119304');">2026/12/01 -15</a></td>
+                                        <td class="center">조파하</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업120&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업120</a></td>
+                                        <td>3Dconnexion CADMOUSE COMPACT WIRELESS</td>
+                                        <td class="right">3,129,779</td>
+                                        <td class="right">104,349</td>
+                                        <td class="right">7,318,091</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:17</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119303" method="post" action="">
+				<tr>
+                                        <td class="center">5</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119303');">2026/12/01 -14</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>LCD HP S5 PRO 527PF FHD</td>
+                                        <td class="right">741,240</td>
+                                        <td class="right">67,735</td>
+                                        <td class="right">343,784</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:17</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119302" method="post" action="">
+				<tr>
+                                        <td class="center">4</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119302');">2026/12/01 -13</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>HP EliteBook 6 G1i 16_(2608) 외 1건</td>
+                                        <td class="right">3,968,814</td>
+                                        <td class="right">555,535</td>
+                                        <td class="right">3,881,379</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:17</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119301" method="post" action="">
+				<tr>
+                                        <td class="center">3</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119301');">2026/12/01 -12</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업117</a></td>
+                                        <td>HP 260 G9 MINI (i5_W11P)</td>
+                                        <td class="right">920,714</td>
+                                        <td class="right">83,475</td>
+                                        <td class="right">8,698,519</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:17</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119300" method="post" action="">
+				<tr>
+                                        <td class="center">2</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119300');">2026/12/01 -11</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업066&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업066</a></td>
+                                        <td>HP Z2 Tower G1i</td>
+                                        <td class="right">4,906,609</td>
+                                        <td class="right">628,082</td>
+                                        <td class="right">4,627,429</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:17</td>
+                                </tr>
+				</form>
+				<form name="custlist_form119292" method="post" action="">
+				<tr>
+                                        <td class="center">1</td>
+                                        <td><a href="javascript:viewBox('./sellinfo_view.php?num=119292');">2026/12/01 -1</a></td>
+                                        <td class="center">임부은</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업093&sdate=2026.12.01&edate=2026.12.08');">(주)샘플기업093</a></td>
+                                        <td>삼성 SSD PRO 990 2TB M.2 NVME</td>
+                                        <td class="right">772,726</td>
+                                        <td class="right">65,127</td>
+                                        <td class="right">656,398</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center">2026.12.07 19:21:16</td>
+                                </tr>
+				</form>
+				</tbody>
+
+				<tfoot>
+				   <tr>
+					<td></td>
+					<td colspan="2">2026.12.01 ~ 2026.12.08</td>
+					<td></td>
+					<td>총 62건</td>
+					<td class="right">435,340,215</td>
+					<td class="right">45,637,319</td>
+					<td class="right">841,463,705</td>
+					<td></td>
+					<td></td>
+					<td></td>
+				   </tr>
+				</tfoot>
+                                </table>
+                            </td></tr>
+                        <tr><td colspan="2" height="15"></td></tr>
+                   	<tr>  <!-- 헤드 제목 컬럼 임 -->
+                     		<td colspan="2">
+                       			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+                         			<tr>
+                           			<td height="25">
+                             				<div align="center">
+                             				</div>
+                           			</td>
+                         			</tr>
+						<tr><td height="20"></td></tr>
+                       			</table>
+                     		</td>
+                   	</tr>
+		</table>
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:1px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:center">
+	<table width="100%"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:center">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="100%">
+		<table width="100%" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="30%" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
+				<td width="70%" valign="top" align="center">
+					<table width="100%" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

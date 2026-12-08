@@ -1,0 +1,453 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>New CRM</title>
+<link type="text/css" rel="stylesheet" href="css/inner_style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" />
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<script>
+<!--
+$(function() {
+    $("#datepicker1, #datepicker2, #datepicker3").datepicker({
+        dateFormat: "yyyy-mm-dd",
+        dayNamesMin: ["일", "월", "화", "수", "목", "금", "토"], // 한글 한 글자 요일 설정
+        monthNames: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"], // 월 이름
+        showMonthAfterYear: true, // "2024년 3월" 형태로 표시
+        yearSuffix: "년", // 년도 뒤에 "년" 붙이기
+        beforeShow: function(input, inst) {
+            setTimeout(function() {
+                inst.dpDiv.css({
+                    "font-size": "11px",
+                    "width": "180px",
+                    "left": (inst.dpDiv.offset().left - 10) + "px"
+                });
+            }, 0);
+        },
+        onSelect: function() {
+            var daysOfWeek = ["일", "월", "화", "수", "목", "금", "토"];
+            var date = $(this).datepicker("getDate");
+
+            var year = date.getFullYear(); // '2025' 형식
+            var month = (date.getMonth() + 1).toString().padStart(2, '0');
+            var day = date.getDate().toString().padStart(2, '0');
+            var dayName = daysOfWeek[date.getDay()]; // 한글 한 글자 요일
+
+            var formattedDate = year + "-" + month + "-" + day;
+            $(this).val(formattedDate);
+        }
+    });
+});
+
+-->
+</script>
+<style>
+/* 전체 달력 크기 조절 */
+.ui-datepicker {
+    width: 260px; /* 달력 전체 크기 조절 */
+    font-size: 11px; /* 폰트 크기 조절 */
+}
+
+.ui-datepicker table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* 각 테두리에서 겹치는 부분을 제거 */
+.ui-datepicker td:first-child {
+    border-left: none !important;
+}
+
+.ui-datepicker td:last-child {
+    border-right: none !important;
+}
+
+.ui-datepicker tr:first-child td {
+    border-top: none !important;
+}
+
+.ui-datepicker tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* 날짜 칸 크기 조절 */
+.ui-datepicker table tbody tr td {
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 15px !important;
+    padding: 1 !important;
+}
+
+/* 헤더(이전/다음 버튼 영역) 크기 조절 */
+.ui-datepicker-header {
+    font-size: 11px;
+    padding: 2px 0;
+}
+/* 날짜 폰트 크기 */
+.ui-datepicker {
+    font-size: 11px;
+}
+
+/* 네비게이션(월/연도 선택) 폰트 크기 */
+.ui-datepicker-title {
+    font-size: 12px;
+}
+
+/* 요일(일~토) 폰트 크기 */
+.ui-datepicker th {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 날짜 숫자 크기 */
+.ui-datepicker td span,
+.ui-datepicker td a {
+    font-size: 11px;
+    padding: 2px;
+}
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', '맑은 고딕', Dotum, '돋움', sans-serif;
+}
+
+#side-menu { transform: translateX(-100%); transition: transform .25s; }
+#side-menu.is-open { transform: translateX(0); }
+
+#content { margin-left: 0; transition: margin-left .25s; }
+#content.is-shifted { margin-left: 200px; }
+
+
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+
+
+
+<style>
+.go_view { text-decoration:none; color:#444; }
+tbody td.left { text-align:left;padding-left:10px; }
+tbody td.wrap { 
+  word-break: break-all;      /* 단어 중간에도 줄바꿈 허용 */
+  white-space: normal;        /* nowrap이면 줄바꿈 안 됨 */
+  overflow-wrap: break-word;  /* 길게 이어진 단어 줄바꿈 */
+  max-width: 200px; 
+}
+thead th .order { text-decoration:underline; text-underline-offset: 3px; color:#444; }
+thead th .order:visited { color:#444; }
+thead th .order:hover,active,focus { color:#0000ff; }
+td.left { text-align:left; padding-left:10px; }
+td a.read { text-decoration:none; color:#000;}
+td a.read:hover { color:#2992eb; cursor: pointer;}
+#salesTable tbody tr { background-color:#fff !important; }
+</style>
+<div id="sc-content"><!-- 외곽선: body에 padding:10px 를 주었음 -->
+	<form id="deleteForm" action="aa.html" method="post" style="display:none">
+	    <input type="hidden" name="ids" id="deleteIds">
+	</form>
+	<form name="list_form" id="listForm" action="qna.html" method="get">
+		<div id="summary">
+		    <ul>
+		        <li class="choice-item">
+            		</li>
+			<li class="item"></li>
+			<li class="wide-item">
+			</li>
+			<li class="right-item">
+			</li>
+			<li class="item_add">
+			    <button class="btn_add" onclick="openPopUp(event);">
+				<span class="plus-icon"></span>
+				<span class="add_btn">요구사항등록</span>
+			    </button>
+			</li>
+		    </ul>
+		</div>
+	</form>
+	<div id="sc_list">
+		    <table id="salesTable">
+			<colgroup>
+				<col width="3%" />
+				<col />
+				<col width="25%" />
+				<col width="7%" />
+				<col width="11%" />
+			</colgroup>
+			<thead>
+			    <tr>
+				<th>순번</th>
+				<th>요청내용<div class="resize-handle"></div></th>
+				<th>메뉴<div class="resize-handle"></div></th>
+				<th>작성자<div class="resize-handle"></div></th>
+				<th>등록일자<div class="resize-handle"></div></th>
+			    </tr>
+			</thead>
+			<tbody>
+        		  <tr>
+			<th>1</th>
+			<td class="left"><a href="javascript:qnaReadBOX('qna_read.php?ixno=1');" class="read">세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시</a></td>
+			<td class="left">영업기회 > 계약가능성 단계 조정</td>
+
+			<td>정두서 상무</td>
+			<td>2025-04-22 16:04:18</td>
+		  </tr>
+        			<tr>
+				<td colspan="5" style="padding:0 !important; height:6px;;background:#FFF"></td>
+			</tr>
+			</tbody>
+			<tfoot>
+		<tr>
+			<th colspan="3" class="left">
+				검색건수 : 1 건
+				<select class="sel" name="lines" onchange="changeLineCount(this.value);">
+	<option value='20'>20</option>					<option value="5">5</option>
+					<option value="10">10</option>
+					<option value="20">20</option>
+					<option value="30">30</option>
+					<option value="50">50</option>
+					<option value="100">100</option>
+				</select>
+			</th>
+			<td colspan="2" class="right">
+                             <div id="page_navi" align="center">
+<span class='cbox'>1</span>                             </div>
+			</td>
+		</tr>
+			</tfoot>
+		    </table>
+	</div>
+</div>
+<script>
+<!--
+
+document.addEventListener("DOMContentLoaded", function () {
+    const checkboxes = document.querySelectorAll("input[name='bun[]']"); // 체크박스들
+    const bulkBtn = document.getElementById("bulk_btn"); // 일괄삭제 버튼
+
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener("change", updateBulkButton);
+    });
+
+    function updateBulkButton() {
+        let checkedCount = document.querySelectorAll("input[name='bun[]']:checked").length;
+
+        if (checkedCount > 0) {
+            // 체크된 항목이 하나라도 있을 때 버튼 활성화 (Hover 스타일 적용)
+            bulkBtn.style.backgroundColor = "#126ebc";
+            bulkBtn.style.borderColor = "#0f62a8";
+            bulkBtn.style.color = "#ffffff";
+        } else {
+            // 모든 체크가 해제되었을 때 버튼 기본 상태로 복귀
+            bulkBtn.style.backgroundColor = "#f0f0f0";
+            bulkBtn.style.borderColor = "#bbbbbb";
+            bulkBtn.style.color = "#777777";
+        }
+    }
+});
+
+document.getElementById("checkAll").addEventListener("click", function() {
+    let checkboxes = document.querySelectorAll("input[name='bun[]']");
+    for (let checkbox of checkboxes) {
+        checkbox.checked = this.checked;
+    }
+});
+
+function submitDeleteForm() {
+    let checkedBoxes = document.querySelectorAll("input[name='bun[]']:checked");
+    if (checkedBoxes.length === 0) {
+        alert("삭제할 항목을 선택하세요.");
+        return;
+    }
+
+    if (!confirm("선택한 항목을 삭제하시겠습니까? \n삭제되는 영업기회와 관련된 모든 활동정보가 삭제됩니다.")) {
+        return;
+    }
+
+    // 체크된 값 가져오기
+    let selectedIds = [];
+    checkedBoxes.forEach(checkbox => {
+        selectedIds.push(checkbox.value);
+    });
+
+    // hidden input에 값 설정
+    document.getElementById("deleteIds").value = selectedIds.join(',');
+
+    // 삭제 폼 제출
+    document.getElementById("deleteForm").submit();
+}
+
+-->
+</script>
+<script>
+<!--
+	function changeLineCount(lines) {
+	    let url = new url(#);
+	    url.searchParams.set("lines", lines); // 현재 URL에 'lines' 파라미터 설정
+	    window.location.href = url.toString(); // 새 URL로 이동 (페이지 리로드)
+	}
+
+    function loadScView(url) {
+        var iframe = document.getElementById('scViewFrame');
+        iframe.src = url;
+    }
+
+    // 메시지를 받아 iframe 높이 조정
+    window.addEventListener("message", function(event) {
+        var iframe = document.getElementById("scViewFrame");
+        if (event.data && typeof event.data === "object" && event.data.type === "resize") {
+            iframe.style.height = event.data.height + "px";
+        }
+    }, false);
+-->
+</script>
+
+<style>
+    /* iframe 반응형 스타일 */
+    #sc_view_wrapper {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #scViewFrame {
+        width: 100%;
+        min-height: 600px; /* 기본 높이 설정 */
+        border: none;
+    }
+</style>
+
+
+</div>
+<script>
+$(document).ready(function() {
+    let pressed = false;
+    let startX, startWidth, column, table, scList, colIndex;
+
+    // 모든 th 요소에 resize-handle 추가
+    $("#salesTable thead th").each(function(index) {
+        if ($(this).find(".resize-handle").length === 0) {
+            $(this).append('<div class="resize-handle"></div>');
+        }
+    });
+
+    $(".resize-handle").mousedown(function(e) {
+        pressed = true;
+        startX = e.pageX;
+        column = $(this).parent();
+        startWidth = column.outerWidth();
+        colIndex = column.index(); // 해당 컬럼의 인덱스 찾기
+        table = $("#salesTable");
+        scList = $("#sc_list");
+
+        let colgroup = $("#salesTable colgroup col").eq(colIndex); // 해당하는 <col> 태그 선택
+
+        $(document).mousemove(function(e) {
+            if (pressed) {
+                let newWidth = startWidth + (e.pageX - startX);
+                if (newWidth > 50) { // 최소 너비 제한
+                    column.css("width", newWidth + "px");
+                    colgroup.css("width", newWidth + "px"); // <col>의 width도 변경
+                }
+
+                // 테이블 크기 자동 확장
+                let tableWidth = table.outerWidth();
+                let parentWidth = scList.width();
+
+                if (tableWidth > parentWidth) {
+                    scList.css("overflow-x", "auto"); // 부모 div에 가로 스크롤 추가
+                    table.css("width", tableWidth + "px"); // 테이블 확장
+                } else {
+                    table.css("width", "100%");
+                }
+            }
+        });
+
+        $(document).mouseup(function() {
+            pressed = false;
+            $(document).off("mousemove");
+            $(document).off("mouseup");
+        });
+    });
+});
+
+
+</script>
+
+
+<script>
+<!--
+function openPopUp(event) {
+    event.preventDefault(); // 기본 동작(폼 제출) 방지
+
+    let url = "qna_regist.html"; // 팝업으로 실행할 페이지 (경로 확인 필요)
+    let popupName = "qnaRegistPopup"; // 팝업 창 이름 (중복 방지)
+    let width = 800;
+    let height = 620;
+
+    // 화면 중앙 정렬 계산
+    let left = (screen.width / 2) - (width / 2);
+    let top = 100;
+
+    // 팝업 창 열기
+    let popupWindow = window.open(url, popupName, `width=${width}, height=${height}, top=${top}, left=${left}, resizable=yes, scrollbars=yes`);
+
+    // 팝업 차단 방지 및 포커스
+    if (popupWindow) {
+        popupWindow.focus();
+    } else {
+        alert("팝업이 차단되었습니다. 팝업 차단을 해제해주세요.");
+    }
+}
+//-->
+</script>
+<script type="text/javascript">
+<!--
+function qnaReadBOX(ref) {
+        var window_left = (screen.width-640)/2;
+        var window_top = (screen.height-480)/2;
+        window.open(ref,"scReadWin",'width=900,height=720,scrollbars=yes,status=yes,top=50,left=' + window_left +'');
+}
+function qnaModBOX(ref) {
+        var window_left = (screen.width-640)/2;
+        var window_top = (screen.height-480)/2;
+        window.open(ref,"scReadWin",'width=900,height=720,scrollbars=yes,status=yes,top=50,left=' + window_left +'');
+}
+//-->
+</script>
+
+<script>
+function sendHeight() {
+    let height = document.documentElement.scrollHeight;
+    parent.postMessage(height, "*");
+}
+
+window.onload = function() {
+    // 부모 iframe에 title 전송
+    window.parent.postMessage({ title: "개발요구사항" }, "*");
+    
+    // iframe 높이 조정
+    sendHeight();
+    window.onresize = sendHeight;
+};
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<link type="text/css" rel="stylesheet" href="css/style.css" />
+<link type="text/css" rel="stylesheet" href="css/inner_style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/pretendard.css">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@300..800&family=Bebas+Neue&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Noto+Sans+KR:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/earlyaccess/nanumgothic.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+<!-- jQuery UI Timepicker Addon 추가 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.js"></script>
+<script>
+$(function() {
+    $("#datepicker1, #datepicker2").datepicker({
+        dateFormat: 'yy-mm-dd',
+        controlType: 'select', // 드롭다운으로 시간 선택
+        oneLine: true, // 한 줄로 표시
+        prevText: '이전 달',
+        nextText: '다음 달',
+        monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+        dayNames: ['일','월','화','수','목','금','토'],
+        dayNamesShort: ['일','월','화','수','목','금','토'],
+        dayNamesMin: ['일','월','화','수','목','금','토'],
+        showMonthAfterYear: true,
+        yearSuffix: '년'
+    });
+});
+</script>
+<style>
+/* 전체 달력 크기 조절 */
+.ui-datepicker {
+    width: 180px; /* 달력 전체 크기 조절 */
+    font-size: 11px; /* 폰트 크기 조절 */
+}
+
+.ui-datepicker table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* 각 테두리에서 겹치는 부분을 제거 */
+.ui-datepicker td:first-child {
+    border-left: none !important;
+}
+
+.ui-datepicker td:last-child {
+    border-right: none !important;
+}
+
+.ui-datepicker tr:first-child td {
+    border-top: none !important;
+}
+
+.ui-datepicker tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* 날짜 칸 크기 조절 */
+.ui-datepicker table tbody tr td {
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 15px !important;
+    padding: 1 !important;
+}
+
+/* 헤더(이전/다음 버튼 영역) 크기 조절 */
+.ui-datepicker-header {
+    font-size: 11px;
+    padding: 2px 0;
+}
+/* 날짜 폰트 크기 */
+.ui-datepicker {
+    font-size: 11px;
+}
+
+/* 네비게이션(월/연도 선택) 폰트 크기 */
+.ui-datepicker-title {
+    font-size: 12px;
+}
+
+/* 요일(일~토) 폰트 크기 */
+.ui-datepicker th {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 날짜 숫자 크기 */
+.ui-datepicker td span,
+.ui-datepicker td a {
+    font-size: 11px;
+    padding: 2px;
+}
+
+</style>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+}
+</style>
+<body>
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>수정고객사 선택</title>
+<style>
+#headtitle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1B6EA3;
+    margin: 0 auto;
+    padding: 7px 0 9px 0;
+    border-bottom: 1px solid #1B6797;
+    color:#F7F7F7;
+    font-family:'Noto Sans KR',sans-serif;
+}
+ul { display: flex; width: 100%; align-items: center; padding:0; margin:0; list-style:none; }
+li.left { width:220px; font-size:18px; font-weight:700; padding:5px 0 5px 10px; }
+li.right { flex-grow:1; font-size:12px; padding:0; }
+.right { display:flex; align-items:center; gap:5px; line-height:1; justify-content:flex-start; width:auto; text-align:right; }
+.right input { vertical-align:middle; }
+.right input#company { flex-grow:1; min-width:120px; max-width:180px; border:1px solid #999; height:25px; font-size:12px; padding-left:10px; }
+.right input#btn { width:40px; font-size:12px; border:1px solid #999; height:25px; background:#fafafa; }
+.right input#btn:hover,active { border:1px solid #333; background:#444; color:#fff; }
+
+#customer_list{
+  width:95%;
+  font-size:12px;
+  border-collapse:collapse;
+  border:0 !important;
+  outline:1px solid #aaa;
+  outline-offset:-1px;
+  margin:0 auto;
+  table-layout:fixed;
+}
+#customer_list thead td { height:35px; text-align:center; border-bottom:1px solid #ccc; background-color:#ecf4ff; font-weight:700; }
+#customer_list tbody td { height:33px; border-bottom:1px solid #eee; font-weight:500; text-align:center; border-right:1px solid #ddd;}
+#customer_list tbody td:last-child { border-right:none;}
+#customer_list tbody td.left { text-align:left; padding-left:10px !important; }
+#customer_list tbody td .in_btn { font-size:12px; border:1px solid #777; padding:5px 12px 7px; background-color:#888; font-weight:normal; color:#FFF; border-radius:0px; cursor:pointer; }
+#customer_list tbody td .in_btn:hover { border:1px solid #222; background-color:#333; color:#FFF; font-size:14px; font-weight:bold; }
+#customer_list tbody tr:last-child td { border-bottom:none !important; }
+#customer_list tr.even-row { background-color:#F5F5F5; }
+#customer_list tr.odd-row { background-color:#FFFFFF; }
+#customer_list tr.customer-row:hover { background-color:#FCF8D2 !important; }
+#customer_list tbody tr.customer-row:last-of-type td { border-bottom:1px solid #bbb !important; }
+
+/* 고객사명(2열)=지역(기존220)+100 → 320px 고정, 지역=고객사명-100 → 220px 고정 */
+#customer_list col.col-no { width:50px; }
+#customer_list col.col-company { width:250px; }
+#customer_list col.col-select { width:80px; }
+#customer_list col.col-type { width:110px; }
+#customer_list col.col-region { width:auto; }
+#customer_list col.col-salesman { width:80px; }
+#customer_list thead td:nth-child(1), #customer_list tbody td:nth-child(1) { width:50px; }
+#customer_list thead td:nth-child(3), #customer_list tbody td:nth-child(3) { width:80px; }
+#customer_list thead td:nth-child(4), #customer_list tbody td:nth-child(4) { width:110px; }
+#customer_list thead td:nth-child(5), #customer_list tbody td:nth-child(2) { width:250px; }
+#customer_list thead td:nth-child(6), #customer_list tbody td:nth-child(6) { width:80px; }
+
+p.close_btn { width:100%; text-align:right; padding-right:10px; margin:0 !important;}
+p.close_btn button { font-size:12px; border:1px solid #444; margin:5px 0px 8px; padding:5px 10px; background-color:#555; color:#FFF; border-radius:2px; cursor:pointer; }
+p.close_btn button:hover,active { border:1px solid #222; background-color:#444444; color:#fff; }
+
+.pagination { width:95%; margin:12px auto 0; display:flex; justify-content:center; align-items:center; gap:6px; font-size:12px; }
+.pagination a, .pagination span {
+    display:inline-block; padding:6px 8px 8px; border:1px solid #bbb; background:#fafafa; color:#333; text-decoration:none;
+}
+.pagination a:hover { background:#444; color:#fff; border-color:#333; }
+.pagination .current { background:#1B6EA3; color:#fff; border-color:#1B6797; font-weight:bold; }
+.pagination .disabled { color:#666; background:#f3f3f3; border-color:#CCC; }
+.pagination .info {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    padding: 0;
+    color: #666;
+    display: flex;
+    align-items: center;
+}
+a.comp_regist_yes {
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    font-weight:700;
+    color:#dd3300;
+    text-decoration:underline;
+    text-underline-offset:4px;
+    text-decoration-thickness:2px;
+    text-decoration-color:#dd3300;
+    cursor:pointer;
+}
+a.comp_regist_yes:hover { color:#aa1100; }
+.exact-miss-notice {
+    width:95%;
+    margin:30px auto 30px;
+    text-align:center;
+    font-size:13px;
+    color:#333;
+    padding:0;
+    border:none;
+    background:transparent;
+}
+.exact-miss-notice .kw { color:#0076bd; font-weight:700; }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<form name="form1" action="company_relink_pick.html" method="get" style="margin:3px;">
+<input type="hidden" name="from" value="self" />
+<input type="hidden" name="exclude" value="0" />
+<div id="headtitle">
+    <ul>
+        <li class="left">수정고객사 선택</li>
+        <li class="right">
+            <input type="hidden" name="list" value="M" />
+            내고객
+            <input type="radio" name="list" value="M"  checked onchange="this.form.submit();"  disabled="disabled" />
+            &nbsp;&nbsp;
+            <input type="text" name="company" id="company" autocomplete="off" placeholder="고객사명" value="" />
+            <input type="submit" id="btn" value="검색" />
+        </li>
+    </ul>
+</div>
+</form>
+
+<p class="close_btn">
+    <button type="button" onClick="window.close();">X 창닫기</button>
+</p>
+
+<table id="customer_list" border="0" cellpadding="0" cellspacing="0" style="border-bottom:1px solid #bbb !important">
+    <colgroup>
+        <col class="col-no" />
+        <col class="col-company" />
+        <col class="col-select" />
+        <col class="col-type" />
+        <col class="col-region" />
+        <col class="col-salesman" />
+    </colgroup>
+    <thead>
+        <tr>
+            <td>번호</td>
+            <td>고객사명</td>
+            <td>선택</td>
+            <td>고객사타입</td>
+            <td>지역</td>
+            <td>영업대표</td>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td colspan="6" style="height:50px;border-bottom:none;text-align:center;">
+                                고객사정보가 없습니다.
+                            </td>
+        </tr>
+    </tbody>
+</table>
+
+
+<br><br>
+
+<script>
+function openCompRegist(url) {
+    var width = 1100;
+    var height = 720;
+    var left = (screen.width / 2) - (width / 2);
+    var top = 100;
+    var popupWindow = window.open(
+        url,
+        "compRegistPopup",
+        "width=" + width + ",height=" + height + ",top=" + top + ",left=" + left + ",resizable=yes,scrollbars=yes"
+    );
+    if (popupWindow) {
+        popupWindow.focus();
+    } else {
+        alert("팝업이 차단되었습니다. 팝업 허용을 설정해주세요.");
+    }
+}
+
+// "선택" 버튼 클릭 시 부모창(company_view.php)에 선택값 입력
+document.addEventListener("DOMContentLoaded", function() {
+    var buttons = document.querySelectorAll(".in_btn");
+    for (var j = 0; j < buttons.length; j++) {
+        buttons[j].addEventListener("click", function() {
+            var num = this.getAttribute("data-num");
+            var company = this.getAttribute("data-company");
+            var salesman = this.getAttribute("data-salesman") || "";
+
+            if (window.opener && !window.opener.closed) {
+                var doc = window.opener.document;
+                var numEl = doc.getElementById("target_num");
+                var nameEl = doc.getElementById("target_company_name");
+                var smEl = doc.getElementById("target_salesman");
+                if (numEl) numEl.value = num;
+                if (nameEl) nameEl.value = company;
+                if (smEl) smEl.value = salesman;
+                window.close();
+            } else {
+                alert("부모 창이 없습니다.");
+            }
+        }, false);
+    }
+}, false);
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<style>
+#tbl td { padding-left:10px; }
+</style>
+            	  <table id="tbl" width="1050px" border="0" cellpadding="0" cellspacing="0" style="margin-left:10px">
+         		    <tr><td colspan="2" height="20"></td></tr>
+         		    <tr><td style="font-family:'Noto Sans KR',sans-serif; font-size:18px;font-weight:bold">셋팅요청서 내용보기</td>
+                        <td style="text-align:right">
+                                                    </td>
+                        </tr>
+         		    <tr><td height="20" colspan="2"></td></tr>
+<style>
+#wform_tbl { width:100%; border:1px solid #555;}
+#wform_tbl thead th.thead_title { height:50px; background-color:#EBEBEB; text-align:center; color:#444; font-family:'Noto Sans KR',sans-serif; font-size:20px; border-bottom:1px solid #888; border-right:none; }
+#wform_tbl thead th { height:50px; text-align:center; color:#666; border-right:1px solid #999; border-bottom:1px solid #999; font-size:12px;  }
+#wform_tbl thead th:nth-of-type(2) { height:50px; text-align:center; color:#666; border-bottom:1px solid #999; border-left:1px solid #999; }
+#wform_tbl thead td { height:50px; text-align:left; color:#126acd !important; border-bottom:1px solid #999; font-size:12px; font-weight:bold; }
+#wform_tbl thead td:nth-of-type(2) { height:50px; text-align:left; color:#000; border-right:none; border-bottom:1px solid #999; }
+#wform_tbl tbody th { height:40px; text-align:center; color:#555; border-right:1px solid #999; border-bottom:1px solid #999; font-size:12px;}
+#wform_tbl thead td { padding-left: 10px; background-color:#FFF; color:#666; border-bottom:1px solid #999; font-size:12px;}
+#wform_tbl tbody td { padding-left: 10px; background-color:#FFF; color:#000; border-bottom:1px solid #999; font-size:12px; line-height:1.7;}
+#wform_tbl td input { padding-left: 10px; height:23px; border:1px solid #ABABAB; background-color:#F5F5F5; font-size:12px; font-weight:bold; color:#000 !important; }
+#wform_tbl td input.inp_80 { width:80px; }
+#wform_tbl td input.inp_200 { width:200px; }
+#wform_tbl td select.sel { height:26px; border:1px solid #999;}
+.date_style { width:80px; height:26px; border:1px solid #888;  }
+.send_style { width:150px; height:26px; border:1px solid #888;  }
+#wform_tbl tbody th.setdevice { font-family:'Noto Sans KR',sans-serif; font-size:17px; color:#333 !important; border-bottom:1px solid #999; font-weight:bold;border-right:none; }
+#wform_tbl tfoot th.engineerinfo { font-family:'Noto Sans KR',sans-serif; font-size:16px; border-bottom:1px solid #bbb; border-top:2px solid #7a5110; border-right:2px solid #7a5110 !important; font-weight:bold;border-right:none; font-size:18px;  height:40px; }
+#wform_tbl tbody td #detail_desc { border:1px solid #bbb; width:720px; height:100px; color:#000; font-size:14px; font-weight:bold;  }
+#wform_tbl tbody td #file1 { border:none; font-size:13px;  }
+textarea { border:1px solid #888; padding:10px; color:#000; font-size:12px; font-family:'malgun gothic','dotum'; }
+.file1 { font-size:12px; }
+#wform_tbl tfoot th { height:40px; text-align:center; color:#666; border-left:2px solid #7a5110; border-right:1px solid #999; border-bottom:1px solid #999; font-size:13px; }
+#wform_tbl tfoot td { font-size:13px; font-weight: bold; color: #267ad9; border-bottom:1px solid #999; }
+</style>
+      			    <form method='post' name='bbsForm' action='#' enctype='multipart/form-data'>
+         		    <tr><td width="100%" colspan="2">
+           			<table id="wform_tbl" border="0" cellspacing="0" cellpadding="0">
+				    <colgroup>
+					<col width="115px"></col>
+					<col width="400px"></col>
+					<col width="115px"></col>
+					<col width="400px"></col>
+				    </colgroup>
+				    <thead> 
+					<tr><th colspan="4" class="thead_title">셋 팅 요 청 서 / Setting Request</th></tr>
+					<tr>
+						<th style="width:115px !important">명세서 번호</th>
+						<td>2026/12/09-2</td>
+						<th  style="width:115px !important">셋팅요청자</th>
+						<td>박카진</td>
+					</tr>
+					<tr>
+						<th>고객사</th>
+						<td>(주)샘플기업003</td>
+                                                <th>납품형태</th>
+						<td>영업담당자 직배송</td>
+					</tr>
+					<tr>
+						<th>셋팅완료요청일자</th>
+						<td></td>
+						<th>납품일자</th>
+						<td>2026-12-16</td>
+					</tr>
+					<tr>
+						<th>등록일</th>
+						<td>2026-12-07 17:58:57</td>
+						<th>등록자</th>
+						<td>박카진</td>
+					</tr>
+				    </thead>
+				    <tbody>	
+            				<tr height="30" style="background:#d8f5fe">
+               					<th colspan="4" class="setdevice"> 셋팅장비 및 셋팅요청 정보</th>
+					</tr>
+					<tr>
+						<th>장비종류</th>
+						<td>서버</td>
+						<th style="border-left:1px solid #aaa">장비수량</th>
+						<td>1대</td>
+					</tr>
+					<tr>
+						<th>기본사양</th>
+						<td colspan="3" style="padding:10px"><p>HPE DL380 G11&nbsp;</p><p>4514Y / 32GB / 480GB SSD * 4</p></td>
+					</tr>
+					<tr>
+						<th>셋팅요청정보</th>
+						<td colspan="3" style="padding:10px;">(1)OS(운영체제)<br>록키리눅스 8.10<br>(2)메모리(추가/교체)<br>(3)HDD/SSD(추가/교체)<br>(4)RAID<br>480GB * 2 - RAID1 / 480GB * 2 - RAID1<br>(5)기타<br>펌웨어 최신으로 업그레이드<br></td>
+					</tr>
+					<tr height="30">
+						<th> 첨부 (견적서)</th>
+						<td colspan="3" style="padding:10px;line-height:2.0">
+							화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면<br>
+													파일보기 : <a href="#" class="file1">실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니</a>
+												</td>
+              			    	</tr>
+					<tr>
+						<th>셋팅정보 수정요청</th>
+						<td colspan="3" style="padding:10px"></td>
+					</tr>
+					<tr>
+						<th>셋팅수정요청내용</th>
+						<td colspan="3" style="padding:10px"></td>
+				    </tbody>
+				    <tfoot>	
+            				<tr height="30" style="background:#ffecce;">
+               					<th colspan="4" class="engineerinfo">셋팅작업 내용 </th>
+					</tr>
+					<tr>
+						<th>진행단계</th>
+						<td>접수 </td>
+						<th style="border-left:1px solid #999;">수정가능여부</th>
+						<td style="border-right:2px solid #7a5110">가능</td>
+					</tr>
+					<tr>
+						<th>셋팅시작일시</th>
+						<td></td>
+						<th style="border-left:1px solid #999;">셋팅작업자</th>
+						<td style="border-right:2px solid #7a5110"></td>
+					</tr>
+					<tr>
+						<th style="border-bottom:2px solid #7a5110">셋팅작업자 메모</th>
+						<td colspan="3" style="padding:10px;border-right:2px solid #7a5110;border-bottom:2px solid #7a5110"></td>
+					</tr>
+				    </tfoot>
+           			</table>
+          			</td>
+        		   </tr>
+        		   <tr>
+          			<td height="60" colspan="2" valign="bottom" align="center">
+                			<a href="javascript:window.close()"><img border="0" src="image/btn/btn_winclose.gif"></a>
+					&nbsp; &nbsp; 
+             				<a href="setask_mod.html?ixno=3748"><img border="0" src="image/btn/btn_setaskmod.gif"></a>
+
+					&nbsp; &nbsp; 
+             				<a href="#"><img border="0" src="image/btn/btn_setting_update.gif"></a>
+          			</td>
+        		   </tr>
+       			   </form>
+         		    <tr><td height="30" colspan="2"></td></tr>
+         </table>
+</body>
+</html>

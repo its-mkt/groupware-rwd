@@ -1,0 +1,138 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head><!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>전자결재라인 등록</title>
+<link type="text/css" rel="stylesheet" href="../its2/include/css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="../its2/include/js/lib/jquery.min.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" media="all" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://code.jquery.com/ui/1.8.18/jquery-ui.min.js" type="text/javascript"></script>
+<script>
+<!--
+$(function() {
+        $( "#datepicker1, #datepicker2" ).datepicker({
+                dateFormat: 'yy-mm-dd',
+                prevText: '이전 달',
+                nextText: '다음 달',
+                monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                dayNames: ['일','월','화','수','목','금','토'],
+                dayNamesShort: ['일','월','화','수','목','금','토'],
+                dayNamesMin: ['일','월','화','수','목','금','토'],
+                showMonthAfterYear: true,
+                yearSuffix: '년'
+        });
+});
+//-->
+</script>
+<style type="text/css">
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url(https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css);
+@import url(https://cdn.rawgit.com/moonspam/NanumSquare/master/nanumsquare.css);
+@import url(//spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css);
+
+div#cond { width:760px; margin:0 auto 20px; clear:both; overflow:hidden; }
+div#cond input.inp_80 { width:80px; }
+div#cond { font-family:'NanumSquare',sans-serif; font-size:12px; }
+#cond input.inp_100 { width:100px; height:26px; border:1px solid #bbb; text-align:center; }
+#cond input#submit { width:60px; height:26px; border:1px solid #000; background-color:#333; color:#eee; text-align:center; font-size:12px; }
+#cond input#submit:hover,active { border:1px solid #0076bd; background-color:#0076bd; color:#fff; font-weight:bold; }
+p#title { width:100%; text-align:center; margin:30px auto; font-size:26px; font-weight:bold; color:#333; }
+table#set_tbl { width:760px; margin:0 auto; font-family:'nanumSqaure',sans-serif; background-color:#FFF; font-size:13px; border:1px solid #bbb;}
+table#set_tbl thead td { background-color:#FFF; font-size:13px; background-color:#F0F0F0; }
+table#set_tbl tbody td { background-color:#FFF !important; height:40px; border-top:1px solid #ddd; }
+table#set_tbl tfoot td { height:40px; font-weight:bold; border-top:1px solid #bbb; background-color:#ffff00;}
+</style>
+<body>
+		<p id="title">셋팅통계검색</p>
+		<div id="cond">
+			<ul><li>
+			<form name="form1" action="setanal_weekly.html" method="post">
+			시작일자 : <input type="text" id="datepicker1" name="s_date" class="inp_100" value="2026-12-01"> &nbsp; 
+			종료일자 : <input type="text" id="datepicker2" name="e_date" class="inp_100" value="2026-12-08">
+			<input type="submit" id="submit" value="검색">
+			</form>
+			</li></ul>
+		</div>
+               <table id="set_tbl" border="0" cellspacing="0" cellpadding="0">
+                       <colgroup>
+                                <col width="220px"></col>
+                                <col width="120px"></col>
+                                <col width="120px"></col>
+                                <col />
+                        </colgroup>
+                        <thead>
+                            <tr align="center" style='background:#def2ff' height="40">
+                                <td><b>카테고리</b></td>
+                                <td><b>건수</b></td>
+                                <td><b>대수</b></td>
+                                <td><b>비고</b></td>
+                            </tr>
+                        </thead>
+			<tbody>
+                                        <tr>
+                                                <td align="center" style="color:#666">NAS</td>
+                                                <td align="center" style="color:#666">3</td>
+                                                <td align="center" style="color:#666">4</td>
+                                                <td align="left" style="color:#666;padding-left:10px;"></td>
+                                        </tr>
+                                        <tr>
+                                                <td align="center" style="color:#666">노트북 PC</td>
+                                                <td align="center" style="color:#666">6</td>
+                                                <td align="center" style="color:#666">14</td>
+                                                <td align="left" style="color:#666;padding-left:10px;"></td>
+                                        </tr>
+                                        <tr>
+                                                <td align="center" style="color:#666">노트북 워크스테이션</td>
+                                                <td align="center" style="color:#666">1</td>
+                                                <td align="center" style="color:#666">1</td>
+                                                <td align="left" style="color:#666;padding-left:10px;"></td>
+                                        </tr>
+                                        <tr>
+                                                <td align="center" style="color:#666">데스크탑 PC</td>
+                                                <td align="center" style="color:#666">12</td>
+                                                <td align="center" style="color:#666">21</td>
+                                                <td align="left" style="color:#666;padding-left:10px;"></td>
+                                        </tr>
+                                        <tr>
+                                                <td align="center" style="color:#666">데스크탑 워크스테이션</td>
+                                                <td align="center" style="color:#666">12</td>
+                                                <td align="center" style="color:#666">20</td>
+                                                <td align="left" style="color:#666;padding-left:10px;"></td>
+                                        </tr>
+                                        <tr>
+                                                <td align="center" style="color:#666">서버</td>
+                                                <td align="center" style="color:#666">9</td>
+                                                <td align="center" style="color:#666">18</td>
+                                                <td align="left" style="color:#666;padding-left:10px;"></td>
+                                        </tr>
+			</tbody>
+			<tfoot>
+                                        <tr>
+                                                <td align="center" style="color:#666">계</td>
+                                                <td align="center" style="color:#666">43</td>
+                                                <td align="center" style="color:#666">78</td>
+                                                <td align="left" style="color:#666;padding-left:10px;"></td>
+                                        </tr>
+			</tfoot>
+</body>
+</html>

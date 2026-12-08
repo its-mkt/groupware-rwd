@@ -1,0 +1,176 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="img/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>키워드광고 보고서</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function commonWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"YunchaWin",'width=800,height=600,scrollbars=yes,status=no,top=50,left=' + window_left + '');
+}
+//-->
+</script>
+
+<style>
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+
+
+
+
+<style>
+#page_wrap { width:97%; margin:20px auto; font-family:'Noto Sans KR',sans-serif;}
+#list_tbl { width:100%; table-layout:fixed; border-right:0px solid #bbb; color:#444; }
+#main_title { text-align:center;margin:25px 0px 20px;}
+#list_tbl thead th { height:50px; border-top:2px solid #0076bd; border-bottom:1px solid #bbb; border-left:1px solid #ccc; background:#f0f0f0;}
+#list_tbl thead th:last-child { border-right:1px solid #ccc;}
+#list_tbl tbody td { height:45px; border-bottom:1px solid #ddd; border-left:1px solid #ddd; text-align:center;}
+#list_tbl tbody td.left { text-align:left; padding-left:10px;}
+#list_tbl tbody td.right { text-align:right; padding-right:10px;}
+#list_tbl tbody td:last-child { border-right:1px solid #ccc}
+#list_tbl tbody td.fontcolor { color:#0076bd;}
+#list_tbl tbody td a.under { color:#0076bd; }
+#list_tbl tbody td a.under:hover,active { color:#000; text-decoration:underline; text-underline-position: under; }
+#list_tbl tfoot td { border:none; padding:20px 0px 20px;}
+select.sel { padding:5px; border:1px solid #bbb; }
+</style>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function commonWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"QuotWin",'width=900,height=600,scrollbars=yes,status=no,top=50,left=' + window_left + '');
+}
+//-->
+</script>
+<body>
+<div id="page_wrap">
+<p id="main_title"><a href="quotinfo_list.html"><img src="img/quotinfo_main_title.png" border="0"></a></p>
+<div style="overflow:hidden;margin-bottom:9px">
+	<ul>
+		<li style="width:40%;text-align:left;float:left;font-size:13px">
+			<a href="javascript:commonWindow('./keymanager_change.php');"><img src="img/btn_keymanager_change.gif" border="0"></a> &nbsp;
+			<a href="keyword_clicklist.html?manager=&s_date=2026.12.01&e_date=2026.12.07"><img src="img/keyword_clicklist_title.gif" border="0"></a> &nbsp;
+			<a href="category_analysis.html?s_date=2026.12.01&e_date=2026.12.07"><img src="img/btn_cate_anal.png" border="0"></a> &nbsp;
+		</li>
+		<li style="width:60%;text-align:right;float:right">
+
+        <form name="frm" id="frm" enctype="multipart/form-data" method="get">
+
+        <select class="sel" name="s_y" id="s_y">
+                        <option value="2026" selected>2026</option>
+<option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026'>2026</option>        </select>
+        <select class="sel" name="s_m" id="s_m">
+                        <option value="12" selected>12</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option>        </select>
+        <select class="sel" name="s_d" id="s_d">
+                        <option value="01" selected>01</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option><option value='24'>24</option><option value='25'>25</option><option value='26'>26</option><option value='27'>27</option><option value='28'>28</option><option value='29'>29</option><option value='30'>30</option><option value='31'>31</option>        </select>
+
+~
+
+        <select class="sel" name="e_y" id="e_y">
+                        <option value="2026" selected>2026</option>
+<option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026'>2026</option>        </select>
+        <select class="sel" name="e_m" id="e_m">
+                        <option value="12" selected>12</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option>        </select>
+        <select class="sel" name="e_d" id="e_d">
+                        <option value="07" selected>07</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option><option value='24'>24</option><option value='25'>25</option><option value='26'>26</option><option value='27'>27</option><option value='28'>28</option><option value='29'>29</option><option value='30'>30</option><option value='31'>31</option>        </select> &nbsp;
+
+        <select name="manager" class="sel" style="font-size:9pt" onChange="this.form.submit();">
+                      <option value="">관리부서</option>
+        <option value=''></option><option value='Data Science팀'>Data Science팀</option><option value='S/W사업부'>S/W사업부</option><option value='기술지원본부'>기술지원본부</option><option value='기술지원팀'>기술지원팀</option><option value='영업기획부'>영업기획부</option><option value='영업지원팀'>영업지원팀</option><option value='온라인사업팀'>온라인사업팀</option>        </select> &nbsp;
+
+
+        <input type="image" src="img/btn_search.png" alt="submit">
+
+		&nbsp; &nbsp; &nbsp;
+
+		<a href="javascript:commonWindow('./quotinfo_regist.php');"><img src="img/btn_quotinfo_reg.png" border="0"></a>
+        </form>
+		</li>
+	</ul>
+</div>
+<table id="list_tbl" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="60px" />
+		<col width="100px" />
+		<col width="110px" />
+		<col width="70px" />
+		<col width="140px" />
+		<col width="80px" />
+		<col />
+		<col width="180px" />
+		<col width="80px" />
+		<col width="100px" />
+		<col width="80px" />
+	</colgroup>
+	<thead>
+	   <tr>
+		<th>순번</th>
+		<th>견적요청일</th>
+		<th>문의방법</th>
+		<th>요청자</th>
+		<th>품목분류</th>
+		<th>검색사이트</th>
+		<th>검색키워드</th>
+		<th>키워드 소속 그룹명</th>
+		<th>키워드 랭킹</th>
+		<th>키워드 관리부서</th>
+		<th>비고</th>
+	   </tr>
+	</thead>
+	<tbody>
+
+		<tr>
+			<td colspan='11' height='40px' align='center'>등록된 견적요청건이 없습니다.</td>
+		</tr>
+			</tbody>
+	<tfoot>
+
+                   <tr>  <!-- 헤드 제목 컬럼 임 -->
+                     <td colspan="10">
+                             <div align="center">
+                             </div>
+                     </td>
+                   </tr>
+
+
+
+	</tfoot>
+</table>
+<div style="clear:both;width:100%;text-align:center;overflow:hidden;margin:20px 0px 30px;padding-bottom:50px">
+				<a href="javascript:history.go(-1);"><img src="img/btn_beforepage.png" border="0"></a> &nbsp; &nbsp;
+				<a href="javascript:window.close();"><img src="img/btn_winclosesmall.png" border="0"></a>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,731 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>New CRM</title>
+<link type="text/css" rel="stylesheet" href="css/inner_style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" />
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<script>
+<!--
+$(function() {
+    $("#datepicker1, #datepicker2, #datepicker3").datepicker({
+        dateFormat: "yyyy-mm-dd",
+        dayNamesMin: ["일", "월", "화", "수", "목", "금", "토"], // 한글 한 글자 요일 설정
+        monthNames: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"], // 월 이름
+        showMonthAfterYear: true, // "2024년 3월" 형태로 표시
+        yearSuffix: "년", // 년도 뒤에 "년" 붙이기
+        beforeShow: function(input, inst) {
+            setTimeout(function() {
+                inst.dpDiv.css({
+                    "font-size": "11px",
+                    "width": "180px",
+                    "left": (inst.dpDiv.offset().left - 10) + "px"
+                });
+            }, 0);
+        },
+        onSelect: function() {
+            var daysOfWeek = ["일", "월", "화", "수", "목", "금", "토"];
+            var date = $(this).datepicker("getDate");
+
+            var year = date.getFullYear(); // '2025' 형식
+            var month = (date.getMonth() + 1).toString().padStart(2, '0');
+            var day = date.getDate().toString().padStart(2, '0');
+            var dayName = daysOfWeek[date.getDay()]; // 한글 한 글자 요일
+
+            var formattedDate = year + "-" + month + "-" + day;
+            $(this).val(formattedDate);
+        }
+    });
+});
+
+-->
+</script>
+<style>
+/* 전체 달력 크기 조절 */
+.ui-datepicker {
+    width: 260px; /* 달력 전체 크기 조절 */
+    font-size: 11px; /* 폰트 크기 조절 */
+}
+
+.ui-datepicker table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* 각 테두리에서 겹치는 부분을 제거 */
+.ui-datepicker td:first-child {
+    border-left: none !important;
+}
+
+.ui-datepicker td:last-child {
+    border-right: none !important;
+}
+
+.ui-datepicker tr:first-child td {
+    border-top: none !important;
+}
+
+.ui-datepicker tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* 날짜 칸 크기 조절 */
+.ui-datepicker table tbody tr td {
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 15px !important;
+    padding: 1 !important;
+}
+
+/* 헤더(이전/다음 버튼 영역) 크기 조절 */
+.ui-datepicker-header {
+    font-size: 11px;
+    padding: 2px 0;
+}
+/* 날짜 폰트 크기 */
+.ui-datepicker {
+    font-size: 11px;
+}
+
+/* 네비게이션(월/연도 선택) 폰트 크기 */
+.ui-datepicker-title {
+    font-size: 12px;
+}
+
+/* 요일(일~토) 폰트 크기 */
+.ui-datepicker th {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 날짜 숫자 크기 */
+.ui-datepicker td span,
+.ui-datepicker td a {
+    font-size: 11px;
+    padding: 2px;
+}
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', '맑은 고딕', Dotum, '돋움', sans-serif;
+}
+
+#side-menu { transform: translateX(-100%); transition: transform .25s; }
+#side-menu.is-open { transform: translateX(0); }
+
+#content { margin-left: 0; transition: margin-left .25s; }
+#content.is-shifted { margin-left: 200px; }
+
+
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+
+
+
+<script type="text/javascript">
+/** side.php localStorage: 새로고침 후에도 환경설정·품목그룹관리 선택 유지 */
+function syncSideMenuStorage(c) {
+  var listUrl = 'code_cate.html?cate=' + encodeURIComponent(c);
+  var payload = { url: listUrl, title: '품목그룹관리', type: 'dd' };
+  try {
+    var saved = localStorage.getItem('lastSelectedMenu');
+    if (saved) {
+      var parsed = JSON.parse(saved);
+      if (parsed && parsed.type === 'dd' && typeof parsed.index === 'number') {
+        payload.index = parsed.index;
+      }
+    }
+  } catch (ex) {}
+  if (typeof payload.index !== 'number') {
+    payload.index = 0;
+  }
+  try {
+    localStorage.setItem('lastSelectedMenu', JSON.stringify(payload));
+  } catch (ex2) {}
+}
+
+function goCateTab(c) {
+  syncSideMenuStorage(c);
+  location.href = 'code_cate.html?cate=' + encodeURIComponent(c);
+}
+
+function toggleCodeCateSort() {
+  var c = 'cate1';
+  var cur = 'code';
+  var next = (cur === 'wdate') ? 'code' : 'wdate';
+  var url = 'code_cate.html?cate=' + encodeURIComponent(c);
+  if (next === 'wdate') {
+    url += '&sort=wdate';
+  }
+  location.href = url;
+}
+
+function openCodeCateRegist() {
+  var c = 'cate1';
+  var w = 800;
+  var h = 600;
+  var left = (screen.width - w) / 2;
+  var top = (screen.height - h) / 2;
+  window.open(
+    'code_cate_regist.html?cate=' + encodeURIComponent(c),
+    'CodeCateRegist',
+    'width=' + w + ',height=' + h + ',scrollbars=yes,status=no,top=' + top + ',left=' + left
+  );
+}
+
+function openCodeCateMod(ixno) {
+  var w = 800;
+  var h = 600;
+  var left = (screen.width - w) / 2;
+  var top = (screen.height - h) / 2;
+  window.open(
+    'cate_code_mod.html?ixno=' + encodeURIComponent(ixno),
+    'CodeCateMod',
+    'width=' + w + ',height=' + h + ',scrollbars=yes,status=no,top=' + top + ',left=' + left
+  );
+}
+
+/** Ctrl+R / F5: 브라우저 전체가 아니라 현재 탭 목록만(iframe) 새로고침 */
+function reloadCodeCateList() {
+  var c = 'cate1';
+  var sort = 'code';
+  syncSideMenuStorage(c);
+  var listUrl = 'code_cate.html?cate=' + encodeURIComponent(c);
+  if (sort === 'wdate') {
+    listUrl += '&sort=wdate';
+  }
+  if (window.parent && window.parent !== window) {
+    try {
+      var frame = parent.document.getElementById('content-frame');
+      if (frame) {
+        frame.src = listUrl;
+        return;
+      }
+    } catch (ex) {}
+  }
+  var localUrl = 'code_cate.html?cate=' + encodeURIComponent(c);
+  if (sort === 'wdate') {
+    localUrl += '&sort=wdate';
+  }
+  location.replace(localUrl);
+}
+
+document.addEventListener('keydown', function (e) {
+  var key = e.keyCode || e.which;
+  var isReload = (key === 116) || (e.ctrlKey && (key === 82 || key === 114));
+  if (!isReload) return;
+  e.preventDefault();
+  reloadCodeCateList();
+}, false);
+
+syncSideMenuStorage('cate1');
+
+try {
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ title: '품목그룹관리' }, '*');
+  }
+} catch (ex) {}
+</script>
+<style type="text/css">
+#code_cate_wrap {
+  margin: 0 0 0 20px;
+  padding: 0 10px 30px;
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+  font-size: 12px;
+}
+#code_cate_wrap .page-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #333;
+  margin: 10px 0 16px;
+}
+.tabs-wrap { margin-bottom: 22px; }
+.tabs { display: inline-flex; flex-wrap: nowrap; padding: 8px 0 0 3px; }
+.tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 34px;
+  font-size: 13px;
+  background: #F0F0F0;
+  color: #555;
+  border: 1px solid #BBBBBB;
+  border-right: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+.tabs .tab-btn:first-child { margin-left: 5px; border-left: 1px solid #c9ced4; }
+.tabs .tab-btn:last-child { border-right: 1px solid #c9ced4; }
+.tab-btn:hover,
+.tab-btn.active {
+  background: #1B6EA3;
+  color: #fff;
+  border-color: #1A6697;
+  font-weight: 600;
+}
+.tabs .tab-btn:last-child:hover,
+.tabs .tab-btn:last-child.active { border-right: 1px solid #075f96; }
+
+.table-toolbar {
+  width: 800px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.table-toolbar .tab-current {
+  float: left;
+  line-height: 32px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1B6EA3;
+  padding-left: 4px;
+  text-align: left;
+}
+.table-toolbar .btn-reg {
+  float: right;
+  padding: 7px 14px;
+  border: 1px solid #888;
+  background: #f5f5f5;
+  color: #333;
+  font-size: 12px;
+  cursor: pointer;
+}
+.table-toolbar .btn-reg:hover {
+  background: #1B6EA3;
+  border-color: #1A6697;
+  color: #fff;
+  font-weight: bold;
+}
+
+#code_cate_table {
+  width: 800px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+#code_cate_table thead th.col-wdate,
+#code_cate_table tbody td.col-wdate {
+  font-family: 'Lato', sans-serif;
+  text-align: center;
+}
+#code_cate_table thead th.col-wdate-sortable {
+  cursor: pointer;
+  user-select: none;
+}
+#code_cate_table thead th.col-wdate-sortable:hover {
+  background: #e4e4e4;
+}
+#code_cate_table thead th {
+  height: 34px;
+  background: #F0F0F0;
+  border: 1px solid #DDD;
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+  text-align: center;
+}
+#code_cate_table tbody td {
+  height: 32px;
+  border: 1px solid #DDD;
+  font-size: 12px;
+  color: #333;
+  text-align: center;
+  padding: 4px 8px;
+}
+#code_cate_wrap #code_cate_table thead th.col-cate,
+#code_cate_wrap #code_cate_table tbody td.col-cate {
+  text-align: left !important;
+  padding: 4px 8px !important;
+}
+#code_cate_wrap #code_cate_table .cate-name-inner {
+  display: block;
+  padding-left: 10px;
+  box-sizing: border-box;
+}
+#code_cate_wrap #code_cate_table a.cate-link {
+  color: #1B6EA3;
+  text-decoration: none;
+  cursor: pointer;
+}
+#code_cate_wrap #code_cate_table a.cate-link:hover {
+  color: #0d4d73;
+  font-weight: 600;
+  text-decoration: none;
+}
+#code_cate_table tbody tr:hover td { background: #f7fbff; }
+#code_cate_table .empty-row td {
+  height: 80px;
+  color: #888;
+}
+</style>
+
+<div id="code_cate_wrap">
+  <div class="page-title">품목그룹관리</div>
+
+  <div class="tabs-wrap">
+    <div class="tabs">
+      <a href="javascript:goCateTab('cate1');" class="tab-btn active">cate1</a>
+      <a href="javascript:goCateTab('cate2');" class="tab-btn">cate2</a>
+      <a href="javascript:goCateTab('cate3');" class="tab-btn">cate3</a>
+    </div>
+  </div>
+
+  <div class="table-toolbar">
+    <span class="tab-current">CATE1</span>
+    <button type="button" class="btn-reg" onclick="openCodeCateRegist();">품목그룹등록</button>
+  </div>
+
+  <table id="code_cate_table" border="0" cellpadding="0" cellspacing="0">
+    <colgroup>
+      <col style="width:60px;" />
+      <col style="width:100px;" />
+      <col style="width:200px;" />
+      <col style="width:200px;" />
+      <col />
+    </colgroup>
+    <thead>
+      <tr>
+        <th>일련번호</th>
+        <th>그룹코드</th>
+        <th class="col-cate"><span class="cate-name-inner">그룹명</span></th>
+        <th class="col-wdate col-wdate-sortable" onclick="toggleCodeCateSort();" title="클릭: 등록일시 최신순 ↔ 그룹코드순">등록일시</th>
+        <th>비고</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>45</td>
+        <td>10</td>
+        <td class="col-cate"><span class="cate-name-inner">CONTROLLER</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>44</td>
+        <td>30</td>
+        <td class="col-cate"><span class="cate-name-inner">KVM</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>43</td>
+        <td>40</td>
+        <td class="col-cate"><span class="cate-name-inner">NETWORK</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>42</td>
+        <td>60</td>
+        <td class="col-cate"><span class="cate-name-inner">RACK</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>41</td>
+        <td>70</td>
+        <td class="col-cate"><span class="cate-name-inner">UPS</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>40</td>
+        <td>80</td>
+        <td class="col-cate"><span class="cate-name-inner">공유</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>39</td>
+        <td>90</td>
+        <td class="col-cate"><span class="cate-name-inner">기술지원</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>38</td>
+        <td>100</td>
+        <td class="col-cate"><span class="cate-name-inner">노트북</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>37</td>
+        <td>110</td>
+        <td class="col-cate"><span class="cate-name-inner">렌탈/리스</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>36</td>
+        <td>120</td>
+        <td class="col-cate"><span class="cate-name-inner">모니터</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>35</td>
+        <td>130</td>
+        <td class="col-cate"><span class="cate-name-inner">방화벽</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>34</td>
+        <td>140</td>
+        <td class="col-cate"><span class="cate-name-inner">배터리</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>33</td>
+        <td>150</td>
+        <td class="col-cate"><span class="cate-name-inner">X86서버</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>32</td>
+        <td>160</td>
+        <td class="col-cate"><span class="cate-name-inner">설치비</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>31</td>
+        <td>170</td>
+        <td class="col-cate"><span class="cate-name-inner">소모</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>30</td>
+        <td>180</td>
+        <td class="col-cate"><span class="cate-name-inner">소프트웨어</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>29</td>
+        <td>190</td>
+        <td class="col-cate"><span class="cate-name-inner">수리비</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>28</td>
+        <td>200</td>
+        <td class="col-cate"><span class="cate-name-inner">스토리지</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>27</td>
+        <td>210</td>
+        <td class="col-cate"><span class="cate-name-inner">배송비</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>26</td>
+        <td>220</td>
+        <td class="col-cate"><span class="cate-name-inner">워크스테이션</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>25</td>
+        <td>230</td>
+        <td class="col-cate"><span class="cate-name-inner">유지보수</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>24</td>
+        <td>240</td>
+        <td class="col-cate"><span class="cate-name-inner">주변기기</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>23</td>
+        <td>250</td>
+        <td class="col-cate"><span class="cate-name-inner">카메라</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>22</td>
+        <td>260</td>
+        <td class="col-cate"><span class="cate-name-inner">케어팩</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>21</td>
+        <td>270</td>
+        <td class="col-cate"><span class="cate-name-inner">케이블</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>20</td>
+        <td>280</td>
+        <td class="col-cate"><span class="cate-name-inner">프로젝터</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>19</td>
+        <td>290</td>
+        <td class="col-cate"><span class="cate-name-inner">프린터</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>18</td>
+        <td>300</td>
+        <td class="col-cate"><span class="cate-name-inner">ADAP</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>17</td>
+        <td>310</td>
+        <td class="col-cate"><span class="cate-name-inner">ATTENUATOR</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>16</td>
+        <td>320</td>
+        <td class="col-cate"><span class="cate-name-inner">PC</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>15</td>
+        <td>10000</td>
+        <td class="col-cate"><span class="cate-name-inner">기타</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>14</td>
+        <td>10001</td>
+        <td class="col-cate"><span class="cate-name-inner">워크스테이션(모바일)</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>13</td>
+        <td>10002</td>
+        <td class="col-cate"><span class="cate-name-inner">소프트웨어/보안솔루션</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>12</td>
+        <td>10003</td>
+        <td class="col-cate"><span class="cate-name-inner">APPLE</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td>10004</td>
+        <td class="col-cate"><span class="cate-name-inner">광고선전비</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td>10005</td>
+        <td class="col-cate"><span class="cate-name-inner">산업용PC</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td>10006</td>
+        <td class="col-cate"><span class="cate-name-inner">조립PC</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>10007</td>
+        <td class="col-cate"><span class="cate-name-inner">가전제품</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td>10008</td>
+        <td class="col-cate"><span class="cate-name-inner">VR</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>10009</td>
+        <td class="col-cate"><span class="cate-name-inner">전자칠판/사이니지</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>10010</td>
+        <td class="col-cate"><span class="cate-name-inner">지원</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>10011</td>
+        <td class="col-cate"><span class="cate-name-inner">X86서버_중고</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>10012</td>
+        <td class="col-cate"><span class="cate-name-inner">GPU서버</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>10013</td>
+        <td class="col-cate"><span class="cate-name-inner">3Dconnexion</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>10014</td>
+        <td class="col-cate"><span class="cate-name-inner">VGA</span></td>
+        <td class="col-wdate">2026-06-08 15:04:03</td>
+        <td>&nbsp;</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

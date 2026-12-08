@@ -1,0 +1,544 @@
+<html>
+<head><title>휴가/일정정보쓰기</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+a  {text-decoration:none; color:#000080; font-size:10pt;}
+a:link {color:#202020;text-decoration:none;}
+a:visited {color:#202020; text-decoration:none;}
+a:hover {color:#CE0202; text-decoration:underline;}
+.data1 {padding:7 0 5 10;font-family:dotum;font-size:12px;color: #5E5E5E}
+.data2 {padding:7 0 5 0;font-family:dotum;font-size:12px;color:#FF5500;font-weight:bold}
+.subm {padding:10 0 8 10;font-family:dotum;font-size:12px;color:#888888;font-weight:bold;background-color:#F2F4F7}
+.subm1 {padding:10 0 8 7;font-family:dotum;font-size:11px;color:#333333;font-weight:bold;background-color:#F2F4F7}
+.subd {padding:8 0 8 10;font-family:dotum;font-size:11px;color:#333333;background-color:#FFFFFF}
+
+td { color:#3B3B3B;font-size: 10pt;}
+Body {scrollbar-face-color: #FFFFFF; scrollbar-shadow-color: #999999;
+scrollbar-highlight-color: #FFFFFF; scrollbar-3dlight-color: #BBBBBB;
+scrollbar-darkshadow-color: #FFFFFF; scrollbar-track-color: #FFFFFF;
+scrollbar-arrow-color: #333333;}
+
+#notice_box thead th  { height:35px; font-size:10pt; font-weight:normal; border-top:1px solid #0076bd; border-left:1px solid #0076bd; background-color:#DBDBDB;}
+#notice_box thead td  { border-top:1px solid #0076bd; border-left:1px solid #bbb; border-right:1px solid #0076bd; padding-left:10px; background-color:#dbdbdb;}
+#notice_box tbody th  { height:23px; font-size:10pt; font-weight:normal; border-left:1px solid #0076bd; border-top:1px solid #bbb; }
+#notice_box tbody td  { border-left:1px solid #bbb; border-top:1px solid #bbb; padding-left:10px; border-right:1px solid #0076bd; font-weight:bold; }
+#notice_box { border-bottom:1px solid #0076bd; }
+input.inp_txt_150 { border:1px solid #bbb; height:26px; width:200px; }
+select.sel { width:120px; height:26px; border:1px solid #bbb; }
+select.sel1 { width:60px; height:26px; border:1px solid #bbb; }
+#schedule { font-family:'Pretendard','Noto Sans KR','Lato',sans-serif; }
+input.date_txt { border:1px solid #BBB; padding:3px; font-family:'Lato',sans-serif; background-color:#FFEED8; letter-spacing:-.5px;}
+</style>
+
+<script type="text/javascript">
+window.CAR_BUSY_INTERVALS = {};
+window.CAR_BUSY_INTERVALS['K5 14마1004'] = [[1796082000,1796110020]];
+window.CAR_BUSY_INTERVALS['PV5 15거1005'] = [[1796084400,1796112000]];
+window.CAR_BUSY_INTERVALS['레이 11나1001'] = [[1796083200,1796108400]];
+window.CAR_BUSY_INTERVALS['스타리아 12다1002'] = [[1796083200,1796112000]];
+window.CAR_BUSY_INTERVALS['레이 13라1003'] = [[1796083200,1796112480]];
+window.CAR_BUSY_INTERVALS['대중교통'] = [[1796086800,1796092200]];
+window.CAR_BUSY_INTERVALS['기타'] = [[1796101200,1796103600]];
+
+function pad2(n){ return (n < 10) ? ('0' + n) : ('' + n); }
+function toInt(v){ return (/^\d+$/.test(v)) ? parseInt(v,10) : NaN; }
+
+function makeTs(ymd, hh, mm){
+  // ymd: YYYY-MM-DD
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return null;
+  var y = parseInt(ymd.substr(0,4),10);
+  var m = parseInt(ymd.substr(5,2),10) - 1;
+  var d = parseInt(ymd.substr(8,2),10);
+  var h = parseInt(hh,10);
+  var mi= parseInt(mm,10);
+  if(isNaN(y)||isNaN(m)||isNaN(d)||isNaN(h)||isNaN(mi)) return null;
+  var dt = new Date(y,m,d,h,mi,0);
+  return Math.floor(dt.getTime()/1000); // 초
+}
+
+function overlaps(a, b){
+  // [s,e) 겹침
+  return !(a[1] <= b[0] || b[1] <= a[0]);
+}
+
+function checkForm() {
+   var f = document.form1;
+   var obj = document.getElementsByName('holiday');
+
+   if(!obj[0].checked && !obj[1].checked && !obj[2].checked && !obj[3].checked && !obj[4].checked && !obj[5].checked) {
+        alert('적어도 하나의 외출선택은 해야 합니다!');
+        return;
+   }
+   if(obj[5].checked) {
+        if(!f.holiday3.value) {
+            alert('정확한 사유를 10자 이내로 입력하세요!');
+            f.holiday3.focus();
+            return;
+        }
+   }
+
+   if(obj[0].checked || obj[1].checked || obj[2].checked || obj[3].checked || obj[4].checked || obj[5].checked) {
+        if(!f.schedule.value) { alert('외출목적을 입력하세요!'); f.schedule.focus(); return; }
+        if(!f.detail.value)   { alert('상세내용을 입력하세요!'); f.detail.focus(); return; }
+        if(!f.via.value)      { alert('방문지역을 입력하세요!'); f.via.focus(); return; }
+
+        if(!f.dur1_sh.value || !f.dur1_sm.value || !f.dur1_eh.value || !f.dur1_em.value) {
+            alert('외출시간을 선택하세요!'); f.dur1_sh.focus(); return;
+        }
+
+        if(!f.company.value)  { alert('방문업체명을 입력하세요!'); f.company.focus(); return; }
+
+        // ★ 추가된 코드: 이용차량 선택 확인 : 2026. 3. 20 추가
+        if(!f.car.value) {
+            alert('이용차량을 선택하셔야 합니다.');
+            f.car.focus();
+            return;
+        }
+
+
+        var sdate = f.sdate.value;
+        var edate = f.edate.value;
+
+        // ★ 요구사항: sdate/edate 중 하나라도 비면 mydate로 보정해서 검사/저장되게
+        var mydate = "2026-12-01";
+        if(!sdate || !edate){
+          sdate = mydate;
+          edate = mydate;
+          f.sdate.value = sdate;
+          f.edate.value = edate;
+        }
+
+        /* [수정 및 추가 구간] */
+      //  if(st === et) {
+      //    alert('시작 일시와 종료 일시가 같습니다.\n최소 10분 이상의 예약 시간이 필요합니다.');
+      //    f.dur1_eh.focus();
+       //   return;
+      //  }
+
+
+
+     //   if(edate < sdate) {
+     //     alert('종료일자는 시작일자보다 빠를 수 없습니다.');
+     //     f.edate.focus();
+     //     return;
+     //   }
+
+        // 시작/종료 timestamp 비교 (다른 날짜 포함)
+        var sh = toInt(f.dur1_sh.value), sm = toInt(f.dur1_sm.value);
+        var eh = toInt(f.dur1_eh.value), em = toInt(f.dur1_em.value);
+
+        var st = makeTs(sdate, sh, sm);
+        var et = makeTs(edate, eh, em);
+        if(st === null || et === null){
+          alert('날짜/시간 형식이 올바르지 않습니다.');
+          return;
+        }
+        if(et <= st){
+          alert('종료일시가 시작일시보다 늦어야 합니다.');
+          f.dur1_eh.focus();
+          return;
+        }
+   }
+
+   f.submit();
+}
+
+function aaa(chkbox)
+{
+   var f=document.form1;
+   if ( chkbox.checked == true ) {
+        document.getElementById('others').readOnly = true;
+        document.getElementById('others').style.backgroundColor = '#DADADA';
+        document.getElementById('others').value = '';
+   } else {
+        document.getElementById('others').readOnly = false;
+        document.getElementById('others').style.backgroundColor = '#FFFFFF';
+   }
+}
+
+</script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+
+<body marginwidth="0" marginheight="0" leftmargin="0" topmargin="0" style="background-color:#FAFAFA">
+<center>
+<table id="schedule" width="1060px" border="0" cellpadding="0" cellspacing="0">
+    <tr><td height="10px"></td></tr>
+    <tr>
+      <td align="center" style="font-family:'Pretendard','Lato',sans-serif;font-size:26px;font-weight:500;color:#0076bd">
+        <b>2026-12-01</b> &nbsp;외출일정 등록
+      </td>
+    </tr>
+    <tr><td height="10"></td></tr>
+
+    <form name="form1" action="#" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="hday" value="2026-12-01">
+
+    <tr><td style="padding:0px 0px 5px 0px;font-size:15px;font-weight:bold">차량예약기간</td></tr>
+    <tr><td width="1060px" valign="top" align="center">
+        <table width="100%" border="0" cellpadding="0" cellspacing="1" bgcolor="#0073BB">
+          <tr height="35" bgcolor="#FFFFFF">
+            <td width="15%" align="center" style="background-color:#0075BD; color:#FFF;"><b>차량예약기간</b></td>
+            <td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+                <input type="date" name="sdate" class="date_txt" value="2026-12-01"> &nbsp;
+                <select name="dur1_sh" class="sel1">
+                    <option value="">선택</option>
+                <option value='7'>7</option><option value='8'>8</option><option value='9'>9</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option>                </select> 시
+                <select name="dur1_sm" class="sel1">
+                    <option value="">선택</option>
+                <option value='0'>0</option><option value='10'>10</option><option value='20'>20</option><option value='30'>30</option><option value='40'>40</option><option value='50'>50</option>                </select> 분 ~ &nbsp;
+                <input type="date" name="edate" class="date_txt" value="2026-12-01">
+                <select name="dur1_eh" class="sel1">
+                    <option value="">선택</option>
+                <option value='7'>7</option><option value='8'>8</option><option value='9'>9</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option>                </select> 시
+                <select name="dur1_em" class="sel1">
+                    <option value="">선택</option>
+                <option value='0'>0</option><option value='10'>10</option><option value='20'>20</option><option value='30'>30</option><option value='40'>40</option><option value='50'>50</option>                </select> 분
+            </td>
+          </tr>
+        </table>
+    </td></tr>
+
+    <tr><td height="20"></td></tr>
+    <tr><td style="padding:0px 0px 5px 0px;font-size:15px;font-weight:bold">외출 사유 선택</td></tr>
+    <tr><td width="900" valign="top" align="center">
+        <table width="100%" border="0" cellpadding="0" cellspacing="1" bgcolor="#BBB">
+        <tr height="32" bgcolor="#FFFFFF">
+            <td width="15%" align="center" bgcolor="#F3F3F3"><b>외출선택</b></td>
+            <td width="85%" bgcolor="#FFFFFF" style="padding:7px 0px 7px 5px">
+            <input type="radio" name="holiday" value="7" >납품&nbsp;&nbsp;&nbsp;
+            <input type="radio" name="holiday" value="5" >단발A/S&nbsp;&nbsp;&nbsp;
+            <input type="radio" name="holiday" value="f" >정기유지보수&nbsp;&nbsp;&nbsp;
+            <input type="radio" name="holiday" value="6" >교육/행사&nbsp;&nbsp;&nbsp;
+            <input type="radio" name="holiday" value="8" >외부미팅&nbsp;
+            <input type="radio" name="holiday" value="9" >기타사유
+            <input type="text" name="holiday3" value="" style="width:330px; height:28px;border:solid 1px #AAAAAA">
+            </td>
+        </tr>
+        </table>
+    </td></tr>
+
+    <tr><td height="20"></td></tr>
+    <tr><td style="padding:0px 0px 5px 0px;font-size:15px;font-weight:bold">외출정보 입력</td></tr>
+    <tr><td width="1060px" valign="top" align="center">
+        <table width="1060px" border="0" cellpadding="0" cellspacing="1" bgcolor="#BBB">
+        <tr height="35" bgcolor="#FFFFFF">
+            <td width="15%" align="center" bgcolor="#F0F0F0"><b>외출목적</b></td>
+            <td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+                <input type="text" name="schedule" value="" style="width:750px; height:30px;border:solid 1px #BBBBBB;color:#333333"> (50자 이내)
+            </td>
+        </tr>
+        <tr height="35" bgcolor="#FFFFFF">
+            <td width="15%" align="center" bgcolor="#F0F0F0"><b>업무내용 상세입력</b></td>
+            <td width="85%" bgcolor="#FFFFFF" style="padding:10px">
+                <p style="font-weight:bold;color:#dd3320">★ 엔지니어가 참여하는 업무의 경우 업무내용을 가능한 상세하게 입력해주시기 바랍니다.</p>
+                <textarea name="detail" cols="100%" rows="3" style="width:830px; border:solid 1px #BBBBBB;padding:10px;color:#333"></textarea>
+            </td>
+        </tr>
+        <tr height="35" bgcolor="#FFFFFF">
+            <td width="15%" align="center" bgcolor="#F0F0F0"><b>방문지역<br>(경유지)</b></td>
+            <td width="85%" bgcolor="#FFFFFF" style="padding:7px 0px 7px 10px">
+                <input type="text" name="via" size="66" value="" maxlength="64" style="height:26px;border:solid 1px #BBBBBB;color:#333333">
+                (경유지)<br><div style="height:5px;"></div> ※<br>
+                ※ 경유지가 여러곳일 경우 콤마(,)로 구분하여 입력하시고, "당사"는 빼 주세요. [예] 서초구,분당,오산 )
+            </td>
+        </tr>
+    'PV5 15거1005',
+
+        <tr height="70px" bgcolor="#FFFFFF">
+            <td width="15%" align="center" bgcolor="#F0F0F0"><b>이용차량</b></td>
+            <td width="85%" bgcolor="#FFFFFF" style="padding:10px 0px 10px 10px">
+                <div style="display: inline-block;">
+                    <span style="font-size:12px;color:red;font-weight:bold;letter-spacing:1px">'<font color='#444'>차량예약기간</font>' 먼저 선택</span><br><br>
+                <select name="car" id="carSelect" style="width:180px; font-size:12px;color:#333;height:30px; border:1px solid #bbb">
+                    <option value="">선택</option>
+                    <option value="레이 11나1001">레이 11나1001</option>
+                    <option value="레이 13라1003">레이 13라1003</option>
+                    <option value="K5 14마1004">K5 14마1004</option>
+                    <option value="PV5 15거1005">PV5 15거1005</option>
+                    <option value="스타리아 12다1002">스타리아 12다1002</option>
+                    <option value="자가">자가</option>
+                    <option value="대중교통">대중교통</option>
+                    <option value="기타">기타</option>
+                </select>
+                <!--<br>※ K5수리중입니다.<BR>대체차량은 <span style="color:red;font-weight:bold">'기타'를 선택하여</span><br>등록하시고,강보지과장에게<BR>직접 배차요청하세요.-->
+                </div>
+
+                <div style="display: inline-block; width:600px; margin-left:30px; vertical-align: top; border:1px solid #0076bd; padding:10px 10px 10px 10px;line-height:1.5; font-family:'Pretendard',sans-serif; font-weight:500">
+1번. 레이 11나1001 &nbsp; <span class='car-state' data-car="레이 11나1001">-----</span> ( 총누적거리: <font color=blue>74,618</font> Km / 11월 운행거리: <font color=blue>1,675</font> Km ) <br>
+2번. 레이 13라1003 &nbsp; <span class='car-state' data-car="레이 13라1003">-----</span> ( 총누적거리: <font color=blue>37,874</font> Km / 11월 운행거리: <font color=blue>1,611</font> Km ) <br>
+3번. K5 14마1004 &nbsp; <span class='car-state' data-car="K5 14마1004">-----</span> ( 총누적거리: <font color=blue>26,999</font> Km / 11월 운행거리: <font color=blue>1,217</font> Km ) <br>
+4번. PV5 15거1005 &nbsp; <span class='car-state' data-car="PV5 15거1005">-----</span> ( 총누적거리: <font color=blue>7,116</font> Km / 11월 운행거리: <font color=blue>1,267</font> Km ) <br>
+5번. 스타리아 12다1002 &nbsp; <span class='car-state' data-car="스타리아 12다1002">-----</span> ( 총누적거리: <font color=blue>104,321</font> Km / 11월 운행거리: <font color=blue>3,467</font> Km ) <br>
+                </div>
+            </td>
+        </tr>
+
+        <tr height="35" bgcolor="#FFFFFF">
+            <td width="15%" align="center" bgcolor="#F0F0F0"><b> 운전자</b></td>
+            <td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+                <select id="driver" name="driver" class="sel">
+<option value='정두빈'>정두빈 대리</option><option value='조도하'>조도하 주임</option><option value='이보온'>이보온 팀장</option><option value='정두빈'>정두빈 대리</option><option value='임부은'>임부은 과장</option><option value='박다민'>박다민 주임</option><option value='정주준'>정주준 팀장</option><option value='윤바수'>윤바수 대리</option><option value='조무준'>조무준 대리</option><option value='임나수'>임나수 차장</option><option value='장구현'>장구현 이사</option><option value='김소진'>김소진 프로</option><option value='이라린'>이라린 주임</option><option value='최추결'>최추결 대리</option><option value='조파하'>조파하 대리</option><option value='윤우인'>윤우인 차장</option><option value='김마서'>김마서 대리</option><option value='장도린'>장도린 대리</option><option value='조두준'>조두준 팀장</option><option value='장조현'>장조현 과장</option><option value='윤차설'>윤차설 차장</option><option value='김모진'>김모진 대리</option><option value='박파진'>박파진 팀장</option><option value='장무온'>장무온 대리</option><option value='최우린'>최우린 팀장</option><option value='조마은'>조마은 차장</option><option value='최로윤'>최로윤 팀장</option><option value='박마솔'>박마솔 대리</option><option value='이루수'>이루수 주임</option><option value='임라설'>임라설 주임</option><option value='박카진'>박카진 부장</option><option value='강보지'>강보지 과장</option><option value='김무윤'>김무윤 부장</option><option value='임로솔'>임로솔 팀장</option><option value='박구연'>박구연 대리</option><option value='정소설'>정소설 이사</option><option value='이보은'>이보은 대리</option><option value='정주솔'>정주솔 프로</option><option value='정마인'>정마인 주임</option><option value='윤타지'>윤타지 주임</option>                </select> &nbsp; <font style='color:#dd3300; font-size:12px; font-weight:bold'>(차량운행후 운행일지 작성자)</font>
+            </td>
+        </tr>
+
+        <tr height="35" bgcolor="#FFFFFF">
+            <td width="15%" align="center" bgcolor="#F0F0F0"><b><font color=red>*</font> 방문업체명</b></td>
+            <td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+                <input type="text" name="company" value="" class="inp_txt_150"> ( 방문업체가 복수인 경우 콤마(,)로 구분)
+            </td>
+        </tr>
+
+        <tr height="35" bgcolor="#FFFFFF">
+            <td width="15%" align="center" bgcolor="#F0F0F0"><b>방문업체 영업대표명</b></td>
+            <td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+                <select name="salesman" class="sel">
+                    <option value="">선택</option>
+<option value='조도하'>조도하</option><option value='이보온'>이보온</option><option value='정두빈'>정두빈</option><option value='임부은'>임부은</option><option value='박다민'>박다민</option><option value='정주준'>정주준</option><option value='윤바수'>윤바수</option><option value='조무준'>조무준</option><option value='임나수'>임나수</option><option value='김소진'>김소진</option><option value='이라린'>이라린</option><option value='최추결'>최추결</option><option value='조파하'>조파하</option><option value='윤우인'>윤우인</option><option value='김마서'>김마서</option><option value='장도린'>장도린</option><option value='조두준'>조두준</option><option value='장조현'>장조현</option><option value='윤차설'>윤차설</option><option value='김모진'>김모진</option><option value='박파진'>박파진</option><option value='장무온'>장무온</option><option value='최우린'>최우린</option><option value='조마은'>조마은</option><option value='오픈마켓'>오픈마켓</option><option value='최로윤'>최로윤</option><option value='박마솔'>박마솔</option><option value='장소준'>장소준</option><option value='이루수'>이루수</option><option value='임라설'>임라설</option><option value='박카진'>박카진</option><option value='강보지'>강보지</option><option value='김무윤'>김무윤</option><option value='임로솔'>임로솔</option><option value='박구연'>박구연</option><option value='이보은'>이보은</option><option value='정주솔'>정주솔</option><option value='정마인'>정마인</option><option value='윤타지'>윤타지</option>                </select> &nbsp; ( 없으면 선택하지 않아도 됨 )
+            </td>
+        </tr>
+
+        <tr height="52" bgcolor="#FFFFFF">
+            <td width="15%" align="center" bgcolor="#F0F0F0"><font color=blue><b>동행직원</b></font></td>
+            <td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+                <font color=darkblue><b>기술지원요청</b></font>
+                <input type="checkbox" name="yeyak" id="yeyak" value="y" onClick="aaa(this);">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                동행직원 이름&nbsp;
+                <input type="text" name="others" id="others" value="" size="15" style="height:26px;border:solid 1px #BBBBBB;color:#111">
+                (예: 이름만 입력, 복수의 인원일때는 콤마로 구분. 직함은 쓰지마세요)
+            </td>
+        </tr>
+
+        <tr height="35" bgcolor="#FFFFFF">
+            <td width="15%" align="center" bgcolor="#F0F0F0"><b>직출여부</b></td>
+            <td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+                직출합니다 <input type="checkbox" name="jikchul" value="Y"> &nbsp; &nbsp; ★ 체크시 현장으로 직접출근으로 간주합니다.
+            </td>
+        </tr>
+
+        <tr height="35" bgcolor="#FFFFFF">
+            <td width="15%" align="center" bgcolor="#F0F0F0"><b><font color=red>*</font> 카드리더기 지참</b></td>
+            <td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+                지참시 체크 <input type="checkbox" name="cardreader" value="Y"> &nbsp; &nbsp; 지참 외출자
+                <input type="text" name="cardman" size="10" style="height:26px;border:solid 1px #BBBBBB;color:#333">
+            </td>
+        </tr>
+
+        </table>
+    </td></tr>
+
+    <tr><td height="30"></td></tr>
+    <tr><td height="40">
+        <ul style="list-style-type:none">
+        <li style="width:60%;float:right;text-align:left">
+            <a href="#" onclick="goBackOrClose(); return false;"><img src="image/btn/btn_schedcancel.gif" border="0"></a> &nbsp; &nbsp; &nbsp; &nbsp;
+            <a href="javascript:checkForm()"><img src="image/btn/btn_schedsave.gif" border="0"></a> &nbsp; &nbsp;
+        </li>
+        </ul>
+    </td></tr>
+    <tr><td height="20"></td></tr>
+    </form>
+</table>
+</center>
+
+<script type="text/javascript">
+(function(){
+
+  function getSelectedIntervalTs() {
+    var f = document.form1;
+
+    var sdate = (f.sdate && f.sdate.value) ? f.sdate.value : '';
+    var edate = (f.edate && f.edate.value) ? f.edate.value : '';
+
+    // ★ 요구사항: 둘 중 하나라도 비면 mydate로 보정
+    var mydate = "2026-12-01";
+    if(!sdate || !edate){
+      sdate = mydate;
+      edate = mydate;
+    }
+
+    var sh = toInt(f.dur1_sh.value), sm = toInt(f.dur1_sm.value);
+    var eh = toInt(f.dur1_eh.value), em = toInt(f.dur1_em.value);
+
+    if (isNaN(sh) || isNaN(sm) || isNaN(eh) || isNaN(em)) return null;
+
+    if(edate < sdate) return 'INVALID_DATE';
+
+    var st = makeTs(sdate, sh, sm);
+    var et = makeTs(edate, eh, em);
+    if(st === null || et === null) return 'INVALID';
+
+    if(et <= st) return 'INVALID';
+    return [st, et];
+  }
+
+  // 사용중 차량은 select 옵션 disabled
+  // + 규칙: 레이 3대 중 가용 차량 중 배열상 가장 앞 차량 1대만 활성화
+  function disableCarOptions(busyCarsSet) {
+    var sel = document.getElementById('carSelect');
+    if (!sel) return;
+
+    var keepEnabled = {'':1,'자가':1,'대중교통':1,'기타':1};
+
+    var rayOrder = ['레이 11나1001','레이 13라1003'];
+    var raySet   = {'레이 11나1001':1,'레이 13라1003':1};
+
+    var firstFreeRay = null;
+    for (var r=0; r<rayOrder.length; r++) {
+      var nm = rayOrder[r];
+      if (!busyCarsSet[nm]) { firstFreeRay = nm; break; }
+    }
+
+    for (var i=0; i<sel.options.length; i++) {
+      var opt = sel.options[i];
+      var val = (opt.value||'').replace(/^\s+|\s+$/g,'');
+
+      opt.style.color = '';
+      opt.style.fontWeight = '';
+      opt.style.fontSize = '';
+
+      if (keepEnabled[val]) {
+        opt.disabled = false;
+        opt.style.color = '#333';
+        opt.style.fontWeight = '500';
+        opt.style.fontSize = '13px';
+        continue;
+      }
+
+      var isRay = !!raySet[val];
+
+      if (busyCarsSet[val]) {
+        opt.disabled = true;
+        opt.style.color = '#aaa';
+        opt.style.fontWeight = 'normal';
+        opt.style.fontSize = '13px';
+        if (opt.selected) sel.value = '';
+        continue;
+      }
+
+      if (isRay) {
+        if (firstFreeRay && val == firstFreeRay) {
+          opt.disabled = false;
+          opt.style.color = '#000';
+          opt.style.fontWeight = '500';
+          opt.style.fontSize = '13px';
+        } else {
+          opt.disabled = true;
+          opt.style.color = '#aaa';
+          opt.style.fontWeight = 'normal';
+          opt.style.fontSize = '13px';
+          if (opt.selected) sel.value = '';
+        }
+        continue;
+      }
+
+      opt.disabled = false;
+      opt.style.color = '#000';
+      opt.style.fontWeight = '500';
+      opt.style.fontSize = '13px';
+    }
+  }
+
+  function updateCarStates() {
+    var selIv = getSelectedIntervalTs();
+    var nodes = document.getElementsByClassName('car-state');
+
+    if (selIv === null) {
+      for (var i=0;i<nodes.length;i++){ nodes[i].innerHTML = "-----"; }
+
+      var sel = document.getElementById('carSelect');
+      var busyCarsSet = {};
+      if (sel) {
+        var keepEnabled = {'':1,'자가':1,'대중교통':1,'기타':1};
+        for (var k=0; k<sel.options.length; k++) {
+          var val = (sel.options[k].value || '').replace(/^\s+|\s+$/g,'');
+          if (!keepEnabled[val]) busyCarsSet[val] = 1;
+        }
+      }
+      disableCarOptions(busyCarsSet);
+      return;
+    }
+
+    if (selIv === 'INVALID' || selIv === 'INVALID_DATE') {
+      for (var j=0;j<nodes.length;j++){
+        nodes[j].innerHTML = "<font color='#cc0000'>시간/날짜오류</font>";
+      }
+      var sel2 = document.getElementById('carSelect');
+      var busyCarsSet2 = {};
+      if (sel2) {
+        var keepEnabled2 = {'':1,'자가':1,'대중교통':1,'기타':1};
+        for (var m=0; m<sel2.options.length; m++) {
+          var v = (sel2.options[m].value || '').replace(/^\s+|\s+$/g,'');
+          if (!keepEnabled2[v]) busyCarsSet2[v] = 1;
+        }
+      }
+      disableCarOptions(busyCarsSet2);
+      return;
+    }
+
+    var busyCarsSet = {};
+    for (var k=0;k<nodes.length;k++){
+      var el  = nodes[k];
+      var car = el.getAttribute('data-car');
+      var busyList = (window.CAR_BUSY_INTERVALS && window.CAR_BUSY_INTERVALS[car]) ? window.CAR_BUSY_INTERVALS[car] : [];
+      var isBusy = false;
+
+      for (var t=0; t<busyList.length; t++){
+        if (overlaps(selIv, busyList[t])) { isBusy = true; break; }
+      }
+
+      if (isBusy) {
+        el.innerHTML = " &nbsp; <font color='#cc0000'>사용중</font>";
+        busyCarsSet[car] = 1;
+      } else {
+        el.innerHTML = " &nbsp; <font color='#008800'>가용 &nbsp; &nbsp;</font>";
+      }
+    }
+
+    disableCarOptions(busyCarsSet);
+  }
+
+  var f = document.form1;
+  if (f && f.dur1_em) f.dur1_em.onchange = updateCarStates;
+  if (f && f.dur1_sh) f.dur1_sh.onchange = updateCarStates;
+  if (f && f.dur1_sm) f.dur1_sm.onchange = updateCarStates;
+  if (f && f.dur1_eh) f.dur1_eh.onchange = updateCarStates;
+
+  // 날짜를 바꿔도(사용자 입력) 일단 현재 페이지가 가진 interval 목록 기준으로 표시 갱신
+  if (f && f.sdate) f.sdate.onchange = updateCarStates;
+  if (f && f.edate) f.edate.onchange = updateCarStates;
+
+  updateCarStates();
+})();
+
+</script>
+<script>
+function goBackOrClose() {
+    // 1. 히스토리 내역이 1보다 크면 (즉, 이 창 안에서 페이지 이동이 있었으면) 뒤로 가기
+    // 2. 또는 referrer가 있지만 히스토리가 없는 경우에도 안전하게 체크
+    if (window.history.length > 1) {
+        window.history.back();
+    } 
+    else {
+        // 3. 히스토리가 없다면 (새 창/팝업으로 바로 띄워진 경우) 창을 닫음
+        window.open('', '_self', ''); 
+        window.close();
+        
+        // 브라우저에 따라 close()가 즉시 작동하지 않을 수 있으므로 
+        // 0.1초 뒤에도 창이 떠 있다면 뒤로가기 시도 (보험용)
+        setTimeout(function() {
+            if (document.referrer && document.referrer.indexOf(location.hostname) !== -1) {
+                history.back();
+            }
+        }, 100);
+    }
+}
+</script>
+
+</body>
+</html>
+

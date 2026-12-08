@@ -1,0 +1,715 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>CRM</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<!--<script type="text/javascript" src="../naver/js/jquery.min.js"></script>-->
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.8.18/themes/base/jquery-ui.css" type="text/css" media="all" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" type="text/javascript"></script>
+<script src="https://code.jquery.com/ui/1.8.18/jquery-ui.min.js" type="text/javascript"></script>
+<script>
+<!--
+$(function() {
+        $( "#datepicker1, #datepicker2" ).datepicker({
+                dateFormat: 'yy.mm.dd',
+                prevText: '이전 달',
+                nextText: '다음 달',
+                monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+                dayNames: ['일','월','화','수','목','금','토'],
+                dayNamesShort: ['일','월','화','수','목','금','토'],
+                dayNamesMin: ['일','월','화','수','목','금','토'],
+                showMonthAfterYear: true,
+                yearSuffix: '년'
+        });
+});
+//-->
+</script>
+
+<style>
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
+#topwrap { }
+#topwrap #topmenu { }
+#wrap { }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function openWin(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"openWin",'width=1320,height=1000,scrollbars=yes,status=no,top=10,left=' + window_left + '');
+}
+//-->
+</script>
+
+<style>
+
+#notice_tbl { margin:0px 0px 0px 0px; }
+#notice_tbl thead th { text-align:center; font-family:'malgun Gothic',sans-serif; font-weight:700; color:#333; border-top:2px solid #0076bd; border-bottom:1px solid #bbb; border-left:1px solid #ccc; background:#F4F4F4; }
+#notice_tbl thead th:last-child { border-right:1px solid #ccc; }
+#notice_tbl thead th a { text-decoration:underline; color:#000; text-underline-position: under; }
+#notice_tbl thead th a:hover { text-decoration:underline; color:#0076BD; }
+#notice_tbl tbody tr { height:35px;}
+#notice_tbl tbody td { padding-left:10px; border-bottom:1px solid #ddd; border-left:1px solid #ddd; color:#000;  }
+#notice_tbl tbody td:last-child { border-right:1px solid #ddd;  }
+#notice_tbl tbody td.center { text-align:center; padding-left:0px;}
+#notice_tbl tbody td.right { text-align:right; padding-right:10px;}
+#notice_tbl tbody td.num { font-family:'Lato',sans-serif; font-weight:normal; color:#000; font-size:10pt;}
+#notice_tbl tbody td a.black { color:#000;}
+#notice_tbl tbody td a.black:hover,active { text-decoration: underline; text-decoration-position:under; }
+#notice_tbl tfoot td { border-bottom:1px solid #ccc; border-left:1px solid #ccc; height:50px; background:#b4fffe; font-size:14px; font-family:'Lato',sans-serif; text-align:center;}
+#notice_tbl tfoot td:last-child { border-right:1px solid #ccc;  }
+#notice_tbl tfoot td.left { text-align:left;padding-left:10px;}
+#notice_tbl tfoot td.right { text-align:right; padding-right:7px;}
+
+#keyword_table { border:0px solid #bbb; }
+#keyword_table select.sel { padding:5px 3px; border:1px solid #bbb; }
+#keyword_table input.selbtn { padding:5px 20px; border-radius:0px; background:#333333;border:1px solid #222; color:#eee;font-weight:bold;}
+#keyword_table input.selbtn:hover { background:#0076bd;color:#fff; border:1px solid #0f5985;}
+#keyword_table  a.title { font-family:'Lato',sans-serif; font-size:32px; color:#4b4b4b; font-weight:700; }
+#keyword_table  a.seemanager { color:#0076bd; }
+#keyword_table  a.seemanager:hover { color:#000000; text-decoration:underline; text-underline-position: under; }
+#keyword_table  a.update { color:#666666; text-decoration:underline; text-underline-position:under; }
+#keyword_table  a.update:hover { color:#0076bd; }
+#keyword_table  a.rank { color:#666666; }
+#keyword_table  a.rank:hover { color:#0076bd; }
+#keyword_table  input#searchbox { height:27px; border:1px solid #bbb; padding-left:5px; }
+#keyword_table  input#searchbox:active,focus { border:1px solid #0076bd; color:#000; }
+a.round { color:#26A8E3; font-size:18px; }
+a.round:visited { color:#0076BD; }
+a.round:hover,active { color:#FF0000; font-weight:bold; }
+#keyword_table  a.ranking { display: inline-block; width:26px;height:22px;padding-top:4px; border:1px solid #0076bd; color:#fff; background:#26a8e3; border-radius:14px;  }
+a.pagenation { display:inline-block;border:1px solid #bbb;width:26px;height:22px; color:#888; padding-top:5px;}
+a.pagenation:hover,active { border:1px solid #bbb;color:#000; background:#EBEBEB;}
+a.pagenation_cur { display:inline-block;border:1px solid #bbb;width:26px;height:22px; color:#ff0000; padding-top:5px; }
+a.yearly { display: inline-block; padding:5px 15px; border:1px solid #0076bd; background:#0076bd; color:#fff;  }
+a.yearly:hover,active { border:1px solid #333333; background:#4b4b4b; color:#fff;font-weight:bold;  }
+button#allbtn { border:1px solid #bbb; padding:3px 10px; font-family:'malgun gothic',sans-serif; font-size:12px;}
+button#allbtn:hover,active { color:#000; padding:3px 10px; }
+select#s_opt { border:1px solid #bbb; height:27px; }
+span#salesdata { border:1px solid #bbb; padding:3px 10px;  font-family:'malgun gothic',sans-serif; font-size:12px; background:#f0f0f0;}
+span#salesdata:hover,active { color:#000; font-weight:bold;}
+div.gocust { width:1700px; overflow:hidden; text-align:right; margin:5px auto; }
+div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5px 10px; }
+table#keyword_table input.inp_txt { padding:5px 0 5px 5px; border:1px solid #888888;color:#444 !important;font-weight:bold; }
+table#keyword_table input.inp120 { width:120px; color:#999; }
+table#keyword_table input.inp90  { width:90px; color:#999;}
+
+</style>
+
+<body>
+<div id="topwrap">
+        <div id="topmenu">
+                <ul>
+                <li style="width:70%; float:left; padding:8px 0px 8px 20px;">
+                        &bull; <a href="../index.html">그룹웨어홈</a>
+                </li>
+                <li style="width:30%; float:right; text-align:right; padding:8px 10px 8px 0px">
+                                        정두빈님 &nbsp; &nbsp;
+                        <a href="#">로그아웃</a>
+                                </li>
+                </ul>
+        </div>
+</div>
+<div class="gocust">
+	<ul>
+	   <li style="width:49%;text-align:left;float:left;padding-top:9px">
+		<span>거래업체수 : 총 2,578개</span>
+	   </li>
+	   <li style="width:50%; text-align:right;float:right">
+                <a href="index.html" class="gocustomer">고객사</a>
+                <a href="sale_list.html" class="gocustomer">매출현황</a>
+                <a href="customer_sale_list.html" class="gocustomer">고객사별 매출정보</a>
+                <a href="#" class="gocustomer">고객사별 연간매출</a>
+                <a href="#" class="gocustomer">연도별 거래고객정보 <span style="color:red;font-weight:bold">&#9733;</span></a>
+                <a href="salesman_yearly.html" class="gocustomer">영업대표별 연간매출</a>
+	   </li>
+	</ul>
+</div>
+<div id="wrap">
+		    <table id="keyword_table" width="100%" border="0" cellpadding="0" cellspacing="0">
+			<colgroup>
+				<col width="70%" />
+				<col width="30%" />
+			</colgroup>
+                        <tr><td colspan="2" style="padding:30px 0px 20px 0px; text-align:center"><a href="customer_sale_list.html" class="title"><font color="#0076bd">2026년 12월 ~ 2026년 12월</font> &nbsp; 고객사별 매출정보</a></td></tr>
+			<form name="cForm" action="customer_sale_list.html" method="post" enctype="multipart/form-data">
+			<tr><td width="70%">
+                                DB데이터 : <font color="#0076bd">2019.05.31 ~ 2026.12.07</font> &nbsp; &nbsp;
+				검색기간 <input type="text" id="datepicker1" name="sdate" class="inp90 inp_txt" value="2026.12.01" /> ~ <input type="text" name="edate" class="inp90 inp_txt" id="datepicker2" value="2026.12.08" />
+				&nbsp;
+				<a href="#" class="yearly">월간매출 상세보기</a> &nbsp;
+				<a href="#" class="yearly">고객사별 연간매출</a> &nbsp;
+				<a href="customer_nodeal.html" class="yearly">미거래업체보기</a> &nbsp;
+                                <a href="#">
+                                <img src="img/exel.jpg" border="0" width="20px">
+                                </a>
+
+
+				</td>
+				<td style="width:30%;text-align:right;padding-bottom:10px">
+				<select name="s_opt" id="s_opt">
+					<option value="">선택</option>
+					<option value="company">고객사</option>
+					<option value="salesman">영업대표</option>
+					<option value="item">품목</option>
+				</select>
+				<input type="text" id="searchbox" name="s_con" size="12" placeholder="검색어" value="">
+				<input type="image" src="../naver/img/btn_search.png" alt="submit">
+			</td></tr>
+			</form>
+     <form name="viewForm" method="post">
+            <input type="hidden" name="select_str" value="">
+     </form>
+			<tr><td valign="top" colspan="2">
+				<table id="notice_tbl" width="1700px" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed">
+				<colgroup>
+					<col width="80px" />
+                                        <col width="250px" />
+					<col width="150px" />
+					<col width="150px" />
+					<col width="150px" />
+					<col width="150px" />
+					<col width="120px" />
+					<col width="150px" />
+					<col width="500px" />
+				</colgroup>
+				<thead>
+                                   <tr height="45">
+                                        <th>번호</th>
+                                        <th>고객사</th>
+                                        <th>영업대표</th>
+                                        <th><a href="customer_sale_list.html?sdate=2026.12.01&edate=2026.12.08">공급가계</a></th>
+                                        <th>부가세계</th>
+                                        <th>금액합계계</th>
+                                        <th>거래건수</th>
+                                        <th><a href="customer_sale_list.html?sdate=2026.12.01&edate=2026.12.08&orderby=rdate">최종거래일</a></th>
+                                        <th>비고</th>
+                                   </tr>
+				</thead>
+				<tbody>
+				<form name="custlist_form119301" method="post" action="">
+				<tr>
+                                        <td class="center">32</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업117&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업117</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td class="right">445,966,650</td>
+                                        <td class="right">43,273,391</td>
+                                        <td class="right">653,512,767</td>
+                                        <td class="center">23</td>
+                                        <td class="center">2026.12.07</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119341" method="post" action="">
+				<tr>
+                                        <td class="center">31</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=샘플대학교003 산학협력단&sdate=2026.12.01&edate=2026.12.08');" class="company">샘플대학교003 산학협력단</a></td>
+                                        <td class="center"></td>
+                                        <td class="right">73,742,829</td>
+                                        <td class="right">3,402,192</td>
+                                        <td class="right">638,094,061</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.03</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119294" method="post" action="">
+				<tr>
+                                        <td class="center">30</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업062&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업062</a></td>
+                                        <td class="center">조파하</td>
+                                        <td class="right">98,589,032</td>
+                                        <td class="right">6,432,456</td>
+                                        <td class="right">25,382,707</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119308" method="post" action="">
+				<tr>
+                                        <td class="center">29</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업089&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업089</a></td>
+                                        <td class="center">윤차설</td>
+                                        <td class="right">67,056,149</td>
+                                        <td class="right">9,253,881</td>
+                                        <td class="right">60,828,267</td>
+                                        <td class="center">6</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119349" method="post" action="">
+				<tr>
+                                        <td class="center">28</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업063&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업063</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td class="right">86,124,438</td>
+                                        <td class="right">6,415,588</td>
+                                        <td class="right">13,649,113</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.07</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119314" method="post" action="">
+				<tr>
+                                        <td class="center">27</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업064&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업064</a></td>
+                                        <td class="center">임부은</td>
+                                        <td class="right">26,620,331</td>
+                                        <td class="right">2,608,959</td>
+                                        <td class="right">87,011,891</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119342" method="post" action="">
+				<tr>
+                                        <td class="center">26</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=샘플조합001&sdate=2026.12.01&edate=2026.12.08');" class="company">샘플조합001</a></td>
+                                        <td class="center"></td>
+                                        <td class="right">57,998,472</td>
+                                        <td class="right">2,834,203</td>
+                                        <td class="right">43,652,727</td>
+                                        <td class="center">2</td>
+                                        <td class="center">2026.12.04</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119340" method="post" action="">
+				<tr>
+                                        <td class="center">25</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업065&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업065</a></td>
+                                        <td class="center">윤차설</td>
+                                        <td class="right">28,655,104</td>
+                                        <td class="right">4,085,205</td>
+                                        <td class="right">74,018,733</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.03</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119306" method="post" action="">
+				<tr>
+                                        <td class="center">24</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업026&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업026</a></td>
+                                        <td class="center">윤우인</td>
+                                        <td class="right">13,682,665</td>
+                                        <td class="right">2,985,337</td>
+                                        <td class="right">74,098,273</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119305" method="post" action="">
+				<tr>
+                                        <td class="center">23</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업006&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업006</a></td>
+                                        <td class="center">박파진</td>
+                                        <td class="right">2,099,326</td>
+                                        <td class="right">543,724</td>
+                                        <td class="right">1,706,601</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119300" method="post" action="">
+				<tr>
+                                        <td class="center">22</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업066&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업066</a></td>
+                                        <td class="center">임로솔</td>
+                                        <td class="right">7,041,854</td>
+                                        <td class="right">932,731</td>
+                                        <td class="right">4,650,192</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119297" method="post" action="">
+				<tr>
+                                        <td class="center">21</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업067&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업067</a></td>
+                                        <td class="center">임나수</td>
+                                        <td class="right">8,212,347</td>
+                                        <td class="right">742,017</td>
+                                        <td class="right">9,766,447</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119317" method="post" action="">
+				<tr>
+                                        <td class="center">20</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=온코어 주식회사&sdate=2026.12.01&edate=2026.12.08');" class="company">온코어 주식회사</a></td>
+                                        <td class="center">김모진</td>
+                                        <td class="right">5,585,762</td>
+                                        <td class="right">192,904</td>
+                                        <td class="right">9,939,231</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119298" method="post" action="">
+				<tr>
+                                        <td class="center">19</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업118&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업118</a></td>
+                                        <td class="center"></td>
+                                        <td class="right">2,099,854</td>
+                                        <td class="right">102,368</td>
+                                        <td class="right">3,998,195</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119347" method="post" action="">
+				<tr>
+                                        <td class="center">18</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업096&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업096</a></td>
+                                        <td class="center">김모진</td>
+                                        <td class="right">8,474,434</td>
+                                        <td class="right">200,555</td>
+                                        <td class="right">8,773,688</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.07</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119315" method="post" action="">
+				<tr>
+                                        <td class="center">17</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업090&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업090</a></td>
+                                        <td class="center">임부은</td>
+                                        <td class="right">7,878,409</td>
+                                        <td class="right">423,883</td>
+                                        <td class="right">8,009,253</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119324" method="post" action="">
+				<tr>
+                                        <td class="center">16</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업144&sdate=2026.12.01&edate=2026.12.08');" class="company">샘플기업144</a></td>
+                                        <td class="center"></td>
+                                        <td class="right">5,022,525</td>
+                                        <td class="right">551,906</td>
+                                        <td class="right">7,160,138</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119345" method="post" action="">
+				<tr>
+                                        <td class="center">15</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업027&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업027</a></td>
+                                        <td class="center">조파하</td>
+                                        <td class="right">7,518,825</td>
+                                        <td class="right">496,133</td>
+                                        <td class="right">6,356,156</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.07</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119293" method="post" action="">
+				<tr>
+                                        <td class="center">14</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업007&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업007</a></td>
+                                        <td class="center">임나수</td>
+                                        <td class="right">8,884,896</td>
+                                        <td class="right">357,547</td>
+                                        <td class="right">2,478,677</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119295" method="post" action="">
+				<tr>
+                                        <td class="center">13</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업091&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업091</a></td>
+                                        <td class="center">조파하</td>
+                                        <td class="right">1,801,479</td>
+                                        <td class="right">311,776</td>
+                                        <td class="right">9,015,529</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119299" method="post" action="">
+				<tr>
+                                        <td class="center">12</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=NTC&sdate=2026.12.01&edate=2026.12.08');" class="company">NTC</a></td>
+                                        <td class="center">조도하</td>
+                                        <td class="right">7,030,496</td>
+                                        <td class="right">598,366</td>
+                                        <td class="right">6,399,875</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119318" method="post" action="">
+				<tr>
+                                        <td class="center">11</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업092&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업092</a></td>
+                                        <td class="center"></td>
+                                        <td class="right">4,066,484</td>
+                                        <td class="right">824,987</td>
+                                        <td class="right">7,193,662</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119346" method="post" action="">
+				<tr>
+                                        <td class="center">10</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업029&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업029</a></td>
+                                        <td class="center">김무윤</td>
+                                        <td class="right">9,508,240</td>
+                                        <td class="right">423,016</td>
+                                        <td class="right">5,072,468</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.07</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119321" method="post" action="">
+				<tr>
+                                        <td class="center">9</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업039&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업039</a></td>
+                                        <td class="center">강오지</td>
+                                        <td class="right">522,248</td>
+                                        <td class="right">98,671</td>
+                                        <td class="right">3,855,878</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119292" method="post" action="">
+				<tr>
+                                        <td class="center">8</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업093&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업093</a></td>
+                                        <td class="center">임부은</td>
+                                        <td class="right">594,671</td>
+                                        <td class="right">28,274</td>
+                                        <td class="right">6,754,810</td>
+                                        <td class="center">2</td>
+                                        <td class="center">2026.12.03</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119296" method="post" action="">
+				<tr>
+                                        <td class="center">7</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업068&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업068</a></td>
+                                        <td class="center">강오지</td>
+                                        <td class="right">970,703</td>
+                                        <td class="right">18,284</td>
+                                        <td class="right">466,027</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.01</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119348" method="post" action="">
+				<tr>
+                                        <td class="center">6</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업069&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업069</a></td>
+                                        <td class="center">박파진</td>
+                                        <td class="right">375,580</td>
+                                        <td class="right">51,710</td>
+                                        <td class="right">231,286</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.07</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119316" method="post" action="">
+				<tr>
+                                        <td class="center">5</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업094&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업094</a></td>
+                                        <td class="center">조파하</td>
+                                        <td class="right">677,983</td>
+                                        <td class="right">58,041</td>
+                                        <td class="right">423,883</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119320" method="post" action="">
+				<tr>
+                                        <td class="center">4</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업095&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업095</a></td>
+                                        <td class="center">강오지</td>
+                                        <td class="right">651,530</td>
+                                        <td class="right">25,488</td>
+                                        <td class="right">847,554</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119332" method="post" action="">
+				<tr>
+                                        <td class="center">3</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업119&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업119</a></td>
+                                        <td class="center">조파하</td>
+                                        <td class="right">423,016</td>
+                                        <td class="right">84,878</td>
+                                        <td class="right">611,704</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.04</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119344" method="post" action="">
+				<tr>
+                                        <td class="center">2</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=샘플기업028&sdate=2026.12.01&edate=2026.12.08');" class="company">샘플기업028</a></td>
+                                        <td class="center">임오담</td>
+                                        <td class="right">804,061</td>
+                                        <td class="right">85,014</td>
+                                        <td class="right">224,650</td>
+                                        <td class="center">1</td>
+                                        <td class="center">2026.12.05</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				<form name="custlist_form119304" method="post" action="">
+				<tr>
+                                        <td class="center">1</td>
+                                        <td><a href="javascript:openWin('./thecompany_trade.php?company=(주)샘플기업120&sdate=2026.12.01&edate=2026.12.08');" class="company">(주)샘플기업120</a></td>
+                                        <td class="center">조파하</td>
+                                        <td class="right">0</td>
+                                        <td class="right">0</td>
+                                        <td class="right">0</td>
+                                        <td class="center">2</td>
+                                        <td class="center">2026.12.02</td>
+                                        <td class="center"></td>
+                                </tr>
+				</form>
+				</tbody>
+
+				<tfoot>
+				   <tr>
+					<td></td>
+					<td>총 32개사</td>
+					<td></td>
+					<td class="right">394,484,747</td>
+					<td class="right">99,740,457</td>
+					<td class="right">811,868,126</td>
+					<td class="center">62</td>
+					<td></td>
+					<td></td>
+				   </tr>
+				</tfoot>
+                                </table>
+                            </td></tr>
+                        <tr><td colspan="2" height="15"></td></tr>
+                   	<tr>  <!-- 헤드 제목 컬럼 임 -->
+                     		<td colspan="2">
+                       			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+                         			<tr>
+                           			<td height="25">
+                             				<div align="center">
+                             				</div>
+                           			</td>
+                         			</tr>
+						<tr><td height="20"></td></tr>
+                       			</table>
+                     		</td>
+                   	</tr>
+		</table>
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:1px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:center">
+	<table width="100%"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:center">
+	<table width="100%" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="100%">
+		<table width="100%" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="30%" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
+				<td width="70%" valign="top" align="center">
+					<table width="100%" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

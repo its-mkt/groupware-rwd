@@ -1,0 +1,2182 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>그룹웨어</title>
+<link type="text/css" rel="stylesheet" href="../include/css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<!-- 1) Google Fonts 로딩 최적화 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- 2) 기본 CSS -->
+<link rel="stylesheet" href="../include/css/default.css" />
+
+<!-- 3) Google Fonts 통합 (Lato, Roboto, Noto Sans KR, Asap Condensed, Oswald, Lobster, Poppins) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Lato:wght@300;400;700
+        &family=Roboto:wght@300;400;500;700
+        &family=Noto+Sans+KR:wght@300;400;500;700;900
+        &family=Asap+Condensed:ital,wght@0,400;0,600;1,400
+        &family=Oswald:wght@300;500;700
+        &family=Lobster
+        &family=Poppins:ital,wght@0,300;1,200;1,300
+        &display=swap">
+
+<!-- 4) 나눔 계열 (earlyaccess → 최신 css2 방식으로 변경) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Nanum+Gothic:wght@400;700;800
+        &family=Nanum+Gothic+Coding:wght@400;700
+        &family=Nanum+Myeongjo:wght@400;700;800
+        &display=swap">
+
+<!-- 5) NanumSquare (jsDelivr 하나만 유지) -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
+
+
+<script type="text/javascript" src="../include/js/lib/jquery.min.js"></script>
+<style>
+div.quick a.jisi { color:#333 !important;}
+div.quick a.jisi:hover,active { color:#0076BD !important;}
+// 2025.01.14 정두서 추가
+        .se2_textarea {
+            tab-size: 2;
+            -moz-tab-size: 2;
+            -o-tab-size: 2;
+        }
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+<script type="text/javascript">
+<!--
+/***
+function calendarBox(ref) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open(ref,"calendarWin",'width=1080,height=850,scrollbars=yes,status=yes,top=0,left=0');
+}
+***/
+
+var calendarWinCount1 = 0;
+
+function calendarBox(ref) {
+	var ua = navigator.userAgent || '';
+	var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+	var w = null;
+	if (mobile) {
+		w = window.open(ref, '_blank');
+	} else {
+		if (typeof calendarWinCount === 'undefined') calendarWinCount = 0;
+		calendarWinCount++;
+		var window_left = (screen.width - 1150) / 2;
+		var window_top = (screen.height - 950) / 2;
+		if (!window_left || window_left < 0 || isNaN(window_left)) window_left = 0;
+		if (!window_top || window_top < 0 || isNaN(window_top)) window_top = 0;
+		w = window.open(ref, 'calendarBWin_' + calendarWinCount, 'width=1150,height=950,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left);
+	}
+	if (!w) {
+		location.href = ref;
+	}
+	return false;
+}
+
+var calendarWinCount = 0;
+
+function calendarRede(today) {
+    calendarWinCount++;
+
+    var window_left = (screen.width  - 1150) / 2;
+    var window_top  = (screen.height - 900)  / 2;
+
+    var features = "width=1150,height=900,scrollbars=yes,status=no" +
+                   ",left=" + window_left +
+                   ",top=" + window_top +
+                   ",location=yes";
+
+    var url = "../../its/calendar_read.html?mydate=" + today + "&param=$para1";
+
+    window.open(url, "calendarWin_" + calendarWinCount, features);
+}
+
+
+//-->
+</script>
+<div id="wrap"><!-- 현재 2100px : 2023.02.16 -->
+	<div id="header">
+		<div class="logo"><a href="../../its/index.html"><img src="../img/common/img_logo.png" /></a></div>
+		<div class="quick">
+			<ul>
+			<li style="width:1220px;">
+							<a href="../../its/huga_list.html" class="jisi"><b>휴가결재요청 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u> &nbsp; &nbsp; | &nbsp; &nbsp;
+					<a href="../work/jisi_list.html?itsid=user043" class="jisi">업무일지 지시사항 (<font style="color:#FF0000;font-weight:bold"><blink>0</blink></font>)</a>
+		 <span>|</span> <a href="https://www.itket.com/" target="_blank">쇼핑몰 바로가기</a> <span>|</span> <a href="../../its/ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+			</li>
+			</ul>
+	</div>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function Box1000(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"Win1000",'width=1000,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+a.jej { color:#0786d3 !important; }
+a.jej:hover,active { color:#FF3300; }
+a.under_dev { color:#aaa !important; }
+</style>
+<style>
+ #side dl dt {
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    position: relative;
+    cursor: pointer;
+    padding-right: 25px;
+    font-weight:500;
+  }
+
+ #side .toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 2px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+ #side dl dd {
+    display: none;
+    padding-left: 10px;
+    border-top:1px solid #eee !important;
+    padding:7px 7px 8px 7px !important;
+    transition: background-color 0.3s ease;
+  }
+ #side dl dd:hover,active {
+    background-color:#EBEBEB !important;
+  }
+ #side dl dd:hover,active a {
+    color:#000 !important;
+  }
+
+ #side dl dd a  {
+        color:#555 !important;
+  }
+ #side dl dd a:hover,active  {
+        color:#000 !important;
+  }
+
+ #side dl.active dd {
+    display: block;
+  }
+
+#side dl#pic_dl dd {
+    display: block !important;
+}
+#side dl#pic_dl dd:hover,active a {
+    text-decoration:underline;
+    background-color:#FFF !important;
+    text-underline-offset: 4px; /* 기본값은 auto, px나 em 가능 */
+    text-decoration-thickness: 1px; /* 기본 auto */
+    text-decoration-color: #0076bd;
+}
+
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd id="name_id">
+			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
+				정두빈 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
+					</dd>
+				</dl>
+			</li>
+			<li style="padding-bottom:20px;">
+				<dl style="border:1px solid #d8dcdd;">
+					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+						
+					<dd style="border-right:none"><a href="../../its/todaywork_list.html">업무일지</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/mkt/index.html">디자인요청서</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/monthly/index.html">월례회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/sales/index.html">영업본부 주간회의</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/schedule.html">외부일정 및 휴가</a></dd>
+						
+					<dd style="border-right:none"><a href="../../its/huga_list.html">휴가신청</a></dd>
+						
+					<dd style="border-right:none"><a href="quot_list2.html">ITKET 견적문의 통계</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+                                        <dd><a href="../../its/dissent_list.html" class="user019">소통합시다</a></dd>
+					<dd><a href="../../its/todaywork_list.html">업무일지</a></dd>
+					<dd><a href="../../its/newcrm/index.html">CRM</a></dd>
+					<dd><a href="../../its/purchase/index.html">물품구매요청</a></dd>
+					<dd><a href="../delivery/index.html">배송요청</a></dd>
+					<dd><a href="../../its/mkt/index.html">디자인요청서</a></dd>
+					<dd><a href="../../its/setting_list.html">셋팅일지(구)</a></dd>
+					<dd><a href="../../its/setask_list.html">셋팅요청서</a></dd>
+					<dd><a href="../../its/quot/index.html">영업실적보고서</a></dd>
+					<dd><a href="../../its/form/form_list.html">업무양식</a></dd>
+					<dd><a href="../../its/docu/index.html">서류발급신청</a></dd>
+					<dd><a href="../../its/epay/epay_listn.html">전자결재</a></dd>
+					<dd><a href="../../its/phonequot/phone_log.html">전화상담접수</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dd><a href="../../its/monthly/index.html">월례회의</a></dd>
+					<dd><a href="../../its/sales/index.html">영업본부 주간회의</a></dd>
+					<dd><a href="../../its/tech/index.html">기술지원본부  주간회의</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dd><a href="../../its/car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
+					<dd><a href="../car/cardrive_daily.html">차량운행일지</a></dd>
+					<dd><a href="../../its/schedule.html">외부일정 및 휴가</a></dd>
+					<!--<dd><a href="javascript:calendarBox('/its/car_longtime.php');">차량장기일괄등록</a></dd>-->
+					<dd><a href="../work/leave.html">직원 휴가관리</a></dd>
+					<dd><a href="../../its/huga_list.html" class="user019">휴가신청</a></dd>
+					<dd><a href="../../its/salesman_sche_list.html">영업대표 외출통계</a></dd>
+					<dd><a href="../../its/engineer_schedule.html">엔지니어 외출일정</a></dd>
+					<dd><a href="../../its/engineer_sche_list.html">엔지니어 월간 외출통계</a></dd>
+					<dd><a href="../../its/schedule_list.html">주요일정 정보관리</a></dd>
+					<dd><a href="../mroom/mroom_list.html">회의실 예약</a></dd>
+				</dl>
+			</li>
+            <li>
+                <dl>
+                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+					<dd><a href="../../its/notice_list.html">사내공지</a></dd>
+					<dd><a href="../../its/free_list.html">칭찬합시다</a></dd>
+                    <dd><a href="../../its/jean_list.html">제안/아이디어</a></dd>
+					<dd><a href="../../its/board/vote_list.html">이벤트게시판</a> <img src="../../its/image/ico/n_icon22.gif" border="0" width="14px"></dd>
+                 </dl>
+            </li>
+			<li>
+				<dl>
+					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dd><a href="#">직원 비상 연락망</a></dd>
+					<dd><a href="../../its/PCinfo.html">직원 PC 사양</a></dd>
+					<dd><a href="../work/sawoo_dues.html">사우회비관리</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dd><a href="../../its/ad-insight/index.html">광고인사이트</a></dd>
+					<dd><a href="quot_list2.html">ITKET견적문의 통계</a></dd>
+					<dd><a href="../../its/naver/index.html">키워드광고 분석</a></dd>
+                                        <dd><a href="../../its/crm/index.html">매출정보</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dd><a href="../../its/hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
+					<dd><a href="../../its/mbr/member_list.html">직원정보관리</a></dd>
+				</dl>
+			</li>
+		</ul>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+document.addEventListener('DOMContentLoaded', function () {
+  // ?? 이 줄을 추가하면 새로고침 시 모든 메뉴 열림 상태 초기화
+  Object.keys(localStorage).forEach(function(key) {
+    if (key.startsWith('menuOpen_')) {
+      localStorage.removeItem(key);
+    }
+  });
+
+  const dls = document.querySelectorAll('dl');
+
+  dls.forEach(function(dl, index) {
+    const dt = dl.querySelector('dt');
+    const btn = dt.querySelector('.toggle-btn');
+
+    // 예외 처리
+    if (dt.id === 'picdt' || dt.id === 'qmenu') {
+      if (dt.id === 'qmenu') dl.classList.add('active');
+      return;
+    }
+
+    // ?? 아래 복원 코드는 이제 필요 없음 (초기화되었으니까)
+    // const isOpen = localStorage.getItem('menuOpen_' + index);
+    // if (isOpen === 'true') {
+    //   dl.classList.add('active');
+    //   if (btn) btn.textContent = '-';
+    // }
+
+    dt.addEventListener('click', function () {
+      dl.classList.toggle('active');
+      const isNowOpen = dl.classList.contains('active');
+      if (btn) btn.textContent = isNowOpen ? '-' : '+';
+      localStorage.setItem('menuOpen_' + index, isNowOpen);
+    });
+  });
+});
+-->
+</script>
+	</div>
+
+
+
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function quot_BOX(ref) {
+   var window_left = (screen.width-640)/2-100;
+   var window_top = (screen.height-480)/2-100;
+   window.open(ref,"quotWin",'width=1100,height=700,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function yearlyBOX(ref) {
+   var window_left = (screen.width-640)/2-100;
+   var window_top = (screen.height-480)/2-100;
+   window.open(ref,"yearlyWin",'width=600,height=800,scrollbars=yes,status=no,top=0,left=' + window_left + '');
+}
+//-->
+</script>
+	<div id="contents">
+
+<style type="text/css">
+div#its_wrap { width:1160px; margin:20px auto 0 auto; }
+div#its_side { margin-right:20px; width:160px; float:left; }
+div#its_contents { width:950px; text-align:left; font-size:12px; float:left; }
+
+table.tbl_list { width:99%; font-size:12px; border-top:1px solid #CCC; background:#FFF; margin:20px;}
+table.tbl_list thead tr th { background:#F7F7F7; border-right:1px solid #CCC; border-bottom:1px solid #CCC; padding:10px 0; }
+table.tbl_list tbody tr:hover,active { background-color:#FFF2CC;}
+table.tbl_list tbody tr td { text-align:center; border-bottom:1px solid #CCC; border-right:1px solid #CCC; padding:10px 0; }
+table.tbl_list tbody tr td.tbl_title { text-align:left; padding-left:10px; }
+
+table.tbl_list thead tr th:first-child,
+table.tbl_list tbody tr td:first-child { border-left:1px solid #CCC; }
+select { height:26px; border:1px solid #bbb; padding:0px 5px; font-family:'Malgun Gothic';}
+input#submit_btn { border:1px solid #bbb; font-size:12px;padding:3px 15px 5px;color:#000; }
+input#submit_btn:hover,active { border:1px solid #000; background-color:#333; color:#fff; }
+</style>
+<script type="text/javascript">
+<!--
+function get_excel()
+{	
+	location.href="#";
+}
+//-->
+</script>
+		<h3 style="font-size:25px; margin:35px;text-align:center"><a href="yearly_quot.html?view=all">연도별 아이티켓 견적문의 건수</a></h3>
+		<p style="width:100%;text-align:right;font-size:12px;"><a href="javascript:yearlyBOX('./year_quot.php');">연도만보기</a></p>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2026년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2026년 12</td>
+				<td>0</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2026년 11</td>
+				<td>0</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2026년 10</td>
+				<td>0</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2026년 09</td>
+				<td>140</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2026년 08</td>
+				<td>161</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2026년 07</td>
+				<td>158</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2026년 06</td>
+				<td>175</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2026년 05</td>
+				<td>91</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2026년 04</td>
+				<td>100</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2026년 03</td>
+				<td>125</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2026년 02</td>
+				<td>83</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2026년 01</td>
+				<td>138</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>1171</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2025년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2025년 12</td>
+				<td>112</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2025년 11</td>
+				<td>111</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2025년 10</td>
+				<td>83</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2025년 09</td>
+				<td>72</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2025년 08</td>
+				<td>59</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2025년 07</td>
+				<td>47</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2025년 06</td>
+				<td>46</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2025년 05</td>
+				<td>61</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2025년 04</td>
+				<td>59</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2025년 03</td>
+				<td>62</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2025년 02</td>
+				<td>56</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2025년 01</td>
+				<td>32</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>800</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2024년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2024년 12</td>
+				<td>46</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2024년 11</td>
+				<td>79</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2024년 10</td>
+				<td>45</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2024년 09</td>
+				<td>40</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2024년 08</td>
+				<td>48</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2024년 07</td>
+				<td>52</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2024년 06</td>
+				<td>49</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2024년 05</td>
+				<td>61</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2024년 04</td>
+				<td>62</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2024년 03</td>
+				<td>62</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2024년 02</td>
+				<td>47</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2024년 01</td>
+				<td>32</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>623</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2023년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2023년 12</td>
+				<td>39</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2023년 11</td>
+				<td>47</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2023년 10</td>
+				<td>51</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2023년 09</td>
+				<td>54</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2023년 08</td>
+				<td>26</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2023년 07</td>
+				<td>56</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2023년 06</td>
+				<td>44</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2023년 05</td>
+				<td>39</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2023년 04</td>
+				<td>39</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2023년 03</td>
+				<td>52</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2023년 02</td>
+				<td>39</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2023년 01</td>
+				<td>44</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>530</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2022년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2022년 12</td>
+				<td>66</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2022년 11</td>
+				<td>59</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2022년 10</td>
+				<td>59</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2022년 09</td>
+				<td>57</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2022년 08</td>
+				<td>42</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2022년 07</td>
+				<td>77</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2022년 06</td>
+				<td>84</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2022년 05</td>
+				<td>66</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2022년 04</td>
+				<td>118</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2022년 03</td>
+				<td>90</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2022년 02</td>
+				<td>112</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2022년 01</td>
+				<td>108</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>938</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2021년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2021년 12</td>
+				<td>134</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2021년 11</td>
+				<td>60</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2021년 10</td>
+				<td>64</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2021년 09</td>
+				<td>71</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2021년 08</td>
+				<td>86</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2021년 07</td>
+				<td>72</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2021년 06</td>
+				<td>80</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2021년 05</td>
+				<td>57</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2021년 04</td>
+				<td>57</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2021년 03</td>
+				<td>82</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2021년 02</td>
+				<td>59</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2021년 01</td>
+				<td>56</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>878</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2020년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2020년 12</td>
+				<td>80</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2020년 11</td>
+				<td>55</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2020년 10</td>
+				<td>62</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2020년 09</td>
+				<td>66</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2020년 08</td>
+				<td>68</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2020년 07</td>
+				<td>71</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2020년 06</td>
+				<td>57</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2020년 05</td>
+				<td>43</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2020년 04</td>
+				<td>42</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2020년 03</td>
+				<td>33</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2020년 02</td>
+				<td>43</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2020년 01</td>
+				<td>46</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>666</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2019년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2019년 12</td>
+				<td>40</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2019년 11</td>
+				<td>39</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2019년 10</td>
+				<td>56</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2019년 09</td>
+				<td>23</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2019년 08</td>
+				<td>36</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2019년 07</td>
+				<td>43</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2019년 06</td>
+				<td>36</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2019년 05</td>
+				<td>54</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2019년 04</td>
+				<td>49</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2019년 03</td>
+				<td>68</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2019년 02</td>
+				<td>32</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2019년 01</td>
+				<td>46</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>522</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2018년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2018년 12</td>
+				<td>64</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2018년 11</td>
+				<td>59</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2018년 10</td>
+				<td>56</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2018년 09</td>
+				<td>33</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2018년 08</td>
+				<td>53</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2018년 07</td>
+				<td>48</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2018년 06</td>
+				<td>48</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2018년 05</td>
+				<td>42</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2018년 04</td>
+				<td>57</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2018년 03</td>
+				<td>58</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2018년 02</td>
+				<td>37</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2018년 01</td>
+				<td>47</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>602</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2017년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2017년 12</td>
+				<td>41</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2017년 11</td>
+				<td>65</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2017년 10</td>
+				<td>52</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2017년 09</td>
+				<td>59</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2017년 08</td>
+				<td>68</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2017년 07</td>
+				<td>51</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2017년 06</td>
+				<td>46</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2017년 05</td>
+				<td>61</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2017년 04</td>
+				<td>50</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2017년 03</td>
+				<td>46</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2017년 02</td>
+				<td>41</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2017년 01</td>
+				<td>57</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>637</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2016년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2016년 12</td>
+				<td>50</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2016년 11</td>
+				<td>63</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2016년 10</td>
+				<td>73</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2016년 09</td>
+				<td>49</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2016년 08</td>
+				<td>42</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2016년 07</td>
+				<td>68</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2016년 06</td>
+				<td>59</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2016년 05</td>
+				<td>39</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2016년 04</td>
+				<td>69</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2016년 03</td>
+				<td>57</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2016년 02</td>
+				<td>60</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2016년 01</td>
+				<td>56</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>685</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2015년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2015년 12</td>
+				<td>77</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2015년 11</td>
+				<td>72</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2015년 10</td>
+				<td>63</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2015년 09</td>
+				<td>62</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2015년 08</td>
+				<td>61</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2015년 07</td>
+				<td>48</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2015년 06</td>
+				<td>61</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2015년 05</td>
+				<td>39</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2015년 04</td>
+				<td>52</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2015년 03</td>
+				<td>71</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2015년 02</td>
+				<td>42</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2015년 01</td>
+				<td>48</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>696</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2014년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2014년 12</td>
+				<td>29</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2014년 11</td>
+				<td>69</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2014년 10</td>
+				<td>49</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2014년 09</td>
+				<td>41</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2014년 08</td>
+				<td>63</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2014년 07</td>
+				<td>66</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2014년 06</td>
+				<td>47</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2014년 05</td>
+				<td>63</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2014년 04</td>
+				<td>55</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2014년 03</td>
+				<td>45</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2014년 02</td>
+				<td>62</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2014년 01</td>
+				<td>56</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>645</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2013년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2013년 12</td>
+				<td>68</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2013년 11</td>
+				<td>75</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2013년 10</td>
+				<td>64</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2013년 09</td>
+				<td>52</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2013년 08</td>
+				<td>65</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2013년 07</td>
+				<td>72</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2013년 06</td>
+				<td>60</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2013년 05</td>
+				<td>75</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2013년 04</td>
+				<td>80</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2013년 03</td>
+				<td>83</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2013년 02</td>
+				<td>66</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2013년 01</td>
+				<td>77</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>837</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2012년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2012년 12</td>
+				<td>63</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2012년 11</td>
+				<td>85</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2012년 10</td>
+				<td>80</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2012년 09</td>
+				<td>84</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2012년 08</td>
+				<td>92</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2012년 07</td>
+				<td>124</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2012년 06</td>
+				<td>79</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2012년 05</td>
+				<td>98</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2012년 04</td>
+				<td>49</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2012년 03</td>
+				<td>68</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2012년 02</td>
+				<td>36</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2012년 01</td>
+				<td>57</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>915</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2011년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2011년 12</td>
+				<td>65</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2011년 11</td>
+				<td>60</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2011년 10</td>
+				<td>68</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2011년 09</td>
+				<td>48</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2011년 08</td>
+				<td>59</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2011년 07</td>
+				<td>46</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2011년 06</td>
+				<td>41</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2011년 05</td>
+				<td>35</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2011년 04</td>
+				<td>29</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2011년 03</td>
+				<td>31</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2011년 02</td>
+				<td>17</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2011년 01</td>
+				<td>18</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>517</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2010년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2010년 12</td>
+				<td>18</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2010년 11</td>
+				<td>7</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2010년 10</td>
+				<td>6</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2010년 09</td>
+				<td>3</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2010년 08</td>
+				<td>14</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2010년 07</td>
+				<td>7</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2010년 06</td>
+				<td>2</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2010년 05</td>
+				<td>7</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2010년 04</td>
+				<td>6</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2010년 03</td>
+				<td>10</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2010년 02</td>
+				<td>16</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2010년 01</td>
+				<td>7</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>103</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2009년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2009년 12</td>
+				<td>11</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2009년 11</td>
+				<td>12</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2009년 10</td>
+				<td>7</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2009년 09</td>
+				<td>6</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2009년 08</td>
+				<td>8</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2009년 07</td>
+				<td>16</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2009년 06</td>
+				<td>19</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2009년 05</td>
+				<td>13</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2009년 04</td>
+				<td>20</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2009년 03</td>
+				<td>24</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2009년 02</td>
+				<td>23</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2009년 01</td>
+				<td>22</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>181</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2008년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2008년 12</td>
+				<td>16</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2008년 11</td>
+				<td>19</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2008년 10</td>
+				<td>17</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2008년 09</td>
+				<td>18</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2008년 08</td>
+				<td>20</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2008년 07</td>
+				<td>31</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2008년 06</td>
+				<td>19</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2008년 05</td>
+				<td>19</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2008년 04</td>
+				<td>9</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2008년 03</td>
+				<td>13</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2008년 02</td>
+				<td>18</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2008년 01</td>
+				<td>16</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>215</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2007년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2007년 12</td>
+				<td>5</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2007년 11</td>
+				<td>5</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2007년 10</td>
+				<td>11</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2007년 09</td>
+				<td>8</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2007년 08</td>
+				<td>0</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2007년 07</td>
+				<td>1</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2007년 06</td>
+				<td>2</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2007년 05</td>
+				<td>6</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2007년 04</td>
+				<td>4</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2007년 03</td>
+				<td>1</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2007년 02</td>
+				<td>3</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2007년 01</td>
+				<td>6</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>52</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+		<table class="tbl_list" border="0" cellpadding="0" cellspacing="0">
+		<colgroup>
+			<col width="150px"/>
+			<col width="150px"/>
+			<col />
+		</colgroup>
+		<thead>
+			<tr>
+				<th>2006년</th>
+				<th>견적요청건수</th>
+				<th>비고</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td>2006년 12</td>
+				<td>0</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2006년 11</td>
+				<td>4</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2006년 10</td>
+				<td>1</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2006년 09</td>
+				<td>2</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2006년 08</td>
+				<td>0</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2006년 07</td>
+				<td>1</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2006년 06</td>
+				<td>0</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2006년 05</td>
+				<td>0</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2006년 04</td>
+				<td>0</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2006년 03</td>
+				<td>0</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2006년 02</td>
+				<td>0</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td>2006년 01</td>
+				<td>0</td>
+				<td></td>
+			</tr>
+			<tr style="height:40px; background:#ffff00">
+				<td>합계</td>
+				<td>8</td>
+				<td></td>
+			</tr>
+			
+		</tbody>
+		</table>
+	</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="../../its/image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../../its/image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../../its/image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="../../its/image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="../../its/image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../../its/image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../../its/image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../../its/image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="../../its/image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

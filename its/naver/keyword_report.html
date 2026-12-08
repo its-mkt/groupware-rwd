@@ -1,0 +1,126 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="img/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>괸리팀별 비용</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<style type="text/css">
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+div#wrap { width:95%; margin:30px 20px; font-family:'Noto Sans KR',sans-serif;}
+div#wrap h2 {margin:10px auto 20px;text-align:center;}
+thead td { border-top:3px solid #0076bd; border-left:1px solid #ccc; height:50px; text-align:center; color:#000;background:#ebebeb; border-bottom:1px solid #aaa;}
+thead td:first-child { border-left:none;}
+tbody button { border:1px solid #ccc; padding:1px 10px;font-family:'Noto Sans KR',sans-serif; font-size:12px;}
+tbody button:hover { border:1px solid #222; background:#333; color:#fff;}
+tbody td { height:45px; border-bottom:1px solid #ccc; text-align:center; border-left:1px solid #ccc; }
+tbody td:first-child { border-left: none; }
+tbody td a.bd0 { color:#333333;}
+tbody td a.bd0:hover { color:#000000;}
+tbody td.left { text-align:left; padding-left:10px; }
+tbody td.right{ text-align:right; padding-right:10px; }
+tbody td.lato { font-family:'Lato',sans-serif; color:000; font-size:14px; }
+tbody td.tdcolor { background:#ffedc1; }
+select.sel { padding:5px; border:1px solid #bbb; }
+td.tcolor { background:#b4fffe; }
+div#descript { padding:0px 20px 20px 20px; overflow:hidden; font-family:'Noto Sans KR',sans-serif; font-size:12px; color:#555;}
+div#descript p { padding-bottom:10px; font-size:15px; color:#000; }
+div#descript dt { padding:10px 10px 10px 0px; font-size:12px; color:#0076bd; }
+div#descript dd { padding:0px 10px 3px 20px; font-size:12px; color:#777;line-height:1.5; }
+p.title { text-align:center; font-size:22px; font-weight:bold; color:#555; padding-bottom:20px; }
+</style>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function keyWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"keyWin",'width=500,height=300,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+//-->
+</script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap">
+	<p class="title"><font style="color:#0076bd">HP��ъㅽ�댁</font> 일일 운영자료</p> 
+<table id="tbl" width="100%" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="120px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="80px" />
+		<col width="80px" />
+		<col width="100px" />
+		<col width="100px" />
+		<col width="80px" />
+		<col width="80px" />
+		<col />
+	<colgroup>
+	<thead>
+	   <tr>
+		<td>날짜</td>
+
+		<td>네이버<br>소요비용</td>
+		<td>네이버<br>노출수</td>
+		<td>네이버<br>클릭수</td>
+		<td>네이버<br>클릭율</td>
+		<td>구글<br>소요비용</td>
+		<td>구글<br>노출수</td>
+		<td>구글<br>클릭수</td>
+		<td>구글<br>클릭율</td>
+
+		<td>비고</td>
+	   </tr>
+	</thead>
+	<tbody>
+	   <tr>
+		<th colspan="10" style="padding:20px;text-align:center">등록된 관리팀이 없습니다.</th>
+	   </tr>
+	   <tr>
+		<td class="tcolor">계</td>
+		<td class="right lato tcolor">0</td>
+		<td class="right lato tcolor">0</td>
+		<td class="right lato tcolor">0</td>
+		<td class="right lato tcolor"></td>
+		<td class="right lato tcolor">0</td>
+		<td class="right lato tcolor">0</td>
+		<td class="right lato tcolor">0</td>
+		<td class="right lato tcolor"></td>
+		<td></td>
+	   </tr>
+	
+	</tbody>
+	<tfoot>
+	    <tr>
+		<th colspan="10" style="border-bottom:1px solid #ccc"></th>
+	    </tr>
+	</tfoot>
+</table>
+	<div style="margin:40px auto;text-align:center">
+					<a href="javascript:history.go(-1);"><img src="img/btn_beforepage.png" border="0"></a> &nbsp; &nbsp;
+					<a href="javascript:window.close();"><img src="img/btn_winclosesmall.png" border="0"></a>
+	</div>
+</div>
+</body>
+</html>

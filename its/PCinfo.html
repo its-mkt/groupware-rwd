@@ -1,0 +1,1027 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>그룹웨어</title>
+<!-- 1) Google Fonts 로딩 최적화 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- 2) 기본 CSS -->
+<link rel="stylesheet" href="../its2/include/css/default.css" />
+
+<!-- 3) Google Fonts 통합 (Lato, Roboto, Noto Sans KR, Asap Condensed, Oswald, Lobster, Poppins) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Lato:wght@300;400;700
+        &family=Roboto:wght@300;400;500;700
+        &family=Noto+Sans+KR:wght@300;400;500;700;900
+        &family=Asap+Condensed:ital,wght@0,400;0,600;1,400
+        &family=Oswald:wght@300;500;700
+        &family=Lobster
+        &family=Poppins:ital,wght@0,300;1,200;1,300
+        &display=swap">
+
+<!-- 4) 나눔 계열 (earlyaccess → 최신 css2 방식으로 변경) -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2
+        ?family=Nanum+Gothic:wght@400;700;800
+        &family=Nanum+Gothic+Coding:wght@400;700
+        &family=Nanum+Myeongjo:wght@400;700;800
+        &display=swap">
+
+<!-- 5) NanumSquare (jsDelivr 하나만 유지) -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@1.0/nanumsquare.css">
+
+<!-- Digital-7: 이 URL은 실제로는 폰트가 안 나올 가능성이 큼 (Google Fonts에 없음) -->
+<!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Digital-7&display=swap"> -->
+
+<script type="text/javascript" src="../its2/include/js/lib/jquery.min.js"></script>
+<style>
+div.quick a.jisi {
+    color: #333 !important;
+}
+div.quick a.jisi:hover,
+div.quick a.jisi:active {
+    color: #0076BD !important;
+}
+.gw-mobile-banner {
+    display:inline-block;
+    width:500px;
+    height:60px;
+    border:1px solid #000;
+    background-color:#fdec31;
+    margin:0px 0px 10px 60px;
+    line-height:60px;       /* 글자 세로 가운데 정렬 */
+    font-family:'Noto Sans KR',sans-serif;
+    font-size:40px;
+    text-align:center;      /* 가로 가운데 정렬 */
+    vertical-align:middle;  /* 로고와 수직 정렬 맞추기 */
+    cursor:pointer;         /* 마우스 올리면 손가락 커서 */
+}
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<script type="text/javascript">
+function signCheckBOX(ref, event) {
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+    var options = 'width=550,height=400,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+    window.open(ref, "signCheckBoxWin", options);
+}
+function signCheckBOXB(ref, event) {
+    var mouseX = event.screenX; // 화면 기준 X 좌표
+    var mouseY = event.screenY; // 화면 기준 Y 좌표
+    var options = 'width=550,height=390,scrollbars=auto,status=yes,top=' + mouseY + ',left=' + mouseX;
+    window.open(ref, "signCheckBoxWin", options);
+}
+</script>
+<script type="text/javascript">
+<!--
+function calendarBox(ref) {
+	var ua = navigator.userAgent || '';
+	var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+	var w = null;
+	if (mobile) {
+		w = window.open(ref, '_blank');
+	} else {
+		if (typeof calendarWinCount === 'undefined') calendarWinCount = 0;
+		calendarWinCount++;
+		var window_left = (screen.width - 1150) / 2;
+		var window_top = (screen.height - 950) / 2;
+		if (!window_left || window_left < 0 || isNaN(window_left)) window_left = 0;
+		if (!window_top || window_top < 0 || isNaN(window_top)) window_top = 0;
+		w = window.open(ref, 'calendarWin_' + calendarWinCount, 'width=1150,height=950,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left);
+	}
+	if (!w) {
+		location.href = ref;
+	}
+	return false;
+}
+function calendarRede(today) {
+	var window_left = (screen.width-640)/2;
+	var window_top = (screen.height-480)/2;
+	window.open("calendar_read.html?mydate="+today+"&param=$para1","calendarWin",'width=1150,height=900,scrollbars=yes,status=no,top=0,left=0,location=yes');
+}
+
+//-->
+</script>
+<div id="wrap"><!-- 현재 1820px : 2023.02.08 -->
+	<div id="header" style="width:1320px">
+		<div class="gw-santa" data-duration="10" data-size="170" style="position:absolute;left:200px;top:8px;width:672px;height:64px;z-index:5"></div>
+		<script type="text/javascript" src="../its2/include/js/gw-santa.js?v=261207c" defer></script>
+		<div class="logo">
+                <a href="index.html"><img src="../its2/img/common/img_logo.png" /></a>
+        </div>
+		<div class="quick">
+			<ul><li>
+					<a href="javascript:void(0);" class="jisi" onclick="signCheckBOX('epay/signCheck.html?tot_lamp=0', event);"><b>전자결재 미결재건 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u><span><a href="javascript:void(0);" class="jisi" onclick="signCheckBOXB('epay/signCheckn.html?tot_lamp=0', event);">|</a></span>
+				 <a href="https://www.itket.com/" target="_blank">ITKET 바로가기</a> <span>|</span> <a href="ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
+			</li></ul>
+	</div>
+	<div id="side">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function ChangeImage(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=400,height=600,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function qmenuBox(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"ChangeImageWin",'width=800,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+function Box1000(ref) {
+   var window_left = (screen.width-640)/6;
+   var window_top = (screen.height-480)/6;
+   window.open(ref,"Win1000",'width=1000,height=1000,scrollbars=yes,status=yes,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<style type="text/css">
+a.jej { color:#0786d3 !important; }
+a.jej:hover,active { color:#FF3300; }
+a.under_dev { color:#aaa !important; }
+</style>
+<style>
+ #side dl dt {
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    position: relative;
+    cursor: pointer;
+    padding-right: 25px;
+    font-weight:500;
+  }
+
+ #side .toggle-btn {
+    position: absolute;
+    right: 10px;
+    top: 2px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+ #side dl dd {
+    display: none;
+    padding-left: 10px;
+    border-top:1px solid #eee !important;
+    padding:7px 7px 8px 7px !important;
+    transition: background-color 0.3s ease;
+  }
+ #side dl dd:hover,active {
+    background-color:#EBEBEB !important;
+  }
+ #side dl dd:hover,active a {
+    color:#000 !important;
+  }
+
+ #side dl dd a  {
+        color:#555 !important;
+  }
+ #side dl dd a:hover,active  {
+        color:#000 !important;
+  }
+
+ #side dl.active dd {
+    display: block;
+  }
+
+#side dl#pic_dl dd {
+    display: block !important;
+}
+#side dl#pic_dl dd:hover,active a {
+    text-decoration:underline;
+    background-color:#FFF !important;
+    text-underline-offset: 4px; /* 기본값은 auto, px나 em 가능 */
+    text-decoration-thickness: 1px; /* 기본 auto */
+    text-decoration-color: #0076bd;
+}
+
+</style>
+		<ul>
+			<li class="worker">
+				<dl id="pic_dl">
+					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dd id="name_id">
+			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
+				정두빈 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
+					</dd>
+				</dl>
+			</li>
+			<li style="padding-bottom:20px;">
+				<dl style="border:1px solid #d8dcdd;">
+					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+						
+					<dd style="border-right:none"><a href="todaywork_list.html">업무일지</a></dd>
+						
+					<dd style="border-right:none"><a href="mkt/index.html">디자인요청서</a></dd>
+						
+					<dd style="border-right:none"><a href="monthly/index.html">월례회의</a></dd>
+						
+					<dd style="border-right:none"><a href="sales/index.html">영업본부 주간회의</a></dd>
+						
+					<dd style="border-right:none"><a href="schedule.html">외부일정 및 휴가</a></dd>
+						
+					<dd style="border-right:none"><a href="huga_list.html">휴가신청</a></dd>
+						
+					<dd style="border-right:none"><a href="../its2/quotation/quot_list2.html">ITKET 견적문의 통계</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+                                        <dd><a href="dissent_list.html" class="user019">소통합시다</a></dd>
+					<dd><a href="todaywork_list.html">업무일지</a></dd>
+					<dd><a href="newcrm/index.html">CRM</a></dd>
+					<dd><a href="purchase/index.html">물품구매요청</a></dd>
+					<dd><a href="../its2/delivery/index.html">배송요청</a></dd>
+					<dd><a href="mkt/index.html">디자인요청서</a></dd>
+					<dd><a href="setting_list.html">셋팅일지(구)</a></dd>
+					<dd><a href="setask_list.html">셋팅요청서</a></dd>
+					<dd><a href="quot/index.html">영업실적보고서</a></dd>
+					<dd><a href="form/form_list.html">업무양식</a></dd>
+					<dd><a href="docu/index.html">서류발급신청</a></dd>
+					<dd><a href="epay/epay_listn.html">전자결재</a></dd>
+					<dd><a href="phonequot/phone_log.html">전화상담접수</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dd><a href="monthly/index.html">월례회의</a></dd>
+					<dd><a href="sales/index.html">영업본부 주간회의</a></dd>
+					<dd><a href="tech/index.html">기술지원본부  주간회의</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dd><a href="car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
+					<dd><a href="../its2/car/cardrive_daily.html">차량운행일지</a></dd>
+					<dd><a href="schedule.html">외부일정 및 휴가</a></dd>
+					<!--<dd><a href="javascript:calendarBox('/its/car_longtime.php');">차량장기일괄등록</a></dd>-->
+					<dd><a href="../its2/work/leave.html">직원 휴가관리</a></dd>
+					<dd><a href="huga_list.html" class="user019">휴가신청</a></dd>
+					<dd><a href="salesman_sche_list.html">영업대표 외출통계</a></dd>
+					<dd><a href="engineer_schedule.html">엔지니어 외출일정</a></dd>
+					<dd><a href="engineer_sche_list.html">엔지니어 월간 외출통계</a></dd>
+					<dd><a href="schedule_list.html">주요일정 정보관리</a></dd>
+					<dd><a href="../its2/mroom/mroom_list.html">회의실 예약</a></dd>
+				</dl>
+			</li>
+            <li>
+                <dl>
+                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+					<dd><a href="notice_list.html">사내공지</a></dd>
+					<dd><a href="free_list.html">칭찬합시다</a></dd>
+                    <dd><a href="jean_list.html">제안/아이디어</a></dd>
+					<dd><a href="board/vote_list.html">이벤트게시판</a> <img src="image/ico/n_icon22.gif" border="0" width="14px"></dd>
+                 </dl>
+            </li>
+			<li>
+				<dl>
+					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dd><a href="#">직원 비상 연락망</a></dd>
+					<dd><a href="PCinfo.html">직원 PC 사양</a></dd>
+					<dd><a href="../its2/work/sawoo_dues.html">사우회비관리</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dd><a href="ad-insight/index.html">광고인사이트</a></dd>
+					<dd><a href="../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
+					<dd><a href="naver/index.html">키워드광고 분석</a></dd>
+                                        <dd><a href="crm/index.html">매출정보</a></dd>
+				</dl>
+			</li>
+			<li>
+				<dl>
+					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dd><a href="hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
+					<dd><a href="mbr/member_list.html">직원정보관리</a></dd>
+				</dl>
+			</li>
+		</ul>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+document.addEventListener('DOMContentLoaded', function () {
+  // ?? 이 줄을 추가하면 새로고침 시 모든 메뉴 열림 상태 초기화
+  Object.keys(localStorage).forEach(function(key) {
+    if (key.startsWith('menuOpen_')) {
+      localStorage.removeItem(key);
+    }
+  });
+
+  const dls = document.querySelectorAll('dl');
+
+  dls.forEach(function(dl, index) {
+    const dt = dl.querySelector('dt');
+    const btn = dt.querySelector('.toggle-btn');
+
+    // 예외 처리
+    if (dt.id === 'picdt' || dt.id === 'qmenu') {
+      if (dt.id === 'qmenu') dl.classList.add('active');
+      return;
+    }
+
+    // ?? 아래 복원 코드는 이제 필요 없음 (초기화되었으니까)
+    // const isOpen = localStorage.getItem('menuOpen_' + index);
+    // if (isOpen === 'true') {
+    //   dl.classList.add('active');
+    //   if (btn) btn.textContent = '-';
+    // }
+
+    dt.addEventListener('click', function () {
+      dl.classList.toggle('active');
+      const isNowOpen = dl.classList.contains('active');
+      if (btn) btn.textContent = isNowOpen ? '-' : '+';
+      localStorage.setItem('menuOpen_' + index, isNowOpen);
+    });
+  });
+});
+-->
+</script>
+	</div>
+
+
+
+
+<style type="text/css">
+<!--
+  td { color:#222222;font-size:10px }
+-->
+</style>
+<STYLE>
+<!--
+A:link {text-decoration:none; color:black;}
+A:visited {text-decoration:none; color:black;}
+A:hover {  text-decoration:none; color:#081E8A;}
+p,br,body,td {color:black; font-size:9pt; line-height:140%;}
+-->
+</STYLE>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function openWin(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"openWin",'width=950,height=600,scrollbars=yes,status=no,top=10,left=' + window_left + '');
+}
+//-->
+</script>
+
+<div id="contents">
+        <table border="0" cellpadding="0" cellspacing="0" id="main_tbl">
+                <td width="" valign="top">
+
+  		    <TABLE cellSpacing=1 cellpadding=0 width="100%" border=0 bgcolor="#DAC795">
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>강아율 대표이사</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2026-07-13 17:49:07 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP Z2 G9 Workstation<br />
+2)  CPU : Intel(R) Core(TM) i9-14900K<br />
+3)  메모리 : 16GB<br />
+4)  HDD : SSD 1TB + HDD 2TB<br />
+5)  Graphic Card : Intel UHD Graphics 770<br />
+6)  O/S : Windows 11 Pro<br />
+7)  모니터모델명 : ⓛ HP Z27x  ② HP Z24x																																														&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>장모결 부사장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2022-12-14 15:03:11 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP EliteBook 860 16 inch G9 Notebook PC<br />
+2)  CPU : 12th Gen Intel(R) Core i7-1260P 2.10Ghz<br />
+3)  메모리 : 16GB<br />
+4)  HDD : 512GB SSD<br />
+5)  Graphic Card : Intel UHD Graphics<br />
+6)  O/S : Windows 11 Pro<br />
+7)  모니터모델명 : ⓛHP E27 G4 FHD Monitor              		/ ②<br />
+		<br />
+1)  모델명 :<br />
+2)  CPU :<br />
+3)  메모리 :<br />
+4)  HDD :<br />
+5)  Graphic Card :<br />
+6)  O/S :<br />
+7)  모니터모델명 : ⓛ              		/ ②<br />
+<br />
+												&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>정두서 본부장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2026-08-20 15:50:31 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 :    HP Z4 Desktop Workstation<br />
+2)  CPU :   Intel(R) Xeon(R) W-2123 CPU @ 3.60GHz   3.60 GHz<br />
+3)  메모리 :    32GB<br />
+4)  HDD :  1TB (9/19 HDD불량으로 교체)<br />
+5)  SSD : 256GB (10/1 SSD용량 확장교체 )<br />
+6)  Graphic Card :    NVIDIA NVS 300<br />
+7)  O/S :    Window 10 Professional K 64BIT<br />
+8)  모니터모델명 :    ⓛ HP zdisplay 27인치	 ② HP Eye Ease1																																																																																																																&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>조두준 팀장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2026-07-13 17:54:04 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP 400 G9 mini<br />
+2)  CPU : Intel(R) Core™ I3-12100T<br />
+3)  메모리 : 16GB<br />
+4)  HDD : NVMe 512GB<br />
+5)  Graphic Card :  Intel UHD Graphics 730<br />
+6)  O/S : Windows 11 Pro<br />
+7)  모니터모델명 : ⓛ HP E24u G4  / ②  HP E24u G4 								&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>윤바수 대리</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2026-07-13 17:56:18 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP 400 G9 mini<br />
+2)  CPU : Intel(R) Core™ I3-12100T<br />
+3)  메모리 : 16GB<br />
+4)  SSD : 256GB<br />
+5)  Graphic Card : Intel UHD Graphics 730<br />
+6)  O/S : Windows 11 Pro <br />
+7)  모니터모델명 : ⓛ  HP P24v G5   	/ ② HP P24v G5							&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>박구연 대리</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>박다민 주임</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>조마은 차장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2026-07-13 17:58:43 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : All-in-One Z1 G3<br />
+2)  CPU : Intel(R) Core(TM) i7-6700<br />
+3)  메모리 : 16GB<br />
+4)  SSD : 256GB + HDD 1TB<br />
+5)  Graphic Card : 내장그래픽<br />
+6)  O/S : WIN 10 PRO<br />
+7)  모니터모델명 : ⓛ LE1911   		/ ② LE1911																																																												&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>강보지 과장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2026-09-01 08:34:44 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP 285 G8 TWR <br />
+2)  CPU : RYZEN 7 5700G<br />
+3)  메모리 : 8GB<br />
+4)  SSD : 256GB<br />
+5)  O/S : Windows 11 Pro <br />
+6)  모니터모델명 :  1. HP P223 &nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>강오지 본부장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2023-10-12 20:07:32 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : 280 G9<br />
+2)  CPU : I7-12700<br />
+3)  메모리 : 16GB<br />
+4)  HDD : 256GB SSD, 500GB HDD<br />
+5)  Graphic Card : GT730<br />
+6)  O/S : WIN 11 PRO 64BIT<br />
+7)  모니터모델명 : ⓛ  HP E24U G4 / ②  HP E24U G4																																																											&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>장구현 이사</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2024-08-09 17:25:24 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1) 모델명 : HP 800 G9 Tower (4CE311D0GF)<br />
+2) CPU : Intel i7-12700<br />
+3) 메모리 : 16G<br />
+4) HDD : 500G<br />
+5) Graphic Card : NVIDIA Quadro P620<br />
+6) O/S : Windows 11 Pro<br />
+7) 모니터 4EA (HP ProDisplay P222va 4ea)<br />
+&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>최우린 팀장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2025-11-05 09:08:39 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1}  모델명 :  HP Z2 Mini G5<br />
+2)  CPU : Intel(R) Core(TM) i5-10500 CPU @ 3.10GHz(3.10 GHz)<br />
+3)  메모리 : 24.0GB<br />
+4)  HDD : SSD 256GB + HDD 500GB<br />
+5)  Graphic Card : Intel UHD Graphics 630<br />
+6)  O/S : Windows 11 Pro<br />
+7) 모니터모델명 : ⓛ HP E24u G4 / ② HP E24u G4&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>최추결 대리</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2025-11-05 09:14:20 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1) 모델명 :HP Elite Tower 800 G9<br />
+2) CPU : Intel(R) Core(TM) i5-14500<br />
+3) 메모리 : 16.0GB<br />
+4) HDD : SSD 512GB + HDD 500GB<br />
+5) Graphic Card : NVIDIA RTX A400<br />
+6) O/S : Windows 11Pro<br />
+7) 모니터모델명 : ⓛ HP E24u G4 / ② HP E24u G4<br />
+		<br />
+																																		&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>정두빈 대리</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+ <a href="javascript:openWin('/its/ITS_PCmod.php?ID=user043&from=PCinfo&PCmod=Y');"><font style="color:#FF0000;font-size:11px">수정</font></a>
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>이루수 주임</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2025-11-05 09:13:37 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP Z4 G4 <br />
+2)  CPU : Intel(R) Xeon(R) W-2125 CPU @ 4.00GHz(4.01 GHz)<br />
+3)  메모리 : 16.0GB<br />
+4)  HDD : SSD 256GB<br />
+5)  Graphic Card : NVIDIA Quadro K2200<br />
+6)  O/S : Windows 11 Pro<br />
+7)  모니터모델명 : ⓛHP P22v G4 / ② HP P22v G4&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>이보온 팀장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2026-07-13 18:02:19 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 :HP 800 G6 mini<br />
+2)  CPU : Intel(R) Core(TM) i7-10700 <br />
+3)  메모리 : 16GB (8GB*2)<br />
+4)  HDD : 256GB SSD +1TB<br />
+5)  Graphic Card : Intel UHD Graphics 630<br />
+6)  O/S : Windows 10 PRO 64Bit<br />
+7)  모니터모델명 : ⓛ E24U    	/ ② E24U																																																																																														&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>장도린 대리</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2026-07-13 13:50:42 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP Z2 Mini G3 Workstation<br />
+2)  CPU : Intel(R) Core(TM) i7-6700 3.40GHz<br />
+3)  메모리 : 16GB<br />
+4)  HDD : 256GB<br />
+5)  Graphic Card : Intel(R) HD Graphics 530<br />
+6)  O/S : Microsoft Windows 10 Pro<br />
+7)  모니터모델명 : ⓛ HP P24v G5 / ② HP P24v G5&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>이라린 주임</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2026-07-13 18:03:17 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP Z240&#160; Workstation<br />
+2)  CPU : Intel� Xeon� E3-1225 v5<br />
+3)  메모리 : 16GB<br />
+4)  HDD : 256GB<br />
+5)  Graphic Card : Intel(R) HD Graphics 530<br />
+6)  O/S : Microsoft Windows 11 Pro<br />
+7)  모니터모델명 : ⓛ HP P24V G5 FHD / ② HP P24V G5 FHD<br />
+		&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>임로솔 팀장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2026-08-20 16:44:34 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 :HP Z1 G9 WorkStation<br />
+2)  CPU : Intel(R) Core(TM) i7-14700(2.10 GHz)<br />
+3)  메모리 : 8GB <br />
+4)  HDD :NVMe 512G <br />
+5)  Graphic Card : Intel(R) UHD Graphics 770<br />
+6)  O/S :WIN11 PRO<br />
+7)  모니터모델명 : ⓛE24u G4     / ②E24u G4<br />
+																																																														&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>윤우인 차장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2026-08-20 17:24:36 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP 400 G9 Mini<br />
+2)  CPU : Intel(R) Core(TM) i3-12100T<br />
+3)  메모리 : 16GB<br />
+4)  SSD : 512GB<br />
+5)  Graphic Card : Intel UHD Graphics 730<br />
+6)  O/S : Windows 11 Pro<br />
+7)  모니터모델명 : ⓛ HP E24u G4 FHD USB-C Monitor	/ ②  HP E24u G4 FHD USB-C Monitor<br />
+		<br />
+																																																				&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>박마솔 대리</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2026-03-19 15:08:56 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP EliteTower 800 G9<br />
+2)  CPU :Intel i5-14500<br />
+3)  메모리 : 16GB<br />
+4)  HDD : SSD 512GB + HDD 1TB<br />
+5)  Graphic Card : Intel UHD 770 Graphics<br />
+6)  O/S : Windows 11 PRO<br />
+7)  모니터모델명 : ⓛ HP Z24n  / ② HP Z24n																				&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>김마서 대리</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2026-09-02 09:39:49 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1) 모델명 : HP ProOne 240 G10<br />
+2) CPU : 13th Gen Intel(R) Core(TM) i5-1335U 1.30 GHz<br />
+3) 메모리 : 16.0GB<br />
+4) SSD : 512GB<br />
+5) Graphic Card : Intel(R) Iris(R) Xe Graphics<br />
+6) O/S : Windows 11 Pro<br />
+7) 모니터모델명 : ⓛ HP p222va Monitor /&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>박파진 팀장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2017-07-04 11:13:14 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : Z1 Tower G6<br />
+2)  CPU : i7-10700K 3.80GHz<br />
+3)  메모리 : 32GB (16GBx2)<br />
+4)  HDD : 256GB SSD + 1TB SATA<br />
+5)  Graphic Card : Intel UHD Graphics 630<br />
+6)  O/S : Windows 11 Professional 64bit<br />
+7)  모니터모델명 : ⓛ HP E24u / ② HP E24u																																																																																															&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>윤차설 차장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2024-05-14 14:03:48 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP ProOne 240 G10<br />
+2)  CPU : 13th Gen Intel(R) Core(TM) i5-1335U   1.30 GHz<br />
+3)  메모리 : 16.0GB<br />
+4)  SSD : 512GB<br />
+5)  Graphic Card : Intel(R) Iris(R) Xe Graphics<br />
+6)  O/S : Windows 11 Pro<br />
+7)  모니터모델명 : ⓛ HP E24U G4 FHD Monitor /<br />
+<br />
+																																								&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>임부은 과장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>조파하 대리</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2025-03-26 14:05:31 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP Z230 Tower Workstation<br />
+2)  CPU : Intel(R) Core(TM) i7-4790 CPU @ 3.60GHz<br />
+3)  메모리 : 16GB<br />
+4)  HDD : SSD 256GB + 1TB<br />
+5)  Graphic Card : Intel(R) HD Graphics 4600<br />
+6)  O/S : Windows 10 Pro 64비트<br />
+7)  모니터모델명 : ⓛ HP P22v G4 모니터   / ② HP P22v G4 모니터&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>김모진 대리</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP ZBook 15v G5<br />
+2)  CPU : Intel(R) Core(TM) i7-8850H CPU @ 2.60GHz   2.59 GHz<br />
+3)  메모리 : 16GB<br />
+4)  HDD : SAMSUNG MZVLB256HAHQ-000H1 256GB, TOSHIBA MQ04ABD200 2TB<br />
+5)  Graphic Card : Intel(R) UHD Graphics 630, NVIDIA Quadro P600<br />
+6)  O/S : Windows 10 Pro<br />
+7)  모니터모델명 : ⓛ              		/ ②<br />
+		<br />
+												&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>조도하 주임</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>정마인 주임</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>최로윤 팀장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2022-12-15 15:09:54 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP 600 G1<br />
+2)  CPU : i3-4130<br />
+3)  메모리 : 16GB<br />
+4)  HDD : 256GB   / 500GB <br />
+5)  Graphic Card : NVDIA Quadro K420<br />
+6)  O/S : Win 10 PRO 64-bit<br />
+7)  모니터모델명 : ⓛ  P222va	② P222va																																																						&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>김무윤 부장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2016-08-18 10:00:31 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP 280 G9 TWR<br />
+2)  CPU : i7-12700 2.10GHz<br />
+3)  메모리 : 16GB<br />
+4)  HDD : HP SSD 256GB M.2<br />
+5)  Graphic Card : Intel UHD Graphics<br />
+6)  O/S : WIN 11 Pro 64bit<br />
+7)  모니터모델명 : ⓛ HP E24U 1대 ② HP E24U 1대		<br />
+																																																																																																												&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>박카진 부장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2024-10-10 09:08:37 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 :HP 400G6 MT<br />
+2)  CPU : i5-9500(3.0GHz)  <br />
+3)  메모리 :16GB<br />
+4)  SSD : 512GB  HDD : 1TB<br />
+5)  Graphic Card : NVDIA GeForce GT630<br />
+6)  O/S :WIN11 64bit Pro<br />
+7)  모니터모델명 : ⓛ HP P24v G5 24" ② HP P24v G5 24"																																																																																																																																																																		&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>임나수 차장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2026-08-20 16:02:35 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP Pro Mini 400 G9<br />
+2)  CPU : Intel(R) Core(TM) i3-12100T(2.20 GHz)<br />
+3)  메모리 : 16GB<br />
+4)  SSD : 512GB<br />
+5)  Graphic Card : Intel(R) UHD Graphics 730<br />
+6)  O/S : WINDOWS 11 64Bit<br />
+7)  모니터모델명 : 1. HP E24u G4 / 2. HP E24u G4																																																																																																								&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>윤부진 대표이사</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>정소설 이사</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>윤오결 본부장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>정주준 팀장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>장조현 과장</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2024-05-08 16:56:07 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP Elite Tower 800 G9 Desktop PC<br />
+2)  CPU : Intel(R) Core(TM) i7-12700 2.1GHz<br />
+3)  메모리 : 16GB<br />
+4)  HDD : 500GB NVME<br />
+5)  Graphic Card : Intel(R) UHD Graphics 770<br />
+6)  O/S : WIN 11 PRO K <br />
+7)  모니터모델명 : ⓛ ProDisplay P222va      	/ ② ProDisplay P222va<br />
+		<br />
+1)  모델명 :<br />
+2)  CPU :<br />
+3)  메모리 :<br />
+4)  HDD :<br />
+5)  Graphic Card :<br />
+6)  O/S :<br />
+7)  모니터모델명 : ⓛ              		/ ②<br />
+<br />
+																																&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>조무준 대리</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2024-05-08 16:52:40 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : 800 G9<br />
+2)  CPU : i7-12700<br />
+3)  메모리 : 16GB<br />
+4)  HDD :C: SSD 500 D: HDD 1TB<br />
+5)  Graphic Card :내장그래픽<br />
+6)  O/S : WIN 11 PRO <br />
+7)  모니터모델명 : ⓛ   HP P223           		/ ② P223<br />
+		<br />
+1)  모델명 :<br />
+2)  CPU :<br />
+3)  메모리 :<br />
+4)  HDD :<br />
+5)  Graphic Card :<br />
+6)  O/S :<br />
+7)  모니터모델명 : ⓛ              		/ ②<br />
+<br />
+																																&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>장무온 대리</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 :<br />
+2)  CPU :<br />
+3)  메모리 :<br />
+4)  HDD :<br />
+5)  Graphic Card :<br />
+6)  O/S :<br />
+7)  모니터모델명 : ⓛ              		/ ②<br />
+		<br />
+1)  모델명 :<br />
+2)  CPU :<br />
+3)  메모리 :<br />
+4)  HDD :<br />
+5)  Graphic Card :<br />
+6)  O/S :<br />
+7)  모니터모델명 : ⓛ              		/ ②<br />
+<br />
+				&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>임라설 주임</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>이보은 대리</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 2024-07-31 16:12:58 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">1)  모델명 : HP 800 G9<br />
+2)  CPU : 12th Gen Intel(R) Core(TM) i7-12700   2.10 GHz<br />
+3)  메모리 : 16GB<br />
+4)  HDD : NVME 512GB<br />
+5)  Graphic Card : 내장<br />
+6)  O/S : WIN 11 PRO 23H2<br />
+7)  모니터모델명 : ⓛ P24v G4             		/ ②V220<br />
+		<br />
+<br />
+				&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>윤타지 주임</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>김소진 프로</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>정주솔 프로</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>김파현 주임</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">&nbsp;</TD>
+			</TR>
+    			<TR bgcolor=white height="30"> 
+			<TD style="background:url(../image/2012/workhbg.gif); height:40px; padding:0 0 0 0;">&nbsp;&nbsp;<b>강타연 주임</b>&nbsp;&nbsp;&nbsp;<font color="#003399">( 최종 정보수정 : 1970-01-01 09:00:00 ) </font> 
+			</TD>
+			</TR>
+    			<TR> 
+			<TD style="background:#FFF;">&nbsp;</TD>
+			</TR>
+    			<tr> 
+      			<td colspan="2" align="center">
+				<a href="javascript:history.go(-1);"><img src="image/btn/btn_goback.gif" border="0"></a>
+      			</td>
+    			</tr>
+  		  </table>
+		</td>
+	   </tr>
+	</table>
+</div>
+	<div id="both"></div>
+<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div style="height:5px"></div>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function escrobox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"SrchSupWin",'width=650,height=561,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+function kcpbox(ref) {
+   var window_left = 0;
+   var window_top = 0;
+   window.open(ref,"KcpWin",'width=530,height=530,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+//-->
+</script>
+<div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
+<div style="text-align:left">
+	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="12"></td></tr>
+	   <tr><td align="center"><img src="image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="image/bottom_img_21.gif" border="0"></a></td></tr>
+	   <tr><td align="center"><img src="image/service_card.gif" border="0"></td></tr>
+	   <tr><td height="15"></td></tr>
+	</table>
+</div>
+<div style="text-align:left">
+	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+	   <tr><td height="7"></td></tr>
+	   <tr><td width="1200px">
+		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td width="230" align="center"><a href="http://www.itket.com"><img src="image/itket_botlogo.gif" border="0"></a></td>
+				<td width="960" valign="top" align="center">
+					<table width="640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
+						    </td>
+						    <td align="right">
+						</td></tr>
+						<tr><td colspan="2" height="7"></td></tr>
+						<tr><td colspan="2" height="1" bgcolor="#E2E2E2"></td></tr>
+						<tr><td colspan="2" height="10"></td></tr>
+						<tr><td colspan="2" width="700"><img src="image/bottom_desc.gif" border="0" align="absmiddle"></td></tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		</td></tr>
+	   <tr><td height="20"></td></tr>
+	</table>
+</div>
+</body>
+</html>
+</div>

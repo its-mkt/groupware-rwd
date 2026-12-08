@@ -1,0 +1,185 @@
+<html>
+<head><title>외출일정정보 확인</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../css/style.css" type="text/css">
+<link rel="stylesheet" href="../css/wisenut.css" type="text/css">
+<style type="text/css">
+<!--
+a  {text-decoration:none; color:#000080; font-size: 9pt;}
+a:link {color:#202020;text-decoration:none;}
+a:visited {color:#202020; text-decoration:none;}
+a:hover {color:#CE0202; text-decoration:underline;}
+.data1 {padding:7 0 5 10;font-family:dotum;font-size:12px;color: #5E5E5E}
+.data2 {padding:7 0 5 0;font-family:dotum;font-size:12px;color:#FF5500;font-weight:bold}
+.subm {padding:10 0 8 10;font-family:dotum;font-size:12px;color:#888888;font-weight:bold;background-color:#F2F4F7}
+.subm1 {padding:10 0 8 7;font-family:dotum;font-size:11px;color:#333333;font-weight:bold;background-color:#F2F4F7}
+.subd {padding:8 0 8 10;font-family:dotum;font-size:11px;color:#333333;background-color:#FFFFFF}
+
+table { color:#3B3B3B; font-family: "Pretendard",sans-serif; font-size: 12px;}
+td { color:#3B3B3B; font-family: "Pretendard",sans-serif; font-size: 12px;}
+Body {scrollbar-face-color: #FFFFFF; scrollbar-shadow-color: #999999;
+scrollbar-highlight-color: #FFFFFF; scrollbar-3dlight-color: #BBBBBB;
+scrollbar-darkshadow-color: #FFFFFF; scrollbar-track-color: #FFFFFF;
+scrollbar-arrow-color: #333333;}
+
+/* 공통 */
+.btn-write{
+    width:24px;
+    transition:opacity .15s;
+    cursor:pointer;
+}
+
+/* 등록 버튼(아직 운행일지 없음) → 진하게 */
+.btn-write.reg{
+    opacity:0.7;
+}
+.btn-write.reg:hover{
+    opacity:1;
+}
+
+/* 읽기 버튼(이미 운행일지 있음) → 연하게 */
+.btn-write.read{
+    opacity:0.2;
+}
+.btn-write.read:hover{
+    opacity:0.8;
+}
+-->
+</style>
+<script type="text/javascript">
+function openCalendarWin(url) {
+    // 현재 창 크기
+    var w = window.innerWidth  || document.documentElement.clientWidth  || screen.width;
+    var h = window.innerHeight || document.documentElement.clientHeight || screen.height;
+
+    // 현재 창 위치
+    var left = window.screenX || window.screenLeft || 10;
+    var top  = window.screenY || window.screenTop  || 10;
+
+    // 새 창 오픈 (같은 크기, 비슷한 위치, 스크롤/리사이즈 허용)
+    window.open(
+        url,
+        '_blank',
+        'width=' + w +
+        ',height=' + h +
+        ',left=' + left +
+        ',top=' + top +
+        ',resizable=yes,scrollbars=yes'
+    );
+
+    return false;
+}
+</script>
+
+<script language=javascript>
+<!--
+function modWin(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"modWinBox",'width=900,height=900,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+
+function checkForm() {
+   var f=document.form1;
+
+   f.submit();
+}
+//-->
+</script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../css/rwd.css">
+<script src="../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body  marginwidth="0" marginheight="0" leftmargin="0" topmargin="0" style="background-color:#FAFAFA">
+<center>
+<table border="0" cellpadding="0" cellspacing="0" style="width:90% !important">
+    <tr><td height="10"></td></tr>
+    <tr><td height="20" align="center" style="font-family:'Pretendard',sans-serif;'Lato';font-size:22px;font-weight:500;color:#0076BD">2026년 12월 08일  &nbsp; 외출정보 </td></tr>
+    <tr><td height="10px"></td></tr>
+    <tr><td width="100%" valign="top" align="center">
+	    <table width="100%" border="0" cellpadding="0" cellspacing="1" bgcolor="#BBBBBB">
+                <tr height="32" bgcolor="#FFFFFF">
+                        <td width="20%" align="center" bgcolor="#F0F0F0">등록자</td>
+                        <td width="80%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px;color:#376FAE"><b>장조현 과장</b>
+			 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장
+			</td>
+                </tr>
+                <tr height="32" bgcolor="#FFFFFF">
+                        <td width="20%" align="center" bgcolor="#F0F0F0">주(主) 외근직원</td>
+                        <td width="80%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px;color:#376FAE"><b>장조현 과장</b></td>
+                </tr>
+                <tr height="32" bgcolor="#FFFFFF">
+                        <td width="20%" align="center" bgcolor="#F0F0F0">동행(또는 기술지원인력)</td>
+                        <td width="80%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px;color:#376FAE"><b>없음</b></td>
+                </tr>
+		<tr height="32" bgcolor="#FFFFFF">
+                        <td width="20%" align="center" bgcolor="#F0F0F0">외출목적</td>
+                        <td width="80%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px;color:#376FAE"><b>샘플센터001 PC 정기점검</b></td>
+                </tr>
+		<tr height="32" bgcolor="#FFFFFF">
+                        <td width="20%" align="center" bgcolor="#F0F0F0">방문지역(경유지)</td>
+                        <td width="80%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px;color:#376FAE"><b>양천구</b></td>
+                </tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="20%" align="center" bgcolor="#F0F0F0">일정 상세내용</td>
+			<td width="80%" bgcolor="#FFFFFF" style="padding:10px 10px 10px 10px;color:#376FAE"><b>샘플센터001 26년 12월 PC 정기점검 <br />
+(주소 : 서울특별시 샘플구 샘플로 504</b></td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="20%" align="center" bgcolor="#F0F0F0">외출기간</td>
+			<td width="80%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px;color:#376FAE"><b>2026년 12월 08일 09시 00분 ~ 2026년 12월 08일 10시 08분</b></td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="20%" align="center" bgcolor="#F0F0F0">이용차량</td>
+			<td width="80%" bgcolor="#FFFFFF" style="padding:5px 5px 5px 10px;color:#376FAE"><b>K5 14마1004</b> &nbsp; &nbsp; &nbsp;
+
+            <a href="#" onclick="return openCalendarWin('../its2/car/cardrivelog_view.html?ixno=1224');"><img src='image/btn/btn_write.gif' alt='운행기록보기' class='btn-write read'>운행기록확인</a>    </td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="20%" align="center" bgcolor="#F0F0F0">운전자</td>
+			<td width="80%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px;color:#376FAE"><b>장조현</b></td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="20%" align="center" bgcolor="#F0F0F0">방문업체명</td>
+			<td width="80%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px;color:#376FAE"><b>샘플센터001</b></td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="20%" align="center" bgcolor="#F0F0F0">방문업체 영업대표</td>
+			<td width="80%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px;color:#376FAE"><b></b></td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="20%" align="center" bgcolor="#F0F0F0">직출여부</td>
+			<td width="80%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px;color:#376FAE"><b>아니요</b></td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="20%" align="center" bgcolor="#F0F0F0">최종내용수정</td>
+			<td width="80%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px;color:#376FAE"><b>2026-12-03 09:52:54</b></td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="20%" align="center" bgcolor="#F0F0F0">엔지니어지정</td>
+			<td width="80%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px;color:#376FAE"><b>미지정</b></td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="20%" align="center" bgcolor="#F0F0F0">엔지니어 상세 작업내용</td>
+			<td width="80%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px;color:#376FAE"><b></b></td>
+		</tr>
+		<tr height="32" bgcolor="#FFFFFF">
+			<td width="20%" align="center" bgcolor="#F0F0F0">카드리더기 지참</td>
+			<td width="80%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px;color:#376FAE"><b>아니오 &nbsp; &nbsp; 지참외출자 : </b></td>
+		</tr>
+	    </table>
+	</td></tr>
+	<tr><td height="30"></td></tr>
+	<tr><td height="20" align="center">
+                 <a href="javascript:window.close();"><img border="0" src="image/btn/btn_bdclose.gif"></a>&nbsp;&nbsp;
+                 <a href="javascript:history.go(-1)"><img border="0" src="image/btn/btn_goprev.gif"></a>&nbsp;&nbsp;
+                 <a href="calendar_mod.html?num=30407&mode=modify"><img border="0" src="image/btn/btn_bdmod.gif"></a>&nbsp;&nbsp;
+                 <a href="#" onClick="return confirm('정말 삭제하시겠습니까?');"><img border="0" src="image/btn/btn_bddel.gif"></a>&nbsp;&nbsp;
+	</td></tr>
+	<tr><td height="20"></td></tr>
+</table>
+</center>
+</body>
+</html>

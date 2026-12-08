@@ -1,0 +1,156 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>매출목표 업데이트</title>
+<link type="text/css" rel="stylesheet" href="../../its2/include/css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="../../its2/include/js/lib/jquery.min.js"></script>
+<style type="text/css">
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+
+div#wrap { width:96%; margin:10px auto; font-family:'Noto Sans KR',sans-serif;}
+div#wrap p  {font-family:'Noto Sans KR',sans-serif; font-size:13px; font-weight:500; margin:10px; color:#666;}
+div#wrap p.page-title { text-align:center; margin:30px auto; font-size:24px; color:#333; font-weight:600; font-family:'Noto Sans KR',sans-serif; }
+
+#tbl2 { width:100%; margin:30px 0px; border:1px solid #ccc; font-family:'Noto Sans KR',sans-serif; font-size:14px; }
+#tbl2 th, #tbl2 td { font-family:'Noto Sans KR',sans-serif; font-size:14px; }
+#tbl2 .num-text, #tbl2 input.num { font-family:'Lato',sans-serif; }
+#tbl2 tbody th { background:#fff; color:#666; text-align:center; border-bottom:1px solid #bbb; height:45px; border-right:1px solid #ddd; vertical-align:middle; }
+#tbl2 tbody td { background:#fff; color:#666; text-align:left; border-bottom:1px solid #bbb; height:45px; padding-left:20px !important; vertical-align:middle; }
+#tbl2 tfoot th { background:#fff; color:#666; text-align:center; height:55px; font-size:14px; }
+select.selbox { height:32px; border:1px solid #ddd; font-family:'Noto Sans KR',sans-serif; font-size:14px; }
+input.txt { border:1px solid #ddd; height:30px; font-family:'Noto Sans KR',sans-serif; font-size:14px; }
+input.num { text-align:right; padding-right:5px; font-family:'Lato',sans-serif; font-size:14px; }
+button { border:1px solid #bbb; padding:5px 10px 7px; font-family:'Noto Sans KR',sans-serif; font-size:14px; }
+</style>
+<script language=javascript>
+<!--
+// 전송 단추 클릭 시 호출
+
+function send_post(){
+ var form = document.form2;
+
+ if(!form.name.value) {
+     alert("영업대표를 선택하세요!");
+     form.name.focus();
+     return ;
+  }
+ if(!form.yyyy.value) {
+     alert("연도를 입력하세요!");
+     form.yyyy.focus();
+     return ;
+  }
+ if(!form.yyyy_target.value) {
+     alert("연도목표를 입력하세요!");
+     form.yyyy_target.focus();
+     return ;
+  }
+ if(!form.mm.value) {
+     alert("월을 입력하세요!");
+     form.mm.focus();
+     return ;
+  }
+ if(!form.mm_target.value) {
+     alert("월 목표액r을 입력하세요!");
+     form.mm_target.focus();
+     return ;
+  }
+
+ form.submit();
+}
+
+function onSalesmanSelect(sel) {
+ var name = sel.value;
+ var f = document.createElement("form");
+ f.method = "post";
+ f.action = "Target_Reg.html";
+ f.acceptCharset = "utf-8";
+ var n = document.createElement("input");
+ n.type = "hidden";
+ n.name = "Name";
+ n.value = name;
+ f.appendChild(n);
+  var p = document.createElement("input");
+ p.type = "hidden";
+ p.name = "popup";
+ p.value = "1";
+ f.appendChild(p);
+  document.body.appendChild(f);
+ f.submit();
+}
+
+//-->
+</script>
+
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap">
+		<p class="page-title">영업대표 목표매출 등록</p>
+
+<table id="tbl2" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="30%" />
+		<col width="69%" />
+	</colgroup>
+	<tbody>
+		<form name="form2" action="#" method="post">
+		<input type="hidden" name="popup" value="1">		<tr>
+			<th>영업대표선택</th>
+			<td>
+				<select name="name" class="selbox" onChange="onSalesmanSelect(this);">
+								<option value="">선택</option>
+			<option value="조도하">조도하 주임</option><option value="이보온">이보온 차장</option><option value="임부은">임부은 과장</option><option value="임나수">임나수 차장</option><option value="장구현">장구현 이사</option><option value="조파하">조파하 대리</option><option value="윤우인">윤우인 차장</option><option value="윤차설">윤차설 차장</option><option value="김모진">김모진 대리</option><option value="박파진">박파진 차장</option><option value="강오지">강오지 상무</option><option value="오픈마켓">오픈마켓</option><option value="최로윤">최로윤 부장</option><option value="박카진">박카진 부장</option><option value="김무윤">김무윤 부장</option><option value="임로솔">임로솔 부장</option><option value="정두서">정두서 상무</option><option value="정마인">정마인 주임</option><option value="기술지원본부">기술지원본부</option><option value="온라인">온라인</option>				</select>
+			</td>
+		</tr>
+
+		<tr>
+			<th>연도</th>
+			<td><input type="text" name="yyyy" size="7" class="txt num" maxlength="4" value="2026"></td>
+		</tr>
+		<tr>
+			<th><span class="num-text"></span>연도 목표</th>
+			<td><input type="text" name="yyyy_target" size="15" class="txt num" value="" oninput="addCommas(this)"></td>
+		</tr>
+		<tr>
+			<th>월</th>
+			<td><input type="text" name="mm" size="2" class="txt num" maxlength="2" value=""></td>
+		</tr>
+		<tr>
+			<th><span class="num-text"></span>월 목표</th>
+			<td><input type="text" name="mm_target" size="15" class="txt num" value="" oninput="addCommas(this)"></td>
+		</tr>
+	</tbody>
+	<tfoot>
+	<tr>
+			<th colspan="2">
+				<button type="button" onclick="window.close();">등록취소</button> &nbsp; &nbsp; &nbsp;
+				<button type="submit">저장</button>
+			</th>
+		</tr>
+		</form>
+	</tfoot>
+<script>
+function addCommas(inputElement) {
+  // 현재 입력된 값에서 콤마를 제거하고 숫자만 남기기
+  let inputValue = inputElement.value.replace(/,/g, '');
+  
+  // 숫자가 아닌 문자를 제거하고 천 단위로 콤마 추가
+  inputValue = inputValue.replace(/\D/g, "").replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  
+  // 입력 필드에 적용
+  inputElement.value = inputValue;
+}
+</script>
+</table>
+</div>
+</body>
+</html>
+

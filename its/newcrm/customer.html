@@ -1,0 +1,1795 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>New CRM</title>
+<link type="text/css" rel="stylesheet" href="css/inner_style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" />
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<script>
+<!--
+$(function() {
+    $("#datepicker1, #datepicker2, #datepicker3").datepicker({
+        dateFormat: "yyyy-mm-dd",
+        dayNamesMin: ["일", "월", "화", "수", "목", "금", "토"], // 한글 한 글자 요일 설정
+        monthNames: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"], // 월 이름
+        showMonthAfterYear: true, // "2024년 3월" 형태로 표시
+        yearSuffix: "년", // 년도 뒤에 "년" 붙이기
+        beforeShow: function(input, inst) {
+            setTimeout(function() {
+                inst.dpDiv.css({
+                    "font-size": "11px",
+                    "width": "180px",
+                    "left": (inst.dpDiv.offset().left - 10) + "px"
+                });
+            }, 0);
+        },
+        onSelect: function() {
+            var daysOfWeek = ["일", "월", "화", "수", "목", "금", "토"];
+            var date = $(this).datepicker("getDate");
+
+            var year = date.getFullYear(); // '2025' 형식
+            var month = (date.getMonth() + 1).toString().padStart(2, '0');
+            var day = date.getDate().toString().padStart(2, '0');
+            var dayName = daysOfWeek[date.getDay()]; // 한글 한 글자 요일
+
+            var formattedDate = year + "-" + month + "-" + day;
+            $(this).val(formattedDate);
+        }
+    });
+});
+
+-->
+</script>
+<style>
+/* 전체 달력 크기 조절 */
+.ui-datepicker {
+    width: 260px; /* 달력 전체 크기 조절 */
+    font-size: 11px; /* 폰트 크기 조절 */
+}
+
+.ui-datepicker table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* 각 테두리에서 겹치는 부분을 제거 */
+.ui-datepicker td:first-child {
+    border-left: none !important;
+}
+
+.ui-datepicker td:last-child {
+    border-right: none !important;
+}
+
+.ui-datepicker tr:first-child td {
+    border-top: none !important;
+}
+
+.ui-datepicker tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* 날짜 칸 크기 조절 */
+.ui-datepicker table tbody tr td {
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 15px !important;
+    padding: 1 !important;
+}
+
+/* 헤더(이전/다음 버튼 영역) 크기 조절 */
+.ui-datepicker-header {
+    font-size: 11px;
+    padding: 2px 0;
+}
+/* 날짜 폰트 크기 */
+.ui-datepicker {
+    font-size: 11px;
+}
+
+/* 네비게이션(월/연도 선택) 폰트 크기 */
+.ui-datepicker-title {
+    font-size: 12px;
+}
+
+/* 요일(일~토) 폰트 크기 */
+.ui-datepicker th {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 날짜 숫자 크기 */
+.ui-datepicker td span,
+.ui-datepicker td a {
+    font-size: 11px;
+    padding: 2px;
+}
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', '맑은 고딕', Dotum, '돋움', sans-serif;
+}
+
+#side-menu { transform: translateX(-100%); transition: transform .25s; }
+#side-menu.is-open { transform: translateX(0); }
+
+#content { margin-left: 0; transition: margin-left .25s; }
+#content.is-shifted { margin-left: 200px; }
+
+
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+
+
+
+<style>
+#sc-content {
+  padding: 10px 10px 0 10px;
+  box-sizing: border-box;
+}
+.go_view { text-decoration:none; color:#444; }
+tbody td.left { text-align:left;padding-left:10px; }
+.num,
+#salesTable td.num,
+#salesTable th.num {
+  font-family:'Noto Sans KR',sans-serif;
+  font-weight:500;
+}
+#salesTable td.erp-sync-cell{
+  text-align:center;
+  vertical-align:middle;
+  padding:4px 2px;
+}
+a.use-chk-toggle{
+  display:inline-block;
+  cursor:pointer;
+  text-decoration:none;
+  line-height:1;
+}
+a.use-chk-toggle:hover{
+  opacity:0.75;
+}
+a.custtype-edit{
+  color:#444;
+  text-decoration:none;
+  cursor:pointer;
+}
+a.custtype-edit:hover{
+  color:#155e8c;
+  text-decoration:underline;
+}
+#cuCustTypeModal{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:10060;background:rgba(0,0,0,0.35);}
+#cuCustTypeModal,
+#cuCustTypeModal .cu-ct-panel,
+#cuCustTypeModal .cu-ct-panel *{
+  font-family:'Noto Sans KR',sans-serif;
+}
+#cuCustTypeModal .cu-ct-panel{
+  position:absolute;left:50%;top:50%;width:400px;height:330px;
+  margin-left:-200px;margin-top:-165px;background:#fff;border:1px solid #888;border-radius:6px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.25);padding:10px;box-sizing:border-box;
+}
+#cuCustTypeModal .cu-ct-title{
+  text-align:center;font-size:24px;font-weight:bold;color:#222;margin:0 0 16px;line-height:1.3;
+}
+#cuCustTypeModal .cu-ct-table{
+  width:100%;border-collapse:collapse;table-layout:fixed;border:1px solid #CCC;
+}
+#cuCustTypeModal .cu-ct-table th,
+#cuCustTypeModal .cu-ct-table td{
+  padding:8px 6px;font-size:13px;vertical-align:middle;border:1px solid #CCC;
+}
+#cuCustTypeModal .cu-ct-table th{
+  width:42%;text-align:left;font-weight:normal;color:#333;white-space:nowrap;
+}
+#cuCustTypeModal .cu-ct-table td{
+  text-align:left;color:#222;
+}
+#cuCustTypeModal .cu-ct-table td.cu-ct-span{
+  text-align:center;
+}
+#cuCustTypeModal .cu-ct-table select{
+  width:100%;max-width:180px;padding:4px 6px;border:1px solid #ccc;font-size:13px;
+}
+#cuCustTypeModal .cu-ct-check-label{
+  display:inline-block;cursor:pointer;font-size:13px;color:#222;white-space:normal;text-align:left;
+}
+#cuCustTypeModal .cu-ct-check-label input{
+  margin:0 6px 0 0;vertical-align:middle;
+}
+#cuCustTypeModal .cu-ct-company-name{
+  color:#0076bd;
+}
+#cuCustTypeModal .cu-ct-note{
+  display:block;margin-top:11px;font-size:12px;color:#666;line-height:1.4;text-align:center;
+}
+#cuCustTypeModal .cu-ct-gap{
+  height:30px;
+}
+#cuCustTypeModal .cu-ct-btns{
+  text-align:center;
+}
+#cuCustTypeModal .cu-ct-btns button{
+  min-width:100px;margin:0 6px;padding:7px 12px;font-size:13px;cursor:pointer;border-radius:4px;
+}
+#cuCustTypeModal .cu-ct-cancel{
+  background:#f5f5f5;border:1px solid #bbb;color:#333;
+}
+#cuCustTypeModal .cu-ct-ok{
+  background:#1b6ea3;border:1px solid #155e8c;color:#fff;font-weight:bold;
+}
+#cuCustTypeModal .cu-ct-cancel:hover{
+  background:#e8e8e8;border-color:#999;color:#111;
+}
+#cuCustTypeModal .cu-ct-ok:hover{
+  background:#155e8c;font-weight:bold;color:#fff;
+}
+
+#salesTable tbody td.center,
+#salesTable thead th.center-col{
+  text-align:center;
+}
+#salesTable td.address-cell{
+  white-space:normal !important;
+  word-break:break-word;
+  overflow-wrap:break-word;
+  text-align:left;
+  padding-left:10px;
+  vertical-align:middle;
+  line-height:1.35;
+}
+#salesTable .erp-sync-mark{
+  display:inline-block;
+  vertical-align:middle;
+}
+#salesTable .erp-sync-y{
+  width:16px;
+  height:16px;
+  border:3px solid #4eb0e5;
+  border-radius:50%;
+  box-sizing:border-box;
+}
+#salesTable .erp-sync-n{
+  color:#eb5a38;
+  font-size:24px;
+  line-height:16px;
+  font-weight:600;
+  font-family:'Noto Sans KR',sans-serif;
+}
+#salesTable col.col-use-chk,
+#salesTable th.col-use-chk,
+#salesTable td.col-use-chk {
+  width: 50px !important;
+  max-width: 50px !important;
+  min-width: 50px !important;
+  box-sizing: border-box;
+}
+#salesTable thead th.col-use-chk {
+  padding-left: 2px !important;
+  padding-right: 2px !important;
+}
+#salesTable thead th.col-use-chk .resize-handle {
+  display: none;
+}
+</style>
+
+<div id="sc-content">
+  <form name="list_form" id="listForm" action="customer.html" method="get" accept-charset="utf-8">
+    <input type="hidden" name="order_by"  value="mdate">
+    <input type="hidden" name="order_dir" value="desc">
+    <input type="hidden" name="lines" id="listFormLines" value="20">
+    <input type="hidden" name="page" id="listFormPage" value="1">
+    <input type="hidden" name="use_chk" value="all">
+
+    <div id="summary">
+      <table id="salesFilterTable" class="sales-filter-table" cellspacing="0" cellpadding="0">
+        <colgroup>
+        <col style="width:60px" />
+        <col style="width:170px" />
+        <col style="width:100px" />
+        <col style="width:80px" />
+        <col style="width:100px" />
+        <col style="width:100px" />
+        <col style="width:110px" />
+        <col style="width:240px" />
+        <col style="width:70px" />
+        <col style="width:50px" />
+        <col style="width:50px" />
+        <col style="width:120px" />
+        <col style="width:50px" />
+        <col class="col-use-chk" style="width:50px" />
+        <col style="width:70px" />
+        </colgroup>
+        <tbody>
+          <tr>
+            <td class="filter-cell left">
+              <button type="button" class="btn_add" onclick="openPopup(event);">신규등록</button>
+            </td>
+            <td class="filter-cell left filter-cell-search">
+              <div class="filter-search-inner">
+              <input type="text" name="srchword" class="inp_txt_180 inp_txt_search"
+                     value=""
+                     autocomplete="off" placeholder="고객사명">
+              <button type="submit" class="search-btn">검색</button>
+              </div>
+            </td>
+            <td class="filter-cell"></td>
+            <td class="filter-cell">
+              <select class="sel sel-fit" name="custType" onchange="this.form.submit()">
+                <option value="all" selected>고객유형</option>
+                <option value="최종고객사" >최종고객사</option>
+                <option value="유통파트너" >유통파트너</option>
+                <option value="솔루션파트너" >솔루션파트너</option>
+                <option value="개인" >개인</option>
+                <option value="기타" >기타</option>
+                <option value="blank" >미입력</option>
+              </select>
+            </td>
+            <td class="filter-cell"></td>
+            <td class="filter-cell"></td>
+            <td class="filter-cell"></td>
+            <td class="filter-cell left filter-cell-reset">
+              <button type="button" class="btn-reset-filters"
+                      onclick="location.href='customer.html';">검색옵션초기화</button>
+            </td>
+            <td class="filter-cell filter-cell-grade">
+              <select class="sel sel-fit" name="grade1" onchange="this.form.submit()">
+                <option value="all"   selected>전체</option>
+                <option value="R"     >R</option>
+                <option value="D"     >D</option>
+                <option value="A"     >A</option>
+                <option value="blank" >미지정</option>
+              </select>
+            </td>
+                        <td class="filter-cell filter-cell-erp-tools" colspan="4" align="right" style="padding-right:10px !important;">
+              <div class="filter-cell-erp-tools-inner">
+              <label class="filter-lbl filter-lbl-inline" title="최근 수정일순">
+              <span>최근수정</span>
+                <input type="checkbox"
+                  onchange="location.href='customer.html?order_by=company&order_dir=asc&grade1=all&custType=all&salesman1=all&srchword=&lines=20&use_chk=Y';"
+                  checked>
+              </label>
+              <span class="filter-erp-active-group">
+              <label class="filter-lbl filter-lbl-inline" title="ERP 미반영만 보기">
+              <span>ERP미반영</span>
+                <input type="checkbox" name="erp_sync_n" value="Y"
+                       onchange="this.form.submit();" >
+              </label>
+              <label class="filter-lbl filter-lbl-inline" title="활성(use_chk=Y)">
+              <span>활성</span>
+                <input type="checkbox" name="use_chk" value="Y"
+                       onchange="this.form.submit();" checked>
+              </label>
+              </span>
+              </div>
+            </td>
+            <td class="filter-cell col-use-chk">&nbsp;</td>
+            <td class="filter-cell filter-cell-salesman">
+                            <select class="sel sel-fit" name="salesman1" onchange="this.form.submit()">
+                <option value="all" selected>전체</option><option value="조도하">조도하</option><option value="이보온">이보온</option><option value="임부은">임부은</option><option value="임나수">임나수</option><option value="장구현">장구현</option><option value="조파하">조파하</option><option value="윤우인">윤우인</option><option value="윤차설">윤차설</option><option value="김모진">김모진</option><option value="박파진">박파진</option><option value="최로윤">최로윤</option><option value="박카진">박카진</option><option value="김무윤">김무윤</option><option value="임로솔">임로솔</option><option value="정마인">정마인</option><option value="" disabled>----------</option><option value="임오담">임오담</option><option value="강오지">강오지</option><option value="김수연">김수연</option><option value="온라인">온라인</option><option value="윤부진">윤부진</option><option value="김조율">김조율</option><option value="정두서">정두서</option><option value="none">미지정</option>              </select>
+                          </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </form>
+
+  <div id="sc_list" style="margin-top:0px !important;">
+    <div id="sc_list_hscroll" class="sc-list-hscroll">
+    <table id="salesTable">
+      <colgroup>
+        <col style="width:60px" />
+        <col style="width:170px" />
+        <col style="width:100px" />
+        <col style="width:80px" />
+        <col style="width:100px" />
+        <col style="width:100px" />
+        <col style="width:110px" />
+        <col style="width:240px" />
+        <col style="width:70px" />
+        <col style="width:50px" />
+        <col style="width:50px" />
+        <col style="width:120px" />
+        <col style="width:50px" />
+        <col class="col-use-chk" style="width:50px" />
+        <col style="width:70px" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>고객사<div class="resize-handle"></div></th>
+          <th style="paddaing:3px 0px 5px !important; line-height:1.2" class="center-col">거래처코드<BR><span style="font-size:11px">(사업자번호)</span><div class="resize-handle"></div></th>
+          <th class="center-col">고객사유형<div class="resize-handle"></div></th>
+          <th>최초접촉경로<div class="resize-handle"></div></th>
+          <th>구매담당자<div class="resize-handle"></div></th>
+          <th>담당핸드폰<div class="resize-handle"></div></th>
+          <th>사업장 주소<div class="resize-handle"></div></th>
+          <th>관리등급<div class="resize-handle"></div></th>
+          <th>영업기회<div class="resize-handle"></div></th>
+          <th>활동정보<div class="resize-handle"></div></th>
+          <th>최종 수정일시<div class="resize-handle"></div></th>
+          <th style="line-height:1.2">ERP<br>반영여부<div class="resize-handle"></div></th>
+          <th class="col-use-chk" style="line-height:1.2">활성<br>여부</th>
+          <th>영업대표<div class="resize-handle"></div></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr id="cust-row-12464" data-cust-num="12464" style="background-color:#FFFF00">
+          <th class="num">2457</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12464', 12464);" class="go_view">
+              (주)샘플기업017            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12464" data-company="(주)샘플기업017" data-custtype="유통파트너" onclick="openCustTypeModal(this); return false;">유통파트너</a></td>
+          <td class="left">온라인문의</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('(주)샘플기업017') + '&damdangja=' + encodeURIComponent('김다지'), event, 12464);">
+              김다지            </a> [1]          </td>
+          <td class="num">010-0000-0069</td>
+          <td class="left address-cell"></td>
+          <td></td>
+          <td class="num">1</td>
+          <td class="num">2</td>
+          <td>2026.12.07 19:43:56</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12464&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>박카진</td>
+        </tr>
+        <tr id="cust-row-12463" data-cust-num="12463" style="background-color:#FFFF00">
+          <th class="num">2456</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12463', 12463);" class="go_view">
+              (주)샘플기업053            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12463" data-company="(주)샘플기업053" data-custtype="최종고객사" onclick="openCustTypeModal(this); return false;">최종고객사</a></td>
+          <td class="left">온라인문의</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('(주)샘플기업053') + '&damdangja=' + encodeURIComponent('장두온'), event, 12463);">
+              장두온            </a> [1]          </td>
+          <td class="num">010-0000-0070</td>
+          <td class="left address-cell"></td>
+          <td></td>
+          <td class="num">1</td>
+          <td class="num">2</td>
+          <td>2026.12.07 18:50:04</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12463&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>박카진</td>
+        </tr>
+        <tr id="cust-row-12462" data-cust-num="12462" style="background-color:#FFFF00">
+          <th class="num">2455</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12462', 12462);" class="go_view">
+              샘플기업148            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12462" data-company="샘플기업148" data-custtype="최종고객사" onclick="openCustTypeModal(this); return false;">최종고객사</a></td>
+          <td class="left">온라인문의</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('샘플기업148') + '&damdangja=' + encodeURIComponent('정구빈'), event, 12462);">
+              정구빈            </a> [1]          </td>
+          <td class="num">010-0000-0071</td>
+          <td class="left address-cell"></td>
+          <td>A</td>
+          <td class="num">1</td>
+          <td class="num">2</td>
+          <td>2026.12.07 17:09:32</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12462&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>조파하</td>
+        </tr>
+        <tr id="cust-row-12461" data-cust-num="12461" style="background-color:#FFFF00">
+          <th class="num">2454</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12461', 12461);" class="go_view">
+              (주)샘플기업108            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12461" data-company="(주)샘플기업108" data-custtype="최종고객사" onclick="openCustTypeModal(this); return false;">최종고객사</a></td>
+          <td class="left">협력채널</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('(주)샘플기업108') + '&damdangja=' + encodeURIComponent('강누결'), event, 12461);">
+              강누결            </a> [1]          </td>
+          <td class="num">010-0000-0072</td>
+          <td class="left address-cell"></td>
+          <td>A</td>
+          <td class="num">1</td>
+          <td class="num">2</td>
+          <td>2026.12.07 15:04:21</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12461&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>조파하</td>
+        </tr>
+        <tr id="cust-row-10229" data-cust-num="10229" style="background-color:#">
+          <th class="num">2453</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=10229', 10229);" class="go_view">
+              (주)샘플기업075            </a>
+          </td>
+          <td class="center num">000-00-00001</td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="10229" data-company="(주)샘플기업075" data-custtype="솔루션파트너" onclick="openCustTypeModal(this); return false;">솔루션파트너</a></td>
+          <td class="left">직접발굴</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('(주)샘플기업075') + '&damdangja=' + encodeURIComponent('박자진'), event, 10229);">
+              박자진            </a> [1]          </td>
+          <td></td>
+          <td class="left address-cell"></td>
+          <td>D</td>
+          <td class="num">1</td>
+          <td class="num">12</td>
+          <td>2026.12.07 13:42:20</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=10229&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>윤우인</td>
+        </tr>
+        <tr id="cust-row-12460" data-cust-num="12460" style="background-color:#FFFF00">
+          <th class="num">2452</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12460', 12460);" class="go_view">
+              (주)샘플기업050            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12460" data-company="(주)샘플기업050" data-custtype="유통파트너" onclick="openCustTypeModal(this); return false;">유통파트너</a></td>
+          <td class="left">온라인문의</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('(주)샘플기업050') + '&damdangja=' + encodeURIComponent('임나설'), event, 12460);">
+              임나설            </a> [1]          </td>
+          <td class="num">010-0000-0073</td>
+          <td class="left address-cell"></td>
+          <td>A</td>
+          <td class="num">1</td>
+          <td class="num">3</td>
+          <td>2026.12.07 11:06:19</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12460&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>조파하</td>
+        </tr>
+        <tr id="cust-row-12459" data-cust-num="12459" style="background-color:#FFFF00">
+          <th class="num">2451</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12459', 12459);" class="go_view">
+              샘플기업128            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12459" data-company="샘플기업128" data-custtype="솔루션파트너" onclick="openCustTypeModal(this); return false;">솔루션파트너</a></td>
+          <td class="left">온라인문의</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('샘플기업128') + '&damdangja=' + encodeURIComponent('최바현'), event, 12459);">
+              최바현            </a> [1]          </td>
+          <td class="num">010-0000-0074</td>
+          <td class="left address-cell"></td>
+          <td>A</td>
+          <td class="num">1</td>
+          <td class="num">2</td>
+          <td>2026.12.07 09:43:30</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12459&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>조파하</td>
+        </tr>
+        <tr id="cust-row-12458" data-cust-num="12458" style="background-color:#FFFF00">
+          <th class="num">2450</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12458', 12458);" class="go_view">
+              샘플기업149            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12458" data-company="샘플기업149" data-custtype="유통파트너" onclick="openCustTypeModal(this); return false;">유통파트너</a></td>
+          <td class="left">온라인문의</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('샘플기업149') + '&damdangja=' + encodeURIComponent('윤바연'), event, 12458);">
+              윤바연            </a> [1]          </td>
+          <td class="num">010-0000-0075</td>
+          <td class="left address-cell"></td>
+          <td>A</td>
+          <td class="num">1</td>
+          <td class="num">3</td>
+          <td>2026.12.04 16:02:35</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12458&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>정마인</td>
+        </tr>
+        <tr id="cust-row-12457" data-cust-num="12457" style="background-color:#FFFF00">
+          <th class="num">2449</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12457', 12457);" class="go_view">
+              샘플기업112            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12457" data-company="샘플기업112" data-custtype="최종고객사" onclick="openCustTypeModal(this); return false;">최종고객사</a></td>
+          <td class="left">온라인문의</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('샘플기업112') + '&damdangja=' + encodeURIComponent('장모준'), event, 12457);">
+              장모준            </a> [1]          </td>
+          <td class="num">010-0000-0076</td>
+          <td class="left address-cell"></td>
+          <td></td>
+          <td class="num">1</td>
+          <td class="num">3</td>
+          <td>2026.12.04 14:39:58</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12457&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>윤차설</td>
+        </tr>
+        <tr id="cust-row-12456" data-cust-num="12456" style="background-color:#FFFF00">
+          <th class="num">2448</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12456', 12456);" class="go_view">
+              DMS            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12456" data-company="DMS" data-custtype="최종고객사" onclick="openCustTypeModal(this); return false;">최종고객사</a></td>
+          <td class="left">온라인문의</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('DMS') + '&damdangja=' + encodeURIComponent('강추현'), event, 12456);">
+              강추현            </a> [1]          </td>
+          <td class="num">010-0000-0077</td>
+          <td class="left address-cell"></td>
+          <td></td>
+          <td class="num">1</td>
+          <td class="num">2</td>
+          <td>2026.12.04 14:03:37</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12456&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>김모진</td>
+        </tr>
+        <tr id="cust-row-12455" data-cust-num="12455" style="background-color:#FFFF00">
+          <th class="num">2447</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12455', 12455);" class="go_view">
+              샘플기업085            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12455" data-company="샘플기업085" data-custtype="솔루션파트너" onclick="openCustTypeModal(this); return false;">솔루션파트너</a></td>
+          <td class="left">온라인문의</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('샘플기업085') + '&damdangja=' + encodeURIComponent('김구율'), event, 12455);">
+              김구율            </a> [1]          </td>
+          <td class="num">010-0000-0078</td>
+          <td class="left address-cell"></td>
+          <td></td>
+          <td class="num">1</td>
+          <td class="num">1</td>
+          <td>2026.12.04 10:24:01</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12455&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>임부은</td>
+        </tr>
+        <tr id="cust-row-12454" data-cust-num="12454" style="background-color:#FFFF00">
+          <th class="num">2446</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12454', 12454);" class="go_view">
+              샘플대학교001            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12454" data-company="샘플대학교001" data-custtype="최종고객사" onclick="openCustTypeModal(this); return false;">최종고객사</a></td>
+          <td class="left">협력채널</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('샘플대학교001') + '&damdangja=' + encodeURIComponent('정자인'), event, 12454);">
+              정자인            </a> [1]          </td>
+          <td class="num">010-0000-0079</td>
+          <td class="left address-cell"></td>
+          <td>A</td>
+          <td class="num">1</td>
+          <td class="num">2</td>
+          <td>2026.12.04 09:41:21</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12454&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>조파하</td>
+        </tr>
+        <tr id="cust-row-12453" data-cust-num="12453" style="background-color:#FFFF00">
+          <th class="num">2445</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12453', 12453);" class="go_view">
+              샘플기업129            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12453" data-company="샘플기업129" data-custtype="최종고객사" onclick="openCustTypeModal(this); return false;">최종고객사</a></td>
+          <td class="left">이메일문의</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('샘플기업129') + '&damdangja=' + encodeURIComponent('강호서'), event, 12453);">
+              강호서            </a> [1]          </td>
+          <td class="num">010-0000-0080</td>
+          <td class="left address-cell"></td>
+          <td></td>
+          <td class="num">1</td>
+          <td class="num">2</td>
+          <td>2026.12.04 09:24:41</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12453&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>임부은</td>
+        </tr>
+        <tr id="cust-row-12452" data-cust-num="12452" style="background-color:#FFFF00">
+          <th class="num">2444</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12452', 12452);" class="go_view">
+              샘플기업113            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12452" data-company="샘플기업113" data-custtype="솔루션파트너" onclick="openCustTypeModal(this); return false;">솔루션파트너</a></td>
+          <td class="left">온라인문의</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('샘플기업113') + '&damdangja=' + encodeURIComponent('장구온'), event, 12452);">
+              장구온            </a> [1]          </td>
+          <td class="num">010-0000-0081</td>
+          <td class="left address-cell">a 서울특별시 샘플구 샘플로 725</td>
+          <td></td>
+          <td class="num">1</td>
+          <td class="num">1</td>
+          <td>2026.12.03 18:25:40</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12452&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>박파진</td>
+        </tr>
+        <tr id="cust-row-12451" data-cust-num="12451" style="background-color:#FFFF00">
+          <th class="num">2443</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12451', 12451);" class="go_view">
+              샘플기업130            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12451" data-company="샘플기업130" data-custtype="유통파트너" onclick="openCustTypeModal(this); return false;">유통파트너</a></td>
+          <td class="left">온라인문의</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('샘플기업130') + '&damdangja=' + encodeURIComponent('장수율'), event, 12451);">
+              장수율            </a> [1]          </td>
+          <td class="num">010-0000-0082</td>
+          <td class="left address-cell"></td>
+          <td></td>
+          <td class="num">1</td>
+          <td class="num">4</td>
+          <td>2026.12.03 18:15:15</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12451&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>김무윤</td>
+        </tr>
+        <tr id="cust-row-12450" data-cust-num="12450" style="background-color:#FFFF00">
+          <th class="num">2442</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12450', 12450);" class="go_view">
+              샘플기업002            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12450" data-company="샘플기업002" data-custtype="최종고객사" onclick="openCustTypeModal(this); return false;">최종고객사</a></td>
+          <td class="left">온라인문의</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('샘플기업002') + '&damdangja=' + encodeURIComponent('정카은'), event, 12450);">
+              정카은            </a> [1]          </td>
+          <td class="num">010-0000-0083</td>
+          <td class="left address-cell"></td>
+          <td></td>
+          <td class="num">1</td>
+          <td class="num">2</td>
+          <td>2026.12.03 17:16:32</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12450&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>조도하</td>
+        </tr>
+        <tr id="cust-row-12449" data-cust-num="12449" style="background-color:#FFFF00">
+          <th class="num">2441</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12449', 12449);" class="go_view">
+              샘플기업024            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12449" data-company="샘플기업024" data-custtype="최종고객사" onclick="openCustTypeModal(this); return false;">최종고객사</a></td>
+          <td class="left">온라인문의</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('샘플기업024') + '&damdangja=' + encodeURIComponent('정모수'), event, 12449);">
+              정모수            </a> [1]          </td>
+          <td class="num">010-0000-0084</td>
+          <td class="left address-cell"></td>
+          <td>D</td>
+          <td class="num">1</td>
+          <td class="num">2</td>
+          <td>2026.12.03 17:12:36</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12449&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>조도하</td>
+        </tr>
+        <tr id="cust-row-12448" data-cust-num="12448" style="background-color:#FFFF00">
+          <th class="num">2440</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12448', 12448);" class="go_view">
+              샘플기업131            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12448" data-company="샘플기업131" data-custtype="솔루션파트너" onclick="openCustTypeModal(this); return false;">솔루션파트너</a></td>
+          <td class="left">협력채널</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('샘플기업131') + '&damdangja=' + encodeURIComponent('윤추인'), event, 12448);">
+              윤추인            </a> [1]          </td>
+          <td class="num">010-0000-0085</td>
+          <td class="left address-cell"></td>
+          <td>A</td>
+          <td class="num">1</td>
+          <td class="num">2</td>
+          <td>2026.12.03 14:53:14</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12448&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>조파하</td>
+        </tr>
+        <tr id="cust-row-12447" data-cust-num="12447" style="background-color:#FFFF00">
+          <th class="num">2439</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12447', 12447);" class="go_view">
+              샘플기업086            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12447" data-company="샘플기업086" data-custtype="최종고객사" onclick="openCustTypeModal(this); return false;">최종고객사</a></td>
+          <td class="left">기타</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('샘플기업086') + '&damdangja=' + encodeURIComponent('박소아'), event, 12447);">
+              박소아            </a> [1]          </td>
+          <td class="num">010-0000-0086</td>
+          <td class="left address-cell">서울특별시 샘플구 샘플로 455</td>
+          <td>R</td>
+          <td class="num">1</td>
+          <td class="num">3</td>
+          <td>2026.12.03 13:57:06</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12447&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>박파진</td>
+        </tr>
+        <tr id="cust-row-12446" data-cust-num="12446" style="background-color:#FFFF00">
+          <th class="num">2438</th>
+          <td class="left sc_title">
+            <a href="javascript:CustReadBOX('./company_view.php?num=12446', 12446);" class="go_view">
+              샘플기업033            </a>
+          </td>
+          <td class="center"></td>
+          <td class="center"><a href="javascript:void(0);" class="custtype-edit" data-num="12446" data-company="샘플기업033" data-custtype="유통파트너" onclick="openCustTypeModal(this); return false;">유통파트너</a></td>
+          <td class="left">기타</td>
+          <td class="left">
+            <a href="javascript:void(0);" onclick="cusViewBOX('cusManager.html?company=' + encodeURIComponent('샘플기업033') + '&damdangja=' + encodeURIComponent('김도현'), event, 12446);">
+              김도현            </a> [1]          </td>
+          <td class="num">010-0000-0087</td>
+          <td class="left address-cell"></td>
+          <td></td>
+          <td class="num">1</td>
+          <td class="num">5</td>
+          <td>2026.12.02 17:53:52</td>
+          <td class="erp-sync-cell"><span class="erp-sync-mark erp-sync-n" title="N" aria-label="N">&times;</span></td>
+          <td class="erp-sync-cell col-use-chk"><a class="use-chk-toggle" href="customer_toggle_use_chk.html?num=12446&ret=customer.php" title="활성/비활성 전환"><span class="erp-sync-mark erp-sync-y" title="Y" aria-label="Y"></span></a></td>
+          <td>박카진</td>
+        </tr>
+        <tr><td colspan="15" style="padding:0 !important; height:6px;background:#FFF"></td></tr>
+      </tbody>
+
+      <tfoot>
+        <tr class="list-tfoot-bar">
+          <td colspan="15" class="list-tfoot-bar-cell">
+            <div class="list-tfoot-bar-inner">
+              <div class="list-tfoot-left">
+                검색건수 : 1,904 건
+                <select class="sel" name="lines" onchange="changeLineCount(this.value);">
+                  <option value="20">20</option>
+                  <option value="5">5</option>
+                  <option value="10">10</option>
+                  <option value="20">20</option>
+                  <option value="30">30</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                  <option value="500">500</option>
+                  <option value="1000">1000</option>
+                  <option value="20000">20000</option>
+                </select>
+              </div>
+              <div id="page_navi">
+<span class='box first'>맨처음</span><span class='cbox'>1</span><a href='customer.html?order_by=mdate&order_dir=desc&grade1=all&custType=all&salesman1=all&lines=20&use_chk=Y&page=2'><span class='box'>2</span></a><a href='customer.html?order_by=mdate&order_dir=desc&grade1=all&custType=all&salesman1=all&lines=20&use_chk=Y&page=3'><span class='box'>3</span></a><a href='customer.html?order_by=mdate&order_dir=desc&grade1=all&custType=all&salesman1=all&lines=20&use_chk=Y&page=4'><span class='box'>4</span></a><a href='customer.html?order_by=mdate&order_dir=desc&grade1=all&custType=all&salesman1=all&lines=20&use_chk=Y&page=5'><span class='box'>5</span></a><a href='customer.html?order_by=mdate&order_dir=desc&grade1=all&custType=all&salesman1=all&lines=20&use_chk=Y&page=6'><span class='box'>6</span></a><a href='customer.html?order_by=mdate&order_dir=desc&grade1=all&custType=all&salesman1=all&lines=20&use_chk=Y&page=7'><span class='box'>7</span></a><a href='customer.html?order_by=mdate&order_dir=desc&grade1=all&custType=all&salesman1=all&lines=20&use_chk=Y&page=8'><span class='box'>8</span></a><a href='customer.html?order_by=mdate&order_dir=desc&grade1=all&custType=all&salesman1=all&lines=20&use_chk=Y&page=9'><span class='box'>9</span></a><a href='customer.html?order_by=mdate&order_dir=desc&grade1=all&custType=all&salesman1=all&lines=20&use_chk=Y&page=10'><span class='box'>10</span></a><a href='customer.html?order_by=mdate&order_dir=desc&grade1=all&custType=all&salesman1=all&lines=20&use_chk=Y&page=11'><span class='next'>></span></a><a href='customer.html?order_by=mdate&order_dir=desc&grade1=all&custType=all&salesman1=all&lines=20&use_chk=Y&page=123'><span class='box last'>맨뒤</span></a>              </div>
+            </div>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+    </div>
+  </div>
+
+<script>
+function changeLineCount(lines) {
+  var hf = document.getElementById('listFormLines');
+  if (hf) { hf.value = lines; }
+  var hp = document.getElementById('listFormPage');
+  if (hp) { hp.value = '1'; }
+  var base = 'customer.html?order_by=mdate&order_dir=desc&grade1=all&custType=all&salesman1=all&use_chk=Y';
+  var join = (base.indexOf('?') >= 0) ? '&' : '?';
+  window.location.href = base + join + 'lines=' + encodeURIComponent(String(lines)) + '&page=1';
+}
+</script>
+
+<!-- (기존 리사이즈 JS / 팝업 JS는 그대로 두셔도 됩니다) -->
+
+<style>
+/* ★ summary: 기본 100%, 최소 1000px */
+:root{
+  --summary-minw: 1000px;   /* 요청: 최소 1000px */
+}
+#summary{
+  position: relative;
+  z-index: 10;
+  width:100%;
+  min-width: var(--summary-minw);
+  overflow-x:hidden !important;
+  overflow-y:hidden;
+  padding: 0;
+  margin: 0 0 0px 0;
+}
+/* listForm 기본(height:20px 등)이 필터 테이블 위에 빈 줄을 만들지 않도록 */
+#sc-content form#listForm{
+  height: auto !important;
+  min-height: 0 !important;
+  line-height: normal !important;
+  padding: 0 !important;
+  margin: 0 0 0 0 !important;
+}
+
+/* 필터 행: 아래 salesTable 과 동일 colgroup 으로 열 정렬 */
+#summary #salesFilterTable{
+  width: max-content;
+  min-width: 1000px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  will-change: transform;
+}
+#summary #salesFilterTable td.filter-cell{
+  border: none;
+  padding: 0 4px;
+  font-size: 12px;
+  line-height: 1.0;
+  height: 28px;
+  box-sizing: border-box;
+  vertical-align: middle;
+  text-align: center;
+  background: transparent;
+}
+#summary #salesFilterTable td.filter-cell.left{ text-align: left; }
+#summary #salesFilterTable td.filter-cell-tight{ padding: 1px 2px; }
+#summary #salesFilterTable td.filter-cell-erp-tools{
+  text-align: right;
+  vertical-align: middle;
+  padding: 0 10px 0 4px;
+  white-space: nowrap;
+  overflow: visible;
+}
+#summary #salesFilterTable .filter-cell-erp-tools-inner{
+  display: inline-flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0 15px;
+  width: max-content;
+  max-width: none;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+#summary #salesFilterTable .filter-erp-active-group{
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0 10px;
+  flex: 0 0 auto;
+}
+#summary #salesFilterTable td.filter-cell-salesman{
+  text-align: left;
+  vertical-align: middle;
+  padding-left: 4px;
+  padding-right: 4px;
+  min-width: 80px;
+  white-space: nowrap;
+  overflow: visible;
+}
+#summary #salesFilterTable td.filter-cell-salesman .sel-fit{
+  min-width: 72px;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+#summary #salesFilterTable td.filter-cell-email-tools,
+#summary #salesFilterTable td.filter-cell-erp-tools{
+  transform: translateY(0);
+}
+#summary #salesFilterTable .erp-sync-filter.erp-sync-y{
+  width:14px;
+  height:14px;
+  border:2px solid #4eb0e5;
+  border-radius:50%;
+  box-sizing:border-box;
+}
+#summary #salesFilterTable .erp-sync-filter.erp-sync-n{
+  color:#eb5a38;
+  font-size:20px;
+  line-height:14px;
+  font-weight:600;
+  font-family:'Noto Sans KR',sans-serif;
+}
+#summary #salesFilterTable .filter-lbl.filter-lbl-inline{
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 12px;
+}
+#summary #salesFilterTable .filter-lbl.filter-lbl-inline input[type="checkbox"]{
+  flex-shrink: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  border: 1px solid #aaa;
+  border-radius: 2px;
+  background-color: #fff;
+  cursor: pointer;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+#summary #salesFilterTable .filter-lbl.filter-lbl-inline input[type="checkbox"]:checked{
+  background-color: #999;
+  border-color: #999;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 11px 11px;
+}
+#summary #salesFilterTable .sel-fit{
+  max-width: 100%;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+#summary #salesFilterTable .filter-lbl{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1px;
+  font-size: 10px;
+  color: #555;
+  line-height: 1.1;
+  cursor: pointer;
+}
+#summary #salesFilterTable input,
+#summary #salesFilterTable select,
+#summary #salesFilterTable button{
+  vertical-align: middle;
+  margin: 0;
+}
+#summary .inp_txt_110{ width:110px; border:1px solid #ccc; padding:5px 10px; }
+#summary .inp_txt_180{ width:180px; border:1px solid #ccc; padding:5px 10px; }
+#summary #salesFilterTable td.filter-cell-search{
+  position: relative;
+  z-index: 12;
+  overflow: visible;
+  text-align: left;
+}
+#summary #salesFilterTable .filter-search-inner{
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+  max-width: 100%;
+  vertical-align: middle;
+}
+#summary #salesFilterTable .inp_txt_search{
+  width: 118px;
+  max-width: calc(100% - 44px);
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  min-width: 72px;
+}
+#summary .search-btn{
+  border:1px solid #ccc;
+  padding:2px 10px 3px;
+  cursor: pointer;
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 1;
+}
+#summary .search-btn:hover{
+  border:1px solid #333;
+  background:#444;
+  color:#FFF;
+}
+#summary .btn-reset-filters{
+  border:1px solid #ccc;
+  background:#f7f7f7;
+  color:#333;
+  font-size:11px;
+  padding:3px 8px;
+  cursor:pointer;
+  white-space:nowrap;
+  vertical-align:middle;
+}
+#summary .btn-reset-filters:hover{
+  border:1px solid #333;
+  background:#444;
+  color:#FFF;
+}
+#summary #salesFilterTable td.filter-cell-reset{
+  text-align:left !important;
+  padding-left:6px !important;
+}
+#summary .sel{ border:1px solid #ccc; padding:5px 6px; }
+#summary .btn_add{
+  border:1px solid #444;
+  background:#555;
+  color:#FFF;
+  font-size:12px;
+  padding:4px 10px;
+  cursor:pointer;
+}
+#summary .btn_add:hover,
+#summary .btn_add:active{
+  border:1px solid #222;
+  background:#333;
+  color:#FFF;
+  font-weight:bold;
+}
+
+/* inner_style 의 #sc_list(overflow-x+nowrap) 때문에 스크롤이 바깥에 생김 → 바깥은 막고 안쪽만 스크롤 */
+#sc-content #sc_list{
+  position: relative;
+  z-index: 1;
+  overflow-x: hidden !important;
+  overflow-y: visible;
+  white-space: normal !important;
+  margin-top: 5px !important;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: block;
+}
+#sc-content #sc_list #sc_list_hscroll.sc-list-hscroll{
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thick;
+  scrollbar-color: #d6d6d6 #f8f8f8;
+}
+/* 가로 스크롤바: salesTable(및 tfoot) 아래쪽에만 표시 */
+#sc-content #sc_list #sc_list_hscroll::-webkit-scrollbar:horizontal{
+  height: 14px;
+}
+#sc-content #sc_list #sc_list_hscroll::-webkit-scrollbar-track:horizontal{
+  background: #f2f2f2;
+  box-shadow: inset 0 0 0 1px #e0e0e0;
+  border-radius: 0;
+}
+#sc-content #sc_list #sc_list_hscroll::-webkit-scrollbar-thumb:horizontal{
+  background: #d6d6d6;
+  border-radius: 0;
+}
+#salesTable{ min-width:1000px; width:max-content; table-layout:fixed; }
+#salesTable thead th, #salesTable tbody td{ white-space:nowrap; border:1px solid #DDD !important; }
+
+#salesTable thead th{
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: linear-gradient(to bottom, #DBF1FF 0%, #FCFCFC 100%) !important;
+  color: #333 !important;
+  font-weight: normal !important;
+  padding: 10px 8px;
+  border-top: 1px solid #CCC !important;
+  border-bottom: 1px solid #DDD !important;
+  background-clip: padding-box;
+}
+tbody td.wrap{
+  white-space:nowrap !important;
+  word-break:normal !important;
+  overflow-wrap:normal !important;
+}
+
+#salesTable tfoot tr.list-tfoot-bar{position:relative;}
+#salesTable tfoot tr.list-tfoot-bar .list-tfoot-bar-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+  min-height:32px;
+}
+#salesTable tfoot tr.list-tfoot-bar #page_navi{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  text-align:center!important;
+  z-index:1;
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:3px;
+}
+#salesTable tfoot tr.list-tfoot-bar #page_navi span.cbox,
+#salesTable tfoot tr.list-tfoot-bar #page_navi span.box,
+#salesTable tfoot tr.list-tfoot-bar #page_navi span.prev,
+#salesTable tfoot tr.list-tfoot-bar #page_navi span.next{
+  margin-right:0 !important;
+}
+#page_navi span.box.first,
+#page_navi span.box.last{
+  display:inline-block;
+  box-sizing:border-box;
+  min-width:52px;
+  padding:0 8px;
+  white-space:nowrap;
+  text-align:center;
+}
+#page_navi span.box.first{
+  min-width:58px;
+}
+#salesTable tfoot tr.list-tfoot-bar .list-tfoot-left{
+  position:relative;
+  z-index:2;
+  text-align:left;
+  font-size:12px;
+  white-space:nowrap;
+}
+
+</style>
+<script type="text/javascript">
+function customerHighlightRow(num) {
+  try {
+    var rows = document.querySelectorAll('tr[id^="cust-row-"]');
+    for (var ri = 0; ri < rows.length; ri++) {
+      rows[ri].style.backgroundColor = '';
+      var prevCells = rows[ri].querySelectorAll('th, td');
+      for (var pj = 0; pj < prevCells.length; pj++) {
+        prevCells[pj].style.backgroundColor = '';
+      }
+    }
+    var row = num ? document.getElementById('cust-row-' + String(num)) : null;
+    if (!row) return false;
+    row.style.backgroundColor = '#8af3ff';
+    var cells = row.querySelectorAll('th, td');
+    for (var ci = 0; ci < cells.length; ci++) {
+      cells[ci].style.backgroundColor = '#8af3ff';
+    }
+    return true;
+  } catch (eHl) {
+    return false;
+  }
+}
+function customerQueryParam(search, key) {
+  try {
+    var s = String(search || '');
+    if (s.charAt(0) === '?') s = s.substring(1);
+    var parts = s.split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var kv = parts[i].split('=');
+      if (kv[0] === key) {
+        return kv.length > 1 ? kv[1] : '';
+      }
+    }
+  } catch (eQp) {}
+  return '';
+}
+function customerSetQueryParam(search, key, value) {
+  try {
+    var s = String(search || '');
+    if (s.charAt(0) === '?') s = s.substring(1);
+    var parts = s === '' ? [] : s.split('&');
+    var out = [];
+    var found = false;
+    for (var i = 0; i < parts.length; i++) {
+      if (!parts[i]) continue;
+      var kv = parts[i].split('=');
+      if (kv[0] === key) {
+        out.push(key + '=' + encodeURIComponent(String(value)));
+        found = true;
+      } else {
+        out.push(parts[i]);
+      }
+    }
+    if (!found) {
+      out.push(key + '=' + encodeURIComponent(String(value)));
+    }
+    return '?' + out.join('&');
+  } catch (eSp) {
+    return search || '';
+  }
+}
+/* Compare filter options only (ignore page/scroll). Values stay as in URL (already encoded). */
+function customerFilterSignature(search) {
+  var keys = ['salesman1','grade1','custType','srchword','lines','order_by','order_dir','ERP_sync','NewOld','customer_from','added_from'];
+  var s = String(search || '');
+  if (s.charAt(0) === '?') s = s.substring(1);
+  var map = {};
+  var parts = s === '' ? [] : s.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    if (!parts[i]) continue;
+    var eq = parts[i].indexOf('=');
+    var k = eq >= 0 ? parts[i].substring(0, eq) : parts[i];
+    var v = eq >= 0 ? parts[i].substring(eq + 1) : '';
+    map[k] = v;
+  }
+  var out = [];
+  for (var j = 0; j < keys.length; j++) {
+    out.push(keys[j] + '=' + (map[keys[j]] || ''));
+  }
+  return out.join('&');
+}
+function customerPersistRestore(o) {
+  try {
+    var raw = JSON.stringify(o);
+    sessionStorage.setItem('customer_list_restore', raw);
+    try { localStorage.setItem('customer_list_restore_backup', raw); } catch (eLs) {}
+  } catch (eP) {}
+}
+function customerLoadRestore() {
+  var raw = null;
+  try { raw = sessionStorage.getItem('customer_list_restore'); } catch (e1) {}
+  if (!raw) {
+    try { raw = localStorage.getItem('customer_list_restore_backup'); } catch (e2) {}
+  }
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch (e3) { return null; }
+}
+function customerClearRestore() {
+  try { sessionStorage.removeItem('customer_list_restore'); } catch (e1) {}
+  try { localStorage.removeItem('customer_list_restore_backup'); } catch (e2) {}
+}
+function customerSaveListPosition(num) {
+  try {
+    var y = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    var x = window.pageXOffset || document.documentElement.scrollLeft || document.body.scrollLeft || 0;
+    var hscroll = document.getElementById('sc_list_hscroll');
+    var hx = hscroll ? hscroll.scrollLeft : 0;
+    var search = String(location.search || '');
+    var page = customerQueryParam(search, 'page');
+    if (!page) page = '1';
+    customerPersistRestore({
+      num: String(num || ''),
+      page: String(page),
+      search: search,
+      y: y,
+      x: x,
+      hx: hx,
+      path: String(location.pathname || ''),
+      phase: 'open',
+      t: (new Date()).getTime()
+    });
+    try {
+      sessionStorage.setItem('customer_last_url', String(location.pathname || '') + search);
+      try { localStorage.removeItem('customer_last_url'); } catch (eRmCu) {}
+    } catch (eLu) {}
+    customerHighlightRow(num);
+  } catch (eSave) {}
+}
+function customerRestoreListPosition() {
+  try {
+    var o = customerLoadRestore();
+    if (!o) return;
+    var path = String(location.pathname || '');
+    if (path.indexOf('customer.html') < 0) return;
+    if (o.t && ((new Date()).getTime() - o.t) > 1800000) {
+      customerClearRestore();
+      return;
+    }
+
+    var savedPath = o.path ? String(o.path) : path;
+    var savedSearch = (typeof o.search === 'string') ? o.search : String(location.search || '');
+    var curSearch = String(location.search || '');
+    var rowNow = (o.num) ? document.getElementById('cust-row-' + o.num) : null;
+    var filtersMismatch = (customerFilterSignature(savedSearch) !== customerFilterSignature(curSearch));
+
+    /* Filters lost (cache/bare URL) -> force navigate back to saved filter URL. */
+    if (filtersMismatch && savedSearch !== '' && o.phase !== 'retry_filters') {
+      o.phase = 'retry_filters';
+      o.t = (new Date()).getTime();
+      customerPersistRestore(o);
+      window.location.href = savedPath + savedSearch;
+      return;
+    }
+
+    /*
+     * After edit, mdate bump may move row to page 1.
+     * Keep same filters; only change page.
+     */
+    if (o.num && !rowNow) {
+      if (o.phase !== 'retry_page1') {
+        o.phase = 'retry_page1';
+        o.page = '1';
+        o.search = customerSetQueryParam(savedSearch, 'page', '1');
+        o.t = (new Date()).getTime();
+        customerPersistRestore(o);
+        window.location.href = savedPath + o.search;
+        return;
+      }
+      customerClearRestore();
+      return;
+    }
+
+    customerClearRestore();
+
+    function applyRestore() {
+      var row = (o.num) ? document.getElementById('cust-row-' + o.num) : null;
+      if (row && row.scrollIntoView) {
+        try { row.scrollIntoView({ block: 'center' }); } catch (e1) { row.scrollIntoView(true); }
+        customerHighlightRow(o.num);
+      } else if (typeof o.y === 'number') {
+        window.scrollTo(o.x || 0, o.y);
+        if (o.num) customerHighlightRow(o.num);
+      }
+      var hscroll = document.getElementById('sc_list_hscroll');
+      if (hscroll && typeof o.hx === 'number') {
+        hscroll.scrollLeft = o.hx;
+      }
+    }
+    setTimeout(applyRestore, 50);
+    setTimeout(applyRestore, 250);
+  } catch (eRest) {}
+}
+function CustReadBOX(ref, num) {
+        customerSaveListPosition(num);
+        var window_left = (screen.width-640)/2;
+        var window_top = (screen.height-480)/2;
+        window.open(ref,"CustReadWin",'width=1400,height=900,scrollbars=yes,status=yes,top=50,left=' + window_left +'');
+}
+function cusViewBOX(ref, event, num) {
+        customerSaveListPosition(num);
+        var window_left = (event && event.screenX) ? (event.screenX + 100) : ((screen.width-640)/2);
+        var window_top = 50;
+        window.open(ref, "ActLstWin", 'width=600,height=400,scrollbars=yes,status=no,top=' + window_top + ',left=' + window_left);
+}
+
+function viewActBOX(ref) {
+        var window_left = (screen.width-640)/2;
+        var window_top = (screen.height-480)/2;
+        window.open(ref,"ActLstWin",'width=1100,height=800,scrollbars=yes,status=yes,top=50,left=' + window_left +'');
+}
+function viewCompBOX(ref) {
+        var window_left = (screen.width-640)/2;
+        var window_top = (screen.height-480)/2;
+        window.open(ref,"viewComBOXWin",'width=1100,height=800,scrollbars=yes,status=yes,top=50,left=' + window_left +'');
+}
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const filterTbl = document.querySelector('#summary table#salesFilterTable');
+  const summary = document.getElementById('summary');
+  const table   = document.getElementById('salesTable');
+  const scList  = document.getElementById('sc_list_hscroll');
+  if (!filterTbl || !summary || !table || !scList) return;
+
+  function syncFilterToListScroll(){
+    filterTbl.style.transform = 'translateX(' + (-scList.scrollLeft) + 'px)';
+  }
+
+  function parseColWidthPx(col) {
+    const w = parseInt(col.style.width, 10);
+    if (w) return w;
+    const inline = col.getAttribute('style') || '';
+    const m = inline.match(/width:\s*(\d+)/);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+
+  /** ERP 필터(영업기회~ERP Sync 4열) · 이름 선택 열 최소 너비 */
+  function enforceTailColMins(tbl) {
+    const cols = tbl.querySelectorAll('colgroup col');
+    if (cols.length < 15) return;
+    let w8 = parseColWidthPx(cols[8]) || 70;
+    let w9 = parseColWidthPx(cols[9]) || 50;
+    let w10 = parseColWidthPx(cols[10]) || 50;
+    let w11 = parseColWidthPx(cols[11]) || 120;
+    let w12 = parseColWidthPx(cols[12]) || 50;
+    let w13 = parseColWidthPx(cols[13]) || 50; // use_chk
+    let w14 = parseColWidthPx(cols[14]) || 70; // salesman
+    if (w8 < 70) {
+      cols[8].style.width = '70px';
+    }
+    const erpBandMin = 168;
+    const bandSum = w9 + w10 + w11 + w12;
+    if (bandSum < erpBandMin) {
+      cols[11].style.width = (w11 + (erpBandMin - bandSum)) + 'px';
+    }
+    if (w13 < 50) {
+      cols[13].style.width = '50px';
+    }
+    const salesmanMin = 70;
+    if (w14 < salesmanMin) {
+      cols[14].style.width = salesmanMin + 'px';
+    }
+  }
+
+  function syncFilterColgroup(){
+    const srcCols = table.querySelectorAll('colgroup col');
+    const dstCols = filterTbl.querySelectorAll('colgroup col');
+    if (!srcCols.length || srcCols.length !== dstCols.length) return;
+    for (let i = 0; i < srcCols.length; i++) {
+      const w = srcCols[i].style.width;
+      if (w) dstCols[i].style.width = w;
+    }
+    enforceTailColMins(table);
+    enforceTailColMins(filterTbl);
+    for (let i = 0; i < srcCols.length; i++) {
+      const w = srcCols[i].style.width;
+      if (w) dstCols[i].style.width = w;
+    }
+  }
+
+  // 필터 테이블 너비를 본문 테이블과 맞춤(열 정렬). 가로 스크롤은 #sc_list_hscroll 만 사용
+  function updateSummaryWidth(){
+    syncFilterColgroup();
+    const base = Math.max(summary.clientWidth, 1000);
+    const w = Math.max(base, table.scrollWidth);
+    filterTbl.style.width = w + 'px';
+    syncFilterToListScroll();
+  }
+
+  updateSummaryWidth();
+  window.addEventListener('resize', updateSummaryWidth);
+  const ro = new ResizeObserver(updateSummaryWidth);
+  ro.observe(table);
+
+  scList.addEventListener('scroll', syncFilterToListScroll);
+});
+</script>
+<script>
+<!--
+function openPopup(event) {
+    event.preventDefault(); // 기본 동작(폼 제출) 방지
+
+    let url = "comp_regist.html"; // 팝업으로 실행할 페이지 (경로 확인 필요)
+    let popupName = "compRegistPopup"; // 팝업 창 이름 (중복 방지)
+    let width = 1100;
+    let height = 720;
+
+    // 화면 중앙 정렬 계산
+    let left = (screen.width / 2) - (width / 2);
+    let top = 100;
+
+    // 팝업 창 열기
+    let popupWindow = window.open(url, popupName, `width=${width}, height=${height}, top=${top}, left=${left}, resizable=yes, scrollbars=yes`);
+
+    // 팝업 차단 방지 및 포커스
+    if (popupWindow) {
+        popupWindow.focus();
+    } else {
+        alert("팝업이 차단되었습니다. 팝업 차단을 해제해주세요.");
+    }
+}
+//-->
+</script>
+<script>
+function customerSyncLastUrl() {
+  try {
+    var path = String(location.pathname || '');
+    if (path.indexOf('customer.html') < 0) return;
+    var search = String(location.search || '');
+    var url = path + search;
+    sessionStorage.setItem('customer_last_url', url);
+    try { localStorage.removeItem('customer_last_url'); } catch (eRmCu) {}
+    var savedRaw = localStorage.getItem('lastSelectedMenu');
+    if (savedRaw) {
+      var saved = JSON.parse(savedRaw);
+      if (saved && saved.url && String(saved.url).indexOf('customer.html') >= 0) {
+        saved.url = url;
+        localStorage.setItem('lastSelectedMenu', JSON.stringify(saved));
+      }
+    }
+  } catch (eCuSync) {}
+}
+document.addEventListener('DOMContentLoaded', function () {
+  customerSyncLastUrl();
+  if (typeof customerRestoreListPosition === 'function') {
+    customerRestoreListPosition();
+  }
+});
+window.addEventListener('pageshow', function (ev) {
+  try {
+    if (ev && ev.persisted && typeof customerRestoreListPosition === 'function') {
+      customerRestoreListPosition();
+    }
+  } catch (ePs) {}
+});
+customerSyncLastUrl();
+</script>
+
+
+<script>
+(function(){
+  var TITLE = '\uACE0\uAC1D\uC0AC\uC720\uD615 \uC77C\uAD04\uBCC0\uACBD';
+  var LBL_OLD = '\uAE30\uC874 \uACE0\uAC1D\uC0AC \uC720\uD615';
+  var LBL_NEW = '\uBCC0\uACBD \uACE0\uAC1D\uC0AC \uC720\uD615';
+  var CU_CT_WRITER = "정두빈";
+  var LBL_SC_TAIL = ' \uC601\uC5C5\uAE30\uD68C \uBAA8\uB450 \uBCC0\uACBD';
+  var LBL_NOTE_PRE = '\u203B \uACE0\uAC1D\uC0AC\uC720\uD615\uBCC0\uACBD\uC740 ';
+  var LBL_NOTE_MID = '\uC774 \uB4F1\uB85D\uD55C \uC601\uC5C5\uAE30\uD68C\uB9CC \uBCC0\uACBD\uB428.';
+  var BTN_CANCEL = '\uBCC0\uACBD\uCDE8\uC18C';
+  var BTN_OK = '\uBCC0\uACBD\uC801\uC6A9';
+  var OPT_SEL = '\uC120\uD0DD';
+  var TYPES = [
+    '\uCD5C\uC885\uACE0\uAC1D\uC0AC',
+    '\uC720\uD1B5\uD30C\uD2B8\uB108',
+    '\uC194\uB8E8\uC158\uD30C\uD2B8\uB108',
+    '\uAC1C\uC778',
+    '\uAE30\uD0C0'
+  ];
+  var MSG_NEED = '\uBCC0\uACBD\uD560 \uC720\uD615\uC744 \uC120\uD0DD\uD558\uC138\uC694.';
+  var MSG_OK = '\uC801\uC6A9\uB418\uC5C8\uC2B5\uB2C8\uB2E4.';
+  var MSG_FAIL = '\uC800\uC7A5\uC5D0 \uC2E4\uD328\uD588\uC2B5\uB2C8\uB2E4.';
+  var MSG_SC_PRE = '';
+  var MSG_SC_POST = '\uAC1C\uC758 \uC601\uC5C5\uAE30\uD68C\uC815\uBCF4 \uACE0\uAC1D\uC0AC\uC720\uD615\uC744 \uBCC0\uACBD\uD558\uC600\uC2B5\uB2C8\uB2E4.';
+
+  function ensureModal(){
+    var box = document.getElementById('cuCustTypeModal');
+    if (box) return box;
+    box = document.createElement('div');
+    box.id = 'cuCustTypeModal';
+    var html = ''
+      + '<div class="cu-ct-panel">'
+      +   '<div class="cu-ct-title"></div>'
+      +   '<table class="cu-ct-table">'
+      +     '<tr><th class="cu-ct-th-old"></th><td id="cuCtOldType"></td></tr>'
+      +     '<tr><th class="cu-ct-th-new"></th><td><select id="cuCtNewType"></select></td></tr>'
+      +     '<tr><td class="cu-ct-span" colspan="2"><label class="cu-ct-check-label">'
+      +       '<input type="checkbox" id="cuCtAlsoSc" value="Y" />'
+      +       '<span id="cuCtCompanyName" class="cu-ct-company-name"></span>'
+      +       '<span id="cuCtAlsoScTail"></span></label>'
+      +       '<div id="cuCtNote" class="cu-ct-note"></div></td></tr>'
+      +   '</table>'
+      +   '<div class="cu-ct-gap"></div>'
+      +   '<div class="cu-ct-btns">'
+      +     '<button type="button" class="cu-ct-cancel" id="cuCtCancel"></button>'
+      +     '<button type="button" class="cu-ct-ok" id="cuCtOk"></button>'
+      +   '</div>'
+      + '</div>';
+    box.innerHTML = html;
+    document.body.appendChild(box);
+    box.querySelector('.cu-ct-title').appendChild(document.createTextNode(TITLE));
+    box.querySelector('.cu-ct-th-old').appendChild(document.createTextNode(LBL_OLD));
+    box.querySelector('.cu-ct-th-new').appendChild(document.createTextNode(LBL_NEW));
+    document.getElementById('cuCtCancel').appendChild(document.createTextNode(BTN_CANCEL));
+    document.getElementById('cuCtOk').appendChild(document.createTextNode(BTN_OK));
+
+    var sel = document.getElementById('cuCtNewType');
+    var o0 = document.createElement('option');
+    o0.value = '';
+    o0.appendChild(document.createTextNode(OPT_SEL));
+    sel.appendChild(o0);
+    for (var i = 0; i < TYPES.length; i++) {
+      var o = document.createElement('option');
+      o.value = TYPES[i];
+      o.appendChild(document.createTextNode(TYPES[i]));
+      sel.appendChild(o);
+    }
+
+    document.getElementById('cuCtCancel').onclick = function(){ closeCustTypeModal(); };
+    box.onclick = function(ev){ if (ev.target === box) closeCustTypeModal(); };
+    document.getElementById('cuCtOk').onclick = function(){ submitCustTypeModal(); };
+    return box;
+  }
+
+  window.closeCustTypeModal = function(){
+    var box = document.getElementById('cuCustTypeModal');
+    if (box) box.style.display = 'none';
+  };
+
+  window.openCustTypeModal = function(el){
+    if (!el) return;
+    var box = ensureModal();
+    var num = el.getAttribute('data-num') || '';
+    var company = el.getAttribute('data-company') || '';
+    var cur = el.getAttribute('data-custtype') || '';
+    box.setAttribute('data-num', num);
+    box.setAttribute('data-company', company);
+    box._cuCtAnchor = el;
+
+    var oldTd = document.getElementById('cuCtOldType');
+    while (oldTd.firstChild) oldTd.removeChild(oldTd.firstChild);
+    oldTd.appendChild(document.createTextNode(cur !== '' ? cur : '\uBBF8\uB4F1\uB85D'));
+
+    var sel = document.getElementById('cuCtNewType');
+    sel.value = '';
+    if (cur) {
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === cur) { sel.value = cur; break; }
+      }
+    }
+
+    var chk = document.getElementById('cuCtAlsoSc');
+    chk.checked = false;
+    var nm = document.getElementById('cuCtCompanyName');
+    while (nm.firstChild) nm.removeChild(nm.firstChild);
+    nm.appendChild(document.createTextNode(company !== '' ? company : '-'));
+    var tail = document.getElementById('cuCtAlsoScTail');
+    while (tail.firstChild) tail.removeChild(tail.firstChild);
+    tail.appendChild(document.createTextNode(LBL_SC_TAIL));
+    var note = document.getElementById('cuCtNote');
+    while (note.firstChild) note.removeChild(note.firstChild);
+    var writer = (CU_CT_WRITER && String(CU_CT_WRITER) !== '') ? String(CU_CT_WRITER) : '-';
+    note.appendChild(document.createTextNode(LBL_NOTE_PRE + writer + LBL_NOTE_MID));
+
+    box.style.display = 'block';
+  };
+
+  function submitCustTypeModal(){
+    var box = document.getElementById('cuCustTypeModal');
+    if (!box) return;
+    var num = box.getAttribute('data-num') || '';
+    var sel = document.getElementById('cuCtNewType');
+    var newType = sel ? sel.value : '';
+    if (!newType) { alert(MSG_NEED); return; }
+    var also = document.getElementById('cuCtAlsoSc').checked ? 'Y' : 'N';
+    var btn = document.getElementById('cuCtOk');
+    if (btn) btn.disabled = true;
+
+    var body = 'num=' + encodeURIComponent(num)
+      + '&new_custType=' + encodeURIComponent(newType)
+      + '&also_sc=' + encodeURIComponent(also);
+
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', '#', true);
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
+    xhr.onreadystatechange = function(){
+      if (xhr.readyState !== 4) return;
+      if (btn) btn.disabled = false;
+      var raw = (xhr.responseText || '').replace(/^\uFEFF/, '').replace(/^\s+|\s+$/g, '');
+      var okAt = raw.indexOf('OK|');
+      var errAt = raw.indexOf('ERR|');
+      if (xhr.status !== 200 || (okAt < 0 && errAt < 0)) {
+        alert(MSG_FAIL);
+        return;
+      }
+      if (okAt < 0) {
+        var err = raw.substring(errAt + 4);
+        alert(err || MSG_FAIL);
+        return;
+      }
+      raw = raw.substring(okAt);
+      var m = raw.match(/^OK\|(\d+)\|(\d+)(?:\|([YN]))?/i);
+      var scCnt = m ? parseInt(m[2], 10) : 0;
+      if (isNaN(scCnt) || scCnt < 0) scCnt = 0;
+      var alsoDone = (also === 'Y') || (m && m[3] && String(m[3]).toUpperCase() === 'Y');
+      var anchor = box._cuCtAnchor;
+      if (anchor) {
+        while (anchor.firstChild) anchor.removeChild(anchor.firstChild);
+        anchor.appendChild(document.createTextNode(newType !== '' ? newType : '-'));
+        anchor.setAttribute('data-custtype', newType);
+      }
+      closeCustTypeModal();
+      if (alsoDone || scCnt > 0) {
+        alert(MSG_SC_PRE + String(scCnt) + MSG_SC_POST);
+      } else {
+        alert(MSG_OK);
+      }
+    };
+    xhr.send(body);
+  }
+})();
+</script>
+
+</body>
+</html>
+

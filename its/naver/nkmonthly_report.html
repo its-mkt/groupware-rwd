@@ -1,0 +1,339 @@
+<style>
+font.box { display:inline; border:1px solid #ccc; padding:5px 9px;margin-right:3px; }
+font.box:hover { color:#000; background:#ebebeb; }
+font.cbox { display:inline; border:1px solid #bbb; background:#ebebeb; padding:5px 9px;margin-right:3px; }
+font.cbox:hover { background:#fff; }
+</style>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="img/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>괸리팀별 비용</title>
+<link type="text/css" rel="stylesheet" href="css/default.css" />
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@900&display=swap" rel="stylesheet">
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<style type="text/css">
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothic.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
+@import url(http://fonts.googleapis.com/earlyaccess/nanummyeongjo.css);
+@import url('https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900');
+@import url('https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:100,300,400,500,700,900');
+@import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
+div#wrap { width:1160px; margin:30px auto 10px; font-family:'Noto Sans KR',sans-serif;}
+div#wrap h2 {margin:10px auto 20px;text-align:center;}
+thead td { border-top:3px solid #0076bd; border-bottom:1px solid #aaa; border-left:1px solid #aaa; height:50px; text-align:center; color:#000;background:#ebebeb;}
+thead td:first-child { border-left:none;}
+tbody button { border:1px solid #ccc; padding:1px 10px;font-family:'Noto Sans KR',sans-serif; font-size:12px;}
+tbody button:hover { border:1px solid #222; background:#333; color:#fff;}
+tbody td { border-left:1px solid #aaa; height:45px; border-bottom:1px solid #aaa; text-align:center; }
+tbody td:first-child { border-left:none; }
+tbody td a.bd { color:#0076bd;}
+tbody td a.bdt{ color:#333333;}
+tbody td a.bd0 { color:#333333;}
+tbody td a.bd:hover { text-decoration:underline; text-underline-position: under; color:#000000;}
+tbody td a.bd0:hover { text-decoration:underline; text-underline-position: under; color:#000000;}
+tbody td.left { text-align:left; padding-left:15px; }
+tbody td.right{ text-align:right; padding-right:15px; }
+tbody td.lato { font-family:'Lato',sans-serif; color:000; font-size:14px; }
+tbody td.tdcolor { background:#ffedc1; }
+select.sel { padding:5px; border:1px solid #bbb; }
+td.tcolor { background:#b4fffe; }
+div#descript { padding:0px 20px 20px 20px; overflow:hidden; font-family:'Noto Sans KR',sans-serif; font-size:12px; color:#555;}
+div#descript p { padding-bottom:10px; font-size:13px; color:#444; }
+div#descript dt { padding:10px 10px 10px 0px; font-size:12px; color:#0076bd; }
+div#descript dd { padding:0px 10px 3px 20px; font-size:12px; color:#777;line-height:1.5; }
+</style>
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function keyWindow(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"keyWin",'width=500,height=300,scrollbars=yes,status=no,top=100,left=' + window_left + '');
+}
+//-->
+</script>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+<div id="wrap">
+	<h2><a href="nkmonthly_report.html"><img src="img/nkmonthly_title.png" border="0"></a></h2> 
+<div style="text-align:right;margin-bottom:10px;overflow:hidden;">
+   <ul>
+	<li style="width:45%;float:left;text-align:left">
+	</li>
+	<li style="width:55%;float:right">
+        <form name="frm" id="frm" enctype="multipart/form-data" method="get">
+
+        <select class="sel" name="s_y" id="s_y">
+                        <option value="2026" selected>2026</option>
+<option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026'>2026</option>        </select>
+        <select class="sel" name="s_m" id="s_m">
+			<option value="01" selected>01</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option>        </select>
+~
+        <select class="sel" name="e_y" id="e_y">
+                        <option value="2026" selected>2026</option>
+<option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026'>2026</option>        </select>
+        <select class="sel" name="e_m" id="e_m">
+			<option value="12" selected>12</option>
+<option value='01'>01</option><option value='02'>02</option><option value='03'>03</option><option value='04'>04</option><option value='05'>05</option><option value='06'>06</option><option value='07'>07</option><option value='08'>08</option><option value='09'>09</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option>        </select> &nbsp;
+
+        <input type="image" src="img/btn_search.png" alt="submit">
+
+	</form>
+	</li>
+   <ul>
+</div>
+<table id="tbl" width="100%" border="0" cellpadding="0" cellspacing="0">
+	<colgroup>
+		<col width="140px" />
+		<col width="120px" />
+		<col width="100px" />
+		<col width="90px" />
+		<col width="90px" />
+		<col width="90px" />
+		<col width="10px" />
+		<col width="120px" />
+		<col width="100px" />
+		<col width="90px" />
+		<col width="90px" />
+		<col width="90px" />
+		<col width="150px" />
+	<colgroup>
+	<thead>
+	   <tr>
+		<td>기간</td>
+		<td>네이버광고비</td>
+		<td>노출수</td>
+		<td>클릭수</td>
+		<td>클릭율</td>
+		<td>클릭당금액</td>
+		<td style="background-color:#aaa;"></td>
+		<td>구글광고비</td>
+		<td>노출수</td>
+		<td>클릭수</td>
+		<td>클릭율</td>
+		<td>클릭당금액</td>
+		<td>광고비합계</td>
+	   </tr>
+	</thead>
+	<tbody>
+	   <tr>
+		<td style="background-color:#FFFF00"><a href="nkteam_cost.html?s_date=2026.01.01&e_date=2026.01.31" class="bdt">2026년 01월</a></td>
+		<td><a href="nkteam_cost.html?s_date=2026.01.01&e_date=2026.01.31" class="bd">2,726,341원</a></td>
+		<td>9,356,366</td>
+		<td>5,868</td>
+		<td>0.14</td>
+		<td>9,947</td>
+		<td style="background-color:#aaa"></td>
+		<td><a href="nkteam_cost.html?s_date=2026.01.01&e_date=2026.01.31" class="bd">9,860,323원</a></td>
+		<td>735,438</td>
+		<td>1,246</td>
+		<td>3.17</td>
+		<td>972</td>
+        <td style="background-color:#FFFF00">3,045,147</td>
+	   </tr>
+	   <tr>
+		<td style="background-color:#FFFF00"><a href="nkteam_cost.html?s_date=2026.02.01&e_date=2026.02.31" class="bdt">2026년 02월</a></td>
+		<td><a href="nkteam_cost.html?s_date=2026.02.01&e_date=2026.02.31" class="bd">3,154,187원</a></td>
+		<td>511,872</td>
+		<td>2,091</td>
+		<td>0.16</td>
+		<td>8,119</td>
+		<td style="background-color:#aaa"></td>
+		<td><a href="nkteam_cost.html?s_date=2026.02.01&e_date=2026.02.31" class="bd">5,459,382원</a></td>
+		<td>912,727</td>
+		<td>6,334</td>
+		<td>2.50</td>
+		<td>751</td>
+        <td style="background-color:#FFFF00">2,201,004</td>
+	   </tr>
+	   <tr>
+		<td style="background-color:#FFFF00"><a href="nkteam_cost.html?s_date=2026.03.01&e_date=2026.03.31" class="bdt">2026년 03월</a></td>
+		<td><a href="nkteam_cost.html?s_date=2026.03.01&e_date=2026.03.31" class="bd">5,410,276원</a></td>
+		<td>120,619</td>
+		<td>9,686</td>
+		<td>0.28</td>
+		<td>7,159</td>
+		<td style="background-color:#aaa"></td>
+		<td><a href="nkteam_cost.html?s_date=2026.03.01&e_date=2026.03.31" class="bd">2,081,333원</a></td>
+		<td>849,981</td>
+		<td>3,984</td>
+		<td>2.45</td>
+		<td>816</td>
+        <td style="background-color:#FFFF00">1,746,139</td>
+	   </tr>
+	   <tr>
+		<td style="background-color:#FFFF00"><a href="nkteam_cost.html?s_date=2026.04.01&e_date=2026.04.31" class="bdt">2026년 04월</a></td>
+		<td><a href="nkteam_cost.html?s_date=2026.04.01&e_date=2026.04.31" class="bd">7,212,935원</a></td>
+		<td>390,306</td>
+		<td>5,220</td>
+		<td>0.25</td>
+		<td>8,227</td>
+		<td style="background-color:#aaa"></td>
+		<td><a href="nkteam_cost.html?s_date=2026.04.01&e_date=2026.04.31" class="bd">8,052,379원</a></td>
+		<td>828,710</td>
+		<td>4,370</td>
+		<td>2.42</td>
+		<td>9,836</td>
+        <td style="background-color:#FFFF00">2,811,651</td>
+	   </tr>
+	   <tr>
+		<td style="background-color:#FFFF00"><a href="nkteam_cost.html?s_date=2026.05.01&e_date=2026.05.31" class="bdt">2026년 05월</a></td>
+		<td><a href="nkteam_cost.html?s_date=2026.05.01&e_date=2026.05.31" class="bd">1,079,522원</a></td>
+		<td>874,492</td>
+		<td>925</td>
+		<td>0.22</td>
+		<td>1,473</td>
+		<td style="background-color:#aaa"></td>
+		<td><a href="nkteam_cost.html?s_date=2026.05.01&e_date=2026.05.31" class="bd">7,406,724원</a></td>
+		<td>318,671</td>
+		<td>2,545</td>
+		<td>1.49</td>
+		<td>963</td>
+        <td style="background-color:#FFFF00">1,207,675</td>
+	   </tr>
+	   <tr>
+		<td style="background-color:#FFFF00"><a href="nkteam_cost.html?s_date=2026.06.01&e_date=2026.06.31" class="bdt">2026년 06월</a></td>
+		<td><a href="nkteam_cost.html?s_date=2026.06.01&e_date=2026.06.31" class="bd">8,457,627원</a></td>
+		<td>151,238</td>
+		<td>4,162</td>
+		<td>0.23</td>
+		<td>3,043</td>
+		<td style="background-color:#aaa"></td>
+		<td><a href="nkteam_cost.html?s_date=2026.06.01&e_date=2026.06.31" class="bd">9,174,474원</a></td>
+		<td>923,120</td>
+		<td>4,718</td>
+		<td>2.69</td>
+		<td>897</td>
+        <td style="background-color:#FFFF00">9,206,334</td>
+	   </tr>
+	   <tr>
+		<td style="background-color:#FFFF00"><a href="nkteam_cost.html?s_date=2026.07.01&e_date=2026.07.31" class="bdt">2026년 07월</a></td>
+		<td><a href="nkteam_cost.html?s_date=2026.07.01&e_date=2026.07.31" class="bd">4,630,700원</a></td>
+		<td>451,224</td>
+		<td>8,425</td>
+		<td>0.17</td>
+		<td>7,330</td>
+		<td style="background-color:#aaa"></td>
+		<td><a href="nkteam_cost.html?s_date=2026.07.01&e_date=2026.07.31" class="bd">9,703,029원</a></td>
+		<td>414,257</td>
+		<td>6,511</td>
+		<td>2.67</td>
+		<td>835</td>
+        <td style="background-color:#FFFF00">8,441,584</td>
+	   </tr>
+	   <tr>
+		<td style="background-color:#FFFF00"><a href="nkteam_cost.html?s_date=2026.08.01&e_date=2026.08.31" class="bdt">2026년 08월</a></td>
+		<td><a href="nkteam_cost.html?s_date=2026.08.01&e_date=2026.08.31" class="bd">3,383,517원</a></td>
+		<td>210,613</td>
+		<td>9,487</td>
+		<td>0.19</td>
+		<td>6,911</td>
+		<td style="background-color:#aaa"></td>
+		<td><a href="nkteam_cost.html?s_date=2026.08.01&e_date=2026.08.31" class="bd">3,972,562원</a></td>
+		<td>385,216</td>
+		<td>9,880</td>
+		<td>3.20</td>
+		<td>890</td>
+        <td style="background-color:#FFFF00">45,349,818</td>
+	   </tr>
+	   <tr>
+		<td style="background-color:#FFFF00"><a href="nkteam_cost.html?s_date=2026.09.01&e_date=2026.09.31" class="bdt">2026년 09월</a></td>
+		<td><a href="nkteam_cost.html?s_date=2026.09.01&e_date=2026.09.31" class="bd">6,994,494원</a></td>
+		<td>115,365</td>
+		<td>1,939</td>
+		<td>0.31</td>
+		<td>8,490</td>
+		<td style="background-color:#aaa"></td>
+		<td><a href="nkteam_cost.html?s_date=2026.09.01&e_date=2026.09.31" class="bd">2,872,454원</a></td>
+		<td>399,483</td>
+		<td>20,086</td>
+		<td>6.50</td>
+		<td>513</td>
+        <td style="background-color:#FFFF00">11,970,982</td>
+	   </tr>
+	   <tr>
+		<td style="background-color:#FFFF00"><a href="nkteam_cost.html?s_date=2026.10.01&e_date=2026.10.31" class="bdt">2026년 10월</a></td>
+		<td><a href="nkteam_cost.html?s_date=2026.10.01&e_date=2026.10.31" class="bd">9,551,772원</a></td>
+		<td>6,700,556</td>
+		<td>6,889</td>
+		<td>0.10</td>
+		<td>6,323</td>
+		<td style="background-color:#aaa"></td>
+		<td><a href="nkteam_cost.html?s_date=2026.10.01&e_date=2026.10.31" class="bd">8,997,645원</a></td>
+		<td>499,184</td>
+		<td>5,857</td>
+		<td>4.59</td>
+		<td>797</td>
+        <td style="background-color:#FFFF00">65,926,905</td>
+	   </tr>
+	   <tr>
+		<td style="background-color:#FFFF00"><a href="nkteam_cost.html?s_date=2026.11.01&e_date=2026.11.31" class="bdt">2026년 11월</a></td>
+		<td><a href="nkteam_cost.html?s_date=2026.11.01&e_date=2026.11.31" class="bd">4,432,606원</a></td>
+		<td>611,256</td>
+		<td>8,258</td>
+		<td>0.11</td>
+		<td>4,149</td>
+		<td style="background-color:#aaa"></td>
+		<td><a href="nkteam_cost.html?s_date=2026.11.01&e_date=2026.11.31" class="bd">8,570,361원</a></td>
+		<td>889,263</td>
+		<td>5,730</td>
+		<td>2.70</td>
+		<td>966</td>
+        <td style="background-color:#FFFF00">9,156,545</td>
+	   </tr>
+	   <tr>
+		<td style="background-color:#FFFF00"><a href="nkteam_cost.html?s_date=2026.12.01&e_date=2026.12.31" class="bdt">2026년 12월</a></td>
+		<td><a href="nkteam_cost.html?s_date=2026.12.01&e_date=2026.12.31" class="bd">711,016원</a></td>
+		<td>657,691</td>
+		<td>170</td>
+		<td>0.10</td>
+		<td>6,044</td>
+		<td style="background-color:#aaa"></td>
+		<td><a href="nkteam_cost.html?s_date=2026.12.01&e_date=2026.12.31" class="bd">700,938원</a></td>
+		<td>50,458</td>
+		<td>8,425</td>
+		<td>2.22</td>
+		<td>834</td>
+        <td style="background-color:#FFFF00">2,283,375</td>
+	   </tr>
+	   <tr>
+		<td class="tcolor">계</td>
+		<td class="lato tcolor">21,311,328원</td>
+		<td class="lato tcolor">4,161,103</td>
+		<td class="lato tcolor">93,092</td>
+		<td class="tcolor">0.18</td>
+		<td class="lato tcolor">6,556</td>
+		<td style="background-color:#aaa"></td>
+		<td class="lato tcolor">83,868,132원</td>
+		<td class="lato tcolor">7,798,110</td>
+		<td class="lato tcolor">86,734</td>
+		<td class="tcolor">2.99</td>
+		<td class="lato tcolor">823</td>
+		<td class="lato tcolor">67,557,528</td>
+	   </tr>
+	
+	</tbody>
+	<tfoot>
+	    <tr>
+		<th colspan="13" style="border-bottom:1px solid #aaa"></th>
+	    </tr>
+	</tfoot>
+</table>
+	<div style="margin:40px auto 10px;text-align:center;">
+			<a href="javascript:history.go(-1);"><img src="img/btn_beforepage.png" border="0"></a> &nbsp; &nbsp; &nbsp;
+			<a href="javascript:window.close();"><img src="img/btn_winclosesmall.png" border="0"></a>
+	</div>
+</div>
+</body>
+</html>

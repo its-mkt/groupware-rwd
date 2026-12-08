@@ -1,0 +1,321 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="ko" xml:lang="ko" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="shortcut icon" href="../../its2/include/common/favicon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><!-- 이부분 2023.01.11 추가 by 정두서 -->
+<title>New CRM</title>
+<link type="text/css" rel="stylesheet" href="css/inner_style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css" />
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<script>
+<!--
+$(function() {
+    $("#datepicker1, #datepicker2, #datepicker3").datepicker({
+        dateFormat: "yyyy-mm-dd",
+        dayNamesMin: ["일", "월", "화", "수", "목", "금", "토"], // 한글 한 글자 요일 설정
+        monthNames: ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"], // 월 이름
+        showMonthAfterYear: true, // "2024년 3월" 형태로 표시
+        yearSuffix: "년", // 년도 뒤에 "년" 붙이기
+        beforeShow: function(input, inst) {
+            setTimeout(function() {
+                inst.dpDiv.css({
+                    "font-size": "11px",
+                    "width": "180px",
+                    "left": (inst.dpDiv.offset().left - 10) + "px"
+                });
+            }, 0);
+        },
+        onSelect: function() {
+            var daysOfWeek = ["일", "월", "화", "수", "목", "금", "토"];
+            var date = $(this).datepicker("getDate");
+
+            var year = date.getFullYear(); // '2025' 형식
+            var month = (date.getMonth() + 1).toString().padStart(2, '0');
+            var day = date.getDate().toString().padStart(2, '0');
+            var dayName = daysOfWeek[date.getDay()]; // 한글 한 글자 요일
+
+            var formattedDate = year + "-" + month + "-" + day;
+            $(this).val(formattedDate);
+        }
+    });
+});
+
+-->
+</script>
+<style>
+/* 전체 달력 크기 조절 */
+.ui-datepicker {
+    width: 260px; /* 달력 전체 크기 조절 */
+    font-size: 11px; /* 폰트 크기 조절 */
+}
+
+.ui-datepicker table {
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+}
+
+/* 각 테두리에서 겹치는 부분을 제거 */
+.ui-datepicker td:first-child {
+    border-left: none !important;
+}
+
+.ui-datepicker td:last-child {
+    border-right: none !important;
+}
+
+.ui-datepicker tr:first-child td {
+    border-top: none !important;
+}
+
+.ui-datepicker tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* 날짜 칸 크기 조절 */
+.ui-datepicker table tbody tr td {
+    width: 17px !important;
+    min-width: 17px !important;
+    height: 15px !important;
+    padding: 1 !important;
+}
+
+/* 헤더(이전/다음 버튼 영역) 크기 조절 */
+.ui-datepicker-header {
+    font-size: 11px;
+    padding: 2px 0;
+}
+/* 날짜 폰트 크기 */
+.ui-datepicker {
+    font-size: 11px;
+}
+
+/* 네비게이션(월/연도 선택) 폰트 크기 */
+.ui-datepicker-title {
+    font-size: 12px;
+}
+
+/* 요일(일~토) 폰트 크기 */
+.ui-datepicker th {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 날짜 숫자 크기 */
+.ui-datepicker td span,
+.ui-datepicker td a {
+    font-size: 11px;
+    padding: 2px;
+}
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', '맑은 고딕', Dotum, '돋움', sans-serif;
+}
+
+#side-menu { transform: translateX(-100%); transition: transform .25s; }
+#side-menu.is-open { transform: translateX(0); }
+
+#content { margin-left: 0; transition: margin-left .25s; }
+#content.is-shifted { margin-left: 200px; }
+
+
+</style>
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+</head>
+<body>
+
+
+
+
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function edit_move(str)
+{
+  var str;
+  document.location = str;
+}
+
+function price_MOD(ref) {
+   var window_left = (screen.width-640)/2;
+   var window_top = (screen.height-480)/2;
+   window.open(ref,"SrchSupWin",'width=450,height=300,scrollbars=no,status=no,top=' + window_top + ',left=' + window_left + '');
+}
+
+function childSendit()
+{
+        var form=document.childForm;
+
+        if(form.name.value ==""){
+                alert("카테고리명을 입력해 주십시오.");
+                form.name.focus();
+                return false;
+        }else{
+                return true;
+        }
+}
+//-->
+</script>
+<style>
+body { font-family:'Noto Sans KR',sans-serif !important; font-size:12px; }
+table#salesTable th, td { border:none; }
+table#list { font-family:'Noto Sans KR',sans-serif !important; font-size:12px; }
+table#list thead td { text-align:center; }
+table#list tbody td { text-align:left; padding-left:10px !important; }
+table#data { width:100%; font-family:'Noto Sans KR',sans-serif !important; font-size:12px; }
+table#data input[type='text'] { border:1px solid #bbb; height:26px;}
+table#data td { padding-left:10px !important; }
+</style>
+ <table width="100%" border="0" cellpadding="0" cellspacing="0">
+    <tr><td height="30" bgcolor="#029FB7">&nbsp;&nbsp;<img src="../../hi/image/cate_mgt_title1.gif" border="0"></td></tr>
+    <tr><td style="color:#666;font-size:14px;padding:10px !important;">&nbsp;&nbsp;<b>부모 카테고리 <img src="../../hi/image/ico_arr1.gif" border="0" align="absmiddle"> <font color="#FF3300">서버 ( 코드 : svr )</font></b></td></tr>
+
+	<form name="priorityForm" method="post" action="#">
+	<input type="hidden" name="pcode" value="svr">
+	<tr><td width="100%" align="center">
+	    <table id="list" width="97%" border="0" cellpadding="0" cellspacing="1" bgcolor="#CCCCCC">
+            <thead>
+                <tr align="center" height="30" bgcolor="#EBEBEB">
+                    <td width="20%" background="../../images/prodlist_bg.gif"><b>카테고리 이름</b></td>
+                    <td width="20%" background="../../images/prodlist_bg.gif"><b>카테고리 코드</b></td>
+                    <td width="43%" background="../../images/prodlist_bg.gif"><b>족보Code</b></td>
+                    <td width="17%" background="../../images/prodlist_bg.gif"><b>우선순위</b></td>
+                </tr>
+            </thead>
+            <tbody>
+	
+		<tr bgcolor='#FFFFFF'>
+		    <input type='hidden' name='UIDs[]' value='12'>
+		    <td style='padding:10px'>HPE</td>
+		    <td align='center'>svr001</td>
+		    <td>svr</td>
+		    <td align='center'>
+			<input type='text' name='positions[]' value='1' size='2' style='border:1px solid #bbb; height:20px;text-align:center;font-size:11px;' id='pos0'>
+			<button type='button' onclick='adjustPosition(0, -1)' style='font-size:10px; border:1px solid #bbb; height:24px;'>▲</button>
+			<button type='button' onclick='adjustPosition(0, 1)' style='font-size:10px; border:1px solid #bbb; height:24px;'>▼</button>
+		    </td>
+		</tr>
+		<tr bgcolor='#FFFFFF'>
+		    <input type='hidden' name='UIDs[]' value='13'>
+		    <td style='padding:10px'>DELL</td>
+		    <td align='center'>svr002</td>
+		    <td>svr</td>
+		    <td align='center'>
+			<input type='text' name='positions[]' value='3' size='2' style='border:1px solid #bbb; height:20px;text-align:center;font-size:11px;' id='pos1'>
+			<button type='button' onclick='adjustPosition(1, -1)' style='font-size:10px; border:1px solid #bbb; height:24px;'>▲</button>
+			<button type='button' onclick='adjustPosition(1, 1)' style='font-size:10px; border:1px solid #bbb; height:24px;'>▼</button>
+		    </td>
+		</tr>
+		<tr bgcolor='#FFFFFF'>
+		    <input type='hidden' name='UIDs[]' value='14'>
+		    <td style='padding:10px'>LENOVO</td>
+		    <td align='center'>svr003</td>
+		    <td>svr</td>
+		    <td align='center'>
+			<input type='text' name='positions[]' value='3' size='2' style='border:1px solid #bbb; height:20px;text-align:center;font-size:11px;' id='pos2'>
+			<button type='button' onclick='adjustPosition(2, -1)' style='font-size:10px; border:1px solid #bbb; height:24px;'>▲</button>
+			<button type='button' onclick='adjustPosition(2, 1)' style='font-size:10px; border:1px solid #bbb; height:24px;'>▼</button>
+		    </td>
+		</tr>            </tbody>
+	    </table>
+	</td></tr>
+	<tr><td style="text-align:right;padding-right:20px !important"><input type="submit" style="border:1px solid #bbb; font-size:12px;padding:5px 10px; cursor:pointer" value="우선순위 저장"></td></tr>
+	</form>
+
+	<script>
+	function adjustPosition(index, delta) {
+	    var input = document.getElementById("pos" + index);
+	    var current = parseInt(input.value) || 0;
+	    input.value = current + delta;
+	}
+	</script>
+
+    <tr><td align="center">
+		<table width="97%" border="0" cellpadding="0" cellspacing="0">
+		    <tr><td style="color:#009ccc; font-family:'Pretendard',sans-serif; font-size:20px; font-weight:500">카테고리 등록</td></tr>
+		    <tr><td width="100%" align="center">
+			   <table id="data" width="100%" border="0" cellpadding="0" cellspacing="1" bgcolor="#BEBEBE">
+                    <colgroup>
+                        <col width="20%" />
+                        <col  />
+                    </colgroup>
+				<form name="childForm" method="post" action="#" enctype="multipart/form-data" onSubmit="return childSendit();">
+                                <input type="hidden" name="pcode" value="svr">
+				<tr bgcolor="#FFFFFF">
+					<td style="padding:8 0 7 10;color:#333333" bgcolor="#F2F2F2">부모 카테고리</td>
+					<td  bgcolor="#FFFFFF" style="padding:8 0 7 10;color:#000000"><b>서버 [ svr : <font color="#663e18">0 차</font> ]</b></td>
+				</tr>
+				<tr bgcolor="#FFFFFF">
+					<td  style="padding:8 0 7 10;color:#333333" bgcolor="#F2F2F2">차수(Depth)</td>
+					<td  bgcolor="#FFFFFF" style="padding:8 0 7 10;color:#663E18"><b>1 차 분류</b></td>
+				</tr>
+				<tr bgcolor="#FFFFFF">
+					<td style="padding:8 0 7 10;color:#333333" bgcolor="#F2F2F2">코드</td>
+					<td bgcolor="#FFFFFF" style="padding:8 0 7 10;color:#663E18">
+					    <input type="text" name="ccode" size="3" maxlength="3" value="004"> &nbsp;&nbsp;▶ 기존 코드
+                                       <select name="catname" size="1" style="font-size:12px">
+                                          <option>중복확인</option>
+<option value='svr001'> svr001 ( HPE ) </option><option value='svr002'> svr002 ( DELL ) </option><option value='svr003'> svr003 ( LENOVO ) </option>                                       </select><br><br>&nbsp;(&nbsp;일련번호 XXX : 중복되지 않는 3자리 숫자 )
+
+					</td>
+				</tr>
+				<tr bgcolor="#FFFFFF">
+					<td style="padding:8 0 7 10;color:#333333" bgcolor="#F2F2F2">카테고리 이름</td>
+					<td bgcolor="#FFFFFF" style="padding:8 0 7 10;">
+						<input type="text" name="name" size="30"> &nbsp; &nbsp; &nbsp; &nbsp;
+						<input type=image src="../../hi/image/btn_catereg.gif" border="0" align="absmiddle">
+					</td>
+				</tr>
+				<!--
+				<tr bgcolor="#FFFFFF">
+					<td width="100" style="padding:8 0 7 10;color:#333333" bgcolor="#F2F2F2">단가</td>
+					<td width="380" bgcolor="#FFFFFF" style="padding:8 0 7 10;">
+						<input type="text" name="unitprice" size="20" style="text-align:right;padding-right:10px">
+					</td>
+				</tr>
+				<tr bgcolor="#FFFFFF">
+					<td width="100" style="padding:8 0 7 10;color:#333333" bgcolor="#F2F2F2">ITS가격</td>
+					<td width="380" bgcolor="#FFFFFF" style="padding:8 0 7 10;">
+						<input type="text" name="itsprice" size="20" style="text-align:right;padding-right:10px">
+					</td>
+				</tr>
+				<tr bgcolor="#FFFFFF">
+					<td width="100" style="padding:8 0 7 10;color:#333333" bgcolor="#F2F2F2">소비자가격</td>
+					<td width="380" bgcolor="#FFFFFF" style="padding:8 0 7 10;">
+						<input type="text" name="userprice" size="20" style="text-align:right;padding-right:10px">
+					</td>
+				</tr>
+				<tr bgcolor="#FFFFFF">
+					<td width="100" style="padding:8 0 7 10;color:#333333" bgcolor="#F2F2F2">카테고리 설명</td>
+					<td width="380" bgcolor="#FFFFFF" style="padding:8 0 7 10">
+						<textarea name="descript" cols="35" rows="1"></textarea>
+					</td>
+				</tr>
+				-->
+			   </table>
+			</td></tr>
+		    <tr><td height="20"></td></tr>
+		    <tr><td style="text-align:center">
+					<!--<input type=image src="../../hi/image/btn_catereg.gif" border="0" align="absmiddle">&nbsp;&nbsp;-->
+					<a href="javascript:window.close()"><img src="../../hi/image/btn_cateclose.gif" border="0" align="absmiddle"></a>
+			</td></tr>
+		    <tr><td height="30"></td></tr>
+		</table>
+	</td></tr>
+    <tr><td height="30"></td></tr>
+ </table>
+</body>
+</html>
+

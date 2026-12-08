@@ -1,0 +1,147 @@
+<!-- rwd:start -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="../../css/rwd.css">
+<script src="../../css/rwd.js" defer></script>
+<!-- rwd:end -->
+
+<style>
+a { text-decoration:none; }
+
+button { padding:3px 15px 6px; border:1px solid #bbb; }
+button:hover, button:active { border:1px solid #222; background-color:#333; color:#FFF; }
+
+.popup_tbl td { padding:0 0 5px 0; }
+
+/* 색상칩 */
+.color-chip{
+  display:inline-block;
+  width:12px;
+  height:12px;
+  border:1px solid #999;
+  margin-right:6px;
+  vertical-align:middle;
+}
+</style>
+
+<div style="width:100%;height:100%; padding:0;font-size:13px; text-align:center">
+
+<h3 class="popup-header"
+    style="width:100%; padding:0px 0px 10px 0px; margin:10px 0px 7px;
+           font-size:16px;color:#009CCC;font-weight:500;
+           border-bottom:1px solid #BBB; cursor:move;">
+  품명라인 배경색 / 폰트컬러 / 폰트굵기 지정
+</h3>
+
+<table class="popup_tbl" width="80%" cellpadding="0" cellspacing="0" style="margin:0 auto;">
+<colgroup>
+<col width="30%">
+<col width="70%">
+</colgroup>
+
+<tr>
+<td>행전체 배경색</td>
+<td>
+
+<select id="popup_trcolor" style="width:130px;border:1px solid #bbb;padding:3px;">
+
+<option value="">선택</option>
+
+<option value="#FFFF00" style="background:#FFFF00"
+ >노란색</option>
+
+<option value="#d5feff" style="background:#d5feff"
+ >엷은 하늘색</option>
+
+<option value="#F0F0F0" style="background:#F0F0F0"
+ >엷은 회색</option>
+
+<option value="#e2ffc8" style="background:#e2ffc8"
+ >엷은 녹색</option>
+
+<option value="#ffe1d8" style="background:#ffe1d8"
+ >엷은 붉은색</option>
+
+</select>
+
+</td>
+</tr>
+
+
+<tr>
+<td>항목 배경색</td>
+<td>
+
+<select id="popup_tdcolor" style="width:130px;border:1px solid #bbb;padding:3px;">
+
+<option value="">선택</option>
+
+<option value="#FFFF00" style="background:#FFFF00"
+ >노란색</option>
+
+<option value="#d5feff" style="background:#d5feff"
+ >엷은 하늘색</option>
+
+<option value="#F0F0F0" style="background:#F0F0F0"
+ >엷은 회색</option>
+
+<option value="#e2ffc8" style="background:#e2ffc8"
+ >엷은 녹색</option>
+
+<option value="#ffe1d8" style="background:#ffe1d8"
+ >엷은 붉은색</option>
+
+</select>
+
+</td>
+</tr>
+
+
+<tr>
+<td>폰트색깔</td>
+<td>
+
+<select id="popup_color" style="width:130px;border:1px solid #bbb;padding:3px;">
+
+<option value="">선택</option>
+
+<option value="#dd3300" style="color:#dd3300"
+ >빨간색</option>
+
+<option value="#3ba136" style="color:#3ba136"
+ >녹색</option>
+
+<option value="#3453d9" style="color:#3453d9"
+ >파랑색</option>
+
+<option value="#de04e6" style="color:#de04e6"
+ >보라색</option>
+
+</select>
+
+</td>
+</tr>
+
+
+<tr>
+<td>폰트굵기</td>
+<td>
+
+<select id="popup_weight" style="width:130px;border:1px solid #bbb;padding:3px;">
+<option value="">선택</option>
+<option value="normal" >보통</option>
+<option value="bold" >볼드</option>
+</select>
+
+</td>
+</tr>
+
+</table>
+
+
+<div style="margin-top:15px;">
+<button type="button" id="popup_cancel">취소</button>
+&nbsp;&nbsp;&nbsp;
+<button type="button" id="popup_apply">설정</button>
+</div>
+
+</div>
