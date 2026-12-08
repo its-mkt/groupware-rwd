@@ -34,6 +34,11 @@ function commonWindow(ref) {
 @import url('https://fonts.googleapis.com/css2?family=Asap+Condensed:ital,wght@1,400,500,600,700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -77,7 +82,7 @@ function Insert_Values(keyword,group_name,manager) {
 <body>
 <div id="page_wrap">
 <p id="main_title"><img src="img/keyword_clicklist_maintitle.png" border="0"></p>
-<div style="text-align:right;padding-bottom:5px">
+<div class="gw-text-right" style="padding-bottom:5px">
 <form name="form1" action="keyword_clicklist.html" method="get">
 	<select name="manager" class="sel">
 
@@ -135,7 +140,7 @@ function Insert_Values(keyword,group_name,manager) {
 		</tr>
 			</tfoot>
 </table>
-<div style="clear:both;width:100%;text-align:center;overflow:hidden;margin:20px 0px;padding-bottom:50px">
+<div class="gw-text-center" style="clear:both; width:100%; overflow:hidden; margin:20px 0px; padding-bottom:50px">
 			<a href="javascript:history.go(-1);"><img src="img/btn_beforepage.png" border="0"></a> &nbsp; &nbsp; &nbsp;
 			<a href="javascript:window.close();"><img src="img/btn_winclosesmall.png" border="0"></a>
 </div>

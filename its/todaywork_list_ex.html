@@ -52,6 +52,11 @@ div.quick a.jisi:hover,active { color:#0076BD !important;}
             -o-tab-size: 2;
         }
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../css/gw-utils.css"><link rel="stylesheet" href="../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../css/rwd-tables.css">
+<script src="../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../css/rwd.css">
@@ -121,7 +126,7 @@ function calendarRede(today) {
 			<ul>
 			<li style="width:1220px;">
 							<a href="huga_list.html" class="jisi"><b>휴가결재요청 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u> &nbsp; &nbsp; | &nbsp; &nbsp;
-					<a href="../its2/work/jisi_list.html?itsid=user043" class="jisi">업무일지 지시사항 (<font style="color:#FF0000;font-weight:bold"><blink>0</blink></font>)</a>
+					<a href="../its2/work/jisi_list.html?itsid=user043" class="jisi">업무일지 지시사항 (<font class="gw-c-danger gw-fw-bold"><blink>0</blink></font>)</a>
 		 <span>|</span> <a href="https://www.itket.com/" target="_blank">쇼핑몰 바로가기</a> <span>|</span> <a href="ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
 			</li>
 			</ul>
@@ -208,16 +213,16 @@ a.under_dev { color:#aaa !important; }
 		<ul>
 			<li class="worker">
 				<dl id="pic_dl">
-					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dt id="picdt" style="background-color:#FFF; border:1px solid #DBDBDB; padding:9px 7px"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img class="gw-b-none" src="../its2/img/member/user043.jpg" width="110px" title="수정"></a></dt>
 					<dd id="name_id">
 			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
 				정진우 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
 					</dd>
 				</dl>
 			</li>
-			<li style="padding-bottom:20px;">
-				<dl style="border:1px solid #d8dcdd;">
-					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+			<li class="gw-pb-20">
+				<dl style="border:1px solid #d8dcdd">
+					<dt id="qmenu" style="background:#028a80; border-right:none; color:#fff; font-size:13px">퀵 메뉴 <a class="gw-c-b0c6cd" href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
 						
 					<dd style="border-right:none"><a href="todaywork_list.html">업무일지</a></dd>
 						
@@ -236,7 +241,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+					<dt style="background:#df862e; color:#fff; font-size:13px">업무관리</dt>
                                         <dd><a href="dissent_list.html" class="user019">소통합시다</a></dd>
 					<dd><a href="todaywork_list.html">업무일지</a></dd>
 					<dd><a href="newcrm/index.html">CRM</a></dd>
@@ -254,7 +259,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dt style="background:#278aca; color:#fff; font-size:13px">회 의</dt>
 					<dd><a href="monthly/index.html">월례회의</a></dd>
 					<dd><a href="sales/index.html">영업본부 주간회의</a></dd>
 					<dd><a href="tech/index.html">기술지원본부  주간회의</a></dd>
@@ -262,7 +267,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dt style="background:#bb4695; color:#fff; font-size:13px">일정관리</dt>
 					<dd><a href="car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
 					<dd><a href="../its2/car/cardrive_daily.html">차량운행일지</a></dd>
 					<dd><a href="schedule.html">외부일정 및 휴가</a></dd>
@@ -278,7 +283,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
             <li>
                 <dl>
-                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+                    <dt style="background:#32a56d; color:#fff; font-size:13px">게시판</dt>
 					<dd><a href="notice_list.html">사내공지</a></dd>
 					<dd><a href="free_list.html">칭찬합시다</a></dd>
                     <dd><a href="jean_list.html">제안/아이디어</a></dd>
@@ -287,7 +292,7 @@ a.under_dev { color:#aaa !important; }
             </li>
 			<li>
 				<dl>
-					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dt style="background:#837b3b; color:#fff; font-size:13px">직원정보</dt>
 					<dd><a href="#">직원 비상 연락망</a></dd>
 					<dd><a href="PCinfo.html">직원 PC 사양</a></dd>
 					<dd><a href="../its2/work/sawoo_dues.html">사우회비관리</a></dd>
@@ -295,13 +300,13 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dt style="background:#0296b6; color:#fff; font-size:13px">고객사 서비스</dt>
 					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
 				</dl>
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dt style="background:#d56e08; color:#fff; font-size:13px">통계자료</dt>
 					<dd><a href="ad-insight/index.html">광고인사이트</a></dd>
 					<dd><a href="../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
 					<dd><a href="naver/index.html">키워드광고 분석</a></dd>
@@ -310,7 +315,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dt style="background:#769204; color:#fff; font-size:13px">관리자메뉴</dt>
 					<dd><a href="hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
 					<dd><a href="mbr/member_list.html">직원정보관리</a></dd>
 				</dl>
@@ -364,7 +369,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <style type="text/css">
 div.btn { margin:20px 0 20px 20px; }
 </style>
-	<table width="1070" border="0" cellpadding="0" cellspacing="0" style="margin-left:10px">
+	<table class="gw-ml-10 gw-w-1070" border="0" cellpadding="0" cellspacing="0">
 		<tr>
 			<td valign="top">
 
@@ -417,7 +422,7 @@ table#todaywork_tbl tbody tr td:first-child { border-left:1px solid #CCC; }
 table#todaywork_tbl tbody tr td { text-align:center; border-bottom:1px solid #CCC; border-right:1px solid #CCC; padding:10px 0; }
 </style>
 <table id="todaywork_tbl" border="0" cellpadding="0" cellspacing="0">
-	<caption style="text-align:left;padding:3px 0px 10px 10px;color:#5772B0;font-size:14px">2026년 12월 업무일지 작성현황</caption>
+	<caption class="gw-text-left gw-fs-14" style="padding:3px 0px 10px 10px; color:#5772B0">2026년 12월 업무일지 작성현황</caption>
 <thead>
 	<tr>
 		<th width="100px">이름</th>
@@ -493,7 +498,7 @@ table#todaywork_tbl tbody tr td { text-align:center; border-bottom:1px solid #CC
 <tbody>
 	<tr>
 		<td>정진우</td>
-<td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-01'>O</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-02'>O</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-03'>O</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-04'>O</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-07'>O</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-08' style='color:red; font-weight:bold'>X</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-09' style='color:red; font-weight:bold'>X</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-10' style='color:red; font-weight:bold'>X</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-11' style='color:red; font-weight:bold'>X</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-14' style='color:red; font-weight:bold'>X</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-15' style='color:red; font-weight:bold'>X</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-16' style='color:red; font-weight:bold'>X</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-17' style='color:red; font-weight:bold'>X</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-18' style='color:red; font-weight:bold'>X</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-21' style='color:red; font-weight:bold'>X</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-22' style='color:red; font-weight:bold'>X</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-23' style='color:red; font-weight:bold'>X</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-24' style='color:red; font-weight:bold'>X</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-28' style='color:red; font-weight:bold'>X</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-29' style='color:red; font-weight:bold'>X</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-30' style='color:red; font-weight:bold'>X</a></td><td width='30px' style='font-size:11px;' ><a href='todaywork_list.html?viewday=2026-12-31' style='color:red; font-weight:bold'>X</a></td><td><span style='color:red; font-weight:bold;'>17</span></td>	</tr>
+<td class="gw-fs-11" width='30px' ><a href='todaywork_list.html?viewday=2026-12-01'>O</a></td><td class="gw-fs-11" width='30px' ><a href='todaywork_list.html?viewday=2026-12-02'>O</a></td><td class="gw-fs-11" width='30px' ><a href='todaywork_list.html?viewday=2026-12-03'>O</a></td><td class="gw-fs-11" width='30px' ><a href='todaywork_list.html?viewday=2026-12-04'>O</a></td><td class="gw-fs-11" width='30px' ><a href='todaywork_list.html?viewday=2026-12-07'>O</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-08'>X</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-09'>X</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-10'>X</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-11'>X</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-14'>X</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-15'>X</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-16'>X</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-17'>X</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-18'>X</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-21'>X</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-22'>X</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-23'>X</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-24'>X</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-28'>X</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-29'>X</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-30'>X</a></td><td class="gw-fs-11" width='30px' ><a class="gw-c-danger gw-fw-bold" href='todaywork_list.html?viewday=2026-12-31'>X</a></td><td><span class="gw-c-danger gw-fw-bold">17</span></td>	</tr>
 </tbody>
 </table>
 
@@ -502,7 +507,7 @@ table#todaywork_tbl tbody tr td { text-align:center; border-bottom:1px solid #CC
 	</table>
 </div>
 	<div id="both"></div>
-<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div class="gw-bt-0-solid-gray-300 gw-m-0-auto" style="background:#FFF">
 <div style="height:5px"></div>
 <script language="JavaScript" type="text/JavaScript">
 <!--
@@ -519,24 +524,24 @@ function kcpbox(ref) {
 //-->
 </script>
 <div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
-<div style="text-align:left">
-	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200"  border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="12"></td></tr>
 	   <tr><td align="center"><img src="image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="image/bottom_img_21.gif" border="0"></a></td></tr>
 	   <tr><td align="center"><img src="image/service_card.gif" border="0"></td></tr>
 	   <tr><td height="15"></td></tr>
 	</table>
 </div>
-<div style="text-align:left">
-	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="7"></td></tr>
 	   <tr><td width="1200px">
-		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+		<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 			<tr>
 				<td width="230" align="center"><a href="http://www.itket.com"><img src="image/itket_botlogo.gif" border="0"></a></td>
 				<td width="960" valign="top" align="center">
-					<table width="640" border="0" cellpadding="0" cellspacing="0">
-						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
+					<table class="gw-w-640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td class="gw-c-a2a2a2" width="445" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
 						    </td>
 						    <td align="right">
 						</td></tr>

@@ -122,6 +122,11 @@ $(function() {
     updateCarStates(); // 페이지 로드 시 초기 가용성 체크
 });
 </script>
+<!-- gwu:start --><link rel="stylesheet" href="../css/gw-utils.css"><link rel="stylesheet" href="../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../css/rwd-tables.css">
+<script src="../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../css/rwd.css">
@@ -135,7 +140,7 @@ $(function() {
 </style>
 <body style="background-color:#FAFAFA">
 <center>
-<table width="90%" border="0" cellpadding="0" cellspacing="0" style="layout:fixed; margin:0 auto">
+<table class="gw-m-0-auto" width="90%" border="0" cellpadding="0" cellspacing="0" style="layout:fixed">
     <tr><td height="40" align="center" style="font-size:22px; font-weight:bold; color:#0076BD">
         2026년 12월 08일 &nbsp;외출일정 정보수정
     </td></tr>
@@ -151,32 +156,32 @@ $(function() {
             <option value='ghkang'>정소영</option><option value='gskang'>서상훈</option><option value='user037'>조은영</option><option value='user011'>이지훈</option><option value='user043'>정진우</option><option value='user032'>강미영</option><option value='user007'>한성민</option><option value='user031'>정하은</option><option value='user030'>안시우</option><option value='user028'>황하준</option><option value='user001'>오성민</option><option value='user002'>권은영</option><option value='user035'>안준서</option><option value='sykim'>조우진</option><option value='user046'>안하윤</option><option value='user016'>황서윤</option><option value='user025'>김지민</option><option value='jhkim'>서지혜</option><option value='tskim'>김지유</option><option value='user013'>박현우</option><option value='hskim2'>윤지우</option><option value='hskim'>권성호</option><option value='khnoh'>안주원</option><option value='user005'>강정은</option><option value='user012'>한유진</option><option value='user033'>서민호</option><option value='user042'>이민준</option><option value='smpark'>서수진</option><option value='sjpark'>서하은</option><option value='user008'>윤도윤</option><option value='user022'>서은지</option><option value='user017'>조상우</option><option value='user004'>오정훈</option><option value='user024'>장지유</option><option value='user015'>신정은</option><option value='user023'>조현정</option><option value='user038'>황현정</option><option value='user009'>장윤서</option><option value='kcyang'>서진우</option><option value='ysyeom'>최지혜</option><option value='online'>오픈마켓</option><option value='mkok'>권동욱</option><option value='user029'>박준호</option><option value='user003'>강지원</option><option value='user044'>서태현</option><option value='user040'>이동현</option><option value='sunjin'>장지민</option><option value='user041'>김다은</option><option value='ymlee'>정은지</option><option value='user026'>안윤서</option><option value='user018'>윤준서</option><option value='user021'>임수빈</option><option value='cmlee'>한민준</option><option value='user045'>정민호</option><option value='user010'>서예은</option><option value='user027'>김민재</option><option value='user006'>장민재</option><option value='user034'>오유진</option><option value='shcho'>신지원</option><option value='yjj7272'>권정은</option><option value='user036'>박유진</option><option value='user019'>강소영</option><option value='sychoi'>정태현</option><option value='user014'>황민서</option><option value='user039'>조도윤</option><option value='user047'>윤서윤</option><option value='user020'>한동현</option><option value='hnhwang'>황시우</option>        </select>
     </td></tr>
 
-    <tr><td style="padding:10px 0px 5px; font-weight:bold">사유선택</td></tr>
+    <tr><td class="gw-fw-bold" style="padding:10px 0px 5px">사유선택</td></tr>
     <tr><td>
         <table width="100%" border="0" cellpadding="0" cellspacing="1" bgcolor="#DADADA">
             <tr height="35" bgcolor="#FFFFFF">
                 <td width="15%" align="center" bgcolor="#F3F3F3">외출선택</td>
-                <td style="padding:5px">
+                <td class="gw-p-5">
                     <input type='radio' name='holiday' value='7' >납품 &nbsp;<input type='radio' name='holiday' value='5' >단발A/S &nbsp;<input type='radio' name='holiday' value='f' checked>정기유지보수 &nbsp;<input type='radio' name='holiday' value='6' >교육/행사 &nbsp;<input type='radio' name='holiday' value='8' >외부회의 &nbsp;<input type='radio' name='holiday' value='9' >기타사유 &nbsp;                    <input type="text" name="holiday3" value="" style="height:22px; border:1px solid #aaa"> (사유)
                 </td>
             </tr>
         </table>
     </td></tr>
 
-    <tr><td style="padding:20px 0px 5px; font-weight:bold">외출정보 입력</td></tr>
+    <tr><td class="gw-fw-bold" style="padding:20px 0px 5px">외출정보 입력</td></tr>
     <tr><td>
         <table id="out_tbl" width="100%" border="0" cellpadding="0" cellspacing="1" bgcolor="#DADADA">
             <tr height="35" bgcolor="#FFFFFF">
                 <td width="15%" align="center" bgcolor="#F0F0F0">날짜</td>
-                <td class="left" style="text-align:left;"><input type="text" id="datepicker1" name="hday" class="inp_txt" value="2026-12-08" onchange="updateCarStates()"></td>
+                <td style="text-align:left" class="left"><input type="text" id="datepicker1" name="hday" class="inp_txt" value="2026-12-08" onchange="updateCarStates()"></td>
             </tr>
             <tr height="35" bgcolor="#FFFFFF">
                 <td align="center" bgcolor="#F0F0F0">외출목적</td>
-                <td class="left" style="text-align:left;"><input type="text" name="schedule" style="width:700px; height:26px;" value="샘플센터001 PC 정기점검"></td>
+                <td style="text-align:left" class="left"><input type="text" name="schedule" style="width:700px; height:26px;" value="샘플센터001 PC 정기점검"></td>
             </tr>
             <tr height="35" bgcolor="#FFFFFF">
                 <td align="center" bgcolor="#F0F0F0">방문지역</td>
-                <td class="left" style="text-align:left;"><input type="text" name="via" style="width:700px; height:26px;" value="양천구"></td>
+                <td style="text-align:left" class="left"><input type="text" name="via" style="width:700px; height:26px;" value="양천구"></td>
             </tr>
             <tr height="35" bgcolor="#FFFFFF">
                 <td align="center" bgcolor="#F0F0F0">업무내용 상세</td>
@@ -205,7 +210,7 @@ $(function() {
             <tr height="80px" bgcolor="#FFFFFF">
                 <td align="center" bgcolor="#F0F0F0">이용차량</td>
 
-<td class="left" style="text-align:left; padding:10px 0px 10px 10px; vertical-align:top">
+<td class="left" style="padding:10px 0px 10px 10px; vertical-align:top; text-align:left">
                 <div style="display: inline-block;">
                 <select name="car" id="carSelect" style="width:180px; height:30px; vertical-align: top;" onchange="updateCarStates()">
                     <option value="K5 14마1004">K5 14마1004</option>
@@ -213,7 +218,7 @@ $(function() {
                     <option value='레이 11나1001'>레이 11나1001</option><option value='레이 13라1003'>레이 13라1003</option><option value='K5 14마1004'>K5 14마1004</option><option value='PV5 15거1005'>PV5 15거1005</option><option value='스타리아 12다1002'>스타리아 12다1002</option><option value='자가'>자가</option><option value='대중교통'>대중교통</option><option value='기타'>기타</option>                </select>
                 </div>
 
-                <div style="display: inline-block; width:600px; margin-left:30px; vertical-align: top; border:1px solid #0076bd; padding:10px 10px 10px 10px;line-height:1.5; font-family:'Pretendard',sans-serif; font-weight:500">
+                <div class="gw-w-600" style="display: inline-block; margin-left:30px; vertical-align: top; border:1px solid #0076bd; padding:10px 10px 10px 10px; line-height:1.5; font-family:'Pretendard',sans-serif; font-weight:500">
 1번. 레이 11나1001 &nbsp; <span class='car-state' data-car="레이 11나1001">-----</span> ( 총누적거리: <font color=blue>92,015</font> Km / 11월 운행거리: <font color=blue>5,074</font> Km ) <br>
 2번. 레이 13라1003 &nbsp; <span class='car-state' data-car="레이 13라1003">-----</span> ( 총누적거리: <font color=blue>14,913</font> Km / 11월 운행거리: <font color=blue>5,920</font> Km ) <br>
 3번. K5 14마1004 &nbsp; <span class='car-state' data-car="K5 14마1004">-----</span> ( 총누적거리: <font color=blue>49,254</font> Km / 11월 운행거리: <font color=blue>4,011</font> Km ) <br>

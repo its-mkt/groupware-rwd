@@ -32,13 +32,18 @@ A:link,A:active,A:visited{text-decoration:none;color:'#333333';}
 A:hover {text-decoration:none; color:'ff3300'}
 </style>
 
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><link rel="stylesheet" href="../../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
 <script src="../../css/rwd.js" defer></script>
 <!-- rwd:end -->
 </head>
-<body bgcolor="#FFFFFF" style="margin:0; padding:0;text-align:left;" onLoad="document.LoginCheck1.ID.focus();">
+<body class="gw-m-0 gw-p-0 gw-text-left" bgcolor="#FFFFFF" onLoad="document.LoginCheck1.ID.focus();">
         <script type="text/javascript">
                 var fnPrint = function() {
                         document.body.innerHTML = selectArea.innerHTML;
@@ -58,7 +63,7 @@ button#btn_print:hover,active { background-color:#015CB7; border:1px solid #0546
 	</p>
 	</form>
 	<p style="padding-left:720px"><button id="btn_print" onClick="fnPrint()">인쇄하기</button></p>
-<div id="selectArea" style="width:1720px;overflow:hidden;margin:10px 0px;padding:0;">
+<div class="gw-p-0 gw-w-1720" id="selectArea" style="overflow:hidden; margin:10px 0px">
 <style type="text/css">
 @import url(https://fonts.googleapis.com/earlyaccess/nanumgothic.css);
 @import url(https://fonts.googleapis.com/earlyaccess/nanumgothiccoding.css);
@@ -107,7 +112,7 @@ body { font-size:14px; color:#000 !important; }
 	<table class="baesong_head_tbl" border="0" cellpadding="0" cellspacing="0">
 	   <tr>
 				<th style="width:630px;text-align:center;font-family:'Noto Sans KR',sans-serif; font-size:40px;font-weight:bold">인 수 증 (공급자 보관용)</th>
-		<td style="width:220px;text-align:right">
+		<td style="width:220px; text-align:right">
 				<img src="img/baesong_logo.jpg" width="218px" border="0">
 				</td>
 	   </tr>
@@ -162,11 +167,11 @@ body { font-size:14px; color:#000 !important; }
 		</colgroup>
            <tr>
                 <th>입 고 지</th>
-                <td style="padding-top:5px">서울특별시 샘플구 샘플로 957</td>
+                <td class="gw-pt-5">서울특별시 샘플구 샘플로 957</td>
            </tr>
            <tr>
                 <th>비 고</th>
-                <td style="border-top:2px solid #BBB;font-size:18px;padding:5px 5px 5px 10px"></td>
+                <td style="border-top:2px solid #BBB; padding:5px 5px 5px 10px; font-size:18px"></td>
            </tr>
         </table>
         <table class="item_list_tbl" border="0" cellpadding="0" cellspacing="0">
@@ -181,129 +186,129 @@ body { font-size:14px; color:#000 !important; }
                 <th style="line-height:1.2 !important">품목<br>Product</th>
                 <td style="line-height:1.2 !important;border-right:1px solid #000;text-align:center">품명<br>Product Description</td>
                 <td style="line-height:1.2 !important;border-right:1px solid #000;text-align:center;padding-left:0;">수량<br>Qty</td>
-                <td style="text-align:center;vertical-align:middle">비고</td>
+                <td style="vertical-align:middle; text-align:center">비고</td>
            </tr>
 	   </thead>
 	   <tbody>
            <tr>
-                <th style="padding-top:5px">노트북</th>
-                <td style="padding-top:5px">HP EliteBook 6 G1i 16</td>
-                <td style="text-align:center;padding-top:5px;">23</td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5">노트북</th>
+                <td class="gw-pt-5">HP EliteBook 6 G1i 16</td>
+                <td style="text-align:center; padding-top:5px">23</td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px">기타</th>
-                <td style="padding-top:5px">HP 노트북 가방</td>
-                <td style="text-align:center;padding-top:5px;">23</td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5">기타</th>
+                <td class="gw-pt-5">HP 노트북 가방</td>
+                <td style="text-align:center; padding-top:5px">23</td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px">기타</th>
-                <td style="padding-top:5px">HP 무선마우스</td>
-                <td style="text-align:center;padding-top:5px;">23</td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5">기타</th>
+                <td class="gw-pt-5">HP 무선마우스</td>
+                <td style="text-align:center; padding-top:5px">23</td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
 	   </tbody>
         </table>
@@ -318,7 +323,7 @@ body { font-size:14px; color:#000 !important; }
         <table class="sign_tbl" border="0" cellpadding="0" cellspacing="0">
            <tr>
                 <td style="width:250px;">인 수 자</td>
-                <td style="width:320px;padding-right:10px;text-align:right">(인)</td>
+                <td style="width:320px; padding-right:10px; text-align:right">(인)</td>
                 <td style="width:120px;background-color:#F0F0F0; font-size:12px;line-height:1.5 !important;padding:20px 0px 20px;vertical-align:middle">서명은 正子로<br>써 주세요.</td>
            </tr>
         </table>
@@ -328,7 +333,7 @@ body { font-size:14px; color:#000 !important; }
         <table class="baesong_head_tbl" border="0" cellpadding="0" cellspacing="0">
            <tr>
                                 <th style="width:630px;text-align:center;font-family:'Noto Sans KR',sans-serif; font-size:40px;font-weight:bold">인 수 증 (공급받는자 보관용)</th>
-                <td style="width:220px;text-align:right">
+                <td style="width:220px; text-align:right">
                                 <img src="img/baesong_logo.jpg" width="218px" border="0">
                                 </td>
            </tr>
@@ -383,11 +388,11 @@ body { font-size:14px; color:#000 !important; }
                 </colgroup>
            <tr>
                 <th>입 고 지</th>
-                <td style="padding-top:5px">서울특별시 샘플구 샘플로 957</td>
+                <td class="gw-pt-5">서울특별시 샘플구 샘플로 957</td>
            </tr>
            <tr>
                 <th>비 고</th>
-                <td style="border-top:2px solid #BBB;font-size:18px;padding:5px 5px 5px 10px;"></td>
+                <td style="border-top:2px solid #BBB; padding:5px 5px 5px 10px; font-size:18px"></td>
            </tr>
         </table>
         <table class="item_list_tbl" border="0" cellpadding="0" cellspacing="0">
@@ -402,129 +407,129 @@ body { font-size:14px; color:#000 !important; }
                 <th style="line-height:1.2 !important">품목<br>Product</th>
                 <td style="line-height:1.2 !important;border-right:1px solid #000;text-align:center">품명<br>Product Description</td>
                 <td style="line-height:1.2 !important;border-right:1px solid #000;text-align:center;padding-left:0;">수량<br>Qty</td>
-                <td style="text-align:center;vertical-align:middle">비고</td>
+                <td style="vertical-align:middle; text-align:center">비고</td>
            </tr>
            </thead>
            <tbody>
            <tr>
-                <th style="padding-top:5px">노트북</th>
-                <td style="padding-top:5px">HP EliteBook 6 G1i 16</td>
-                <td style="text-align:center;padding-top:5px;">23</td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5">노트북</th>
+                <td class="gw-pt-5">HP EliteBook 6 G1i 16</td>
+                <td style="text-align:center; padding-top:5px">23</td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px">기타</th>
-                <td style="padding-top:5px">HP 노트북 가방</td>
-                <td style="text-align:center;padding-top:5px;">23</td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5">기타</th>
+                <td class="gw-pt-5">HP 노트북 가방</td>
+                <td style="text-align:center; padding-top:5px">23</td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px">기타</th>
-                <td style="padding-top:5px">HP 무선마우스</td>
-                <td style="text-align:center;padding-top:5px;">23</td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5">기타</th>
+                <td class="gw-pt-5">HP 무선마우스</td>
+                <td style="text-align:center; padding-top:5px">23</td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            <tr>
-                <th style="padding-top:5px"></th>
-                <td style="padding-top:5px"></td>
-                <td style="text-align:center;padding-top:5px;"></td>
-                <td style="border-right:none;padding-top:5px;text-align:center"></td>
+                <th class="gw-pt-5"></th>
+                <td class="gw-pt-5"></td>
+                <td style="text-align:center; padding-top:5px"></td>
+                <td style="border-right:none; padding-top:5px; text-align:center"></td>
            </tr>
            </tbody>
         </table>
@@ -539,7 +544,7 @@ body { font-size:14px; color:#000 !important; }
         <table class="sign_tbl" border="0" cellpadding="0" cellspacing="0">
            <tr>
                 <td style="width:250px;">인 수 자</td>
-                <td style="width:320px;padding-right:10px;text-align:right">(인)</td>
+                <td style="width:320px; padding-right:10px; text-align:right">(인)</td>
                 <td style="width:120px;background-color:#F0F0F0; font-size:12px;line-height:1.5 !important;padding:20px 0px 20px;vertical-align:middle">서명은 >正子로<br>써 주세요.</td>
            </tr>
         </table>

@@ -48,6 +48,11 @@ a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
 #topwrap #topmenu { }
 #wrap { }
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -66,7 +71,7 @@ a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
 			<a href="gkeyword_list.html">구글광고관리</a>
 
 		</li>
-		<li style="width:30%; float:right; text-align:right; padding:8px 10px 8px 0px">
+		<li class="gw-text-right" style="width:30%; float:right; padding:8px 10px 8px 0px">
 					정진우님 &nbsp; &nbsp;
 			<a href="#">로그아웃</a>
 				</li>
@@ -198,9 +203,9 @@ function excel_out()
 				<col width="500px" />
 				<col width="700px" />
 			</colgroup>
-                        <tr><td colspan="2" style="padding:0px 0px 40px 0px; text-align:center"><a href="rankcheck_list.html?see=Y" class="maintitle">네이버 키워드광고 순위체크 및 관리</a></td></tr>
+                        <tr><td class="gw-text-center" colspan="2" style="padding:0px 0px 40px 0px"><a href="rankcheck_list.html?see=Y" class="maintitle">네이버 키워드광고 순위체크 및 관리</a></td></tr>
 			<form name="frm" id="frm" enctype="multipart/form-data" method="get">
-			<tr><td style="padding:10px">
+			<tr><td class="gw-p-10">
                                 목록줄수 <select name="lines" class="sel" style="font-size:9pt" onChange="this.form.submit();">
                                                                         <option value="">모두보기</option>
                                                 <option value="20">20 라인</option>
@@ -208,7 +213,7 @@ function excel_out()
                                                 <option value="50">50 라인</option>
                                                 <option value="100">100 라인</option>
                                         </select> &nbsp; &nbsp;
-					<select name="see"  class="sel" style="border:2px solid #0076bd;background:#F0F0F0;color:#000;font-weight:bold" onChange="this.form.submit();">
+					<select name="see"  class="sel gw-c-strong gw-fw-bold" style="border:2px solid #0076bd; background:#F0F0F0" onChange="this.form.submit();">
                         <option value='Y'>관리중인 키워드 보기</option>                                                <option value="Y">관리중인 키워드 보기</option>
                                                 <option value="N">관리중단 키워드 보기</option>
                                                 <option value="">모두보기</option>
@@ -217,7 +222,7 @@ function excel_out()
 					&nbsp; &nbsp; <a href="#"><span class="excel_out">엑셀출력</span></a>
 
 			    </td>
-			    <td style="text-align:right;"> 
+			    <td class="gw-text-right"> 
 				<a href="rankcheck_list.html?prev=Y&see=Y" class="prev">전날</a> &nbsp; &nbsp;
 				광고일자 &nbsp;
 				<input type="text" id="datepicker1" name="s_date" class="date1" value= "2026.12.01">
@@ -288,7 +293,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2024-03-26 13:41:12</td>
                                         <td title="직전금액" class="num">7,547</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#f3cbf3">2,341</td>
+                                        <td title="강준혁정" class="num" style="background:#f3cbf3; font-weight:bold; color:#000000">2,341</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=A100&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">1</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">2</td>
@@ -308,7 +313,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2024-03-26 13:39:58</td>
                                         <td title="직전금액" class="num">8,956</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">8,956</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">8,956</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=A6000&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">3</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">1</td>
@@ -328,7 +333,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2024-03-26 13:42:07</td>
                                         <td title="직전금액" class="num">7,547</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">7,547</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">7,547</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=AI서버&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">4</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">7</td>
@@ -348,7 +353,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2024-03-26 13:42:27</td>
                                         <td title="직전금액" class="num">2,341</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">2,341</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">2,341</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=AI워크스테이션&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">1</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">2</td>
@@ -368,7 +373,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">1,279</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2024-03-26 13:44:30</td>
                                         <td title="직전금액" class="num">2,263</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">2,263</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">2,263</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=AI인공지능&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">14</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">11</td>
@@ -388,7 +393,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2024-03-19 13:35:22</td>
                                         <td title="직전금액" class="num">9,373</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">9,373</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">9,373</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=DATASCIENCE&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">1</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">5</td>
@@ -408,7 +413,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2024-01-18 13:41:48</td>
                                         <td title="직전금액" class="num">70,486</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">70,486</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">70,486</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=DELL서버&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">5</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">48</td>
@@ -428,7 +433,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2024-03-26 13:44:54</td>
                                         <td title="직전금액" class="num">88,064</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">88,064</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">88,064</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=GPU서버&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">1</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">14</td>
@@ -448,7 +453,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">6,215</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00"></td>
                                         <td title="직전금액" class="num">0</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">0</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">0</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=H100&s_date=2023.04.01&e_date=2026.12.08');" class="ranking"></a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">0</td>
@@ -468,7 +473,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">78,541</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2024-05-14 09:46:49</td>
                                         <td title="직전금액" class="num">90,708</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#f3cbf3">70,782</td>
+                                        <td title="강준혁정" class="num" style="background:#f3cbf3; font-weight:bold; color:#000000">70,782</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=HP서버&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">2</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">88</td>
@@ -488,7 +493,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">37,762</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2024-01-18 13:47:57</td>
                                         <td title="직전금액" class="num">34,539</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">34,539</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">34,539</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=HP워크스테이션&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">4</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">74</td>
@@ -508,7 +513,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2023-05-16 10:44:35</td>
                                         <td title="직전금액" class="num">60,704</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">60,704</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">60,704</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=IBM서버&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">2</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">4</td>
@@ -528,7 +533,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2023-08-25 10:48:55</td>
                                         <td title="직전금액" class="num">8,017</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">8,017</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">8,017</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=SERVER&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">11</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">45</td>
@@ -548,7 +553,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2023-08-25 10:50:10</td>
                                         <td title="직전금액" class="num">56,099</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">56,099</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">56,099</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=델서버&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">6</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">34</td>
@@ -568,7 +573,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00"></td>
                                         <td title="직전금액" class="num">0</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">0</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">0</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=딥러닝PC&s_date=2023.04.01&e_date=2026.12.08');" class="ranking"></a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">0</td>
@@ -588,7 +593,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2023-05-09 10:20:16</td>
                                         <td title="직전금액" class="num">78,974</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">78,974</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">78,974</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=딥러닝서버&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">1</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">11</td>
@@ -608,7 +613,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00"></td>
                                         <td title="직전금액" class="num">0</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">0</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">0</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=딥러닝워크스테이션&s_date=2023.04.01&e_date=2026.12.08');" class="ranking"></a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">0</td>
@@ -628,7 +633,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">71,357</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2024-05-14 09:48:58</td>
                                         <td title="직전금액" class="num">8,179</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#f3cbf3">6,579</td>
+                                        <td title="강준혁정" class="num" style="background:#f3cbf3; font-weight:bold; color:#000000">6,579</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=서버&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">27</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">70</td>
@@ -648,7 +653,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2024-01-18 13:53:13</td>
                                         <td title="직전금액" class="num">77,043</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">77,043</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">77,043</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=서버구매&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">13</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">59</td>
@@ -668,7 +673,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2024-01-18 13:54:13</td>
                                         <td title="직전금액" class="num">95,879</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">95,879</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">95,879</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=서버컴퓨터&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">3</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">41</td>
@@ -688,7 +693,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">94,938</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2024-03-22 08:21:13</td>
                                         <td title="직전금액" class="num">45,534</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#f3cbf3">78,974</td>
+                                        <td title="강준혁정" class="num" style="background:#f3cbf3; font-weight:bold; color:#000000">78,974</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=워크스테이션&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">1</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">84</td>
@@ -708,7 +713,7 @@ function excel_out()
                                         <td title="클릭당 비용" class="right num" onmouseover="this.style.background=''" onmouseout="this.style.background=''">0</td>
                                         <td title="최종체크일시" onmouseover="this.style.background=''" onmouseout="this.style.background='#FFFF00'" style="work-break:keep-all;background:#FFFF00">2023-08-25 10:46:21</td>
                                         <td title="직전금액" class="num">31,243</td>
-                                        <td title="강준혁정" class="num" style="font-weight:bold;color:#000000;background:#">31,243</td>
+                                        <td title="강준혁정" class="num" style="background:#; font-weight:bold; color:#000000">31,243</td>
                                         <td title="순위" class="num"><a href="javascript:keyWindow1('./ranking_history.php?keyword=인공지능서버&s_date=2023.04.01&e_date=2026.12.08');" class="ranking">1</a></td>
 					<td title="오늘체크">-</td>
 					<td title="체크횟수" style="font-family:'Lato',sans-serif;color:#666;font-size:14px">18</td>

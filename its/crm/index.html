@@ -70,6 +70,11 @@ a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
 #topwrap #topmenu { }
 #wrap { }
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><link rel="stylesheet" href="../../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -204,7 +209,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                 <li style="width:70%; float:left; padding:8px 0px 8px 20px;">
                         <a href="acc_log.html">*</a> &nbsp; <a href="../index.html">그룹웨어홈</a>
                 </li>
-                <li style="width:30%; float:right; text-align:right; padding:8px 10px 8px 0px">
+                <li class="gw-text-right" style="width:30%; float:right; padding:8px 10px 8px 0px">
                                         정진우님 &nbsp; &nbsp;
                         <a href="#">로그아웃</a>
                                 </li>
@@ -213,15 +218,15 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
 </div>
 <div class="gocust">
 	<ul>
-	   <li style="width:49%;text-align:left;float:left;padding-top:9px">
+	   <li class="gw-text-left" style="width:49%; float:left; padding-top:9px">
 		<span>거래업체수 : 총 4,290개</span>
 	   </li>
-	   <li style="width:50%; text-align:right;float:right">
+	   <li class="gw-text-right" style="width:50%; float:right">
                 <a href="index.html" class="gocustomer">고객사</a>
                 <a href="sale_list.html" class="gocustomer">매출현황</a>
                 <a href="customer_sale_list.html" class="gocustomer">고객사별 매출정보</a>
                 <a href="#" class="gocustomer">고객사별 연간매출</a>
-                <a href="#" class="gocustomer">연도별 거래고객정보 <span style="color:red;font-weight:bold">&#9733;</span></a>
+                <a href="#" class="gocustomer">연도별 거래고객정보 <span class="gw-c-danger gw-fw-bold">&#9733;</span></a>
                 <a href="salesman_yearly.html" class="gocustomer">영업대표별 연간매출</a>
 	   </li>
 	</ul>
@@ -232,7 +237,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
 				<col width="50%" />
 				<col width="50%" />
 			</colgroup>
-                        <tr><td colspan="2" style="padding:0px 0px 20px 0px; text-align:center"><a href="index.html" class="title">고객사</a></td></tr>
+                        <tr><td class="gw-text-center" colspan="2" style="padding:0px 0px 20px 0px"><a href="index.html" class="title">고객사</a></td></tr>
 			<form name="cForm" action="index.html" method="post" enctype="multipart/form-data">
 			<tr><td width="60%">
                                 <a href="#">
@@ -240,7 +245,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                 </a>
 
 				</td>
-				<td style="width:40%;text-align:right;padding-bottom:10px">
+				<td class="gw-text-right gw-pb-10" style="width:40%">
 				<select name="s_opt" id="s_opt">
 					<option value="">선택</option>
 					<option value="company">고객사</option>
@@ -257,7 +262,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
             <input type="hidden" name="select_str" value="">
      </form>
 			<tr><td valign="top" colspan="2">
-				<table id="notice_tbl" width="1700px" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed">
+				<table class="gw-w-1700" id="notice_tbl" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed">
 				<colgroup>
 					<col width="35px" />
 					<col width="60px" />
@@ -300,7 +305,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">02-0000-0001</td>
                                         <td class="center">010-0000-0002</td>
                                         <td>user001@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2025-08-22</td>
+                                        <td style="color:#0076bd" class="center">2025-08-22</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 770</td>
                                 </tr>
@@ -316,7 +321,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">010-0000-0003</td>
                                         <td class="center"></td>
                                         <td>user002@example.com</td>
-                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td style="color:#0076bd" class="center"> - </td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 240</td>
                                 </tr>
@@ -332,7 +337,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">02-0000-0004</td>
                                         <td class="center"></td>
                                         <td>user003@example.com</td>
-                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td style="color:#0076bd" class="center"> - </td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울 금천 서부샛길 606</td>
                                 </tr>
@@ -348,7 +353,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">02-000-0005</td>
                                         <td class="center"></td>
                                         <td>user004@example.com</td>
-                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td style="color:#0076bd" class="center"> - </td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 823</td>
                                 </tr>
@@ -364,7 +369,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center"></td>
                                         <td class="center">010-0000-0006</td>
                                         <td>user005@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2026-11-14</td>
+                                        <td style="color:#0076bd" class="center">2026-11-14</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td></td>
                                 </tr>
@@ -380,7 +385,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">010-0000-0007</td>
                                         <td class="center">010-0000-0007</td>
                                         <td>user006@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2023-12-11</td>
+                                        <td style="color:#0076bd" class="center">2023-12-11</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 382</td>
                                 </tr>
@@ -396,7 +401,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center"></td>
                                         <td class="center"></td>
                                         <td>user007@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2019-06-12</td>
+                                        <td style="color:#0076bd" class="center">2019-06-12</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>경기 화성 양감면 정문송산로93번길 10-1 A,B동</td>
                                 </tr>
@@ -412,7 +417,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">062-000-0008</td>
                                         <td class="center"></td>
                                         <td>user008@example.com</td>
-                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td style="color:#0076bd" class="center"> - </td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 818</td>
                                 </tr>
@@ -428,7 +433,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">062-000-0009</td>
                                         <td class="center">010-0000-0010</td>
                                         <td>user009@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2025-07-11</td>
+                                        <td style="color:#0076bd" class="center">2025-07-11</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 856</td>
                                 </tr>
@@ -444,7 +449,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">010-0000-0011</td>
                                         <td class="center"></td>
                                         <td>user010@example.com</td>
-                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td style="color:#0076bd" class="center"> - </td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>경남 창원 성산 상남로71 창원코아6층 (상남동)</td>
                                 </tr>
@@ -460,7 +465,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">063-000-0012</td>
                                         <td class="center"></td>
                                         <td>user011@example.com</td>
-                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td style="color:#0076bd" class="center"> - </td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>전북 익산 왕궁면 광암리 1371</td>
                                 </tr>
@@ -476,7 +481,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">051-000-0013</td>
                                         <td class="center"></td>
                                         <td>user012@example.com</td>
-                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td style="color:#0076bd" class="center"> - </td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 935</td>
                                 </tr>
@@ -492,7 +497,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">010-0000-0014</td>
                                         <td class="center">010-0000-0014</td>
                                         <td>user013@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2025-02-20</td>
+                                        <td style="color:#0076bd" class="center">2025-02-20</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 449</td>
                                 </tr>
@@ -508,7 +513,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">063-000-0015</td>
                                         <td class="center">010-0000-0016</td>
                                         <td>user014@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2023-05-23</td>
+                                        <td style="color:#0076bd" class="center">2023-05-23</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 796</td>
                                 </tr>
@@ -524,7 +529,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">063-000-0017</td>
                                         <td class="center">063-000-0017</td>
                                         <td>user015@example.com</td>
-                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td style="color:#0076bd" class="center"> - </td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>전북 군산 산단남북로154-19</td>
                                 </tr>
@@ -540,7 +545,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center"></td>
                                         <td class="center"></td>
                                         <td>user016@example.com</td>
-                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td style="color:#0076bd" class="center"> - </td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 269</td>
                                 </tr>
@@ -556,7 +561,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">063-000-0018</td>
                                         <td class="center"></td>
                                         <td>user017@example.com</td>
-                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td style="color:#0076bd" class="center"> - </td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>전북 전주 덕진 금암 708-16</td>
                                 </tr>
@@ -572,7 +577,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">055-000-0019</td>
                                         <td class="center">010-0000-0020</td>
                                         <td>user018@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2023-05-30</td>
+                                        <td style="color:#0076bd" class="center">2023-05-30</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 935</td>
                                 </tr>
@@ -588,7 +593,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center"></td>
                                         <td class="center">010-0000-0021</td>
                                         <td>user019@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2024-02-20</td>
+                                        <td style="color:#0076bd" class="center">2024-02-20</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 371</td>
                                 </tr>
@@ -604,7 +609,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">033-000-0022</td>
                                         <td class="center"></td>
                                         <td>user020@example.com</td>
-                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td style="color:#0076bd" class="center"> - </td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 567</td>
                                 </tr>
@@ -620,7 +625,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">02-0000-0023</td>
                                         <td class="center">010-0000-0024</td>
                                         <td>user021@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2026-04-13</td>
+                                        <td style="color:#0076bd" class="center">2026-04-13</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 804</td>
                                 </tr>
@@ -636,7 +641,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center"></td>
                                         <td class="center">010-0000-0025</td>
                                         <td>user022@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2026-06-17</td>
+                                        <td style="color:#0076bd" class="center">2026-06-17</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 919</td>
                                 </tr>
@@ -652,7 +657,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">054-000-0026</td>
                                         <td class="center">010-0000-0027</td>
                                         <td>user023@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2022-12-12</td>
+                                        <td style="color:#0076bd" class="center">2022-12-12</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 675</td>
                                 </tr>
@@ -668,7 +673,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">032-000-0028</td>
                                         <td class="center">010-0000-0029</td>
                                         <td>user024@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2026-11-09</td>
+                                        <td style="color:#0076bd" class="center">2026-11-09</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 290</td>
                                 </tr>
@@ -684,7 +689,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">02-0000-0030</td>
                                         <td class="center">010-0000-0031</td>
                                         <td>user025@example.com</td>
-                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td style="color:#0076bd" class="center"> - </td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 532</td>
                                 </tr>
@@ -700,7 +705,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">010-0000-0032</td>
                                         <td class="center">010-0000-0032</td>
                                         <td>user026@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2025-12-24</td>
+                                        <td style="color:#0076bd" class="center">2025-12-24</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td></td>
                                 </tr>
@@ -716,7 +721,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">0538193120</td>
                                         <td class="center">01028408600</td>
                                         <td>user027@example.com</td>
-                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td style="color:#0076bd" class="center"> - </td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 570</td>
                                 </tr>
@@ -732,7 +737,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center"></td>
                                         <td class="center">010-0000-0033</td>
                                         <td>user028@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2025-06-05</td>
+                                        <td style="color:#0076bd" class="center">2025-06-05</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 764</td>
                                 </tr>
@@ -748,7 +753,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">02-0000-0034</td>
                                         <td class="center">01066697949</td>
                                         <td>user029@example.com</td>
-                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td style="color:#0076bd" class="center"> - </td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 650</td>
                                 </tr>
@@ -764,7 +769,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">063-000-0035</td>
                                         <td class="center">010-0000-0036</td>
                                         <td>user030@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2020-08-24</td>
+                                        <td style="color:#0076bd" class="center">2020-08-24</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 666</td>
                                 </tr>
@@ -780,7 +785,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">031-000-0037</td>
                                         <td class="center">010-0000-0038</td>
                                         <td>user031@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2022-12-01</td>
+                                        <td style="color:#0076bd" class="center">2022-12-01</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>경기 성남 분당 하오개로 323(운중동)</td>
                                 </tr>
@@ -796,7 +801,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">010-0000-0039</td>
                                         <td class="center">010-0000-0039</td>
                                         <td>user032@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2021-02-03</td>
+                                        <td style="color:#0076bd" class="center">2021-02-03</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 392</td>
                                 </tr>
@@ -812,7 +817,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center"></td>
                                         <td class="center">010-0000-0040</td>
                                         <td>user033@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2026-01-30</td>
+                                        <td style="color:#0076bd" class="center">2026-01-30</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 169</td>
                                 </tr>
@@ -828,7 +833,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">02-000-0041</td>
                                         <td class="center">02-000-0041</td>
                                         <td>user034@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2020-10-23</td>
+                                        <td style="color:#0076bd" class="center">2020-10-23</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 876</td>
                                 </tr>
@@ -844,7 +849,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">043-000-0042</td>
                                         <td class="center">010-0000-0043</td>
                                         <td>user035@example.com</td>
-                                        <td class="center" style="color:#0076bd;"> - </td>
+                                        <td style="color:#0076bd" class="center"> - </td>
                                         <td class="center">2026.11.12 15:30:27</td>
                                         <td>서울특별시 샘플구 샘플로 914</td>
                                 </tr>
@@ -860,7 +865,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center"></td>
                                         <td class="center">010-0000-0044</td>
                                         <td>user036@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2026-01-29</td>
+                                        <td style="color:#0076bd" class="center">2026-01-29</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 109</td>
                                 </tr>
@@ -876,7 +881,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center"></td>
                                         <td class="center">010-0000-0045</td>
                                         <td>user037@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2026-09-30</td>
+                                        <td style="color:#0076bd" class="center">2026-09-30</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td></td>
                                 </tr>
@@ -892,7 +897,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">010-0000-0046</td>
                                         <td class="center">010-0000-0046</td>
                                         <td>user038@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2025-06-24</td>
+                                        <td style="color:#0076bd" class="center">2025-06-24</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 589</td>
                                 </tr>
@@ -908,7 +913,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">02-000-0047</td>
                                         <td class="center">010-0000-0048</td>
                                         <td>user039@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2026-05-26</td>
+                                        <td style="color:#0076bd" class="center">2026-05-26</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 896</td>
                                 </tr>
@@ -924,7 +929,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">028840620</td>
                                         <td class="center">01087603217</td>
                                         <td>user040@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2024-11-11</td>
+                                        <td style="color:#0076bd" class="center">2024-11-11</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 293</td>
                                 </tr>
@@ -940,7 +945,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">010-0000-0049</td>
                                         <td class="center">010-0000-0049</td>
                                         <td>user041@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2025-11-10</td>
+                                        <td style="color:#0076bd" class="center">2025-11-10</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 610</td>
                                 </tr>
@@ -956,7 +961,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">031-000-0050~4</td>
                                         <td class="center">010-0000-0051</td>
                                         <td>user042@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2020-12-04</td>
+                                        <td style="color:#0076bd" class="center">2020-12-04</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 891</td>
                                 </tr>
@@ -972,7 +977,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center"></td>
                                         <td class="center">010-0000-0052</td>
                                         <td>user043@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2026-06-26</td>
+                                        <td style="color:#0076bd" class="center">2026-06-26</td>
                                         <td class="center">2026.06.26 16:43:25</td>
                                         <td>서울특별시 샘플구 샘플로 104</td>
                                 </tr>
@@ -988,7 +993,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center"></td>
                                         <td class="center">010-0000-0053</td>
                                         <td>user044@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2026-01-29</td>
+                                        <td style="color:#0076bd" class="center">2026-01-29</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 723</td>
                                 </tr>
@@ -1004,7 +1009,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">010-0000-0054</td>
                                         <td class="center">010-0000-0054</td>
                                         <td>user045@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2024-12-06</td>
+                                        <td style="color:#0076bd" class="center">2024-12-06</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 978</td>
                                 </tr>
@@ -1020,7 +1025,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">031-000-0055</td>
                                         <td class="center">010-0000-0056</td>
                                         <td>user046@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2025-07-31</td>
+                                        <td style="color:#0076bd" class="center">2025-07-31</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 207</td>
                                 </tr>
@@ -1036,7 +1041,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">02-000-0057</td>
                                         <td class="center">010-0000-0058</td>
                                         <td>user047@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2019-11-12</td>
+                                        <td style="color:#0076bd" class="center">2019-11-12</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 795</td>
                                 </tr>
@@ -1052,7 +1057,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">010-0000-0059</td>
                                         <td class="center">010-0000-0059</td>
                                         <td>user048@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2026-11-24</td>
+                                        <td style="color:#0076bd" class="center">2026-11-24</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 485</td>
                                 </tr>
@@ -1068,7 +1073,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">02-000-0060</td>
                                         <td class="center">010-0000-0061</td>
                                         <td>user049@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2022-03-03</td>
+                                        <td style="color:#0076bd" class="center">2022-03-03</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 944</td>
                                 </tr>
@@ -1084,7 +1089,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
                                         <td class="center">070-0000-0062</td>
                                         <td class="center">010-0000-0063</td>
                                         <td>user050@example.com</td>
-                                        <td class="center" style="color:#0076bd;">2025-04-30</td>
+                                        <td style="color:#0076bd" class="center">2025-04-30</td>
                                         <td class="center">2026.06.24 13:58:40</td>
                                         <td>서울특별시 샘플구 샘플로 904</td>
                                 </tr>
@@ -1109,7 +1114,7 @@ div.gocust a.gocustomer { display:inline-block; border:1px solid #bbb;padding:5p
 		</table>
 </div>
 	<div id="both"></div>
-<div style="background:#FFF; border-top:1px solid #CCC;margin:0 auto">
+<div class="gw-m-0-auto" style="background:#FFF; border-top:1px solid #CCC">
 <div style="height:5px"></div>
 <script language="JavaScript" type="text/JavaScript">
 <!--
@@ -1126,7 +1131,7 @@ function kcpbox(ref) {
 //-->
 </script>
 <div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
-<div style="text-align:center">
+<div class="gw-text-center">
 	<table width="100%"  border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="12"></td></tr>
 	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
@@ -1134,7 +1139,7 @@ function kcpbox(ref) {
 	   <tr><td height="15"></td></tr>
 	</table>
 </div>
-<div style="text-align:center">
+<div class="gw-text-center">
 	<table width="100%" border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="7"></td></tr>
 	   <tr><td width="100%">
@@ -1143,7 +1148,7 @@ function kcpbox(ref) {
 				<td width="30%" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
 				<td width="70%" valign="top" align="center">
 					<table width="100%" border="0" cellpadding="0" cellspacing="0">
-						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+						<tr><td class="gw-c-a2a2a2" width="445" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
 						    </td>
 						    <td align="right">
 						</td></tr>

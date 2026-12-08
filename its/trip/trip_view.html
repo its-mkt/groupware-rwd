@@ -355,6 +355,11 @@ function calculateSum() {
 }
 </script>
 
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -366,7 +371,7 @@ function calculateSum() {
         <table id="stamp_tbl" border="0" cellpadding="0" cellspacing="0">
            <tr>
                 <td style="width:275px; height:85px;text-align:left;font-family:'NanumSquare',sans-serif; font-size:14px;color:#0076bd;vertical-align:bottom;padding-bottom:10px">내용보기</td>
-                <td id="stamp" style="width:560px; text-align:right">
+                <td class="gw-text-right" id="stamp" style="width:560px">
                         <table id="stamp_tbl1" border="0" cellpadding="0" cellspacing="0">
                            <tr>
                                 <th rowspan="2">결<br>재</th>
@@ -378,12 +383,12 @@ function calculateSum() {
                                 <td class="stop">대표이사</td>
                            </tr>
                            <tr>
-                                <td class="sbot"><img src='../../its2/img/member/user002_stamp.jpg' border='0' width='50px' style='border:none'></td>
-                                <td class="sbot"><img src='../../its2/img/member/user003_stamp.jpg' border='0' width='50px' style='border:none'></td>
-                                <td class="sbot"><img src='../../its2/img/member/slash_stamp.jpg' width='60px' style='border:none'></td>
-                                <td class="sbot"><img src='../../its2/img/member/user015_stamp.jpg' border='0' width='50px' style='border:none'></td>
-                                <td class="sbot"><img src='../../its2/img/member/user031_stamp.jpg' border='0' width='50px' style='border:none'></td>
-                                <td class="sbot"><img src='../../its2/img/member/blank_stamp.jpg' border='0' width='50px' style='border:none'></td>
+                                <td class="sbot"><img class="gw-b-none" src='../../its2/img/member/user002_stamp.jpg' border='0' width='50px'></td>
+                                <td class="sbot"><img class="gw-b-none" src='../../its2/img/member/user003_stamp.jpg' border='0' width='50px'></td>
+                                <td class="sbot"><img class="gw-b-none" src='../../its2/img/member/slash_stamp.jpg' width='60px'></td>
+                                <td class="sbot"><img class="gw-b-none" src='../../its2/img/member/user015_stamp.jpg' border='0' width='50px'></td>
+                                <td class="sbot"><img class="gw-b-none" src='../../its2/img/member/user031_stamp.jpg' border='0' width='50px'></td>
+                                <td class="sbot"><img class="gw-b-none" src='../../its2/img/member/blank_stamp.jpg' border='0' width='50px'></td>
                            </tr>
                         </table>
                 </td>
@@ -422,8 +427,8 @@ function calculateSum() {
             <tr id="AddRow">
                 <th rowspan="3">출장지<br>및<br>목적</th>
                 <td class="bg">업체명</td>
-                <td colspan="5" class="bg" style="border-right:none">제품설치 및 대표제품 표시</td>
-		<td class="bg" style="font-size:11px"></td>
+                <td style="border-right:none" colspan="5" class="bg">제품설치 및 대표제품 표시</td>
+		<td style="font-size:11px" class="bg"></td>
             </tr>
             <tr>
                 <td class="left">샘플대학교004</td>
@@ -441,7 +446,7 @@ function calculateSum() {
                 <td class="bg">일정</td>
                 <td colspan="2" class="bg">방문 예정지</td>
                 <td colspan="3" class="bg">업무 내용</td>
-		<td class="bg" style="font-size:11px"></td>
+		<td style="font-size:11px" class="bg"></td>
             </tr>
             <tr>
                 <td class="left">26년 12월 2일</td>
@@ -521,7 +526,7 @@ tfoot td input.delRow:hover,active { color:#ff0000; font-weight:bold;}
 <tfoot>
   <tr id="attach">
     <th>첨부파일</th>
-    <td colspan="7" style="text-align:left; padding:8px 0px 8px 20px;line-height:1.7">
+    <td colspan="7" style="padding:8px 0px 8px 20px; text-align:left; line-height:1.7">
 	file_0 : <a href='#'>000057_1_1121-부경대AIBIO(성문주연구원님)_ASUS GPU Server.xlsx</a> <br>    </td>
   </tr>
   <tr id="Date">
@@ -530,7 +535,7 @@ tfoot td input.delRow:hover,active { color:#ff0000; font-weight:bold;}
   </tr>
   <tr>
     <th></th>
-    <td colspan="7" style="text-align:center;padding:10px 0px;"><img src="../image/logo/itket_logo.jpg" border="0" id="logo"></td>
+    <td class="gw-text-center" colspan="7" style="padding:10px 0px"><img src="../image/logo/itket_logo.jpg" border="0" id="logo"></td>
   </tr>
 </tfoot>
 </table>

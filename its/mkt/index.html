@@ -64,6 +64,11 @@ div.quick a.jisi:active {
     cursor:pointer;         /* 마우스 올리면 손가락 커서 */
 }
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><link rel="stylesheet" href="../../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -116,8 +121,8 @@ function calendarRede(today) {
 //-->
 </script>
 <div id="wrap"><!-- 현재 1820px : 2023.02.08 -->
-	<div id="header" style="width:1320px">
-		<div class="gw-santa" data-duration="10" data-size="170" style="position:absolute;left:200px;top:8px;width:672px;height:64px;z-index:5"></div>
+	<div class="gw-w-1320" id="header">
+		<div class="gw-santa gw-w-672" data-duration="10" data-size="170" style="position:absolute; left:200px; top:8px; height:64px; z-index:5"></div>
 		<script type="text/javascript" src="../../its2/include/js/gw-santa.js?v=261207c" defer></script>
 		<div class="logo">
                 <a href="../index.html"><img src="../../its2/img/common/img_logo.png" /></a>
@@ -210,16 +215,16 @@ a.under_dev { color:#aaa !important; }
 		<ul>
 			<li class="worker">
 				<dl id="pic_dl">
-					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dt id="picdt" style="background-color:#FFF; border:1px solid #DBDBDB; padding:9px 7px"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img class="gw-b-none" src="../../its2/img/member/user043.jpg" width="110px" title="수정"></a></dt>
 					<dd id="name_id">
 			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
 				정진우 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
 					</dd>
 				</dl>
 			</li>
-			<li style="padding-bottom:20px;">
-				<dl style="border:1px solid #d8dcdd;">
-					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+			<li class="gw-pb-20">
+				<dl style="border:1px solid #d8dcdd">
+					<dt id="qmenu" style="background:#028a80; border-right:none; color:#fff; font-size:13px">퀵 메뉴 <a class="gw-c-b0c6cd" href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
 						
 					<dd style="border-right:none"><a href="../todaywork_list.html">업무일지</a></dd>
 						
@@ -238,7 +243,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+					<dt style="background:#df862e; color:#fff; font-size:13px">업무관리</dt>
                                         <dd><a href="../dissent_list.html" class="user019">소통합시다</a></dd>
 					<dd><a href="../todaywork_list.html">업무일지</a></dd>
 					<dd><a href="../newcrm/index.html">CRM</a></dd>
@@ -256,7 +261,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dt style="background:#278aca; color:#fff; font-size:13px">회 의</dt>
 					<dd><a href="../monthly/index.html">월례회의</a></dd>
 					<dd><a href="../sales/index.html">영업본부 주간회의</a></dd>
 					<dd><a href="../tech/index.html">기술지원본부  주간회의</a></dd>
@@ -264,7 +269,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dt style="background:#bb4695; color:#fff; font-size:13px">일정관리</dt>
 					<dd><a href="../car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
 					<dd><a href="../../its2/car/cardrive_daily.html">차량운행일지</a></dd>
 					<dd><a href="../schedule.html">외부일정 및 휴가</a></dd>
@@ -280,7 +285,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
             <li>
                 <dl>
-                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+                    <dt style="background:#32a56d; color:#fff; font-size:13px">게시판</dt>
 					<dd><a href="../notice_list.html">사내공지</a></dd>
 					<dd><a href="../free_list.html">칭찬합시다</a></dd>
                     <dd><a href="../jean_list.html">제안/아이디어</a></dd>
@@ -289,7 +294,7 @@ a.under_dev { color:#aaa !important; }
             </li>
 			<li>
 				<dl>
-					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dt style="background:#837b3b; color:#fff; font-size:13px">직원정보</dt>
 					<dd><a href="#">직원 비상 연락망</a></dd>
 					<dd><a href="../PCinfo.html">직원 PC 사양</a></dd>
 					<dd><a href="../../its2/work/sawoo_dues.html">사우회비관리</a></dd>
@@ -297,13 +302,13 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dt style="background:#0296b6; color:#fff; font-size:13px">고객사 서비스</dt>
 					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
 				</dl>
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dt style="background:#d56e08; color:#fff; font-size:13px">통계자료</dt>
 					<dd><a href="../ad-insight/index.html">광고인사이트</a></dd>
 					<dd><a href="../../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
 					<dd><a href="../naver/index.html">키워드광고 분석</a></dd>
@@ -312,7 +317,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dt style="background:#769204; color:#fff; font-size:13px">관리자메뉴</dt>
 					<dd><a href="../hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
 					<dd><a href="../mbr/member_list.html">직원정보관리</a></dd>
 				</dl>
@@ -412,11 +417,11 @@ table#askset_tbl tr td a.btn1 { display:inline-block; padding:5px 10px !importan
 </style>
 <div id="contents" style="background:#FFF;">
 
-	<table width="1300px" border="0" cellpadding="0" cellspacing="0" style="margin-left:20px">
+	<table class="gw-w-1300" border="0" cellpadding="0" cellspacing="0" style="margin-left:20px">
 
         <tr><td align=center><a href="index.html"><img src="../image/title/designask_title.jpg" border="0" style="width:1300px"></a></td></tr>
         <tr><td  height="30"></td></tr>
-		<tr><td style="text-align:right">
+		<tr><td class="gw-text-right">
 			<a href="javascript:regBox('./designask_regist.php');"><img src="../image/btn/btn_design_reg.gif" border="0"></a>
 		</td></tr>
         <tr><td height="15px"></td></tr>
@@ -448,262 +453,262 @@ table#askset_tbl tr td a.btn1 { display:inline-block; padding:5px 10px !importan
 			        </thead>
 			        <tbody>
                                    <tr style="background:#FFFFFF;height:40px;">
-                           <td align="center" style="color:#666">140</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=158');">온코어 스마트스토어 12월 프로모션 이미지 제작 요청 건</a></td>
+                           <td class="gw-c-muted" align="center">140</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=158');">온코어 스마트스토어 12월 프로모션 이미지 제작 요청 건</a></td>
                            <td class="right">한유진 대리</td>
-                           <td class="left" style="color:#666">온라인사업팀</td>
-                           <td align="center" style="color:#666">2026-11-30</td>
-                           <td align="center" style="color:#666">2026-12-03</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">온라인사업팀</td>
+                           <td class="gw-c-muted" align="center">2026-11-30</td>
+                           <td class="gw-c-muted" align="center">2026-12-03</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김다은  주임</td>
-                           <td align="center" style="color:#666">2026-11-30 10:45:41</td>
+                           <td class="gw-c-muted" align="center">2026-11-30 10:45:41</td>
                           </tr>
 
 
                          <tr style="background:#F2F2F2;height:40px;">
-                           <td align="center" style="color:#666">139</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=159');">아이티켓 상품 등재 요청의 건</a></td>
+                           <td class="gw-c-muted" align="center">139</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=159');">아이티켓 상품 등재 요청의 건</a></td>
                            <td class="right">강정은 차장</td>
-                           <td class="left" style="color:#666">온라인사업팀</td>
-                           <td align="center" style="color:#666">2026-11-30</td>
-                           <td align="center" style="color:#666">2026-12-02</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">온라인사업팀</td>
+                           <td class="gw-c-muted" align="center">2026-11-30</td>
+                           <td class="gw-c-muted" align="center">2026-12-02</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김다은  주임</td>
-                           <td align="center" style="color:#666">2026-12-01 14:23:59</td>
+                           <td class="gw-c-muted" align="center">2026-12-01 14:23:59</td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px;">
-                           <td align="center" style="color:#666">138</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=157');">온코어 컴퓨존 LENOVO 기획전 페이지 제작 요청 건</a></td>
+                           <td class="gw-c-muted" align="center">138</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=157');">온코어 컴퓨존 LENOVO 기획전 페이지 제작 요청 건</a></td>
                            <td class="right">한유진 대리</td>
-                           <td class="left" style="color:#666">온라인사업팀</td>
-                           <td align="center" style="color:#666">2026-11-26</td>
-                           <td align="center" style="color:#666">2026-11-30</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">온라인사업팀</td>
+                           <td class="gw-c-muted" align="center">2026-11-26</td>
+                           <td class="gw-c-muted" align="center">2026-11-30</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김다은  주임</td>
-                           <td align="center" style="color:#666">2026-11-27 11:46:21</td>
+                           <td class="gw-c-muted" align="center">2026-11-27 11:46:21</td>
                           </tr>
 
 
                          <tr style="background:#F2F2F2;height:40px;">
-                           <td align="center" style="color:#666">137</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=156');">네이버 스마트스토어 12월 프로모션 이미지 제작요청건</a></td>
+                           <td class="gw-c-muted" align="center">137</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=156');">네이버 스마트스토어 12월 프로모션 이미지 제작요청건</a></td>
                            <td class="right">서태현 대리</td>
-                           <td class="left" style="color:#666">온라인사업팀</td>
-                           <td align="center" style="color:#666">2026-11-23</td>
-                           <td align="center" style="color:#666">2026-11-30</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">온라인사업팀</td>
+                           <td class="gw-c-muted" align="center">2026-11-23</td>
+                           <td class="gw-c-muted" align="center">2026-11-30</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김다은  주임</td>
-                           <td align="center" style="color:#666">2026-11-27 09:34:17</td>
+                           <td class="gw-c-muted" align="center">2026-11-27 09:34:17</td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px;">
-                           <td align="center" style="color:#666">136</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=155');">컴퓨존 260 G9 미니PC 기획전 상품페이지 제작요청건</a></td>
+                           <td class="gw-c-muted" align="center">136</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=155');">컴퓨존 260 G9 미니PC 기획전 상품페이지 제작요청건</a></td>
                            <td class="right">김민재 팀장</td>
-                           <td class="left" style="color:#666">온라인사업팀</td>
-                           <td align="center" style="color:#666">2026-11-04</td>
-                           <td align="center" style="color:#666">2026-11-11</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">온라인사업팀</td>
+                           <td class="gw-c-muted" align="center">2026-11-04</td>
+                           <td class="gw-c-muted" align="center">2026-11-11</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김다은  주임</td>
-                           <td align="center" style="color:#666">2026-11-11 13:31:11</td>
+                           <td class="gw-c-muted" align="center">2026-11-11 13:31:11</td>
                           </tr>
 
 
                          <tr style="background:#F2F2F2;height:40px;">
-                           <td align="center" style="color:#666">135</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=154');">네이버스마트스토어 카테고리 페이지 이미지 제작 요청건</a></td>
+                           <td class="gw-c-muted" align="center">135</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=154');">네이버스마트스토어 카테고리 페이지 이미지 제작 요청건</a></td>
                            <td class="right">서태현 대리</td>
-                           <td class="left" style="color:#666">온라인사업팀</td>
-                           <td align="center" style="color:#666">2026-11-03</td>
-                           <td align="center" style="color:#666">2026-11-13</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">온라인사업팀</td>
+                           <td class="gw-c-muted" align="center">2026-11-03</td>
+                           <td class="gw-c-muted" align="center">2026-11-13</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김지민  대리</td>
-                           <td align="center" style="color:#666">2026-11-11 15:26:22</td>
+                           <td class="gw-c-muted" align="center">2026-11-11 15:26:22</td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px;">
-                           <td align="center" style="color:#666">134</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=153');">온코어 네이버 스마트스토어 11월 프로모션 이미지 제작 요청 건</a></td>
+                           <td class="gw-c-muted" align="center">134</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=153');">온코어 네이버 스마트스토어 11월 프로모션 이미지 제작 요청 건</a></td>
                            <td class="right">한유진 대리</td>
-                           <td class="left" style="color:#666">온라인사업팀</td>
-                           <td align="center" style="color:#666">2026-10-26</td>
-                           <td align="center" style="color:#666">2026-10-30</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">온라인사업팀</td>
+                           <td class="gw-c-muted" align="center">2026-10-26</td>
+                           <td class="gw-c-muted" align="center">2026-10-30</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김다은  주임</td>
-                           <td align="center" style="color:#666">2026-10-28 15:48:09</td>
+                           <td class="gw-c-muted" align="center">2026-10-28 15:48:09</td>
                           </tr>
 
 
                          <tr style="background:#F2F2F2;height:40px;">
-                           <td align="center" style="color:#666">133</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=152');">네이버 스마트스토어 11월 프로모션 이미지 제작요청건</a></td>
+                           <td class="gw-c-muted" align="center">133</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=152');">네이버 스마트스토어 11월 프로모션 이미지 제작요청건</a></td>
                            <td class="right">서태현 대리</td>
-                           <td class="left" style="color:#666">온라인사업팀</td>
-                           <td align="center" style="color:#666">2026-10-22</td>
-                           <td align="center" style="color:#666">2026-10-30</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">온라인사업팀</td>
+                           <td class="gw-c-muted" align="center">2026-10-22</td>
+                           <td class="gw-c-muted" align="center">2026-10-30</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김다은  주임</td>
-                           <td align="center" style="color:#666">2026-10-27 15:47:04</td>
+                           <td class="gw-c-muted" align="center">2026-10-27 15:47:04</td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px;">
-                           <td align="center" style="color:#666">132</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=151');">온코어 컴퓨존 LENOVO 기획전 페이지 제작 요청 건</a></td>
+                           <td class="gw-c-muted" align="center">132</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=151');">온코어 컴퓨존 LENOVO 기획전 페이지 제작 요청 건</a></td>
                            <td class="right">한유진 대리</td>
-                           <td class="left" style="color:#666">온라인사업팀</td>
-                           <td align="center" style="color:#666">2026-10-20</td>
-                           <td align="center" style="color:#666">2026-10-27</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">온라인사업팀</td>
+                           <td class="gw-c-muted" align="center">2026-10-20</td>
+                           <td class="gw-c-muted" align="center">2026-10-27</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김지민  대리</td>
-                           <td align="center" style="color:#666">2026-10-22 10:43:17</td>
+                           <td class="gw-c-muted" align="center">2026-10-22 10:43:17</td>
                           </tr>
 
 
                          <tr style="background:#F2F2F2;height:40px;">
-                           <td align="center" style="color:#666">131</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=148');">732XK 모니터 블로그 및 SNS 업로드 요청건</a></td>
+                           <td class="gw-c-muted" align="center">131</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=148');">732XK 모니터 블로그 및 SNS 업로드 요청건</a></td>
                            <td class="right">김민재 팀장</td>
-                           <td class="left" style="color:#666">온라인사업팀</td>
-                           <td align="center" style="color:#666">2026-10-14</td>
-                           <td align="center" style="color:#666">2026-10-23</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">온라인사업팀</td>
+                           <td class="gw-c-muted" align="center">2026-10-14</td>
+                           <td class="gw-c-muted" align="center">2026-10-23</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김다은  주임</td>
-                           <td align="center" style="color:#666">2026-10-26 15:24:22</td>
+                           <td class="gw-c-muted" align="center">2026-10-26 15:24:22</td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px;">
-                           <td align="center" style="color:#666">130</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=149');">[온코어_Lenovo] Synopsys Converge 2026 후속 안내 및 Workstation 관련 메일 eDM 제작 요청</a></td>
+                           <td class="gw-c-muted" align="center">130</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=149');">[온코어_Lenovo] Synopsys Converge 2026 후속 안내 및 Workstation 관련 메일 eDM 제작 요청</a></td>
                            <td class="right">조은영 주임</td>
-                           <td class="left" style="color:#666">ISR팀</td>
-                           <td align="center" style="color:#666">2026-10-14</td>
-                           <td align="center" style="color:#666">2026-10-16</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">ISR팀</td>
+                           <td class="gw-c-muted" align="center">2026-10-14</td>
+                           <td class="gw-c-muted" align="center">2026-10-16</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김지민  대리</td>
-                           <td align="center" style="color:#666">2026-10-14 14:41:13</td>
+                           <td class="gw-c-muted" align="center">2026-10-14 14:41:13</td>
                           </tr>
 
 
                          <tr style="background:#F2F2F2;height:40px;">
-                           <td align="center" style="color:#666">129</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=150');">온코어 네이버 스마트스토어 10월 프로모션 배너 리뉴얼 요청</a></td>
+                           <td class="gw-c-muted" align="center">129</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=150');">온코어 네이버 스마트스토어 10월 프로모션 배너 리뉴얼 요청</a></td>
                            <td class="right">한유진 대리</td>
-                           <td class="left" style="color:#666">온라인사업팀</td>
-                           <td align="center" style="color:#666">2026-10-14</td>
-                           <td align="center" style="color:#666">2026-10-28</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">온라인사업팀</td>
+                           <td class="gw-c-muted" align="center">2026-10-14</td>
+                           <td class="gw-c-muted" align="center">2026-10-28</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김다은  주임</td>
-                           <td align="center" style="color:#666">2026-10-20 17:16:06</td>
+                           <td class="gw-c-muted" align="center">2026-10-20 17:16:06</td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px;">
-                           <td align="center" style="color:#666">128</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=147');">HP ZGX Fury G1n AI Station e-DM 제작 요청 드립니다.</a></td>
+                           <td class="gw-c-muted" align="center">128</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=147');">HP ZGX Fury G1n AI Station e-DM 제작 요청 드립니다.</a></td>
                            <td class="right">강지원 팀장</td>
-                           <td class="left" style="color:#666">DataScience팀</td>
-                           <td align="center" style="color:#666">2026-10-06</td>
-                           <td align="center" style="color:#666">2026-10-12</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">DataScience팀</td>
+                           <td class="gw-c-muted" align="center">2026-10-06</td>
+                           <td class="gw-c-muted" align="center">2026-10-12</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김다은  주임</td>
-                           <td align="center" style="color:#666">2026-10-07 17:48:01</td>
+                           <td class="gw-c-muted" align="center">2026-10-07 17:48:01</td>
                           </tr>
 
 
                          <tr style="background:#F2F2F2;height:40px;">
-                           <td align="center" style="color:#666">127</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=146');">네이버 스마트스토어 10월 프로모션 이미지 제작 요청건</a></td>
+                           <td class="gw-c-muted" align="center">127</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=146');">네이버 스마트스토어 10월 프로모션 이미지 제작 요청건</a></td>
                            <td class="right">서태현 대리</td>
-                           <td class="left" style="color:#666">온라인사업팀</td>
-                           <td align="center" style="color:#666">2026-09-29</td>
-                           <td align="center" style="color:#666">2026-09-30</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">온라인사업팀</td>
+                           <td class="gw-c-muted" align="center">2026-09-29</td>
+                           <td class="gw-c-muted" align="center">2026-09-30</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김다은  주임</td>
-                           <td align="center" style="color:#666">2026-09-29 17:42:59</td>
+                           <td class="gw-c-muted" align="center">2026-09-29 17:42:59</td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px;">
-                           <td align="center" style="color:#666">126</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=145');">온코어 조달청 카달로그 이미지 제작 요청</a></td>
+                           <td class="gw-c-muted" align="center">126</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=145');">온코어 조달청 카달로그 이미지 제작 요청</a></td>
                            <td class="right">강미영 과장</td>
-                           <td class="left" style="color:#666">ISR팀</td>
-                           <td align="center" style="color:#666">2026-09-28</td>
-                           <td align="center" style="color:#666">2026-09-30</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">ISR팀</td>
+                           <td class="gw-c-muted" align="center">2026-09-28</td>
+                           <td class="gw-c-muted" align="center">2026-09-30</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김다은  주임</td>
-                           <td align="center" style="color:#666">2026-09-29 10:29:06</td>
+                           <td class="gw-c-muted" align="center">2026-09-29 10:29:06</td>
                           </tr>
 
 
                          <tr style="background:#F2F2F2;height:40px;">
-                           <td align="center" style="color:#666">125</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=143');">온코어 네이버 스마트스토어 이벤트 배너 제작 요청</a></td>
+                           <td class="gw-c-muted" align="center">125</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=143');">온코어 네이버 스마트스토어 이벤트 배너 제작 요청</a></td>
                            <td class="right">한유진 대리</td>
-                           <td class="left" style="color:#666">온라인사업팀</td>
-                           <td align="center" style="color:#666">2026-09-22</td>
-                           <td align="center" style="color:#666">2026-09-28</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">온라인사업팀</td>
+                           <td class="gw-c-muted" align="center">2026-09-22</td>
+                           <td class="gw-c-muted" align="center">2026-09-28</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김다은  주임</td>
-                           <td align="center" style="color:#666">2026-09-29 10:39:23</td>
+                           <td class="gw-c-muted" align="center">2026-09-29 10:39:23</td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px;">
-                           <td align="center" style="color:#666">124</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=144');">온코어 컴퓨존 LENOVO 기획전 페이지 이미지 수정 제작 요청건</a></td>
+                           <td class="gw-c-muted" align="center">124</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=144');">온코어 컴퓨존 LENOVO 기획전 페이지 이미지 수정 제작 요청건</a></td>
                            <td class="right">한유진 대리</td>
-                           <td class="left" style="color:#666">온라인사업팀</td>
-                           <td align="center" style="color:#666">2026-09-22</td>
-                           <td align="center" style="color:#666">2026-09-21</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">온라인사업팀</td>
+                           <td class="gw-c-muted" align="center">2026-09-22</td>
+                           <td class="gw-c-muted" align="center">2026-09-21</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김다은  주임</td>
-                           <td align="center" style="color:#666">2026-09-28 10:05:40</td>
+                           <td class="gw-c-muted" align="center">2026-09-28 10:05:40</td>
                           </tr>
 
 
                          <tr style="background:#F2F2F2;height:40px;">
-                           <td align="center" style="color:#666">123</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=142');">마켓별 추석배송안내 이미지 제작 요청건</a></td>
+                           <td class="gw-c-muted" align="center">123</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=142');">마켓별 추석배송안내 이미지 제작 요청건</a></td>
                            <td class="right">서태현 대리</td>
-                           <td class="left" style="color:#666">온라인사업팀</td>
-                           <td align="center" style="color:#666">2026-09-17</td>
-                           <td align="center" style="color:#666">2026-09-18</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">온라인사업팀</td>
+                           <td class="gw-c-muted" align="center">2026-09-17</td>
+                           <td class="gw-c-muted" align="center">2026-09-18</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김지민  대리</td>
-                           <td align="center" style="color:#666">2026-09-18 14:41:32</td>
+                           <td class="gw-c-muted" align="center">2026-09-18 14:41:32</td>
                           </tr>
 
 
                          <tr style="background:#FFFFFF;height:40px;">
-                           <td align="center" style="color:#666">122</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=141');">레노버 워크스테이션 첫발주 이벤트 이미지 제작 요청건</a></td>
+                           <td class="gw-c-muted" align="center">122</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=141');">레노버 워크스테이션 첫발주 이벤트 이미지 제작 요청건</a></td>
                            <td class="right">강미영 과장</td>
-                           <td class="left" style="color:#666">ISR팀</td>
-                           <td align="center" style="color:#666">2026-09-16</td>
-                           <td align="center" style="color:#666">2026-09-16</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">ISR팀</td>
+                           <td class="gw-c-muted" align="center">2026-09-16</td>
+                           <td class="gw-c-muted" align="center">2026-09-16</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김다은  주임</td>
-                           <td align="center" style="color:#666">2026-09-16 17:37:26</td>
+                           <td class="gw-c-muted" align="center">2026-09-16 17:37:26</td>
                           </tr>
 
 
                          <tr style="background:#F2F2F2;height:40px;">
-                           <td align="center" style="color:#666">121</td>
-                           <td class="left" style="padding-left:10px"><a href="javascript:viewBox('./designask_view.php?ixno=140');">온코어 네이버 스마트스토어 9월 프로모션 이미지 제작 요청건</a></td>
+                           <td class="gw-c-muted" align="center">121</td>
+                           <td class="left gw-pl-10"><a href="javascript:viewBox('./designask_view.php?ixno=140');">온코어 네이버 스마트스토어 9월 프로모션 이미지 제작 요청건</a></td>
                            <td class="right">한유진 대리</td>
-                           <td class="left" style="color:#666">온라인사업팀</td>
-                           <td align="center" style="color:#666">2026-09-11</td>
-                           <td align="center" style="color:#666">2026-09-17</td>
-                           <td align="center"><font style='color:#888'>종료</font></td>
+                           <td class="left gw-c-muted">온라인사업팀</td>
+                           <td class="gw-c-muted" align="center">2026-09-11</td>
+                           <td class="gw-c-muted" align="center">2026-09-17</td>
+                           <td align="center"><font class="gw-c-gray-550">종료</font></td>
                            <td class="left" >김다은  주임</td>
-                           <td align="center" style="color:#666">2026-09-16 15:55:19</td>
+                           <td class="gw-c-muted" align="center">2026-09-16 15:55:19</td>
                           </tr>
 
 
@@ -736,7 +741,7 @@ table#askset_tbl tr td a.btn1 { display:inline-block; padding:5px 10px !importan
 </div>
 <div style="width:100%; height:99px"></div>
 	<div id="both"></div>
-<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div class="gw-bt-0-solid-gray-300 gw-m-0-auto" style="background:#FFF">
 <div style="height:5px"></div>
 <script language="JavaScript" type="text/JavaScript">
 <!--
@@ -753,24 +758,24 @@ function kcpbox(ref) {
 //-->
 </script>
 <div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
-<div style="text-align:left">
-	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200"  border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="12"></td></tr>
 	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
 	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
 	   <tr><td height="15"></td></tr>
 	</table>
 </div>
-<div style="text-align:left">
-	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="7"></td></tr>
 	   <tr><td width="1200px">
-		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+		<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 			<tr>
 				<td width="230" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
 				<td width="960" valign="top" align="center">
-					<table width="640" border="0" cellpadding="0" cellspacing="0">
-						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+					<table class="gw-w-640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td class="gw-c-a2a2a2" width="445" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
 						    </td>
 						    <td align="right">
 						</td></tr>

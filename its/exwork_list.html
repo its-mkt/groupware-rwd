@@ -26,13 +26,18 @@ div.quick a.jisi:hover,active { color:#0076BD !important;}
 @import url('https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:ital,wght@0,300;1,200;1,300&display=swap');
 @import url(//spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css);
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../css/gw-utils.css"><link rel="stylesheet" href="../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../css/rwd-tables.css">
+<script src="../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../css/rwd.css">
 <script src="../css/rwd.js" defer></script>
 <!-- rwd:end -->
 </head>
-<body style="text-align:center">
+<body class="gw-text-center">
 <script type="text/javascript">
 function signCheckBOX(ref, event) {
     // 마우스 클릭 위치
@@ -68,7 +73,7 @@ function calendarRede(today) {
 
 //-->
 </script>
-<div id="wrap" style="width:1480px;"><!-- 현재 2100px : 2023.02.16 -->
+<div class="gw-w-1480" id="wrap"><!-- 현재 2100px : 2023.02.16 -->
 	<div id="header" style="border:0px solid red">
 		<div class="logo"><a href="index.html"><img src="../its2/img/common/img_logo.png" /></a></div>
 		<div class="quick">
@@ -103,7 +108,7 @@ a.jej1:hover,active { color:#FF3300 !important; }
 		<ul>
 			<li class="worker">
 				<dl id="pic_dl">
-					<dt id="picdt" style="background-color:#FFF;border:1px solid #bbb;padding:9px 7px;box-shadow:5px 5px 10px #999999"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php');"><img src="../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dt id="picdt" style="background-color:#FFF; box-shadow:5px 5px 10px #999999; border:1px solid #bbb; padding:9px 7px"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php');"><img class="gw-b-none" src="../its2/img/member/user043.jpg" width="110px" title="수정"></a></dt>
 					<dd style="padding-top:15px"><a href="ITS_memberview.html?ID=user043">정진우</a>(1)</dd>
 				</dl>
 			</li>
@@ -197,9 +202,9 @@ a.go_btn:hover,active { border:1px solid #000;color:#fff;background-color:#111; 
 a.btn_go { padding:6px 12px 8px;border:1px solid #bbb;color:#555;background-color:#ebebeb;border-radius:3px; }
 a.btn_go:hover,active { border:1px solid #000;color:#fff;background-color:#111; }
 </style>
-<div id="contents" style="background:#FFF; border-right:0px solid #CCC;width:1320px">
+<div class="gw-w-1320" id="contents" style="background:#FFF; border-right:0px solid #CCC">
 
-	<table id="dur_tbl" width="1300px" border="0" cellpadding="0" cellspacing="0" style="margin-left:10px;">
+	<table class="gw-ml-10 gw-w-1300" id="dur_tbl" border="0" cellpadding="0" cellspacing="0">
 	   <colgroup>
 		<col width="50%"></col>
 		<col width="50%"></col>
@@ -208,12 +213,12 @@ a.btn_go:hover,active { border:1px solid #000;color:#fff;background-color:#111; 
            <tr><td colspan="2"><a href="exwork_list.html"><img src="image/title/exwork_head_title.jpg" border="0" style="width:1300px;"></a></td></tr>
            <tr><td height="20" colspan="2"></td></tr>
 	   <form name="form1" action="exwork_list.html"method="post">
-	   <tr><td style="text-align:left">
+	   <tr><td class="gw-text-left">
 			<input type="text" id="datepicker1" name="s_ym" class="txt_100" value="2026-11-01"> ~ 
 			<input type="text" id="datepicker2" name="e_ym" class="txt_100" value="2027-01-31"> &nbsp;
 			<input type="submit"  value="검색" style="padding:5px 10px; background-color:#007bff; color:#fff; border:none; border-radius:3px; cursor:pointer;">
 		</td>
-		<td style="text-align:right;">
+		<td class="gw-text-right">
 		<a href="javascript:exworkBox('./exwork_regist.php');" class="go_btn">휴일/연장근무 계획서 등록</a>
 			&nbsp; &nbsp; &nbsp;
 		<a href="exwork_report_list.html" class="btn_go">휴일/연장근무 완료 보고서</a>
@@ -259,7 +264,7 @@ a.btn_go:hover,active { border:1px solid #000;color:#fff;background-color:#111; 
 </div>
 <div style="width:100%; height:99px"></div>
 	<div id="both"></div>
-<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div class="gw-bt-0-solid-gray-300 gw-m-0-auto" style="background:#FFF">
 <div style="height:5px"></div>
 <script language="JavaScript" type="text/JavaScript">
 <!--
@@ -276,24 +281,24 @@ function kcpbox(ref) {
 //-->
 </script>
 <div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
-<div style="text-align:left">
-	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200"  border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="12"></td></tr>
 	   <tr><td align="center"><img src="image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="image/bottom_img_21.gif" border="0"></a></td></tr>
 	   <tr><td align="center"><img src="image/service_card.gif" border="0"></td></tr>
 	   <tr><td height="15"></td></tr>
 	</table>
 </div>
-<div style="text-align:left">
-	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="7"></td></tr>
 	   <tr><td width="1200px">
-		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+		<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 			<tr>
 				<td width="230" align="center"><a href="http://www.itket.com"><img src="image/itket_botlogo.gif" border="0"></a></td>
 				<td width="960" valign="top" align="center">
-					<table width="640" border="0" cellpadding="0" cellspacing="0">
-						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
+					<table class="gw-w-640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td class="gw-c-a2a2a2" width="445" align="left"><a href="#" class="company"><img src="image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="image/bottom_location.gif" border="0" align="absmiddle"></a>
 						    </td>
 						    <td align="right">
 						</td></tr>

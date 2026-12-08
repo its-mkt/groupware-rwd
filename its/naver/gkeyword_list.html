@@ -44,6 +44,11 @@ function commonWindow2(ref) {
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;500;600;700&display=swap');
 a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><link rel="stylesheet" href="../../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -129,7 +134,7 @@ function smallBoxG(ref) {
 				<col width="550px" />
 				<col width="650px" />
 			</colgroup>
-                        <tr><td colspan="2" style="padding:0px 0px 40px 0px; text-align:center"><a href="gkeyword_list.html" class="title"><img src="img/gk_main_title.png" border="0"></a></td></tr>
+                        <tr><td class="gw-text-center" colspan="2" style="padding:0px 0px 40px 0px"><a href="gkeyword_list.html" class="title"><img src="img/gk_main_title.png" border="0"></a></td></tr>
 			<form name="frm" id="frm" enctype="multipart/form-data" method="get">
 			<tr><td>
 				<a href="gkdaily_report.html?s_y=2026&s_m=12&s_d=01&e_y=2026&e_m=12&e_d=07"><img src="img/qm_day.gif" border="0"></a>
@@ -141,7 +146,7 @@ function smallBoxG(ref) {
 				<a href="javascript:keyWindowG('./gkteam_cost.php?s_y=2026&s_m=01&s_d=01&e_y=2026&e_m=12&e_d=08');"><img src="img/qm_thisyear.png" border="0"></a>
                                 <a href="javascript:keyWindowG('./naver_google.php?s_y=2026&s_m=01&s_d=01&e_y=2026&e_m=12&e_d=08');"><img src="img/qm_naver_google.gif" border="0"></a>
 				</td>
-				<td style="text-align:right;">
+				<td class="gw-text-right">
         <select class="sel" name="s_y" id="s_y">
 			<option value="2026" selected>2026</option>
 <option value='2022'>2022</option><option value='2023'>2023</option><option value='2024'>2024</option><option value='2025'>2025</option><option value='2026'>2026</option>        </select>
@@ -177,7 +182,7 @@ function smallBoxG(ref) {
                                                                         <option value="">관리부서</option>
                         <option value=''></option><option value='Data Science팀'>Data Science팀</option><option value='S/W사업부'>S/W사업부</option><option value='기술지원팀'>기술지원팀</option><option value='영업기획부'>영업기획부</option><option value='영업지원팀'>영업지원팀</option><option value='온라인사업팀'>온라인사업팀</option>                                        </select> &nbsp; &nbsp;
 				</td>
-				<td align="right" style="padding:5px 0px 0px 0px;color:#666">
+				<td class="gw-c-muted" align="right" style="padding:5px 0px 0px 0px">
 					등록 자료 : <font color="#0076bd"><b>2022.08.24 ~ 2026.12.07</b></font> ( <font color="#000000">519,801건</font> )&nbsp; &nbsp;
 					최종 업데이트 : 2026.12.08 &nbsp; &nbsp;
 					<a href="javascript:smallBoxG('./run_update_box.php');" class="update">업데이트실행하기</a>
@@ -185,7 +190,7 @@ function smallBoxG(ref) {
 			</tr>
 			</form>
 			<tr><td valign="top" colspan="2">
-				<table id="notice_tbl" width="1200px" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed">
+				<table class="gw-w-1200" id="notice_tbl" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed">
 				<colgroup>
 					<col width="60px">
 					<col width="180px">
@@ -2774,10 +2779,10 @@ function smallBoxG(ref) {
 				</tbody>
 				<tfoot>
 					<tr style="background-color:#FFedc1;height:50px">
-						<td colspan="2" style="text-align:right;padding-right:10px;font-size:14px">비용합계 : </td>
+						<td class="gw-text-right gw-pr-10 gw-fs-14" colspan="2">비용합계 : </td>
 						<td style="text-align:right; padding-right:10px;font-size:14px;font-family:'Lato',sans-serif;color:#000000">120,881</td>
-						<td style="text-align:center">62,415</td>
-						<td style="text-align:center">1,531</td>
+						<td class="gw-text-center">62,415</td>
+						<td class="gw-text-center">1,531</td>
 						<td colspan="6"></td>
 					</tr>
 				</tfoot>

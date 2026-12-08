@@ -48,6 +48,11 @@ a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
 #topwrap #topmenu { }
 #wrap { }
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><link rel="stylesheet" href="../../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -66,7 +71,7 @@ a.strong:hover,active { color:#dd3300 !important; font-weight:bold !important; }
 			<a href="gkeyword_list.html">구글광고관리</a>
 
 		</li>
-		<li style="width:30%; float:right; text-align:right; padding:8px 10px 8px 0px">
+		<li class="gw-text-right" style="width:30%; float:right; padding:8px 10px 8px 0px">
 					정진우님 &nbsp; &nbsp;
 			<a href="#">로그아웃</a>
 				</li>
@@ -219,12 +224,12 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
 </style>
 
 <div id="bopy_wrap">
-		    <table id="keyword_table" width="1700px" border="0" cellpadding="0" cellspacing="0">
+		    <table class="gw-w-1700" id="keyword_table" border="0" cellpadding="0" cellspacing="0">
 			<colgroup>
 				<col width="850px" />
 				<col />
 			</colgroup>
-                        <tr><td colspan="2" style="padding:0px 0px 40px 0px; text-align:center"><a href="index.html" class="title"><img src="img/nk_main_title.png" border="0"></a></td></tr>
+                        <tr><td class="gw-text-center" colspan="2" style="padding:0px 0px 40px 0px"><a href="index.html" class="title"><img src="img/nk_main_title.png" border="0"></a></td></tr>
 			<form name="frm" id="frm" enctype="multipart/form-data" method="get">
 			<tr><td>
 				<a href="javascript:detailBox('./nkmonthly_report.php');"><img src="img/qm_monthly.png" border="0"></a> 
@@ -239,7 +244,7 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
 				<a href="naver_week10.html"><img src="img/btn_nweek20.gif" border="0"></a>
 				<a href="google_week10.html"><img src="img/btn_gweek30.gif" border="0"></a>
 				</td>
-				<td style="text-align:right">
+				<td class="gw-text-right">
                     전달 <a href="index.html?s_date=2026.11.01&e_date=2026.11.30"><img src="../image/month_pre.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;<a href="index.html?s_date=2027.01.01&e_date=2027.01.31"><img src="../image/month_next.gif" border="0" align="absmiddle"></a>
                     다음달 &nbsp; &nbsp; &nbsp;
                     <input type="text" id="datepicker1" name="s_date" class="inp_100" value="2026.12.01">
@@ -265,7 +270,7 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
 									<option value="">관리부서</option>
 			<option value=''></option><option value='Data Science팀'>Data Science팀</option><option value='S/W사업부'>S/W사업부</option><option value='기술지원본부'>기술지원본부</option><option value='기술지원팀'>기술지원팀</option><option value='영업기획부'>영업기획부</option><option value='영업지원팀'>영업지원팀</option><option value='온라인사업팀'>온라인사업팀</option>					</select> &nbsp; &nbsp;
 				</td>
-				<td align="right" style="padding:5px 0px 0px 0px;color:#666">
+				<td class="gw-c-muted" align="right" style="padding:5px 0px 0px 0px">
 					등록자료 : <font color="#0076bd"><b>2022.08.24 ~ 2026.12.07</b></font>( <font color="#000000">187,632건</font> )&nbsp; &nbsp;
 					최종 업데이트 : 2026.12.08 &nbsp; &nbsp;
 					<a href="javascript:smallBox('./run_update_box.php');" class="update">업데이트실행하기</a>
@@ -273,7 +278,7 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
 			</tr>
 			</form>
 			<tr><td valign="top" colspan="2">
-				<table id="notice_tbl" width="1700px" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed">
+				<table class="gw-w-1700" id="notice_tbl" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed">
 				<colgroup>
 					<col width="60px" />
 					<col width="170px" />
@@ -318,8 +323,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=HP워크스테이션&s_date=2026.12.01&e_date=2026.12.31','0');" class="black">HP워크스테이션</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">62,290</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">62,290</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">19.8 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">19.8 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">19.8 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">19.8 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">53</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">4</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -337,8 +342,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=HP서버&s_date=2026.12.01&e_date=2026.12.31','1');" class="black">HP서버</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">78,841</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">685,747</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">18.5 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">38.3 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">18.5 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">38.3 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">5</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -356,8 +361,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=NAS&s_date=2026.12.01&e_date=2026.12.31','2');" class="black">NAS</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">72,004</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">197,636</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">12.1 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">50.4 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">12.1 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">50.4 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">8,669</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">10</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.3</td>
@@ -375,8 +380,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=워크스테이션&s_date=2026.12.01&e_date=2026.12.31','3');" class="black">워크스테이션</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">37,393</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">529,246</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">9.8 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">60.2 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">9.8 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">60.2 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">97</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -394,8 +399,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=서버&s_date=2026.12.01&e_date=2026.12.31','4');" class="black">서버</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">37,647</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">257,765</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">6.6 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">66.7 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">6.6 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">66.7 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1,367</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -413,8 +418,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=LG전자칠판&s_date=2026.12.01&e_date=2026.12.31','5');" class="black">LG전자칠판</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">22,808</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">815,661</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">3.6 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">70.3 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">3.6 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">70.3 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">84</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">4</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -432,8 +437,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=AI인공지능&s_date=2026.12.01&e_date=2026.12.31','6');" class="black">AI인공지능</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">85,956</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">893,875</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">3.4 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">73.8 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">3.4 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">73.8 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">4,676</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">16</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.5</td>
@@ -451,8 +456,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=레노버서버&s_date=2026.12.01&e_date=2026.12.31','7');" class="black">레노버서버</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">20,409</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">620,485</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">2.6 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">76.4 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">2.6 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">76.4 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">10</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -470,8 +475,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=포티게이트&s_date=2026.12.01&e_date=2026.12.31','8');" class="black">포티게이트</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">19,930</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">594,103</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">2.3 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">78.7 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">2.3 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">78.7 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">17</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -489,8 +494,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=-&s_date=2026.12.01&e_date=2026.12.31','9');" class="black">-</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">91,673</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">976,359</td>
-                                        <td title="비용점유율" class="num" style="background:#FFFF00;color:#0076bd">2.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:#FFFF00;color:#0076bd">80.9 %</td>
+                                        <td title="비용점유율" class="num" style="background:#FFFF00; color:#0076bd">2.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:#FFFF00; color:#0076bd">80.9 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">875,515</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">34</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1.1</td>
@@ -508,8 +513,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=STORAGE&s_date=2026.12.01&e_date=2026.12.31','10');" class="black">STORAGE</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">7,295</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">326,124</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">1.1 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">82.0 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">1.1 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">82.0 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">106</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -527,8 +532,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=디자인용노트북&s_date=2026.12.01&e_date=2026.12.31','11');" class="black">디자인용노트북</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1,133</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">444,485</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">1.0 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">83.1 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">1.0 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">83.1 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">11</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -546,8 +551,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=ASUS&s_date=2026.12.01&e_date=2026.12.31','12');" class="black">ASUS</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">3,480</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">655,646</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">1.0 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">84.1 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">1.0 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">84.1 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">9,906</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">5</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.2</td>
@@ -565,8 +570,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=미니PC&s_date=2026.12.01&e_date=2026.12.31','13');" class="black">미니PC</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">9,214</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">723,419</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.9 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">85.0 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.9 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">85.0 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">284</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">4</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -584,8 +589,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=워크스테이션PC&s_date=2026.12.01&e_date=2026.12.31','14');" class="black">워크스테이션PC</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2,411</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">216,856</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.9 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">85.9 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.9 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">85.9 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">8</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -603,8 +608,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=고사양데스크탑&s_date=2026.12.01&e_date=2026.12.31','15');" class="black">고사양데스크탑</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">6,767</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">583,110</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.9 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">86.7 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.9 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">86.7 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">5</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -622,8 +627,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=개발자노트북&s_date=2026.12.01&e_date=2026.12.31','16');" class="black">개발자노트북</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">6,235</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">204,442</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.8 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">87.5 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.8 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">87.5 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -641,8 +646,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=DGXSPARK&s_date=2026.12.01&e_date=2026.12.31','17');" class="black">DGXSPARK</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2,656</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">972,518</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.7 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">88.2 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.7 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">88.2 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">289</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">3</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -660,8 +665,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=Z4&s_date=2026.12.01&e_date=2026.12.31','18');" class="black">Z4</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">6,878</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">288,809</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.7 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">88.9 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.7 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">88.9 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">140</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -679,8 +684,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=VEEAM&s_date=2026.12.01&e_date=2026.12.31','19');" class="black">VEEAM</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">3,465</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">760,248</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.6 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">89.5 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.6 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">89.5 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">34</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -698,8 +703,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=H100&s_date=2026.12.01&e_date=2026.12.31','20');" class="black">H100</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">6,028</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">172,734</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.6 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">90.1 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.6 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">90.1 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">91</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -717,8 +722,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=비즈니스노트북추천&s_date=2026.12.01&e_date=2026.12.31','21');" class="black">비즈니스노트북추천</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">3,114</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">273,024</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.5 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">90.7 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.5 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">90.7 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">574</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">3</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -736,8 +741,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=미니컴퓨터&s_date=2026.12.01&e_date=2026.12.31','22');" class="black">미니컴퓨터</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">7,210</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">368,726</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.5 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">91.1 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.5 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">91.1 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">72</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -755,8 +760,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=HPAI워크스테이션&s_date=2026.12.01&e_date=2026.12.31','23');" class="black">HPAI워크스테이션</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">7,210</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">360,948</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.5 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">91.6 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.5 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">91.6 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">4</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -774,8 +779,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=AI노트북추천&s_date=2026.12.01&e_date=2026.12.31','24');" class="black">AI노트북추천</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1,972</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">371,291</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.5 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">92.1 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.5 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">92.1 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">33</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -793,8 +798,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=서버용PC&s_date=2026.12.01&e_date=2026.12.31','25');" class="black">서버용PC</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">7,088</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">509,781</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.5 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">92.5 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.5 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">92.5 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">3</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -812,8 +817,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=레노버미니PC&s_date=2026.12.01&e_date=2026.12.31','26');" class="black">레노버미니PC</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">4,586</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">957,177</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.5 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">93.0 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.5 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">93.0 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">41</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -831,8 +836,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=영상편집용노트북&s_date=2026.12.01&e_date=2026.12.31','27');" class="black">영상편집용노트북</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">9,419</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">840,681</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.4 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">93.4 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.4 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">93.4 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">21</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -850,8 +855,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=AI노트북&s_date=2026.12.01&e_date=2026.12.31','28');" class="black">AI노트북</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2,604</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">437,404</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.4 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">93.9 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.4 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">93.9 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">37</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -869,8 +874,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=컴퓨터백업&s_date=2026.12.01&e_date=2026.12.31','29');" class="black">컴퓨터백업</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">8,698</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">471,845</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.4 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">94.3 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.4 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">94.3 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">26</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -888,8 +893,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=POLY&s_date=2026.12.01&e_date=2026.12.31','30');" class="black">POLY</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">4,695</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">797,469</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.4 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">94.7 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.4 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">94.7 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">216</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -907,8 +912,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=3DCONNEXION&s_date=2026.12.01&e_date=2026.12.31','31');" class="black">3DCONNEXION</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">6,527</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">133,206</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.3 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">94.9 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.3 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">94.9 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">41</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">7</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.2</td>
@@ -926,8 +931,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=레노버&s_date=2026.12.01&e_date=2026.12.31','32');" class="black">레노버</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">3,033</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">434,689</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">95.2 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">95.2 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">856</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -945,8 +950,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=NVIDIADGXSPARK&s_date=2026.12.01&e_date=2026.12.31','33');" class="black">NVIDIADGXSPARK</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">3,033</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">825,174</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">95.4 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">95.4 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">118</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -964,8 +969,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=슈퍼컴퓨터&s_date=2026.12.01&e_date=2026.12.31','34');" class="black">슈퍼컴퓨터</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">3,033</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">127,972</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">95.7 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">95.7 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">30</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -983,8 +988,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=GSTARCAD2023&s_date=2026.12.01&e_date=2026.12.31','35');" class="black">GSTARCAD2023</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">3,033</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">710,882</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">95.9 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">95.9 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">4</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -1002,8 +1007,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=GIGABYTEAITOPATOM&s_date=2026.12.01&e_date=2026.12.31','36');" class="black">GIGABYTEAITOPATOM</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">3,033</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">467,251</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">96.1 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">96.1 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1021,8 +1026,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=3D캐드마우스&s_date=2026.12.01&e_date=2026.12.31','37');" class="black">3D캐드마우스</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">3,033</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">822,387</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">96.4 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">96.4 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">3</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -1040,8 +1045,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=3DX-700081&s_date=2026.12.01&e_date=2026.12.31','38');" class="black">3DX-700081</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">3,033</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">156,459</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">96.6 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">96.6 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -1059,8 +1064,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=화웨이EKIT&s_date=2026.12.01&e_date=2026.12.31','39');" class="black">화웨이EKIT</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">6,273</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">376,226</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">96.8 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">96.8 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1078,8 +1083,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=로컬LLM구축&s_date=2026.12.01&e_date=2026.12.31','40');" class="black">로컬LLM구축</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">4,719</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">238,636</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">97.1 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">97.1 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">6</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1097,8 +1102,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=로컬AIPC&s_date=2026.12.01&e_date=2026.12.31','41');" class="black">로컬AIPC</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">4,696</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">815,177</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">97.3 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">97.3 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">11</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1116,8 +1121,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=WIFI7&s_date=2026.12.01&e_date=2026.12.31','42');" class="black">WIFI7</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">3,709</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">722,075</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">97.5 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">97.5 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">40</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1135,8 +1140,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=설계용노트북&s_date=2026.12.01&e_date=2026.12.31','43');" class="black">설계용노트북</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">7,428</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">194,971</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">97.7 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">97.7 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">5</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1154,8 +1159,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=ASUS미니PC&s_date=2026.12.01&e_date=2026.12.31','44');" class="black">ASUS미니PC</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">9,637</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">837,056</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">98.0 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">98.0 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">14</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1173,8 +1178,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=아이티켓&s_date=2026.12.01&e_date=2026.12.31','45');" class="black">아이티켓</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">990</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">255,946</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">98.2 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">98.2 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">28</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">9</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.3</td>
@@ -1192,8 +1197,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=시놀로지DS225+&s_date=2026.12.01&e_date=2026.12.31','46');" class="black">시놀로지DS225+</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">986</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">628,854</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">98.4 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">98.4 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">19</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1211,8 +1216,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=FG-50G&s_date=2026.12.01&e_date=2026.12.31','47');" class="black">FG-50G</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">905</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">891,465</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">98.6 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">98.6 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">6</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1230,8 +1235,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=솔리드웍스노트북&s_date=2026.12.01&e_date=2026.12.31','48');" class="black">솔리드웍스노트북</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">882</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">403,164</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">98.8 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">98.8 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1249,8 +1254,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=아이티스정보통신&s_date=2026.12.01&e_date=2026.12.31','49');" class="black">아이티스정보통신</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">880</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">899,861</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">99.0 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">99.0 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">52</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">8</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.3</td>
@@ -1268,8 +1273,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=화웨이&s_date=2026.12.01&e_date=2026.12.31','50');" class="black">화웨이</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">746</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">919,073</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.2 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">99.1 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.2 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">99.1 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">140</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1287,8 +1292,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=DS525&s_date=2026.12.01&e_date=2026.12.31','51');" class="black">DS525</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">592</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">684,265</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.1 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">99.3 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.1 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">99.3 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1306,8 +1311,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=AI미니PC&s_date=2026.12.01&e_date=2026.12.31','52');" class="black">AI미니PC</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">577</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">121,387</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.1 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">99.4 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.1 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">99.4 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">6</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1325,8 +1330,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=3DCONNEXIONCADMOUSE&s_date=2026.12.01&e_date=2026.12.31','53');" class="black">3DCONNEXIONCADMOUSE</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">550</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">378,968</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.1 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">99.5 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.1 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">99.5 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1344,8 +1349,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=SR650V3&s_date=2026.12.01&e_date=2026.12.31','54');" class="black">SR650V3</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">550</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">682,553</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.1 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">99.6 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.1 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">99.6 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1363,8 +1368,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=스페이스마우스&s_date=2026.12.01&e_date=2026.12.31','55');" class="black">스페이스마우스</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">532</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">103,456</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.1 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">99.7 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.1 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">99.7 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">3</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1382,8 +1387,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=65TR3DK&s_date=2026.12.01&e_date=2026.12.31','56');" class="black">65TR3DK</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">422</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">429,340</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.1 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">99.8 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.1 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">99.8 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">6</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1401,8 +1406,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=쿨링좋은노트북&s_date=2026.12.01&e_date=2026.12.31','57');" class="black">쿨링좋은노트북</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">377</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">367,509</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.1 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">99.9 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.1 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">99.9 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1420,8 +1425,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=3D마우스&s_date=2026.12.01&e_date=2026.12.31','58');" class="black">3D마우스</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">242</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">420,836</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.1 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">99.9 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.1 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">99.9 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">7</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">2</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.1</td>
@@ -1439,8 +1444,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=지스타캐드&s_date=2026.12.01&e_date=2026.12.31','59');" class="black">지스타캐드</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">142</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">986,071</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.0 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">100.0 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.0 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">100.0 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">55</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1458,8 +1463,8 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
                                         <td title="키워드" class="left"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''"><a href="javascript:keyWindow1('./key_detail.php?keyword=G스타캐드&s_date=2026.12.01&e_date=2026.12.31','60');" class="black">G스타캐드</a></td>
                                         <td title="총비용" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">93</td>
                                         <td title="비용누계" class="right num" style="padding-right:10px" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">144,008</td>
-                                        <td title="비용점유율" class="num" style="background:;color:#0076bd">0.0 %</td>
-                                        <td title="비용점유율누계" class="num" style="background:;color:#0076bd">100.0 %</td>
+                                        <td title="비용점유율" class="num" style="background:; color:#0076bd">0.0 %</td>
+                                        <td title="비용점유율누계" class="num" style="background:; color:#0076bd">100.0 %</td>
                                         <td title="노출수" class="right num"  onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">5</td>
                                         <td title="클릭수" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">1</td>
                                         <td title="일평균클릭" class="num" onmouseover="this.style.background='#b4fffe'" onmouseout="this.style.background=''">0.0</td>
@@ -1481,10 +1486,10 @@ a.round:hover,active { color:#FF0000; font-weight:bold; }
 						<td></td>
 						<td></td>
 						<td class="right">노출수<br><br>311,672</td>
-						<td style="text-align:center">클릭수<br><br>170</td>
+						<td class="gw-text-center">클릭수<br><br>170</td>
 						<td></td>
 						<td></td>
-						<td colspan="6" style="text-align:left; padding:10px 20px; line-height:1.6">
+						<td colspan="6" style="padding:10px 20px; text-align:left; line-height:1.6">
 							1)  한번이라도 검색된 키워드수 :   &nbsp; 61개<br>
 							2)  한번이라도 클릭한 키워드수 :   &nbsp; 61개<br>
 							3)  한번이라도 견적요청까지 연결된 키워드수 : &nbsp; 0개

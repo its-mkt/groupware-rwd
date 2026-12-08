@@ -46,6 +46,11 @@ button.btn_excel a:hover,active { color:#000; text-decoration:underline; font-we
 
 </style>
 
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><link rel="stylesheet" href="../../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -151,16 +156,16 @@ a.under_dev { color:#aaa !important; }
 		<ul>
 			<li class="worker">
 				<dl id="pic_dl">
-					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dt id="picdt" style="background-color:#FFF; border:1px solid #DBDBDB; padding:9px 7px"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img class="gw-b-none" src="../../its2/img/member/user043.jpg" width="110px" title="수정"></a></dt>
 					<dd id="name_id">
 			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
 				정진우 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
 					</dd>
 				</dl>
 			</li>
-			<li style="padding-bottom:20px;">
-				<dl style="border:1px solid #d8dcdd;">
-					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+			<li class="gw-pb-20">
+				<dl style="border:1px solid #d8dcdd">
+					<dt id="qmenu" style="background:#028a80; border-right:none; color:#fff; font-size:13px">퀵 메뉴 <a class="gw-c-b0c6cd" href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
 						
 					<dd style="border-right:none"><a href="../todaywork_list.html">업무일지</a></dd>
 						
@@ -179,7 +184,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+					<dt style="background:#df862e; color:#fff; font-size:13px">업무관리</dt>
                                         <dd><a href="../dissent_list.html" class="user019">소통합시다</a></dd>
 					<dd><a href="../todaywork_list.html">업무일지</a></dd>
 					<dd><a href="../newcrm/index.html">CRM</a></dd>
@@ -197,7 +202,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dt style="background:#278aca; color:#fff; font-size:13px">회 의</dt>
 					<dd><a href="../monthly/index.html">월례회의</a></dd>
 					<dd><a href="../sales/index.html">영업본부 주간회의</a></dd>
 					<dd><a href="../tech/index.html">기술지원본부  주간회의</a></dd>
@@ -205,7 +210,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dt style="background:#bb4695; color:#fff; font-size:13px">일정관리</dt>
 					<dd><a href="../car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
 					<dd><a href="../../its2/car/cardrive_daily.html">차량운행일지</a></dd>
 					<dd><a href="../schedule.html">외부일정 및 휴가</a></dd>
@@ -221,7 +226,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
             <li>
                 <dl>
-                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+                    <dt style="background:#32a56d; color:#fff; font-size:13px">게시판</dt>
 					<dd><a href="../notice_list.html">사내공지</a></dd>
 					<dd><a href="../free_list.html">칭찬합시다</a></dd>
                     <dd><a href="../jean_list.html">제안/아이디어</a></dd>
@@ -230,7 +235,7 @@ a.under_dev { color:#aaa !important; }
             </li>
 			<li>
 				<dl>
-					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dt style="background:#837b3b; color:#fff; font-size:13px">직원정보</dt>
 					<dd><a href="#">직원 비상 연락망</a></dd>
 					<dd><a href="../PCinfo.html">직원 PC 사양</a></dd>
 					<dd><a href="../../its2/work/sawoo_dues.html">사우회비관리</a></dd>
@@ -238,13 +243,13 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dt style="background:#0296b6; color:#fff; font-size:13px">고객사 서비스</dt>
 					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
 				</dl>
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dt style="background:#d56e08; color:#fff; font-size:13px">통계자료</dt>
 					<dd><a href="../ad-insight/index.html">광고인사이트</a></dd>
 					<dd><a href="../../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
 					<dd><a href="../naver/index.html">키워드광고 분석</a></dd>
@@ -253,7 +258,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dt style="background:#769204; color:#fff; font-size:13px">관리자메뉴</dt>
 					<dd><a href="../hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
 					<dd><a href="../mbr/member_list.html">직원정보관리</a></dd>
 				</dl>
@@ -324,7 +329,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		</thead>
 		<tbody>
 		   <tr style="background:">
-			<th rowspan="2" style="border-bottom:1px solid #999;">2015</th>
+			<th style="border-bottom:1px solid #999" rowspan="2">2015</th>
 			<td>견적</td>
 			<td class="right">683,978,844</td>
 			<td class="right">683,978,844</td>
@@ -335,17 +340,17 @@ document.addEventListener('DOMContentLoaded', function () {
 			<td>0 ％</td>
 		   </tr>
 		   <tr style="background:">
-			<td style="border-bottom:1px solid #999;">수주</td>
-			<td class="right" style="border-bottom:1px solid #999;">82,777,030</td>
-			<td class="right" style="border-bottom:1px solid #999;">82,777,030</td>
-			<td style="border-bottom:1px solid #999;">100 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">0</td>
-			<td style="border-bottom:1px solid #999;">0 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">0</td>
-			<td style="border-bottom:1px solid #999;">0 ％</td>
+			<td style="border-bottom:1px solid #999">수주</td>
+			<td style="border-bottom:1px solid #999" class="right">82,777,030</td>
+			<td style="border-bottom:1px solid #999" class="right">82,777,030</td>
+			<td style="border-bottom:1px solid #999">100 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">0</td>
+			<td style="border-bottom:1px solid #999">0 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">0</td>
+			<td style="border-bottom:1px solid #999">0 ％</td>
 		   </tr>
 		   <tr style="background:#F0F0F0 !important">
-			<th rowspan="2" style="border-bottom:1px solid #999;">2016</th>
+			<th style="border-bottom:1px solid #999" rowspan="2">2016</th>
 			<td>견적</td>
 			<td class="right">1,465,290,170</td>
 			<td class="right">1,465,290,170</td>
@@ -356,17 +361,17 @@ document.addEventListener('DOMContentLoaded', function () {
 			<td>0 ％</td>
 		   </tr>
 		   <tr style="background:#F0F0F0 !important">
-			<td style="border-bottom:1px solid #999;">수주</td>
-			<td class="right" style="border-bottom:1px solid #999;">9,820,280,250</td>
-			<td class="right" style="border-bottom:1px solid #999;">9,820,280,250</td>
-			<td style="border-bottom:1px solid #999;">100 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">0</td>
-			<td style="border-bottom:1px solid #999;">0 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">0</td>
-			<td style="border-bottom:1px solid #999;">0 ％</td>
+			<td style="border-bottom:1px solid #999">수주</td>
+			<td style="border-bottom:1px solid #999" class="right">9,820,280,250</td>
+			<td style="border-bottom:1px solid #999" class="right">9,820,280,250</td>
+			<td style="border-bottom:1px solid #999">100 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">0</td>
+			<td style="border-bottom:1px solid #999">0 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">0</td>
+			<td style="border-bottom:1px solid #999">0 ％</td>
 		   </tr>
 		   <tr style="background:">
-			<th rowspan="2" style="border-bottom:1px solid #999;">2017</th>
+			<th style="border-bottom:1px solid #999" rowspan="2">2017</th>
 			<td>견적</td>
 			<td class="right">27,147,788,731</td>
 			<td class="right">27,147,788,731</td>
@@ -377,17 +382,17 @@ document.addEventListener('DOMContentLoaded', function () {
 			<td>0 ％</td>
 		   </tr>
 		   <tr style="background:">
-			<td style="border-bottom:1px solid #999;">수주</td>
-			<td class="right" style="border-bottom:1px solid #999;">5,772,360,318</td>
-			<td class="right" style="border-bottom:1px solid #999;">5,772,360,318</td>
-			<td style="border-bottom:1px solid #999;">100 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">0</td>
-			<td style="border-bottom:1px solid #999;">0 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">0</td>
-			<td style="border-bottom:1px solid #999;">0 ％</td>
+			<td style="border-bottom:1px solid #999">수주</td>
+			<td style="border-bottom:1px solid #999" class="right">5,772,360,318</td>
+			<td style="border-bottom:1px solid #999" class="right">5,772,360,318</td>
+			<td style="border-bottom:1px solid #999">100 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">0</td>
+			<td style="border-bottom:1px solid #999">0 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">0</td>
+			<td style="border-bottom:1px solid #999">0 ％</td>
 		   </tr>
 		   <tr style="background:#F0F0F0 !important">
-			<th rowspan="2" style="border-bottom:1px solid #999;">2018</th>
+			<th style="border-bottom:1px solid #999" rowspan="2">2018</th>
 			<td>견적</td>
 			<td class="right">67,194,661,848</td>
 			<td class="right">67,194,661,848</td>
@@ -398,17 +403,17 @@ document.addEventListener('DOMContentLoaded', function () {
 			<td>0 ％</td>
 		   </tr>
 		   <tr style="background:#F0F0F0 !important">
-			<td style="border-bottom:1px solid #999;">수주</td>
-			<td class="right" style="border-bottom:1px solid #999;">8,610,651,867</td>
-			<td class="right" style="border-bottom:1px solid #999;">8,610,651,867</td>
-			<td style="border-bottom:1px solid #999;">100 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">0</td>
-			<td style="border-bottom:1px solid #999;">0 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">0</td>
-			<td style="border-bottom:1px solid #999;">0 ％</td>
+			<td style="border-bottom:1px solid #999">수주</td>
+			<td style="border-bottom:1px solid #999" class="right">8,610,651,867</td>
+			<td style="border-bottom:1px solid #999" class="right">8,610,651,867</td>
+			<td style="border-bottom:1px solid #999">100 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">0</td>
+			<td style="border-bottom:1px solid #999">0 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">0</td>
+			<td style="border-bottom:1px solid #999">0 ％</td>
 		   </tr>
 		   <tr style="background:">
-			<th rowspan="2" style="border-bottom:1px solid #999;">2019</th>
+			<th style="border-bottom:1px solid #999" rowspan="2">2019</th>
 			<td>견적</td>
 			<td class="right">56,811,328,461</td>
 			<td class="right">56,811,328,461</td>
@@ -419,17 +424,17 @@ document.addEventListener('DOMContentLoaded', function () {
 			<td>0 ％</td>
 		   </tr>
 		   <tr style="background:">
-			<td style="border-bottom:1px solid #999;">수주</td>
-			<td class="right" style="border-bottom:1px solid #999;">5,630,938,162</td>
-			<td class="right" style="border-bottom:1px solid #999;">5,630,938,162</td>
-			<td style="border-bottom:1px solid #999;">100 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">0</td>
-			<td style="border-bottom:1px solid #999;">0 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">0</td>
-			<td style="border-bottom:1px solid #999;">0 ％</td>
+			<td style="border-bottom:1px solid #999">수주</td>
+			<td style="border-bottom:1px solid #999" class="right">5,630,938,162</td>
+			<td style="border-bottom:1px solid #999" class="right">5,630,938,162</td>
+			<td style="border-bottom:1px solid #999">100 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">0</td>
+			<td style="border-bottom:1px solid #999">0 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">0</td>
+			<td style="border-bottom:1px solid #999">0 ％</td>
 		   </tr>
 		   <tr style="background:#F0F0F0 !important">
-			<th rowspan="2" style="border-bottom:1px solid #999;">2020</th>
+			<th style="border-bottom:1px solid #999" rowspan="2">2020</th>
 			<td>견적</td>
 			<td class="right">89,106,730,263</td>
 			<td class="right">51,976,919,927</td>
@@ -440,17 +445,17 @@ document.addEventListener('DOMContentLoaded', function () {
 			<td>0 ％</td>
 		   </tr>
 		   <tr style="background:#F0F0F0 !important">
-			<td style="border-bottom:1px solid #999;">수주</td>
-			<td class="right" style="border-bottom:1px solid #999;">3,175,468,824</td>
-			<td class="right" style="border-bottom:1px solid #999;">8,937,154,958</td>
-			<td style="border-bottom:1px solid #999;">89 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">526,414,948</td>
-			<td style="border-bottom:1px solid #999;">11 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">0</td>
-			<td style="border-bottom:1px solid #999;">0 ％</td>
+			<td style="border-bottom:1px solid #999">수주</td>
+			<td style="border-bottom:1px solid #999" class="right">3,175,468,824</td>
+			<td style="border-bottom:1px solid #999" class="right">8,937,154,958</td>
+			<td style="border-bottom:1px solid #999">89 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">526,414,948</td>
+			<td style="border-bottom:1px solid #999">11 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">0</td>
+			<td style="border-bottom:1px solid #999">0 ％</td>
 		   </tr>
 		   <tr style="background:">
-			<th rowspan="2" style="border-bottom:1px solid #999;">2021</th>
+			<th style="border-bottom:1px solid #999" rowspan="2">2021</th>
 			<td>견적</td>
 			<td class="right">50,478,140,228</td>
 			<td class="right">71,039,147,300</td>
@@ -461,17 +466,17 @@ document.addEventListener('DOMContentLoaded', function () {
 			<td>0 ％</td>
 		   </tr>
 		   <tr style="background:">
-			<td style="border-bottom:1px solid #999;">수주</td>
-			<td class="right" style="border-bottom:1px solid #999;">1,714,709,502</td>
-			<td class="right" style="border-bottom:1px solid #999;">3,482,924,140</td>
-			<td style="border-bottom:1px solid #999;">83 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">624,307,912</td>
-			<td style="border-bottom:1px solid #999;">17 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">4,471,413</td>
-			<td style="border-bottom:1px solid #999;">0 ％</td>
+			<td style="border-bottom:1px solid #999">수주</td>
+			<td style="border-bottom:1px solid #999" class="right">1,714,709,502</td>
+			<td style="border-bottom:1px solid #999" class="right">3,482,924,140</td>
+			<td style="border-bottom:1px solid #999">83 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">624,307,912</td>
+			<td style="border-bottom:1px solid #999">17 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">4,471,413</td>
+			<td style="border-bottom:1px solid #999">0 ％</td>
 		   </tr>
 		   <tr style="background:#F0F0F0 !important">
-			<th rowspan="2" style="border-bottom:1px solid #999;">2022</th>
+			<th style="border-bottom:1px solid #999" rowspan="2">2022</th>
 			<td>견적</td>
 			<td class="right">86,266,750,424</td>
 			<td class="right">36,098,429,979</td>
@@ -482,17 +487,17 @@ document.addEventListener('DOMContentLoaded', function () {
 			<td>0 ％</td>
 		   </tr>
 		   <tr style="background:#F0F0F0 !important">
-			<td style="border-bottom:1px solid #999;">수주</td>
-			<td class="right" style="border-bottom:1px solid #999;">1,475,683,231</td>
-			<td class="right" style="border-bottom:1px solid #999;">5,645,205,644</td>
-			<td style="border-bottom:1px solid #999;">89 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">132,912,111</td>
-			<td style="border-bottom:1px solid #999;">11 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">0</td>
-			<td style="border-bottom:1px solid #999;">0 ％</td>
+			<td style="border-bottom:1px solid #999">수주</td>
+			<td style="border-bottom:1px solid #999" class="right">1,475,683,231</td>
+			<td style="border-bottom:1px solid #999" class="right">5,645,205,644</td>
+			<td style="border-bottom:1px solid #999">89 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">132,912,111</td>
+			<td style="border-bottom:1px solid #999">11 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">0</td>
+			<td style="border-bottom:1px solid #999">0 ％</td>
 		   </tr>
 		   <tr style="background:">
-			<th rowspan="2" style="border-bottom:1px solid #999;">2023</th>
+			<th style="border-bottom:1px solid #999" rowspan="2">2023</th>
 			<td>견적</td>
 			<td class="right">93,643,756,911</td>
 			<td class="right">63,084,357,842</td>
@@ -503,17 +508,17 @@ document.addEventListener('DOMContentLoaded', function () {
 			<td>0 ％</td>
 		   </tr>
 		   <tr style="background:">
-			<td style="border-bottom:1px solid #999;">수주</td>
-			<td class="right" style="border-bottom:1px solid #999;">1,154,619,231</td>
-			<td class="right" style="border-bottom:1px solid #999;">9,508,064,021</td>
-			<td style="border-bottom:1px solid #999;">89 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">700,716,540</td>
-			<td style="border-bottom:1px solid #999;">11 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">0</td>
-			<td style="border-bottom:1px solid #999;">0 ％</td>
+			<td style="border-bottom:1px solid #999">수주</td>
+			<td style="border-bottom:1px solid #999" class="right">1,154,619,231</td>
+			<td style="border-bottom:1px solid #999" class="right">9,508,064,021</td>
+			<td style="border-bottom:1px solid #999">89 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">700,716,540</td>
+			<td style="border-bottom:1px solid #999">11 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">0</td>
+			<td style="border-bottom:1px solid #999">0 ％</td>
 		   </tr>
 		   <tr style="background:#F0F0F0 !important">
-			<th rowspan="2" style="border-bottom:1px solid #999;">2024</th>
+			<th style="border-bottom:1px solid #999" rowspan="2">2024</th>
 			<td>견적</td>
 			<td class="right">29,062,303,864</td>
 			<td class="right">3,255,167,880</td>
@@ -524,17 +529,17 @@ document.addEventListener('DOMContentLoaded', function () {
 			<td>0 ％</td>
 		   </tr>
 		   <tr style="background:#F0F0F0 !important">
-			<td style="border-bottom:1px solid #999;">수주</td>
-			<td class="right" style="border-bottom:1px solid #999;">846,096,711</td>
-			<td class="right" style="border-bottom:1px solid #999;">361,464,168</td>
-			<td style="border-bottom:1px solid #999;">92 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">96,692,928</td>
-			<td style="border-bottom:1px solid #999;">8 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">7,568,784</td>
-			<td style="border-bottom:1px solid #999;">1 ％</td>
+			<td style="border-bottom:1px solid #999">수주</td>
+			<td style="border-bottom:1px solid #999" class="right">846,096,711</td>
+			<td style="border-bottom:1px solid #999" class="right">361,464,168</td>
+			<td style="border-bottom:1px solid #999">92 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">96,692,928</td>
+			<td style="border-bottom:1px solid #999">8 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">7,568,784</td>
+			<td style="border-bottom:1px solid #999">1 ％</td>
 		   </tr>
 		   <tr style="background:">
-			<th rowspan="2" style="border-bottom:1px solid #999;">2025</th>
+			<th style="border-bottom:1px solid #999" rowspan="2">2025</th>
 			<td>견적</td>
 			<td class="right">69,476,730,700</td>
 			<td class="right">94,547,245,106</td>
@@ -545,17 +550,17 @@ document.addEventListener('DOMContentLoaded', function () {
 			<td>0 ％</td>
 		   </tr>
 		   <tr style="background:">
-			<td style="border-bottom:1px solid #999;">수주</td>
-			<td class="right" style="border-bottom:1px solid #999;">8,326,129,565</td>
-			<td class="right" style="border-bottom:1px solid #999;">9,914,783,501</td>
-			<td style="border-bottom:1px solid #999;">79 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">870,896,315</td>
-			<td style="border-bottom:1px solid #999;">21 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">0</td>
-			<td style="border-bottom:1px solid #999;">0 ％</td>
+			<td style="border-bottom:1px solid #999">수주</td>
+			<td style="border-bottom:1px solid #999" class="right">8,326,129,565</td>
+			<td style="border-bottom:1px solid #999" class="right">9,914,783,501</td>
+			<td style="border-bottom:1px solid #999">79 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">870,896,315</td>
+			<td style="border-bottom:1px solid #999">21 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">0</td>
+			<td style="border-bottom:1px solid #999">0 ％</td>
 		   </tr>
 		   <tr style="background:#F0F0F0 !important">
-			<th rowspan="2" style="border-bottom:1px solid #999;">2026</th>
+			<th style="border-bottom:1px solid #999" rowspan="2">2026</th>
 			<td>견적</td>
 			<td class="right">12,488,475,497</td>
 			<td class="right">65,194,474,295</td>
@@ -566,21 +571,21 @@ document.addEventListener('DOMContentLoaded', function () {
 			<td>0 ％</td>
 		   </tr>
 		   <tr style="background:#F0F0F0 !important">
-			<td style="border-bottom:1px solid #999;">수주</td>
-			<td class="right" style="border-bottom:1px solid #999;">4,049,618,541</td>
-			<td class="right" style="border-bottom:1px solid #999;">8,377,310,987</td>
-			<td style="border-bottom:1px solid #999;">75 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">959,710,277</td>
-			<td style="border-bottom:1px solid #999;">25 ％</td>
-			<td class="right" style="border-bottom:1px solid #999;">0</td>
-			<td style="border-bottom:1px solid #999;">0 ％</td>
+			<td style="border-bottom:1px solid #999">수주</td>
+			<td style="border-bottom:1px solid #999" class="right">4,049,618,541</td>
+			<td style="border-bottom:1px solid #999" class="right">8,377,310,987</td>
+			<td style="border-bottom:1px solid #999">75 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">959,710,277</td>
+			<td style="border-bottom:1px solid #999">25 ％</td>
+			<td style="border-bottom:1px solid #999" class="right">0</td>
+			<td style="border-bottom:1px solid #999">0 ％</td>
 		   </tr>
 		</tbody>
 	</table>
 
     </div>
 	<div id="both"></div>
-<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div class="gw-bt-0-solid-gray-300 gw-m-0-auto" style="background:#FFF">
 <div style="height:5px"></div>
 <script language="JavaScript" type="text/JavaScript">
 <!--
@@ -597,24 +602,24 @@ function kcpbox(ref) {
 //-->
 </script>
 <div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
-<div style="text-align:left">
-	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200"  border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="12"></td></tr>
 	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
 	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
 	   <tr><td height="15"></td></tr>
 	</table>
 </div>
-<div style="text-align:left">
-	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="7"></td></tr>
 	   <tr><td width="1200px">
-		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+		<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 			<tr>
 				<td width="230" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
 				<td width="960" valign="top" align="center">
-					<table width="640" border="0" cellpadding="0" cellspacing="0">
-						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+					<table class="gw-w-640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td class="gw-c-a2a2a2" width="445" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
 						    </td>
 						    <td align="right">
 						</td></tr>

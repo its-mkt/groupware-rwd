@@ -1,0 +1,108 @@
+/* ==========================================================================
+   그룹웨어 공용 유틸리티 클래스 — 인라인 style 을 옮긴 것
+   - _tools/inline2class.js --map 이 만든다 (손으로 고치지 말고 도구를 다시 돌린다)
+   - 한 클래스 = 선언 하나. 값은 원래 인라인 값 그대로 (색 이름은 design/tokens.css 기준)
+   - 원래 인라인과 같은 결과가 되도록 페이지 CSS 뒤(rwd.css 앞)에 연결한다
+   ========================================================================== */
+
+/* color */
+.gw-c-muted { color: #666666; } /* 1618 */
+.gw-c-link { color: #0076bd; } /* 1529 */
+.gw-c-white { color: #ffffff; } /* 798 */
+.gw-c-text { color: #333333; } /* 442 */
+.gw-c-danger { color: #ff0000; } /* 343 */
+.gw-c-strong { color: #000000; } /* 267 */
+.gw-c-gray-500 { color: #999999; } /* 151 */
+.gw-c-gray-750 { color: #444444; } /* 129 */
+.gw-c-a2a2a2 { color: #a2a2a2; } /* 116 */
+.gw-c-1166dd { color: #1166dd; } /* 111 */
+.gw-c-007ad0 { color: #007ad0; } /* 100 */
+.gw-c-gray-550 { color: #888888; } /* 90 */
+.gw-c-b0c6cd { color: #b0c6cd; } /* 87 */
+.gw-c-yellow { color: #ffff00; } /* 87 */
+.gw-c-4c88bf { color: #4c88bf; } /* 74 */
+.gw-c-4b4b4b { color: #4b4b4b; } /* 58 */
+.gw-c-027dbc { color: #027dbc; } /* 47 */
+.gw-c-376fae { color: #376fae; } /* 35 */
+
+/* text-align */
+.gw-text-left { text-align: left; } /* 3583 */
+.gw-text-center { text-align: center; } /* 1232 */
+.gw-text-right { text-align: right; } /* 1094 */
+
+/* line-height */
+.gw-lh-1_4 { line-height: 1.4; } /* 546 */
+.gw-lh-1_5 { line-height: 1.5; } /* 262 */
+.gw-lh-1_6 { line-height: 1.6; } /* 148 */
+.gw-lh-1_7 { line-height: 1.7; } /* 79 */
+.gw-lh-1_8 { line-height: 1.8; } /* 34 */
+
+/* letter-spacing */
+.gw-ls-n0_3 { letter-spacing: -0.3px; } /* 561 */
+
+/* text-decoration */
+.gw-td-none { text-decoration: none; } /* 130 */
+
+/* margin */
+.gw-m-0 { margin: 0; } /* 436 */
+.gw-m-0-auto { margin: 0 auto; } /* 125 */
+.gw-m-1-0-2-25 { margin: 1px 0 2px 25px; } /* 51 */
+.gw-ml-10 { margin-left: 10px; } /* 34 */
+
+/* padding */
+.gw-p-0 { padding: 0; } /* 447 */
+.gw-p-10 { padding: 10px; } /* 102 */
+.gw-p-10-10 { padding: 10px 10px; } /* 101 */
+.gw-p-9-7 { padding: 9px 7px; } /* 98 */
+.gw-p-4-0-4-8 { padding: 4px 0 4px 8px; } /* 90 */
+.gw-p-5 { padding: 5px; } /* 78 */
+.gw-p-0-0-0-10 { padding: 0 0 0 10px; } /* 78 */
+.gw-p-2-0-2-8 { padding: 2px 0 2px 8px; } /* 75 */
+.gw-p-11-0-10-10 { padding: 11px 0 10px 10px; } /* 63 */
+.gw-p-5-15 { padding: 5px 15px; } /* 51 */
+.gw-p-10-0-10 { padding: 10px 0 10px; } /* 41 */
+.gw-p-0-0-0-7 { padding: 0 0 0 7px; } /* 33 */
+.gw-pb-20 { padding-bottom: 20px; } /* 93 */
+.gw-pb-10 { padding-bottom: 10px; } /* 37 */
+.gw-pl-20 { padding-left: 20px; } /* 2166 */
+.gw-pl-10 { padding-left: 10px; } /* 1756 */
+.gw-pl-30 { padding-left: 30px; } /* 159 */
+.gw-pl-8 { padding-left: 8px; } /* 77 */
+.gw-pl-5 { padding-left: 5px; } /* 47 */
+.gw-pl-40 { padding-left: 40px; } /* 45 */
+.gw-pr-20 { padding-right: 20px; } /* 756 */
+.gw-pr-10 { padding-right: 10px; } /* 268 */
+.gw-pr-30 { padding-right: 30px; } /* 72 */
+.gw-pt-5 { padding-top: 5px; } /* 164 */
+
+/* border */
+.gw-b-none { border: none; } /* 913 */
+.gw-b-0 { border: 0; } /* 522 */
+.gw-b-1-solid-dbdbdb { border: 1px solid #dbdbdb; } /* 87 */
+.gw-b-1-solid-d8dcdd { border: 1px solid #d8dcdd; } /* 87 */
+.gw-b-1-solid-gray-400 { border: 1px solid #bbbbbb; } /* 64 */
+.gw-b-1-solid-gray-700 { border: 1px solid #555555; } /* 53 */
+.gw-bb-1-solid-gray-500 { border-bottom: 1px solid #999999; } /* 109 */
+.gw-bb-1-solid-c4ab37 { border-bottom: 1px solid #c4ab37; } /* 72 */
+.gw-bl-0-solid-gray-400 { border-left: 0 solid #bbbbbb; } /* 40 */
+.gw-bl-1-solid-51aeb9 { border-left: 1px solid #51aeb9; } /* 38 */
+.gw-br-none { border-right: none; } /* 761 */
+.gw-br-2-solid-muted { border-right: 2px solid #666666; } /* 64 */
+.gw-br-0-solid-gray-200 { border-right: 0 solid #dddddd; } /* 40 */
+.gw-br-2-solid-link { border-right: 2px solid #0076bd; } /* 34 */
+.gw-bt-0-solid-gray-300 { border-top: 0 solid #cccccc; } /* 96 */
+.gw-bt-1-solid-link { border-top: 1px solid #0076bd; } /* 45 */
+
+/* font */
+.gw-fs-13 { font-size: 13px; } /* 1421 */
+.gw-fs-12 { font-size: 12px; } /* 873 */
+.gw-fs-11 { font-size: 11px; } /* 621 */
+.gw-fs-15 { font-size: 15px; } /* 202 */
+.gw-fs-14 { font-size: 14px; } /* 126 */
+.gw-fs-26 { font-size: 26px; } /* 50 */
+.gw-fs-18 { font-size: 18px; } /* 47 */
+.gw-fs-12pt { font-size: 12pt; } /* 38 */
+.gw-fw-bold { font-weight: bold; } /* 797 */
+.gw-fw-500 { font-weight: 500; } /* 153 */
+.gw-fw-700 { font-weight: 700; } /* 144 */
+.gw-fw-normal { font-weight: normal; } /* 125 */

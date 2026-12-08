@@ -33,13 +33,18 @@ A:link,A:active,A:visited{text-decoration:none;color:'#333333';}
 A:hover {text-decoration:none; color:'ff3300'}
 </style>
 
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
 <script src="../../css/rwd.js" defer></script>
 <!-- rwd:end -->
 </head>
-<body bgcolor="#FFFFFF" style="margin:0; padding:0;text-align:left;" onLoad="document.LoginCheck1.ID.focus();">
+<body class="gw-m-0 gw-p-0 gw-text-left" bgcolor="#FFFFFF" onLoad="document.LoginCheck1.ID.focus();">
 <script>
 <!--
 function frmCheck(){
@@ -81,7 +86,7 @@ table#delivery_add_tbl input.txt { padding-left:12px; height:22px !important; fo
 </style>
 
 <h3 style="padding:30px 0px 0px 35px">배송 요청정보 등록</h3>
-<p style="text-align:right;padding-right:40px;font-size:12px"> 작성자 : 조상우</p>
+<p class="gw-text-right gw-fs-12" style="padding-right:40px"> 작성자 : 조상우</p>
 <form name="frm" id="frm" enctype="multipart/form-data" method="post" action="#">
 <input type="hidden" name="mode" value="modify" />
 <input type="hidden" name="index_no" value="10204" />
@@ -97,11 +102,11 @@ table#delivery_add_tbl input.txt { padding-left:12px; height:22px !important; fo
 		<th>보내는 사람</th>
                 <td><input type="text" name="sender" size="20" value="조상우"> (고객에게 보내는 사람)</td>
                 <th>보내는회사명</th>
-                <td><input type="text" name="sender_company" size="20" value="아이티스정보통신(주)" style="background-color:#0d6d98;color:#FFFFFF"> (고객에게 보내는 회사명)</td>
+                <td><input class="gw-c-white" type="text" name="sender_company" size="20" value="아이티스정보통신(주)" style="background-color:#0d6d98"> (고객에게 보내는 회사명)</td>
         </tr>
         <tr>
                 <th>보내는사람 전화</th>
-                <td><input type="text" name="sender_phone" size="15" value="010-0000-0092" style="background-color:#0d6d98;color:#FFFFFF"> ( 예 : 010-0000-0094 )</td>
+                <td><input class="gw-c-white" type="text" name="sender_phone" size="15" value="010-0000-0092" style="background-color:#0d6d98"> ( 예 : 010-0000-0094 )</td>
                 <th>배송자</th>
                 <td>
 			<select name="baesongja" style="width:110px; height:22px;">

@@ -129,6 +129,11 @@ html, body {
 
 
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -294,16 +299,16 @@ img.cat-action:hover {
         <tr><td height="20"></td></tr>
 
         <tr><td height="20" style="color:#666;font-size:16px;font-weight:bold">&nbsp;<b>대분류(1단계) 추가</b></td></tr>
-        <tr><td style="border:1px solid #bbb;">
+        <tr><td class="gw-b-1-solid-gray-400">
                 <table id="inner_table" border="0" cellpadding="0" cellspacing="0">
                    <form name="parentForm" method="post" action="#" enctype="multipart/form-data" onSubmit="return parentSendit();">
                    <tr><td style="padding:6px 10px !important;color:#666;">
-                        대분류 이름 <input type="text" name="name" size="20" style="border:1px solid #bbb;height:26px;">&nbsp;&nbsp;
-                        코드 <input type="text" name="code" size="3" maxlength="3" style="border:1px solid #bbb;height:26px;">
-                        <input type="submit" value="생성하기" style="font-size:12px; border:1px solid #999; width:70px; height:26px;">
+                        대분류 이름 <input class="gw-b-1-solid-gray-400" type="text" name="name" size="20" style="height:26px">&nbsp;&nbsp;
+                        코드 <input class="gw-b-1-solid-gray-400" type="text" name="code" size="3" maxlength="3" style="height:26px">
+                        <input class="gw-fs-12" type="submit" value="생성하기" style="border:1px solid #999; width:70px; height:26px">
                         &nbsp;
                         ( 영문 3자리 &nbsp; 예: SVR&nbsp;(서버)
-                        <select name="code1" style="font-size:12px;border:1px solid #bbb; width:80px; height:26px;text-align:center;background-color:#eee;">
+                        <select class="gw-fs-12 gw-b-1-solid-gray-400 gw-text-center" name="code1" style="width:80px; height:26px; background-color:#eee">
                             <option value="">중복확인</option>
 <option value='svr'> svr ( 서버 ) </option><option value='epc'> epc ( PC ) </option><option value='gpu'> gpu ( GPU서버 ) </option>                        </select> )
                     </td></tr>
@@ -316,7 +321,7 @@ img.cat-action:hover {
 
         <tr><td style="width:100%; box-sizing: border-box;padding:6px 10px !important;text-align:left;border:1px solid #bbb">
             <table id="cate_tbl" border="0" cellpadding="0" cellspacing="0">
-                <tr><td style="padding:7px 0px 6px 10px;color:#888" align="left">
+                <tr><td class="gw-c-gray-550" style="padding:7px 0px 6px 10px" align="left">
                     <a href="esti_manage.html?menushow=menu3&THEME=estiCategory#catetop">전체보기</a>&nbsp;
 |&nbsp;<a href="esti_manage.html?menushow=menu3&THEME=estiCategory&code=svr#catetop" class='catmenu'> 서버 </a>&nbsp;|&nbsp;<a href="esti_manage.html?menushow=menu3&THEME=estiCategory&code=epc#catetop" class='catmenu'> PC </a>&nbsp;|&nbsp;<a href="esti_manage.html?menushow=menu3&THEME=estiCategory&code=gpu#catetop" class='catmenu'> GPU서버 </a>&nbsp;                </td></tr>
             </table>
@@ -325,7 +330,7 @@ img.cat-action:hover {
         <tr><td colspan="5" height="7"></td></tr>
 
         <tr><td style="width:100%; box-sizing: border-box;text-align:center;border:3px solid #CCC;padding:0px 0px 20px 0px !important">
-            <div id="LAY_1" style="width:100%; max-width:100%; height:100%; margin:0 auto; overflow-y:scroll; overflow-x:hidden;">
+            <div class="gw-m-0-auto" id="LAY_1" style="width:100%; max-width:100%; height:100%; overflow-y:scroll; overflow-x:hidden">
                 <table id="cate_list" border="0" cellpadding="0" cellspacing="0">
                     <colgroup>
                         <col width="600px" />
@@ -338,7 +343,7 @@ img.cat-action:hover {
                     <thead>
                       <tr>
                         <th>카테고리</th>
-                        <th style="text-align:left">카테고리관리</th>
+                        <th class="gw-text-left">카테고리관리</th>
                         <th>견적제품 사양요약</th>
                         <th>견적폼 여부</th>
                         <th>견적폼 파일명</th>

@@ -5,6 +5,11 @@
 <link rel="stylesheet" href="../../css/rwd.css">
 <script src="../../css/rwd.js" defer></script>
 <!-- rwd:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
 
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -1356,7 +1361,7 @@ input[type=number] {
                 </tr>
 		<tr>
 			<th>고객사 <font color="#DD3300">＊</font></th>
-			<td><input type="text" name="Customer" id="Customer" class="inp_270 pinkbg" autocomplete="off" readonly style="cursor:pointer"> &nbsp; <span class="magnifier">&#128269;</span><span class="customer-hint" style="display:block;margin-top:5px;font-size:11px;color:#666;white-space:nowrap;">세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다</span>
+			<td><input type="text" name="Customer" id="Customer" class="inp_270 pinkbg" autocomplete="off" readonly style="cursor:pointer"> &nbsp; <span class="magnifier">&#128269;</span><span class="customer-hint gw-fs-11 gw-c-muted" style="display:block; margin-top:5px; white-space:nowrap">세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다</span>
 				<!--<input type="hidden" name="added_from" id="added_from">--></td>
             <th>구매담당자 <font color="#DD3300">＊</font></th>
             <td>
@@ -1390,7 +1395,7 @@ input[type=number] {
                                         <option value="솔루션파트너">솔루션파트너</option>
                                         <option value="개인">개인</option>
                                         <option value="기타">기타</option>
-                                </select><span id="EndUserWrap" style="display:none;margin-left:10px;vertical-align:middle;"><input type="text" name="EndUser" id="EndUser" class="inp_150 pinkbg" style="width:150px;" value="" placeholder="최종고객사명" autocomplete="off"></span>
+                                </select><span class="gw-ml-10" id="EndUserWrap" style="display:none; vertical-align:middle"><input type="text" name="EndUser" id="EndUser" class="inp_150 pinkbg" style="width:150px;" value="" placeholder="최종고객사명" autocomplete="off"></span>
 
 			</td>
 		</tr>
@@ -1399,7 +1404,7 @@ input[type=number] {
             <td colspan="3">
                 <input type="text" name="wdate" id="wdate" class="inp_150 greenbg" value="2026-12-08" autocomplete="off" placeholder="YYYY-MM-DD" title="등록일" disabled="disabled">
                 <input type="text" name="wtime" id="wtime" class="inp_100 greenbg" value="10:55:49" autocomplete="off" placeholder="HH:MM:SS" title="등록시각" style="margin-left:6px;" disabled="disabled">
-                <label style="margin-left:10px; white-space:nowrap;">
+                <label class="gw-ml-10" style="white-space:nowrap">
                     <input type="checkbox" name="wdate_prev_input" id="wdate_prev_input" value="Y"> 이전날짜입력
                 </label>
                 <span class="desc" id="wdate_preview"> &nbsp; ( 체크시 : 입력날자로 등록, 미체크시: 저장싯점의 날짜로 등록)</span>
@@ -1408,7 +1413,7 @@ input[type=number] {
 		<tr>
             <th>영업기회 다음 체크일자</th>
             <td>
-                <input type="hidden" name="next_CheckDate" id="next_CheckDate_post" value=""><input type="text" id="next_CheckDate" class="inp_150 greenbg" autocomplete="off" placeholder="YYYY-MM-DD" readonly="readonly" style="cursor:pointer" value=""><label style="margin-left:30px;font-size:12px;color:#777;white-space:nowrap;vertical-align:middle;">※ 체크일자 알람설정 : <input type="hidden" name="alarm_off" value="Y"><input type="checkbox" name="alarm_off" value="N" checked="checked" style="width:16px;height:16px;margin:0 0 0 6px;padding:0;vertical-align:middle;background:none;border:none;"></label>
+                <input type="hidden" name="next_CheckDate" id="next_CheckDate_post" value=""><input type="text" id="next_CheckDate" class="inp_150 greenbg" autocomplete="off" placeholder="YYYY-MM-DD" readonly="readonly" style="cursor:pointer" value=""><label class="gw-fs-12" style="margin-left:30px; color:#777; white-space:nowrap; vertical-align:middle">※ 체크일자 알람설정 : <input type="hidden" name="alarm_off" value="Y"><input class="gw-p-0 gw-b-none" type="checkbox" name="alarm_off" value="N" checked="checked" style="width:16px; height:16px; margin:0 0 0 6px; vertical-align:middle; background:none"></label>
             </td>
             <th>다음체크일자 설정이유</th>
             <td>
@@ -1416,7 +1421,7 @@ input[type=number] {
             </td>
 		</tr>
 		</table>
-        <p style="margin:10px 0px 0px 30px; text-align:left; color:blue">※ '고객사'는 반드시 <font color=red>『검색후 선택하여』</font> 입력해야 합니다. &nbsp; 고객등록없이 저장 안됩니다.</p>
+        <p class="gw-text-left" style="margin:10px 0px 0px 30px; color:blue">※ '고객사'는 반드시 <font color=red>『검색후 선택하여』</font> 입력해야 합니다. &nbsp; 고객등록없이 저장 안됩니다.</p>
 		<script>
 function scRegistNowTimeString() {
   var now = new Date();

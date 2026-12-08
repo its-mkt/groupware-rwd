@@ -64,6 +64,11 @@ div.quick a.jisi:active {
     cursor:pointer;         /* 마우스 올리면 손가락 커서 */
 }
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><link rel="stylesheet" href="../../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -116,8 +121,8 @@ function calendarRede(today) {
 //-->
 </script>
 <div id="wrap"><!-- 현재 1820px : 2023.02.08 -->
-	<div id="header" style="width:1320px">
-		<div class="gw-santa" data-duration="10" data-size="170" style="position:absolute;left:200px;top:8px;width:672px;height:64px;z-index:5"></div>
+	<div class="gw-w-1320" id="header">
+		<div class="gw-santa gw-w-672" data-duration="10" data-size="170" style="position:absolute; left:200px; top:8px; height:64px; z-index:5"></div>
 		<script type="text/javascript" src="../../its2/include/js/gw-santa.js?v=261207c" defer></script>
 		<div class="logo">
                 <a href="../index.html"><img src="../../its2/img/common/img_logo.png" /></a>
@@ -210,16 +215,16 @@ a.under_dev { color:#aaa !important; }
 		<ul>
 			<li class="worker">
 				<dl id="pic_dl">
-					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dt id="picdt" style="background-color:#FFF; border:1px solid #DBDBDB; padding:9px 7px"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img class="gw-b-none" src="../../its2/img/member/user043.jpg" width="110px" title="수정"></a></dt>
 					<dd id="name_id">
 			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
 				정진우 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
 					</dd>
 				</dl>
 			</li>
-			<li style="padding-bottom:20px;">
-				<dl style="border:1px solid #d8dcdd;">
-					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+			<li class="gw-pb-20">
+				<dl style="border:1px solid #d8dcdd">
+					<dt id="qmenu" style="background:#028a80; border-right:none; color:#fff; font-size:13px">퀵 메뉴 <a class="gw-c-b0c6cd" href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
 						
 					<dd style="border-right:none"><a href="../todaywork_list.html">업무일지</a></dd>
 						
@@ -238,7 +243,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+					<dt style="background:#df862e; color:#fff; font-size:13px">업무관리</dt>
                                         <dd><a href="../dissent_list.html" class="user019">소통합시다</a></dd>
 					<dd><a href="../todaywork_list.html">업무일지</a></dd>
 					<dd><a href="../newcrm/index.html">CRM</a></dd>
@@ -256,7 +261,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dt style="background:#278aca; color:#fff; font-size:13px">회 의</dt>
 					<dd><a href="../monthly/index.html">월례회의</a></dd>
 					<dd><a href="index.html">영업본부 주간회의</a></dd>
 					<dd><a href="../tech/index.html">기술지원본부  주간회의</a></dd>
@@ -264,7 +269,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dt style="background:#bb4695; color:#fff; font-size:13px">일정관리</dt>
 					<dd><a href="../car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
 					<dd><a href="../../its2/car/cardrive_daily.html">차량운행일지</a></dd>
 					<dd><a href="../schedule.html">외부일정 및 휴가</a></dd>
@@ -280,7 +285,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
             <li>
                 <dl>
-                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+                    <dt style="background:#32a56d; color:#fff; font-size:13px">게시판</dt>
 					<dd><a href="../notice_list.html">사내공지</a></dd>
 					<dd><a href="../free_list.html">칭찬합시다</a></dd>
                     <dd><a href="../jean_list.html">제안/아이디어</a></dd>
@@ -289,7 +294,7 @@ a.under_dev { color:#aaa !important; }
             </li>
 			<li>
 				<dl>
-					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dt style="background:#837b3b; color:#fff; font-size:13px">직원정보</dt>
 					<dd><a href="#">직원 비상 연락망</a></dd>
 					<dd><a href="../PCinfo.html">직원 PC 사양</a></dd>
 					<dd><a href="../../its2/work/sawoo_dues.html">사우회비관리</a></dd>
@@ -297,13 +302,13 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dt style="background:#0296b6; color:#fff; font-size:13px">고객사 서비스</dt>
 					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
 				</dl>
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dt style="background:#d56e08; color:#fff; font-size:13px">통계자료</dt>
 					<dd><a href="../ad-insight/index.html">광고인사이트</a></dd>
 					<dd><a href="../../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
 					<dd><a href="../naver/index.html">키워드광고 분석</a></dd>
@@ -312,7 +317,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dt style="background:#769204; color:#fff; font-size:13px">관리자메뉴</dt>
 					<dd><a href="../hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
 					<dd><a href="../mbr/member_list.html">직원정보관리</a></dd>
 				</dl>
@@ -375,11 +380,11 @@ a.btn_week_create { display:inline-block; font-size:14px; border:1px solid #bbb;
 a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#FFF; }
 </style>
 <div id="contents">
-	<div style="padding-left:10px"><img src="../img/sales_weekly_mtg_head.jpg" border="0"></div>
+	<div class="gw-pl-10"><img src="../img/sales_weekly_mtg_head.jpg" border="0"></div>
 	<div id="its_contents">
-<div style="overflow:hidden;width:1150px;margin-left:20px;padding:0px 0px 10px 0px;font-size:14px;">
+<div class="gw-fs-14 gw-w-1150" style="overflow:hidden; margin-left:20px; padding:0px 0px 10px 0px">
 	<span style="float:left;">
-		<select onchange="location.href='index.html?year='+this.value;" style="font-size:14px;">
+		<select class="gw-fs-14" onchange="location.href='index.html?year='+this.value;">
 			<option value="2106" >2106</option>
 			<option value="2026" selected>2026</option>
 			<option value="2025" >2025</option>
@@ -415,87 +420,87 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 		<tbody>
 			<tr>
 				<td><a href="week.html?num=591">49</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=591&meetdate=2026%EB%85%84%2012%EC%9B%94%2008%EC%9D%BC">2026년 12월 2주차 영업회의 자료</a> ( 2026년 12월 08일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=591&meetdate=2026%EB%85%84%2012%EC%9B%94%2008%EC%9D%BC">2026년 12월 2주차 영업회의 자료</a> ( 2026년 12월 08일 )</td>
 				<td>
-						<a href="write.html?num=591&gnum=9615" style="color:#0076BD">수정</a>
+						<a class="gw-c-link" href="write.html?num=591&gnum=9615">수정</a>
 									</td>
 				<td><a href="view.html?num=591">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=590">48</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=590&meetdate=2026%EB%85%84%2012%EC%9B%94%2001%EC%9D%BC">2026년 12월 1주차 영업회의 자료</a> ( 2026년 12월 01일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=590&meetdate=2026%EB%85%84%2012%EC%9B%94%2001%EC%9D%BC">2026년 12월 1주차 영업회의 자료</a> ( 2026년 12월 01일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=590">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=589">47</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=589&meetdate=2026%EB%85%84%2011%EC%9B%94%2024%EC%9D%BC">2026년 11월 4주차 영업회의 자료</a> ( 2026년 11월 24일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=589&meetdate=2026%EB%85%84%2011%EC%9B%94%2024%EC%9D%BC">2026년 11월 4주차 영업회의 자료</a> ( 2026년 11월 24일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=589">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=588">46</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=588&meetdate=2026%EB%85%84%2011%EC%9B%94%2017%EC%9D%BC">2026년 11월 3주차 영업회의 자료</a> ( 2026년 11월 17일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=588&meetdate=2026%EB%85%84%2011%EC%9B%94%2017%EC%9D%BC">2026년 11월 3주차 영업회의 자료</a> ( 2026년 11월 17일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=588">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=587">45</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=587&meetdate=2026%EB%85%84%2011%EC%9B%94%2010%EC%9D%BC">2026년 11월 2주차 영업회의 자료</a> ( 2026년 11월 10일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=587&meetdate=2026%EB%85%84%2011%EC%9B%94%2010%EC%9D%BC">2026년 11월 2주차 영업회의 자료</a> ( 2026년 11월 10일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=587">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=586">44</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=586&meetdate=2026%EB%85%84%2011%EC%9B%94%2003%EC%9D%BC">2026년 11월 1주차 영업회의 자료</a> ( 2026년 11월 03일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=586&meetdate=2026%EB%85%84%2011%EC%9B%94%2003%EC%9D%BC">2026년 11월 1주차 영업회의 자료</a> ( 2026년 11월 03일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=586">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=585">43</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=585&meetdate=2026%EB%85%84%2010%EC%9B%94%2027%EC%9D%BC">2026년 10월 4주차 영업회의 자료</a> ( 2026년 10월 27일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=585&meetdate=2026%EB%85%84%2010%EC%9B%94%2027%EC%9D%BC">2026년 10월 4주차 영업회의 자료</a> ( 2026년 10월 27일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=585">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=584">42</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=584&meetdate=2026%EB%85%84%2010%EC%9B%94%2020%EC%9D%BC">2026년 10월 3주차 영업회의 자료</a> ( 2026년 10월 20일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=584&meetdate=2026%EB%85%84%2010%EC%9B%94%2020%EC%9D%BC">2026년 10월 3주차 영업회의 자료</a> ( 2026년 10월 20일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=584">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=583">41</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=583&meetdate=2026%EB%85%84%2010%EC%9B%94%2013%EC%9D%BC">2026년 10월 2주차 영업회의 자료</a> ( 2026년 10월 13일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=583&meetdate=2026%EB%85%84%2010%EC%9B%94%2013%EC%9D%BC">2026년 10월 2주차 영업회의 자료</a> ( 2026년 10월 13일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=583">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=582">40</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=582&meetdate=2026%EB%85%84%2010%EC%9B%94%2006%EC%9D%BC">2026년 10월 1주차 영업회의 자료</a> ( 2026년 10월 06일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=582&meetdate=2026%EB%85%84%2010%EC%9B%94%2006%EC%9D%BC">2026년 10월 1주차 영업회의 자료</a> ( 2026년 10월 06일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=582">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=581">39</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=581&meetdate=2026%EB%85%84%2009%EC%9B%94%2029%EC%9D%BC">2026년 9월 5주차 영업회의 자료</a> ( 2026년 09월 29일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=581&meetdate=2026%EB%85%84%2009%EC%9B%94%2029%EC%9D%BC">2026년 9월 5주차 영업회의 자료</a> ( 2026년 09월 29일 )</td>
 				<td>
 						<a href="write.html?num=581">미등록</a>
 									</td>
@@ -503,7 +508,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=580">38</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=580&meetdate=2026%EB%85%84%2009%EC%9B%94%2022%EC%9D%BC">2026년 9월 4주차 영업회의 자료</a> ( 2026년 09월 22일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=580&meetdate=2026%EB%85%84%2009%EC%9B%94%2022%EC%9D%BC">2026년 9월 4주차 영업회의 자료</a> ( 2026년 09월 22일 )</td>
 				<td>
 						<a href="write.html?num=580">미등록</a>
 									</td>
@@ -511,7 +516,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=579">37</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=579&meetdate=2026%EB%85%84%2009%EC%9B%94%2015%EC%9D%BC">2026년 9월 3주차 영업회의 자료</a> ( 2026년 09월 15일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=579&meetdate=2026%EB%85%84%2009%EC%9B%94%2015%EC%9D%BC">2026년 9월 3주차 영업회의 자료</a> ( 2026년 09월 15일 )</td>
 				<td>
 						<a href="write.html?num=579">미등록</a>
 									</td>
@@ -519,7 +524,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=578">36</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=578&meetdate=2026%EB%85%84%2009%EC%9B%94%2008%EC%9D%BC">2026년 9월 2주차 영업회의 자료</a> ( 2026년 09월 08일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=578&meetdate=2026%EB%85%84%2009%EC%9B%94%2008%EC%9D%BC">2026년 9월 2주차 영업회의 자료</a> ( 2026년 09월 08일 )</td>
 				<td>
 						<a href="write.html?num=578">미등록</a>
 									</td>
@@ -527,7 +532,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=577">35</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=577&meetdate=2026%EB%85%84%2009%EC%9B%94%2001%EC%9D%BC">2026년 9월 1주차 영업회의 자료</a> ( 2026년 09월 01일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=577&meetdate=2026%EB%85%84%2009%EC%9B%94%2001%EC%9D%BC">2026년 9월 1주차 영업회의 자료</a> ( 2026년 09월 01일 )</td>
 				<td>
 						<a href="write.html?num=577">미등록</a>
 									</td>
@@ -535,7 +540,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=576">34</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=576&meetdate=2026%EB%85%84%2008%EC%9B%94%2025%EC%9D%BC">2026년 8월 4주차 영업회의 자료</a> ( 2026년 08월 25일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=576&meetdate=2026%EB%85%84%2008%EC%9B%94%2025%EC%9D%BC">2026년 8월 4주차 영업회의 자료</a> ( 2026년 08월 25일 )</td>
 				<td>
 						<a href="write.html?num=576">미등록</a>
 									</td>
@@ -543,7 +548,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=575">33</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=575&meetdate=2026%EB%85%84%2008%EC%9B%94%2018%EC%9D%BC">2026년 8월 3주차 영업회의 자료</a> ( 2026년 08월 18일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=575&meetdate=2026%EB%85%84%2008%EC%9B%94%2018%EC%9D%BC">2026년 8월 3주차 영업회의 자료</a> ( 2026년 08월 18일 )</td>
 				<td>
 						<a href="write.html?num=575">미등록</a>
 									</td>
@@ -551,7 +556,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=574">32</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=574&meetdate=2026%EB%85%84%2008%EC%9B%94%2011%EC%9D%BC">2026년 8월 2주차 영업회의 자료</a> ( 2026년 08월 11일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=574&meetdate=2026%EB%85%84%2008%EC%9B%94%2011%EC%9D%BC">2026년 8월 2주차 영업회의 자료</a> ( 2026년 08월 11일 )</td>
 				<td>
 						<a href="write.html?num=574">미등록</a>
 									</td>
@@ -559,7 +564,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=573">31</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=573&meetdate=2026%EB%85%84%2008%EC%9B%94%2004%EC%9D%BC">2026년 8월 1주차 영업회의 자료</a> ( 2026년 08월 04일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=573&meetdate=2026%EB%85%84%2008%EC%9B%94%2004%EC%9D%BC">2026년 8월 1주차 영업회의 자료</a> ( 2026년 08월 04일 )</td>
 				<td>
 						<a href="write.html?num=573">미등록</a>
 									</td>
@@ -567,7 +572,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=572">30</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=572&meetdate=2026%EB%85%84%2007%EC%9B%94%2028%EC%9D%BC">2026년 7월 4주차 영업회의 자료</a> ( 2026년 07월 28일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=572&meetdate=2026%EB%85%84%2007%EC%9B%94%2028%EC%9D%BC">2026년 7월 4주차 영업회의 자료</a> ( 2026년 07월 28일 )</td>
 				<td>
 						<a href="write.html?num=572">미등록</a>
 									</td>
@@ -575,7 +580,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=571">29</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=571&meetdate=2026%EB%85%84%2007%EC%9B%94%2021%EC%9D%BC">2026년 7월 3주차 영업회의 자료</a> ( 2026년 07월 21일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=571&meetdate=2026%EB%85%84%2007%EC%9B%94%2021%EC%9D%BC">2026년 7월 3주차 영업회의 자료</a> ( 2026년 07월 21일 )</td>
 				<td>
 						<a href="write.html?num=571">미등록</a>
 									</td>
@@ -583,7 +588,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=570">28</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=570&meetdate=2026%EB%85%84%2007%EC%9B%94%2014%EC%9D%BC">2026년 7월 2주차 영업회의 자료</a> ( 2026년 07월 14일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=570&meetdate=2026%EB%85%84%2007%EC%9B%94%2014%EC%9D%BC">2026년 7월 2주차 영업회의 자료</a> ( 2026년 07월 14일 )</td>
 				<td>
 						<a href="write.html?num=570">미등록</a>
 									</td>
@@ -591,7 +596,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=569">27</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=569&meetdate=2026%EB%85%84%2007%EC%9B%94%2007%EC%9D%BC">2026년 7월 1주차 영업회의 자료</a> ( 2026년 07월 07일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=569&meetdate=2026%EB%85%84%2007%EC%9B%94%2007%EC%9D%BC">2026년 7월 1주차 영업회의 자료</a> ( 2026년 07월 07일 )</td>
 				<td>
 						<a href="write.html?num=569">미등록</a>
 									</td>
@@ -599,7 +604,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=568">26</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=568&meetdate=2026%EB%85%84%2006%EC%9B%94%2030%EC%9D%BC">2026년 6월 5주차 영업회의 자료</a> ( 2026년 06월 30일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=568&meetdate=2026%EB%85%84%2006%EC%9B%94%2030%EC%9D%BC">2026년 6월 5주차 영업회의 자료</a> ( 2026년 06월 30일 )</td>
 				<td>
 						<a href="write.html?num=568">미등록</a>
 									</td>
@@ -607,7 +612,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=567">25</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=567&meetdate=2026%EB%85%84%2006%EC%9B%94%2023%EC%9D%BC">2026년 6월 4주차 영업회의 자료</a> ( 2026년 06월 23일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=567&meetdate=2026%EB%85%84%2006%EC%9B%94%2023%EC%9D%BC">2026년 6월 4주차 영업회의 자료</a> ( 2026년 06월 23일 )</td>
 				<td>
 						<a href="write.html?num=567">미등록</a>
 									</td>
@@ -615,7 +620,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=566">24</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=566&meetdate=2026%EB%85%84%2006%EC%9B%94%2016%EC%9D%BC">2026년 6월 3주차 영업회의 자료</a> ( 2026년 06월 16일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=566&meetdate=2026%EB%85%84%2006%EC%9B%94%2016%EC%9D%BC">2026년 6월 3주차 영업회의 자료</a> ( 2026년 06월 16일 )</td>
 				<td>
 						<a href="write.html?num=566">미등록</a>
 									</td>
@@ -623,7 +628,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=565">23</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=565&meetdate=2026%EB%85%84%2006%EC%9B%94%2009%EC%9D%BC">2026년 6월 2주차 영업회의 자료</a> ( 2026년 06월 09일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=565&meetdate=2026%EB%85%84%2006%EC%9B%94%2009%EC%9D%BC">2026년 6월 2주차 영업회의 자료</a> ( 2026년 06월 09일 )</td>
 				<td>
 						<a href="write.html?num=565">미등록</a>
 									</td>
@@ -631,7 +636,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=564">22</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=564&meetdate=2026%EB%85%84%2006%EC%9B%94%2002%EC%9D%BC">2026년 6월 1주차 영업회의 자료</a> ( 2026년 06월 02일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=564&meetdate=2026%EB%85%84%2006%EC%9B%94%2002%EC%9D%BC">2026년 6월 1주차 영업회의 자료</a> ( 2026년 06월 02일 )</td>
 				<td>
 						<a href="write.html?num=564">미등록</a>
 									</td>
@@ -639,7 +644,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=563">21</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=563&meetdate=2026%EB%85%84%2005%EC%9B%94%2026%EC%9D%BC">2026년 5월 4주차 영업회의 자료</a> ( 2026년 05월 26일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=563&meetdate=2026%EB%85%84%2005%EC%9B%94%2026%EC%9D%BC">2026년 5월 4주차 영업회의 자료</a> ( 2026년 05월 26일 )</td>
 				<td>
 						<a href="write.html?num=563">미등록</a>
 									</td>
@@ -647,7 +652,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=562">20</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=562&meetdate=2026%EB%85%84%2005%EC%9B%94%2019%EC%9D%BC">2026년 5월 3주차 영업회의 자료</a> ( 2026년 05월 19일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=562&meetdate=2026%EB%85%84%2005%EC%9B%94%2019%EC%9D%BC">2026년 5월 3주차 영업회의 자료</a> ( 2026년 05월 19일 )</td>
 				<td>
 						<a href="write.html?num=562">미등록</a>
 									</td>
@@ -655,7 +660,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=561">19</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=561&meetdate=2026%EB%85%84%2005%EC%9B%94%2012%EC%9D%BC">2026년 5월 2주차 영업회의 자료</a> ( 2026년 05월 12일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=561&meetdate=2026%EB%85%84%2005%EC%9B%94%2012%EC%9D%BC">2026년 5월 2주차 영업회의 자료</a> ( 2026년 05월 12일 )</td>
 				<td>
 						<a href="write.html?num=561">미등록</a>
 									</td>
@@ -663,7 +668,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=560">18</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=560&meetdate=2026%EB%85%84%2005%EC%9B%94%205%EC%9D%BC">2026년 5월 1주차 영업회의 자료</a> ( 2026년 05월 5일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=560&meetdate=2026%EB%85%84%2005%EC%9B%94%205%EC%9D%BC">2026년 5월 1주차 영업회의 자료</a> ( 2026년 05월 5일 )</td>
 				<td>
 						<a href="write.html?num=560">미등록</a>
 									</td>
@@ -671,7 +676,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=559">17</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=559&meetdate=2026%EB%85%84%2004%EC%9B%94%2028%EC%9D%BC">2026년 4월 4주차 영업회의 자료</a> ( 2026년 04월 28일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=559&meetdate=2026%EB%85%84%2004%EC%9B%94%2028%EC%9D%BC">2026년 4월 4주차 영업회의 자료</a> ( 2026년 04월 28일 )</td>
 				<td>
 						<a href="write.html?num=559">미등록</a>
 									</td>
@@ -679,7 +684,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=558">16</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=558&meetdate=2026%EB%85%84%2004%EC%9B%94%2021%EC%9D%BC">2026년 4월 3주차 영업회의 자료</a> ( 2026년 04월 21일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=558&meetdate=2026%EB%85%84%2004%EC%9B%94%2021%EC%9D%BC">2026년 4월 3주차 영업회의 자료</a> ( 2026년 04월 21일 )</td>
 				<td>
 						<a href="write.html?num=558">미등록</a>
 									</td>
@@ -687,7 +692,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=557">15</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=557&meetdate=2026%EB%85%84%2004%EC%9B%94%2014%EC%9D%BC">2026년 4월 2주차 영업회의 자료</a> ( 2026년 04월 14일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=557&meetdate=2026%EB%85%84%2004%EC%9B%94%2014%EC%9D%BC">2026년 4월 2주차 영업회의 자료</a> ( 2026년 04월 14일 )</td>
 				<td>
 						<a href="write.html?num=557">미등록</a>
 									</td>
@@ -695,7 +700,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=556">14</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=556&meetdate=2026%EB%85%84%2004%EC%9B%94%2007%EC%9D%BC">2026년 4월 1주차 영업회의 자료</a> ( 2026년 04월 07일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=556&meetdate=2026%EB%85%84%2004%EC%9B%94%2007%EC%9D%BC">2026년 4월 1주차 영업회의 자료</a> ( 2026년 04월 07일 )</td>
 				<td>
 						<a href="write.html?num=556">미등록</a>
 									</td>
@@ -703,7 +708,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=555">13</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=555&meetdate=2026%EB%85%84%2003%EC%9B%94%2031%EC%9D%BC">2026년 3월 5주차 영업회의 자료</a> ( 2026년 03월 31일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=555&meetdate=2026%EB%85%84%2003%EC%9B%94%2031%EC%9D%BC">2026년 3월 5주차 영업회의 자료</a> ( 2026년 03월 31일 )</td>
 				<td>
 						<a href="write.html?num=555">미등록</a>
 									</td>
@@ -711,7 +716,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=554">12</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=554&meetdate=2026%EB%85%84%2003%EC%9B%94%2024%EC%9D%BC">2026년 3월 4주차 영업회의 자료</a> ( 2026년 03월 24일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=554&meetdate=2026%EB%85%84%2003%EC%9B%94%2024%EC%9D%BC">2026년 3월 4주차 영업회의 자료</a> ( 2026년 03월 24일 )</td>
 				<td>
 						<a href="write.html?num=554">미등록</a>
 									</td>
@@ -719,7 +724,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=553">11</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=553&meetdate=2026%EB%85%84%2003%EC%9B%94%2017%EC%9D%BC">2026년 3월 3주차 영업회의 자료</a> ( 2026년 03월 17일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=553&meetdate=2026%EB%85%84%2003%EC%9B%94%2017%EC%9D%BC">2026년 3월 3주차 영업회의 자료</a> ( 2026년 03월 17일 )</td>
 				<td>
 						<a href="write.html?num=553">미등록</a>
 									</td>
@@ -727,81 +732,81 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 			</tr>
 			<tr>
 				<td><a href="week.html?num=552">10</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=552&meetdate=2026%EB%85%84%2003%EC%9B%94%2010%EC%9D%BC">2026년 3월 2주차 영업회의 자료</a> ( 2026년 03월 10일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=552&meetdate=2026%EB%85%84%2003%EC%9B%94%2010%EC%9D%BC">2026년 3월 2주차 영업회의 자료</a> ( 2026년 03월 10일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=552">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=551">9</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=551&meetdate=2026%EB%85%84%2003%EC%9B%94%2003%EC%9D%BC">2026년 3월 1주차 영업회의 자료</a> ( 2026년 03월 03일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=551&meetdate=2026%EB%85%84%2003%EC%9B%94%2003%EC%9D%BC">2026년 3월 1주차 영업회의 자료</a> ( 2026년 03월 03일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=551">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=550">8</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=550&meetdate=2026%EB%85%84%2002%EC%9B%94%2024%EC%9D%BC">2026년 2월 4주차 영업회의 자료</a> ( 2026년 02월 24일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=550&meetdate=2026%EB%85%84%2002%EC%9B%94%2024%EC%9D%BC">2026년 2월 4주차 영업회의 자료</a> ( 2026년 02월 24일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=550">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=549">7</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=549&meetdate=2026%EB%85%84%2002%EC%9B%94%2017%EC%9D%BC">2026년 2월 3주차 영업회의 자료</a> ( 2026년 02월 17일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=549&meetdate=2026%EB%85%84%2002%EC%9B%94%2017%EC%9D%BC">2026년 2월 3주차 영업회의 자료</a> ( 2026년 02월 17일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=549">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=548">6</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=548&meetdate=2026%EB%85%84%2002%EC%9B%94%2010%EC%9D%BC">2026년 2월 2주차 영업회의 자료</a> ( 2026년 02월 10일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=548&meetdate=2026%EB%85%84%2002%EC%9B%94%2010%EC%9D%BC">2026년 2월 2주차 영업회의 자료</a> ( 2026년 02월 10일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=548">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=547">5</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=547&meetdate=2026%EB%85%84%2002%EC%9B%94%2003%EC%9D%BC">2026년 2월 1주차 영업회의 자료</a> ( 2026년 02월 03일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=547&meetdate=2026%EB%85%84%2002%EC%9B%94%2003%EC%9D%BC">2026년 2월 1주차 영업회의 자료</a> ( 2026년 02월 03일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=547">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=546">4</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=546&meetdate=2026%EB%85%84%2001%EC%9B%94%2027%EC%9D%BC">2026년 1월 4주차 영업회의 자료</a> ( 2026년 01월 27일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=546&meetdate=2026%EB%85%84%2001%EC%9B%94%2027%EC%9D%BC">2026년 1월 4주차 영업회의 자료</a> ( 2026년 01월 27일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=546">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=545">3</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=545&meetdate=2026%EB%85%84%2001%EC%9B%94%2020%EC%9D%BC">2026년 1월 3주차 영업회의 자료</a> ( 2026년 01월 20일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=545&meetdate=2026%EB%85%84%2001%EC%9B%94%2020%EC%9D%BC">2026년 1월 3주차 영업회의 자료</a> ( 2026년 01월 20일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=545">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=544">2</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=544&meetdate=2026%EB%85%84%2001%EC%9B%94%2013%EC%9D%BC">2026년 1월 2주차 영업회의 자료</a> ( 2026년 01월 13일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=544&meetdate=2026%EB%85%84%2001%EC%9B%94%2013%EC%9D%BC">2026년 1월 2주차 영업회의 자료</a> ( 2026년 01월 13일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=544">내용보기</a></td>
 			</tr>
 			<tr>
 				<td><a href="week.html?num=543">1</a></td>
-				<td style="text-align:left;padding-left:20px;"><a href="view.html?num=543&meetdate=2026%EB%85%84%2001%EC%9B%94%2006%EC%9D%BC">2026년 1월 1주차 영업회의 자료</a> ( 2026년 01월 06일 )</td>
+				<td style="text-align:left; padding-left:20px"><a href="view.html?num=543&meetdate=2026%EB%85%84%2001%EC%9B%94%2006%EC%9D%BC">2026년 1월 1주차 영업회의 자료</a> ( 2026년 01월 06일 )</td>
 				<td>
-						<a href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;" style="color:#999">종료</a>
+						<a class="gw-c-gray-500" href="#" onclick="alert('이미 종료된 회의록 입니다. 읽기만 가능합니다.'); return false;">종료</a>
 									</td>
 				<td><a href="view.html?num=543">내용보기</a></td>
 			</tr>
@@ -811,7 +816,7 @@ a.btn_week_create:hover { border:1px solid #222; background-color:#444; color:#F
 	</div>
 </div>
 	<div id="both"></div>
-<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div class="gw-bt-0-solid-gray-300 gw-m-0-auto" style="background:#FFF">
 <div style="height:5px"></div>
 <script language="JavaScript" type="text/JavaScript">
 <!--
@@ -828,24 +833,24 @@ function kcpbox(ref) {
 //-->
 </script>
 <div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
-<div style="text-align:left">
-	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200"  border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="12"></td></tr>
 	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
 	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
 	   <tr><td height="15"></td></tr>
 	</table>
 </div>
-<div style="text-align:left">
-	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="7"></td></tr>
 	   <tr><td width="1200px">
-		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+		<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 			<tr>
 				<td width="230" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
 				<td width="960" valign="top" align="center">
-					<table width="640" border="0" cellpadding="0" cellspacing="0">
-						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+					<table class="gw-w-640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td class="gw-c-a2a2a2" width="445" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
 						    </td>
 						    <td align="right">
 						</td></tr>

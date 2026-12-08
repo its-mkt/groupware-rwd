@@ -79,13 +79,18 @@ p.title { text-align:center; font-family:'Noto Sans KR',sans-serif; font-size:25
 table#phone_tbl tr th { text-align:center; height:35px; }
 </style>
 
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
 <script src="../../css/rwd.js" defer></script>
 <!-- rwd:end -->
 </head>
-<body  style="margin:0;padding:20px 0px 28px 0px;background-color:#FFFFFF">
+<body class="gw-m-0"  style="padding:20px 0px 28px 0px; background-color:#FFFFFF">
 	<p class="title">전화상담 접수내용 수정</p>
     <table id="phone_tbl" border="0" cellpadding="0" cellspacing="0">
 	<colgroup>
@@ -135,12 +140,12 @@ table#phone_tbl tr th { text-align:center; height:35px; }
 	 </tr>
          <tr>
 		<th>메모</th>
-		<td colspan="3" style="padding:10px"><textarea name="memo" rows="5" cols="65">EMC 스토리지 견적요청</textarea>
+		<td class="gw-p-10" colspan="3"><textarea name="memo" rows="5" cols="65">EMC 스토리지 견적요청</textarea>
 		</td>
 	 </tr>
 	</tbody>
     </table>
-        <div style="text-align:center; padding:30px 0px;">
+        <div class="gw-text-center" style="padding:30px 0px">
                 <a href="javascript:history.go(-1);"><img src="../image/btn/btn_cancel.gif" border="0"></a> &nbsp; &nbsp;
                 <a href="javascript:send_post()"><img src="../image/btn/btn_save.gif" border="0"></a>
         </div>

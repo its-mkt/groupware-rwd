@@ -74,6 +74,11 @@ function checkForm() {
 }
 //-->
 </script>
+<!-- gwu:start --><link rel="stylesheet" href="../css/gw-utils.css"><link rel="stylesheet" href="../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../css/rwd-tables.css">
+<script src="../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../css/rwd.css">
@@ -82,33 +87,33 @@ function checkForm() {
 </head>
 <body  marginwidth="0" marginheight="0" leftmargin="0" topmargin="0" style="background-color:#FAFAFA">
 <center>
-<table width="840" border="0" cellpadding="0" cellspacing="0">
+<table class="gw-w-840" border="0" cellpadding="0" cellspacing="0">
     <tr><td height="30"></td></tr>
     <tr><td height="20" align="center" style="font-family:malgun gothic,dotum;font-size:18px;font-weight:bold">차량 장기 일괄등록</td></tr>
     <tr><td height="30"></td></tr>
-    <tr><td style="color:#0076BD; font-weight:bold">
+    <tr><td class="gw-c-link gw-fw-bold">
 		세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다.
 	</td></tr>
     <tr><td height="10"></td></tr>
     <form name="form1" action="#" method="post" enctype="multipart/form-data">
     <tr><td width="840" valign="top" align="center">
-	    <table width="840" border="0" cellpadding="0" cellspacing="1" bgcolor="#DADADA">
+	    <table class="gw-w-840" border="0" cellpadding="0" cellspacing="1" bgcolor="#DADADA">
 		<tr height="32" bgcolor="#FFFFFF">
 			<td width="15%" align="center" bgcolor="#F0F0F0"><b>운행자</b></td>
-			<td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+			<td class="gw-p-0-0-0-10" width="85%" bgcolor="#FFFFFF">
 				<select name="ID">
 			<option value='ghkang'>정소영</option><option value='gskang'>서상훈</option><option value='user037'>조은영</option><option value='user011'>이지훈</option><option value='user043'>정진우</option><option value='user032'>강미영</option><option value='user007'>한성민</option><option value='user031'>정하은</option><option value='user030'>안시우</option><option value='user028'>황하준</option><option value='user001'>오성민</option><option value='user002'>권은영</option><option value='user035'>안준서</option><option value='sykim'>조우진</option><option value='user046'>안하윤</option><option value='user016'>황서윤</option><option value='user025'>김지민</option><option value='jhkim'>서지혜</option><option value='tskim'>김지유</option><option value='user013'>박현우</option><option value='hskim2'>윤지우</option><option value='hskim'>권성호</option><option value='khnoh'>안주원</option><option value='user005'>강정은</option><option value='user012'>한유진</option><option value='user033'>서민호</option><option value='user042'>이민준</option><option value='smpark'>서수진</option><option value='sjpark'>서하은</option><option value='user008'>윤도윤</option><option value='user022'>서은지</option><option value='user017'>조상우</option><option value='user004'>오정훈</option><option value='user024'>장지유</option><option value='user015'>신정은</option><option value='user023'>조현정</option><option value='user038'>황현정</option><option value='user009'>장윤서</option><option value='kcyang'>서진우</option><option value='ysyeom'>최지혜</option><option value='online'>오픈마켓</option><option value='mkok'>권동욱</option><option value='user029'>박준호</option><option value='user003'>강지원</option><option value='user044'>서태현</option><option value='user040'>이동현</option><option value='sunjin'>장지민</option><option value='user041'>김다은</option><option value='ymlee'>정은지</option><option value='user026'>안윤서</option><option value='user018'>윤준서</option><option value='user021'>임수빈</option><option value='cmlee'>한민준</option><option value='user045'>정민호</option><option value='user010'>서예은</option><option value='user027'>김민재</option><option value='user006'>장민재</option><option value='user034'>오유진</option><option value='shcho'>신지원</option><option value='yjj7272'>권정은</option><option value='user036'>박유진</option><option value='user019'>강소영</option><option value='sychoi'>정태현</option><option value='user014'>황민서</option><option value='user039'>조도윤</option><option value='user047'>윤서윤</option><option value='user020'>한동현</option><option value='hnhwang'>황시우</option>				</select>
 			</td>
 		</tr>
 		<tr height="32" bgcolor="#FFFFFF">
 			<td width="15%" align="center" bgcolor="#F0F0F0"><b>기간</b></td>
-			<td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+			<td class="gw-p-0-0-0-10" width="85%" bgcolor="#FFFFFF">
 				<input type="text" name="sdate" size="11" maxlength="10" value="2026-12-08"> ~
 				<input type="text" name="edate" size="11" maxlength="10" value="2026-12-08">
 			</td>
 		<tr height="32" bgcolor="#FFFFFF">
 			<td width="15%" align="center" bgcolor="#F0F0F0"><b>외출종류</b></td>
-			<td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+			<td class="gw-p-0-0-0-10" width="85%" bgcolor="#FFFFFF">
 				<select name="holiday">
 					<option value="">선택</option>
 					<option value="5">A/S</option>
@@ -121,8 +126,8 @@ function checkForm() {
 		</tr>
 		<tr height="32" bgcolor="#FFFFFF">
 			<td width="15%" align="center" bgcolor="#F0F0F0"><b>외근목적</b></td>
-			<td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
-				<input type="text" name="schedule" size="66" maxlength="64" value="" style="height:22px;border:solid 1px #BBBBBB;color:#333333"> (50자 이내)
+			<td class="gw-p-0-0-0-10" width="85%" bgcolor="#FFFFFF">
+				<input class="gw-c-text" type="text" name="schedule" size="66" maxlength="64" value="" style="height:22px; border:solid 1px #BBBBBB"> (50자 이내)
 			</td>
 		</tr>
 		<tr height="32" bgcolor="#FFFFFF">
@@ -134,12 +139,12 @@ function checkForm() {
 		<tr height="32" bgcolor="#FFFFFF">
 			<td width="15%" align="center" bgcolor="#F0F0F0"><b>목적지(경유지)</b></td>
 			<td width="85%" bgcolor="#FFFFFF" style="padding:7px 0px 7px 10px">
-				<input type="text" name="via" size="66" value="" maxlength="64" style="height:22px;border:solid 1px #BBBBBB;color:#333333"> (상세 목적지)<br><img src="../image/space.gif" border="0" width="1" height="5px"><br>※ 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되
+				<input class="gw-c-text" type="text" name="via" size="66" value="" maxlength="64" style="height:22px; border:solid 1px #BBBBBB"> (상세 목적지)<br><img src="../image/space.gif" border="0" width="1" height="5px"><br>※ 화면 구성 확인용 예시 데이터입니다. 세부 내용은 공개하지 않습니다. 더미 텍스트입니다. 실제 내용 대신 표시되
 			</td>
 		</tr>
 		<tr height="32" bgcolor="#FFFFFF">
 			<td width="15%" align="center" bgcolor="#F0F0F0"><b>외근 예상시간</b></td>
-			<td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
+			<td class="gw-p-0-0-0-10" width="85%" bgcolor="#FFFFFF">
 				<select name="dur1_sh">
 					<option value="">선택</option>
 				<option value='0'>0</option><option value='1'>1</option><option value='2'>2</option><option value='3'>3</option><option value='4'>4</option><option value='5'>5</option><option value='6'>6</option><option value='7'>7</option><option value='8'>8</option><option value='9'>9</option><option value='10'>10</option><option value='11'>11</option><option value='12'>12</option><option value='13'>13</option><option value='14'>14</option><option value='15'>15</option><option value='16'>16</option><option value='17'>17</option><option value='18'>18</option><option value='19'>19</option><option value='20'>20</option><option value='21'>21</option><option value='22'>22</option><option value='23'>23</option>				</select>시
@@ -157,10 +162,10 @@ function checkForm() {
 		</tr>
 		<tr height="32" bgcolor="#FFFFFF">
 			<td width="15%" align="center" bgcolor="#F0F0F0"><b>이용차량</b></td>
-			<td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
-				<select name="car" style="font-size:12px;color:#333;height:25px">
+			<td class="gw-p-0-0-0-10" width="85%" bgcolor="#FFFFFF">
+				<select class="gw-fs-12 gw-c-text" name="car" style="height:25px">
 					<option value="">선택</option>
-					<option value="레이 16너1006" style="font-weight:bold;color:EE2200">레이 16너1006 (추천)</option>
+					<option class="gw-fw-bold" value="레이 16너1006" style="color:EE2200">레이 16너1006 (추천)</option>
 					<option value="레이 17더1007">레이 17더1007</option>
 					<!--<option value="스타렉스">스타렉스</option>-->
 					<option value="카니발 18러1008">카니발 18러1008</option>
@@ -174,14 +179,14 @@ function checkForm() {
 		</tr>
 		<tr height="32" bgcolor="#FFFFFF">
 			<td width="15%" align="center" bgcolor="#F0F0F0"><b>동행직원</b></td>
-			<td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
-				<input type="text" name="others" value="" size="46" style="height:22px;border:solid 1px #BBBBBB;color:#333333"> ( 작성법 예 : 조하준 부장)
+			<td class="gw-p-0-0-0-10" width="85%" bgcolor="#FFFFFF">
+				<input class="gw-c-text" type="text" name="others" value="" size="46" style="height:22px; border:solid 1px #BBBBBB"> ( 작성법 예 : 조하준 부장)
 			</td>
 		</tr>
 		<tr height="32" bgcolor="#FFFFFF">
 			<td width="15%" align="center" bgcolor="#F0F0F0"><b><font color=red>*</font> 방문업체명</b></td>
-			<td width="85%" bgcolor="#FFFFFF" style="padding:0px 0px 0px 10px">
-				<input type="text" name="company" value="" size="20" style="height:22px;border:solid 1px #BBBBBB;color:#333"> ( -  작성법 예 : KB생명 여러업체방문시 콤마(,)로 구분)
+			<td class="gw-p-0-0-0-10" width="85%" bgcolor="#FFFFFF">
+				<input class="gw-c-text" type="text" name="company" value="" size="20" style="height:22px; border:solid 1px #BBBBBB"> ( -  작성법 예 : KB생명 여러업체방문시 콤마(,)로 구분)
 			</td>
 		</tr>
 	    </table>

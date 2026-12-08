@@ -129,6 +129,11 @@ html, body {
 
 
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -1840,7 +1845,7 @@ td.act-sc-step-cell a.go_view {
 
             <!-- 3: 영업단계 컬럼 위에 단계 필터 -->
             <th class="sc-col-step">
-              <select name="sc_Step" class="sel" style="min-width:65px;max-width:100%;padding:0;" onChange="this.form.submit();">
+              <select name="sc_Step" class="sel gw-p-0" style="min-width:65px; max-width:100%" onChange="this.form.submit();">
                                 <option value="">영업단계 전체보기</option>
                 <option value="기회인지">기회인지</option>
                 <option value="견적">견적</option>
@@ -1930,7 +1935,7 @@ td.act-sc-step-cell a.go_view {
         </thead>
         <tbody>
           <tr style="background-color:#FFF">
-            <td colspan="14" style="text-align:center">
+            <td class="gw-text-center" colspan="14">
                등록된 영업기회가 없습니다.
             </td>
           </tr>

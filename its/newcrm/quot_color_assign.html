@@ -3,6 +3,11 @@
 <link rel="stylesheet" href="../../css/rwd.css">
 <script src="../../css/rwd.js" defer></script>
 <!-- rwd:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><!-- gwu:end -->
 
 <style>
 a { text-decoration:none; }
@@ -23,7 +28,7 @@ button:hover, button:active { border:1px solid #222; background-color:#333; colo
 }
 </style>
 
-<div style="width:100%;height:100%; padding:0;font-size:13px; text-align:center">
+<div class="gw-p-0 gw-fs-13 gw-text-center" style="width:100%; height:100%">
 
 <h3 class="popup-header"
     style="width:100%; padding:0px 0px 10px 0px; margin:10px 0px 7px;
@@ -32,7 +37,7 @@ button:hover, button:active { border:1px solid #222; background-color:#333; colo
   품명라인 배경색 / 폰트컬러 / 폰트굵기 지정
 </h3>
 
-<table class="popup_tbl" width="80%" cellpadding="0" cellspacing="0" style="margin:0 auto;">
+<table class="popup_tbl gw-m-0-auto" width="80%" cellpadding="0" cellspacing="0">
 <colgroup>
 <col width="30%">
 <col width="70%">
@@ -42,7 +47,7 @@ button:hover, button:active { border:1px solid #222; background-color:#333; colo
 <td>행전체 배경색</td>
 <td>
 
-<select id="popup_trcolor" style="width:130px;border:1px solid #bbb;padding:3px;">
+<select class="gw-b-1-solid-gray-400" id="popup_trcolor" style="width:130px; padding:3px">
 
 <option value="">선택</option>
 
@@ -71,7 +76,7 @@ button:hover, button:active { border:1px solid #222; background-color:#333; colo
 <td>항목 배경색</td>
 <td>
 
-<select id="popup_tdcolor" style="width:130px;border:1px solid #bbb;padding:3px;">
+<select class="gw-b-1-solid-gray-400" id="popup_tdcolor" style="width:130px; padding:3px">
 
 <option value="">선택</option>
 
@@ -100,7 +105,7 @@ button:hover, button:active { border:1px solid #222; background-color:#333; colo
 <td>폰트색깔</td>
 <td>
 
-<select id="popup_color" style="width:130px;border:1px solid #bbb;padding:3px;">
+<select class="gw-b-1-solid-gray-400" id="popup_color" style="width:130px; padding:3px">
 
 <option value="">선택</option>
 
@@ -126,7 +131,7 @@ button:hover, button:active { border:1px solid #222; background-color:#333; colo
 <td>폰트굵기</td>
 <td>
 
-<select id="popup_weight" style="width:130px;border:1px solid #bbb;padding:3px;">
+<select class="gw-b-1-solid-gray-400" id="popup_weight" style="width:130px; padding:3px">
 <option value="">선택</option>
 <option value="normal" >보통</option>
 <option value="bold" >볼드</option>

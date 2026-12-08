@@ -64,6 +64,11 @@ div.quick a.jisi:active {
     cursor:pointer;         /* 마우스 올리면 손가락 커서 */
 }
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><link rel="stylesheet" href="../../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -116,8 +121,8 @@ function calendarRede(today) {
 //-->
 </script>
 <div id="wrap"><!-- 현재 1820px : 2023.02.08 -->
-	<div id="header" style="width:1320px">
-		<div class="gw-santa" data-duration="10" data-size="170" style="position:absolute;left:200px;top:8px;width:672px;height:64px;z-index:5"></div>
+	<div class="gw-w-1320" id="header">
+		<div class="gw-santa gw-w-672" data-duration="10" data-size="170" style="position:absolute; left:200px; top:8px; height:64px; z-index:5"></div>
 		<script type="text/javascript" src="../../its2/include/js/gw-santa.js?v=261207c" defer></script>
 		<div class="logo">
                 <a href="../index.html"><img src="../../its2/img/common/img_logo.png" /></a>
@@ -210,16 +215,16 @@ a.under_dev { color:#aaa !important; }
 		<ul>
 			<li class="worker">
 				<dl id="pic_dl">
-					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dt id="picdt" style="background-color:#FFF; border:1px solid #DBDBDB; padding:9px 7px"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img class="gw-b-none" src="../../its2/img/member/user043.jpg" width="110px" title="수정"></a></dt>
 					<dd id="name_id">
 			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
 				정진우 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
 					</dd>
 				</dl>
 			</li>
-			<li style="padding-bottom:20px;">
-				<dl style="border:1px solid #d8dcdd;">
-					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+			<li class="gw-pb-20">
+				<dl style="border:1px solid #d8dcdd">
+					<dt id="qmenu" style="background:#028a80; border-right:none; color:#fff; font-size:13px">퀵 메뉴 <a class="gw-c-b0c6cd" href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
 						
 					<dd style="border-right:none"><a href="../todaywork_list.html">업무일지</a></dd>
 						
@@ -238,7 +243,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+					<dt style="background:#df862e; color:#fff; font-size:13px">업무관리</dt>
                                         <dd><a href="../dissent_list.html" class="user019">소통합시다</a></dd>
 					<dd><a href="../todaywork_list.html">업무일지</a></dd>
 					<dd><a href="../newcrm/index.html">CRM</a></dd>
@@ -256,7 +261,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dt style="background:#278aca; color:#fff; font-size:13px">회 의</dt>
 					<dd><a href="../monthly/index.html">월례회의</a></dd>
 					<dd><a href="../sales/index.html">영업본부 주간회의</a></dd>
 					<dd><a href="index.html">기술지원본부  주간회의</a></dd>
@@ -264,7 +269,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dt style="background:#bb4695; color:#fff; font-size:13px">일정관리</dt>
 					<dd><a href="../car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
 					<dd><a href="../../its2/car/cardrive_daily.html">차량운행일지</a></dd>
 					<dd><a href="../schedule.html">외부일정 및 휴가</a></dd>
@@ -280,7 +285,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
             <li>
                 <dl>
-                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+                    <dt style="background:#32a56d; color:#fff; font-size:13px">게시판</dt>
 					<dd><a href="../notice_list.html">사내공지</a></dd>
 					<dd><a href="../free_list.html">칭찬합시다</a></dd>
                     <dd><a href="../jean_list.html">제안/아이디어</a></dd>
@@ -289,7 +294,7 @@ a.under_dev { color:#aaa !important; }
             </li>
 			<li>
 				<dl>
-					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dt style="background:#837b3b; color:#fff; font-size:13px">직원정보</dt>
 					<dd><a href="#">직원 비상 연락망</a></dd>
 					<dd><a href="../PCinfo.html">직원 PC 사양</a></dd>
 					<dd><a href="../../its2/work/sawoo_dues.html">사우회비관리</a></dd>
@@ -297,13 +302,13 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dt style="background:#0296b6; color:#fff; font-size:13px">고객사 서비스</dt>
 					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
 				</dl>
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dt style="background:#d56e08; color:#fff; font-size:13px">통계자료</dt>
 					<dd><a href="../ad-insight/index.html">광고인사이트</a></dd>
 					<dd><a href="../../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
 					<dd><a href="../naver/index.html">키워드광고 분석</a></dd>
@@ -312,7 +317,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dt style="background:#769204; color:#fff; font-size:13px">관리자메뉴</dt>
 					<dd><a href="../hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
 					<dd><a href="../mbr/member_list.html">직원정보관리</a></dd>
 				</dl>
@@ -449,7 +454,7 @@ div#btn a.btn:hover,active { border:1px solid #000; background:#333; color:#FFF;
 	<tr>
 		<th>이전 일지</th>
 		<td colspan="2">
-			<select name="sales_tb" style="height:30px; border:1px solid #bbb">
+			<select class="gw-b-1-solid-gray-400" name="sales_tb" style="height:30px">
 <option value='493' >기술지원본부 12월 2주차 주간회의 </option><option value='492' >기술지원본부 12월 1주차 주간회의 </option><option value='491' >기술지원본부 11월 4주차 주간회의 </option><option value='490' >기술지원본부 11월 3주차 주간회의 </option><option value='489' >기술지원본부 11월 2주차 주간회의 </option><option value='488' >기술지원본부 11월 x주차 주간회의</option><option value='487' >기술지원본부 10월 5주차 주간회의 </option><option value='486' >기술지원본부 10월 x주차 주간회의</option><option value='485' >기술지원본부 10월 3주차 주간회의 </option><option value='484' >기술지원본부 10월 2주차 주간회의 </option><option value='483' >기술지원본부 10월 x주차 주간회의</option><option value='482' >기술지원본부 09월 4주차 주간회의 </option><option value='481' >기술지원본부 09월 3주차 주간회의 </option><option value='480' >기술지원본부 09월 2주차 주간회의 </option><option value='479' >기술지원본부 09월 x주차 주간회의</option><option value='478' >기술지원본부 08월 4주차 주간회의 </option><option value='477' >기술지원본부 08월 x주차 주간회의</option><option value='476' >기술지원본부 08월 2주차 주간회의 </option><option value='475' >기술지원본부 08월 x주차 주간회의</option><option value='474' >기술지원본부 07월 5주차 주간회의 </option><option value='473' >기술지원본부 07월 x주차 주간회의</option><option value='472' >기술지원본부 07월 3주차 주간회의 </option><option value='471' >기술지원본부 07월 2주차 주간회의 </option><option value='470' >기술지원본부 07월 x주차 주간회의</option><option value='469' >기술지원본부 06월 4주차 주간회의 </option><option value='468' >기술지원본부 06월 3주차 주간회의 </option><option value='467' >기술지원본부 06월 x주차 주간회의</option><option value='466' >기술지원본부 06월 x주차 주간회의</option><option value='465' >기술지원본부 05월 5주차 주간회의 </option><option value='464' >기술지원본부 05월 3주차 주간회의 </option><option value='463' >기술지원본부 05월 2주차 주간회의</option><option value='462' >기술지원본부 05월 1주차 주간회의</option><option value='461' >기술지원본부 04월 5주차 주간회의 </option><option value='460' >기술지원본부 04월 4주차 주간회의</option><option value='459' >기술지원본부 04월 3주차 주간회의 </option><option value='458' >기술지원본부 04월 2주차 주간회의 </option><option value='457' >기술지원본부 04월 x주차 주간회의</option><option value='456' >기술지원본부 03월 4주차 주간회의 </option><option value='455' >기술지원본부 03월 3주차 주간회의 </option><option value='454' >기술지원본부 03월 x주차 주간회의</option><option value='453' >기술지원본부 03월 1주차 주간회의</option><option value='452' >기술지원본부 02월 4주차 주간회의 </option><option value='451' >기술지원본부 02월 3주차 주간회의 </option><option value='450' >기술지원본부 02월 x주차 주간회의</option><option value='449' >기술지원본부 02월 x주차 주간회의</option><option value='448' >기술지원본부 01월 4주차 주간회의 </option><option value='447' >기술지원본부 01월 3주차 주간회의 </option><option value='446' >기술지원본부 01월 2주차 주간회의 </option><option value='445' >기술지원본부 01월 2주차 주간회의 </option><option value='444' >기술지원본부 1월 1주차 주간회의</option><option value='443' >기술지원본부 12월 x주차 주간회의</option><option value='442' >기술지원본부 12월 x주차 주간회의</option><option value='441' >기술지원본부 12월 2주차 주간회의</option><option value='440' >기술지원본부 12월 x주차 주간회의</option><option value='439' >기술지원본부 11월 x주차 주간회의</option><option value='438' >기술지원본부 11월 x주차 주간회의</option><option value='437' >기술지원본부 11월 2주차 주간회의 </option><option value='436' >기술지원본부 11월 x주차 주간회의</option><option value='435' >기술지원본부 10월 5주차 주간회의 </option><option value='434' >기술지원본부 10월 4주차 주간회의 </option><option value='433' >기술지원본부 10월 2주차 주간회의 </option><option value='432' >기술지원본부 10월 x주차 주간회의</option><option value='431' >기술지원본부 09월 4주차 주간회의 </option><option value='430' >기술지원본부 09월 3주차 주간회의 </option><option value='429' >기술지원본부 09월 2주차 주간회의 </option><option value='428' >기술지원본부 09월 1주차 주간회의</option><option value='427' >기술지원본부 08월 4주차 주간회의 </option><option value='426' >기술지원본부 08월 3주차 주간회의 </option><option value='425' >기술지원본부 08월 2주차 주간회의 </option><option value='424' >기술지원본부 08월 1주차 주간회의</option><option value='423' >기술지원본부 07월 5주차 주간회의 </option><option value='422' >기술지원본부 07월 4주차 주간회의 </option><option value='421' >기술지원본부 07월 3주차 주간회의 </option><option value='420' >기술지원본부 07월 2주차 주간회의 </option><option value='419' >기술지원본부 07월 1주차 주간회의</option><option value='418' >기술지원본부 07월 x주차 주간회의</option><option value='417' >기술지원본부 06월 4주차 주간회의 </option><option value='416' >기술지원본부 06월 3주차 주간회의 </option><option value='415' >기술지원본부 06월 2주차 주간회의 </option><option value='414' >기술지원본부 06월 1주차 주간회의 </option><option value='413' >기술지원본부 05월 4주차 주간회의 </option><option value='412' >기술지원본부 05월 3주차 주간회의 </option><option value='411' >기술지원본부 05월 2주차 주간회의 </option><option value='410' >기술지원본부 05월 1주차 주간회의</option><option value='409' >기술지원본부 04월 5주차 주간회의 </option><option value='408' >기술지원본부 04월 4주차 주간회의 </option><option value='407' >기술지원본부 04월 3주차 주간회의 </option><option value='406' >기술지원본부 04월 2주차 주간회의 </option><option value='405' >기술지원본부 04월 1주차 주간회의</option><option value='404' >기술지원본부 03월 4주차 주간회의 </option><option value='403' >기술지원본부 03월 3주차 주간회의 </option><option value='402' >기술지원본부 03월 2주차 주간회의 </option><option value='401' >기술지원본부 03월 1주차 주간회의</option><option value='400' >기술지원본부 02월 4주차 주간회의 </option><option value='399' >기술지원본부 02월 3주차 주간회의 </option><option value='398' >기술지원본부 02월 2주차 주간회의 </option><option value='397' >기술지원본부 02월 1주차 주간회의</option><option value='396' >기술지원본부 01월 4주차 주간회의 </option><option value='395' >기술지원본부 01월 3주차 주간회의 </option><option value='394' >기술지원본부 01월 2주차 주간회의 </option><option value='393' >기술지원본부 01월 1주차 주간회의</option><option value='392' >기술지원본부 12월 4주차 주간회의 </option><option value='391' >기술지원본부 12월 3주차 주간회의 </option><option value='390' >기술지원본부 12월 2주차 주간회의 </option><option value='389' >기술지원본부 12월 1주차 주간회의</option><option value='388' >기술지원본부 11월 4주차 주간회의 </option><option value='387' >기술지원본부 11월 3주차 주간회의 </option><option value='386' >기술지원본부 11월 2주차 주간회의 </option><option value='385' >기술지원본부 11월 1주차 주간회의</option><option value='384' >기술지원본부 10월 5주차 주간회의 </option><option value='383' >기술지원본부 10월 4주차 주간회의 </option><option value='382' >기술지원본부 10월 3주차 주간회의 </option><option value='381' >기술지원본부 10월 2주차 주간회의 </option><option value='380' >기술지원본부 10월 1주차 주간회의</option><option value='379' >기술지원본부 09월 4주차 주간회의 </option><option value='378' >기술지원본부 09월 3주차 주간회의 </option><option value='377' >기술지원본부 09월 2주차 주간회의 </option><option value='376' >기술지원본부 09월 1주차 주간회의</option><option value='375' >기술지원본부 08월 4주차 주간회의 </option><option value='374' >기술지원본부 08월 3주차 주간회의 </option><option value='373' >기술지원본부 08월 2주차 주간회의 </option><option value='372' >기술지원본부 08월 1주차 주간회의</option><option value='371' >기술지원본부 07월 5주차 주간회의 </option><option value='370' >기술지원본부 07월 4주차 주간회의 </option><option value='369' >기술지원본부 07월 3주차 주간회의 </option><option value='368' >기술지원본부 07월 2주차 주간회의 </option><option value='367' >기술지원본부 07월 1주차 주간회의</option><option value='366' >기술지원본부 06월 4주차 주간회의 </option><option value='365' >기술지원본부 06월 3주차 주간회의 </option><option value='364' >기술지원본부 06월 2주차 주간회의 </option><option value='363' >기술지원본부 06월 1주차 주간회의</option><option value='362' >기술지원본부 05월 5주차 주간회의 </option><option value='361' >기술지원본부 05월 4주차 주간회의 </option><option value='360' >기술지원본부 05월 3주차 주간회의 </option><option value='359' >기술지원본부 05월 2주차 주간회의 </option><option value='358' >기술지원본부 05월 1주차 주간회의</option><option value='357' >기술지원본부 04월 4주차 주간회의 </option><option value='356' >기술지원본부 04월 3주차 주간회의 </option><option value='355' >기술지원본부 04월 2주차 주간회의 </option><option value='354' >기술지원본부 04월 1주차 주간회의</option><option value='353' >기술지원본부 03월 4주차 주간회의 </option><option value='352' >기술지원본부 03월 3주차 주간회의 </option><option value='351' >기술지원본부 03월 2주차 주간회의 </option><option value='350' >기술지원본부 03월 1주차 주간회의 </option><option value='349' >기술지원본부 02월 4주차 주간회의 </option><option value='348' >기술지원본부 02월 3주차 주간회의 </option><option value='347' >기술지원본부 02월 2주차 주간회의 </option><option value='346' >기술지원본부 02월 1주차 주간회의</option><option value='345' >기술지원본부 01월 5주차 주간회의 </option><option value='344' >기술지원본부 01월 4주차 주간회의 </option><option value='343' >기술지원본부 01월 3주차 주간회의 </option><option value='342' >기술지원본부 01월 2주차 주간회의 </option><option value='341' >기술지원본부 01월 1주차 주간회의</option><option value='340' >기술지원본부 12월 4주차 주간회의 </option><option value='339' >기술지원본부 12월 3주차 주간회의 </option><option value='338' >기술지원본부 12월 2주차 주간회의 </option><option value='337' >기술지원본부 12월 1주차 주간회의</option><option value='336' >기술지원본부 11월 5주차 주간회의 </option><option value='335' >기술지원본부 11월 4주차 주간회의 </option><option value='334' >기술지원본부 11월 3주차 주간회의 </option><option value='333' >기술지원본부 11월 2주차 주간회의 </option><option value='332' >기술지원본부 11월 1주차 주간회의</option><option value='331' >기술지원본부 10월 4주차 주간회의 </option><option value='330' >기술지원본부 10월 3주차 주간회의 </option><option value='329' >기술지원본부 10월 2주차 주간회의 </option><option value='328' >기술지원본부 10월 1주차 주간회의</option><option value='327' >기술지원본부 09월 4주차 주간회의 </option><option value='326' >기술지원본부 09월 3주차 주간회의 </option><option value='325' >기술지원본부 09월 2주차 주간회의 </option><option value='324' >기술지원본부 09월 1주차 주간회의</option><option value='323' >기술지원본부 08월 5주차 주간회의 </option><option value='322' >기술지원본부 08월 4주차 주간회의 </option><option value='321' >기술지원본부 08월 3주차 주간회의 </option><option value='320' >기술지원본부 08월 2주차 주간회의 </option><option value='319' >기술지원본부 08월 1주차 주간회의</option><option value='318' >기술지원본부 07월 4주차 주간회의 </option><option value='317' >기술지원본부 07월 3주차 주간회의 </option><option value='316' >기술지원본부 07월 2주차 주간회의</option><option value='315' >기술지원본부 07월 1주차 주간회의</option><option value='313' >기술지원본부 06월 5주차 주간회의 </option><option value='312' >기술지원본부 06월 4주차 주간회의 </option><option value='311' >기술지원본부 06월 3주차 주간회의 </option><option value='310' >기술지원본부 06월 2주차 주간회의 </option><option value='309' >기술지원본부 06월 1주차 주간회의</option><option value='308' >기술지원본부 05월 4주차 주간회의 </option><option value='306' >기술지원본부 05월 3주차 주간회의 </option><option value='305' >기술지원본부 05월 2주차 주간회의 </option><option value='304' >기술지원본부 05월 1주차 주간회의 </option><option value='302' >기술지원본부 04월 4주차 주간회의 </option><option value='299' >기술지원본부 04월 3주차 주간회의</option><option value='296' >기술지원본부 04월 2주차 주간회의</option><option value='295' >기술지원본부 04월 1주차 주간회의</option><option value='294' >기술지원본부 03월 5주차 주간회의</option><option value='293' >기술지원본부 03월 4주차 주간회의</option><option value='292' >기술지원본부 03월 3주차 주간회의</option><option value='291' >기술지원본부 03월 2주차 주간회의</option><option value='290' >기술지원본부 03월 1주차 주간회의</option><option value='289' >기술지원본부 02월 4주차 주간회의</option><option value='288' >기술지원본부 02월 3주차 주간회의</option><option value='287' >기술지원본부 02월 2주차 주간회의</option><option value='286' >기술지원본부 02월 1주차 주간회의</option><option value='285' >기술지원본부 01월 4주차 주간회의</option><option value='284' >기술지원본부 01월 3주차 주간회의</option><option value='280' >기술지원본부 01월 2주차 주간회의</option><option value='279' >기술지원본부 01월 1주차 주간회의</option><option value='278' >기술지원본부 12월 5주차 주간회의</option><option value='277' >기술지원본부 12월 4주차 주간회의</option><option value='276' >기술지원본부 12월 3주차 주간회의</option><option value='275' >기술지원본부 12월 2주차 주간회의</option><option value='274' >기술지원본부 12월 1주차 주간회의</option><option value='273' >기술지원본부 11월 4주차 주간회의</option><option value='272' >기술지원본부 11월 3주차 주간회의</option><option value='271' >기술지원본부 11월 2주차 주간회의</option><option value='270' >기술지원본부 11월 1주차 주간회의</option><option value='269' >기술지원본부 10월 4주차 주간회의</option><option value='268' >기술지원본부 10월 3주차 주간회의</option><option value='267' >기술지원본부 10월 2주차 주간회의</option><option value='266' >기술지원본부 10월 1주차 주간회의</option><option value='265' >기술지원본부 09월 5주차 주간회의</option><option value='264' >기술지원본부 09월 4주차 주간회의</option><option value='263' >기술지원본부 09월 3주차 주간회의</option><option value='262' >기술지원본부 09월 2주차 주간회의</option><option value='261' >기술지원본부 09월 1주차 주간회의</option><option value='260' >기술지원본부 08월 4주차 주간회의</option><option value='259' >기술지원본부 08월 3주차 주간회의</option><option value='258' >기술지원본부 08월 2주차 주간회의</option><option value='257' >기술지원본부 08월 1주차 주간회의</option><option value='256' >기술지원본부 07월 4주차 주간회의</option><option value='255' >기술지원본부 07월 3주차 주간회의</option><option value='254' >기술지원본부 07월 2주차 주간회의</option><option value='253' >기술지원본부 07월 1주차 주간회의</option><option value='252' >기술지원본부 06월 5주차 주간회의</option><option value='251' >기술지원본부 06월 4주차 주간회의</option><option value='250' >기술지원본부 06월 3주차 주간회의</option><option value='249' >기술지원본부 06월 2주차 주간회의</option><option value='248' >기술지원본부 06월 1주차 주간회의</option><option value='247' >기술지원본부 05월 4주차 주간회의</option><option value='246' >기술지원본부 05월 3주차 주간회의</option><option value='245' >기술지원본부 05월 2주차 주간회의</option><option value='244' >기술지원본부 05월 1주차 주간회의</option><option value='243' >기술지원본부 04월 4주차 주간회의</option><option value='242' >기술지원본부 04월 3주차 주간회의</option><option value='241' >기술지원본부 04월 2주차 주간회의</option><option value='240' >기술지원본부 04월 1주차 주간회의</option><option value='239' >기술지원본부 03월 5주차 주간회의</option><option value='238' >기술지원본부 03월 4주차 주간회의</option><option value='237' >기술지원본부 03월 3주차 주간회의</option><option value='236' >기술지원본부 03월 2주차 주간회의</option><option value='235' >기술지원본부 03월 1주차 주간회의</option><option value='234' >기술지원본부 02월 3주차 주간회의</option><option value='233' >기술지원본부 02월 2주차 주간회의</option><option value='232' >기술지원본부 02월 1주차 주간회의</option><option value='231' >기술지원본부 01월 4주차 주간회의</option><option value='230' >기술지원본부 01월 3주차 주간회의</option><option value='229' >기술지원본부 01월 2주차 주간회의</option><option value='228' >기술지원본부 1월 1주차 주간회의</option><option value='227' >기술지원본부 12월 5주차 주간회의</option><option value='226' >기술지원본부 12월 4주차 주간회의</option><option value='225' >기술지원본부 12월 3주차 주간회의</option><option value='224' >기술지원본부 12월 2주차 주간회의</option><option value='223' >기술지원본부 12월 1주차 주간회의</option><option value='222' >기술지원본부 11월 4주차 주간회의</option><option value='221' >기술지원본부 11월 3주차 주간회의</option><option value='220' >기술지원본부 11월 2주차 주간회의</option><option value='219' >기술지원본부 11월 1주차 주간회의</option><option value='218' >기술지원본부 10월 4주차 주간회의</option><option value='217' >기술지원본부 10월 3주차 주간회의</option><option value='216' >기술지원본부 10월 2주차 주간회의</option><option value='215' >기술지원본부 10월 1주차 주간회의</option><option value='214' >기술지원본부 09월 5주차 주간회의</option><option value='213' >기술지원본부 09월 4주차 주간회의</option><option value='212' >기술지원본부 09월 3주차 주간회의</option><option value='211' >기술지원본부 09월 2주차 주간회의</option><option value='210' >기술지원본부 09월 1주차 주간회의</option><option value='209' >기술지원본부 08월 4주차 주간회의</option><option value='208' >기술지원본부 08월 3주차 주간회의</option><option value='207' >기술지원본부 08월 2주차 주간회의</option><option value='206' >기술지원본부 08월 1주차 주간회의</option><option value='205' >기술지원본부 07월 5주차 주간회의</option><option value='204' >기술지원본부 07월 4주차 주간회의</option><option value='203' >기술지원본부 07월 3주차 주간회의</option><option value='202' >기술지원본부 07월 2주차 주간회의</option><option value='201' >기술지원본부 07월 1주차 주간회의</option><option value='200' >기술지원본부 06월 4주차 주간회의</option><option value='199' >기술지원본부 06월 3주차 주간회의</option><option value='198' >기술지원본부 06월 2주차 주간회의</option><option value='197' >기술지원본부 06월 1주차 주간회의</option><option value='196' >기술지원본부 05월 4주차 주간회의</option><option value='195' >기술지원본부 05월 3주차 주간회의</option><option value='194' >기술지원본부 05월 2주차 주간회의</option><option value='193' >기술지원본부 05월 1주차 주간회의</option><option value='192' >기술지원본부 04월 5주차 주간회의</option><option value='191' >기술지원본부 04월 4주차 주간회의</option><option value='190' >기술지원본부 04월 3주차 주간회의</option><option value='189' >기술지원본부 04월 2주차 주간회의</option><option value='188' >기술지원본부 04월 1주차 주간회의</option><option value='187' >기술지원본부 03월 4주차 주간회의</option><option value='186' >기술지원본부 03월 3주차 주간회의</option><option value='185' >기술지원본부 03월 2주차 주간회의</option><option value='184' >기술지원본부 03월 1주차 주간회의</option><option value='183' >기술지원본부 02월 4주차 주간회의</option><option value='182' >기술지원본부 02월 3주차 주간회의</option><option value='181' >기술지원본부 02월 1주차 주간회의</option><option value='180' >기술지원본부 01월 4주차 주간회의</option><option value='179' >기술지원본부 01월 3주차 주간회의</option><option value='178' >기술지원본부 01월2주차 주간회의</option><option value='177' >기술지원본부 01월 1주차 주간회의</option><option value='176' >기술지원본부 12월 5주차 주간회의</option><option value='175' >기술지원본부 12월 4주차 주간회의</option><option value='174' >기술지원본부 12월 3주차 주간회의</option><option value='173' >기술지원본부 12월 2주차 주간회의</option><option value='172' >기술지원본부 12월 1주차 주간회의</option><option value='171' >기술지원본부 11월 4주차 주간회의</option><option value='170' >기술지원본부 11월 3주차 주간회의</option><option value='169' >기술지원본부 11월 2주차 주간회의</option><option value='168' >기술지원본부 11월 1주차 주간회의</option><option value='167' >기술지원본부 10월 5주차 주간회의</option><option value='166' >기술지원본부 10월 4주차 주간회의</option><option value='165' >기술지원본부 10월 3주차 주간회의</option><option value='164' >기술지원본부 10월 2주차 주간회의</option><option value='163' >기술지원본부 09월 4주차 주간회의</option><option value='162' >기술지원본부 09월 3주차 주간회의</option><option value='161' >기술지원본부 09월 2주차 주간회의</option><option value='160' >기술지원본부 09월 1주차 주간회의</option><option value='159' >기술지원본부 08월 4주차 주간회의</option><option value='158' >기술지원본부 08월 3주차 주간회의</option><option value='157' >기술지원본부 08월 2주차 주간회의</option><option value='156' >기술지원본부 08월 1주차 주간회의</option><option value='155' >기술지원본부 07월 5주차 주간회의</option><option value='154' >기술지원본부 07월 4주차 주간회의</option><option value='153' >기술지원본부 07월 3주차 주간회의</option><option value='152' >기술지원본부 07월 2주차 주간회의</option><option value='151' >기술지원본부 07월 1주차 주간회의</option><option value='150' >기술지원본부 06월 4주차 주간회의</option><option value='149' >기술지원본부 06월 3주차 주간회의</option><option value='148' >기술지원본부 06월 2주차 주간회의</option><option value='147' >기술지원본부 06월 1주차 주간회의</option><option value='146' >기술지원본부 05월 4주차 주간회의</option><option value='145' >기술지원본부 05월 3주차 주간회의</option><option value='144' >기술지원본부 05월 2주차 주간회의</option><option value='143' >기술지원본부 05월 1주차 주간회의</option><option value='140' >기술지원본부 04월 4주차 주간회의</option><option value='139' >기술지원본부 04월 3주차 주간회의</option><option value='138' >기술지원본부 04월 2주차 주간회의</option><option value='137' >기술지원본부 04월 2주차 주간회의</option><option value='136' >기술지원본부 03월 4주차 주간회의</option><option value='135' >기술지원본부 03월 x주차 주간회의</option><option value='134' >기술지원본부 03월 2주차 주간회의</option><option value='133' >기술지원본부 03월 1주차 주간회의</option><option value='132' >기술지원본부 02월 4주차 주간회의</option><option value='131' >기술지원본부 02월 3주차 주간회의</option><option value='130' >기술지원본부 02월 2주차 주간회의</option><option value='129' >기술지원본부 02월 1주차 주간회의</option><option value='128' >기술지원본부 01월 5주차 주간회의</option><option value='127' >기술지원본부 01월 4주차 주간회의</option><option value='126' >기술지원본부 01월 3주차 주간회의</option><option value='125' >기술지원본부 01월 2주차 주간회의</option><option value='124' >기술지원본부 01월 1주차 주간회의</option><option value='123' >기술지원본부 12월 4주차 주간회의</option><option value='122' >기술지원본부 12월 3주차 주간회의</option><option value='121' >기술지원본부 12월 2주차 주간회의</option><option value='120' >기술지원본부 12월 1주차 주간회의</option><option value='119' >기술지원본부 11월 4주차 주간회의</option><option value='118' >기술지원본부 11월 3주차 주간회의</option><option value='117' >기술지원본부 11월 2주차 주간회의</option><option value='116' >기술지원본부 11월 1주차 주간회의</option><option value='115' >기술지원본부 10월 5주차 주간회의</option><option value='114' >기술지원본부 10월 4주차 주간회의</option><option value='113' >기술지원본부 10월 3주차 주간회의</option><option value='112' >기술지원본부 10월 2주차 주간회의</option><option value='111' >기술지원본부 09월 4주차 주간회의</option><option value='110' >기술지원본부 09월 3주차 주간회의</option><option value='109' >기술지원본부 09월 1주차 주간회의</option><option value='108' >기술지원본부 08월 5주차 주간회의</option><option value='107' >기술지원본부 08월 4주차 주간회의</option><option value='106' >기술지원본부 08월 2주차 주간회의</option><option value='105' >기술지원본부 08월 1주차 주간회의</option><option value='104' >기술지원본부 07월 4주차 주간회의</option><option value='103' >기술지원본부 07월 3주차 주간회의</option><option value='102' >기술지원본부 07월 2주차 주간회의</option><option value='101' >기술지원본부 07월 1주차 주간회의</option><option value='100' >기술지원본부 06월 4주차 주간회의</option><option value='99' >기술지원본부 06월 3주차 주간회의</option><option value='98' >기술지원본부 06월 2주차 주간회의</option><option value='97' >기술지원본부 05월 5주차 주간회의</option><option value='96' >기술지원본부 05월 4주차 주간회의</option><option value='95' >기술지원본부 05월 3주차 주간회의</option><option value='94' >기술지원본부 05월 2주차 주간회의</option><option value='93' >기술지원본부 05월 1주차 주간회의</option><option value='92' >기술지원본부 04월 4주차 주간회의</option><option value='91' >기술지원본부 04월 3주차 주간회의</option><option value='90' >기술지원본부 04월 2주차 주간회의</option><option value='89' >기술지원본부 04월 1주차 주간회의</option><option value='88' >기술지원본부 03월 4주차 주간회의</option><option value='87' >기술지원본부 03월 3주차 주간회의</option><option value='86' >기술지원본부 03월 2주차 주간회의</option><option value='85' >기술지원본부 03월 1주차 주간회의</option><option value='84' >기술지원본부 02월 5주차 주간회의</option><option value='83' >기술지원본부 02월 4주차 주간회의</option><option value='82' >기술지원본부 02월 3주차 주간회의</option><option value='81' >기술지원본부 01월 5주차 주간회의</option><option value='80' >기술지원본부 01월 4주차 주간회의</option><option value='79' >기술지원본부 01월 3주차 주간회의</option><option value='78' >기술지원본부 01월 2주차 주간회의</option><option value='77' >기술지원본부 1월 1주차 주간회의</option><option value='76' >기술지원본부 12월 4주차 주간회의</option><option value='75' >기술지원본부 12월 3주차 주간회의</option><option value='74' >기술지원본부 12월 2주차 주간회의</option><option value='73' >기술지원본부 12월 1주차 주간회의</option><option value='72' >기술지원본부 11월 5주차 주간회의</option><option value='71' >기술지원본부 11월 4주차 주간회의</option><option value='70' >기술지원본부 11월 3주차 주간회의</option><option value='69' >기술지원본부 11월 2주차 주간회의</option><option value='68' >기술지원본부 11월 1주차 주간회의</option><option value='67' >기술지원본부 10월 4주차 주간회의</option><option value='66' >기술지원본부 10월 3주차 주간회의</option><option value='65' >기술지원본부 10월 2주차 주간회의</option><option value='64' >기술지원본부 10월 1주차 주간회의</option><option value='63' >기술지원본부 09월 3주차 주간회의</option><option value='62' >기술지원본부 09월 2주차 주간회의</option><option value='61' >기술지원본부 09월 1주차 주간회의</option><option value='60' >기술지원본부 08월 5주차 주간회의</option><option value='59' >기술지원본부 08월 4주차 주간회의</option><option value='58' >기술지원본부 08월 3주차 주간회의</option><option value='57' >기술지원본부 08월 2주차 주간회의</option><option value='56' >기술지원본부 08월 1주차 주간회의</option><option value='55' >기술지원본부 07월 4주차 주간회의</option><option value='54' >기술지원본부 07월 3주차 주간회의</option><option value='53' >기술지원본부 07월 2주차 주간회의</option><option value='52' >기술지원본부 07월 1주차 주간회의</option><option value='51' >기술지원본부 06월 4주차 주간회의</option><option value='50' >기술지원본부 06월 3주차 주간회의</option><option value='49' >기술지원본부 06월 2주차 주간회의</option><option value='47' >기술지원본부 06월 1주차 주간회의</option><option value='45' >기술지원본부 05월 5주차 주간회의</option><option value='44' >기술지원본부 05월 4주차 주간회의</option><option value='43' >기술지원본부 05월 3주차 주간회의</option><option value='42' >기술지원본부 05월 2주차 주간회의</option><option value='41' >기술지원본부 05월 1주차 주간회의</option><option value='40' >기술지원본부 04월 4주차 주간회의</option><option value='39' >기술지원본부 04월 3주차 주간회의</option><option value='38' >기술지원본부 04월 2주차 주간회의</option><option value='37' >기술지원본부 04월 1주차 주간회의</option><option value='36' >기술지원본부 3월 5주차 주간회의</option><option value='35' >기술지원본부 3월 4주차 주간회의</option><option value='34' >기술지원본부 2월 2주차 주간회의</option><option value='33' >기술지원본부 2월1차 주간회의</option><option value='32' >2018년 1월 2주차 기술지원부 회의</option><option value='31' >2018년 1월 1주차 기술지원부 회의</option><option value='29' >2017년 12월 3주차 기술지원부 회의</option><option value='28' >2017년 12월 2주차 기술지원부 회의</option><option value='27' >2017년 12월 1주차 기술지원부 회의</option><option value='26' >2017년 11월 5주차 기술지원부 회의</option><option value='25' >2017년 11월 4주차 기술지원부 회의</option><option value='24' >2017년 11월 3주차 기술지원부 회의</option><option value='23' >2017년 11월 2주차 기술지원부 회의</option><option value='22' >2017년 11월 1주차 기술지원부 회의</option><option value='21' >2017년 10월 4주차 기술지원부 회의</option><option value='20' >2017년 10월 3주차 기술지원부 회의</option><option value='19' >2017년 10월 2주차 기술지원부 회의</option><option value='18' >2017년 9월 4주차 기술지원부 회의</option><option value='17' >2017년 9월 3주차 기술지원부 회의</option><option value='16' >2017년9월2주차 기술지원부 회의</option><option value='15' >2017년 9월 1주차 기술지원부 회의</option><option value='14' >2017년8월5주차 기술지원부 회의</option><option value='13' >2017년 8월 4주차 기술지원부 회의 자료</option><option value='12' >2017년8월3주차 기술지원부 회의자료</option><option value='11' >2017년8월2주차 기술지원부 회의자료</option><option value='10' >2017년 8월 1주차 기술지원부 회의 자료</option><option value='9' >2017년 7월 4주차 기술지원부 회의자료</option><option value='8' >2017년7월 3주차 기술지원부 회의자료</option><option value='7' >2017년 7월 2주차 기술지원부 회의 자료</option><option value='6' >2017년 7월 1주차 기술지원부 회의 자료</option><option value='5' >2017년6월5주차 기술지원부 회의자료</option><option value='4' >2017년 6월 4주차 기술지원부 회의 자료</option><option value='3' >2017년 6월 3주차 기술지원부 회의 자료</option><option value='2' >2017년 6월 2주차 기술지원부 회의 자료</option><option value='1' >2017년 6월 1주차 기술지원부 회의 자료</option>			</select>
 		</td>
 	</tr>
@@ -460,7 +465,7 @@ div#btn a.btn:hover,active { border:1px solid #000; background:#333; color:#FFF;
         <tr>
                 <th>주 회차 *</th>
                 <td colspan="2">
-                        <select name="sweek" id="sweek" onChange="set_sTitle();" style="height:30px; border:1px solid #bbb">
+                        <select class="gw-b-1-solid-gray-400" name="sweek" id="sweek" onChange="set_sTitle();" style="height:30px">
                         <option value='1'>1번째주</option><option value='2'>2번째주</option><option value='3'>3번째주</option><option value='4'>4번째주</option><option value='5'>5번째주</option>                        </select>
                 </td>
         </tr>
@@ -471,7 +476,7 @@ div#btn a.btn:hover,active { border:1px solid #000; background:#333; color:#FFF;
 	<tr>
 		<th>회의 주관 *</th>
 		<td colspan="2">
-			<select name="stitle" style="height:30px; border:1px solid #bbb">
+			<select class="gw-b-1-solid-gray-400" name="stitle" style="height:30px">
 <option value='정민호 본부장'>정민호 본부장</option><option value='안시우 팀장'>안시우 팀장</option><option value='서은지 과장'>서은지 과장</option><option value='오성민 대리'>오성민 대리</option><option value='조현정 대리'>조현정 대리</option><option value='안윤서 주임'>안윤서 주임</option><option value='박유진 대리'>박유진 대리</option><option value='한동현 주임'>한동현 주임</option><option value='안하윤 프로'>안하윤 프로</option><option value='황민서 프로'>황민서 프로</option><option value='조도윤 주임'>조도윤 주임</option><option value='이동현 주임'>이동현 주임</option>			</select>
 		</td>
 	</tr>
@@ -532,7 +537,7 @@ function modify(){
 	</div>
 </div>
 	<div id="both"></div>
-<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div class="gw-bt-0-solid-gray-300 gw-m-0-auto" style="background:#FFF">
 <div style="height:5px"></div>
 <script language="JavaScript" type="text/JavaScript">
 <!--
@@ -549,24 +554,24 @@ function kcpbox(ref) {
 //-->
 </script>
 <div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
-<div style="text-align:left">
-	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200"  border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="12"></td></tr>
 	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
 	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
 	   <tr><td height="15"></td></tr>
 	</table>
 </div>
-<div style="text-align:left">
-	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="7"></td></tr>
 	   <tr><td width="1200px">
-		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+		<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 			<tr>
 				<td width="230" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
 				<td width="960" valign="top" align="center">
-					<table width="640" border="0" cellpadding="0" cellspacing="0">
-						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+					<table class="gw-w-640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td class="gw-c-a2a2a2" width="445" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
 						    </td>
 						    <td align="right">
 						</td></tr>

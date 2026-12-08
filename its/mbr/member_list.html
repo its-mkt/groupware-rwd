@@ -24,6 +24,11 @@ div.quick a.jisi:hover,active { color:#0076BD !important;}
 @import url('https://fonts.googleapis.com/css2?family=Digital-7&display=swap');
 
 </style>
+<!-- gwu:start --><link rel="stylesheet" href="../../css/gw-utils.css"><link rel="stylesheet" href="../../css/gw-layout.css"><!-- gwu:end -->
+<!-- rwdt:start -->
+<link rel="stylesheet" href="../../css/rwd-tables.css">
+<script src="../../css/rwd-tables.js"></script>
+<!-- rwdt:end -->
 <!-- rwd:start -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="../../css/rwd.css">
@@ -48,13 +53,13 @@ function calendarRede(today) {
 
 //-->
 </script>
-<div id="wrap" style="width:2180px;"><!-- 현재 1820px : 2023.02.08 -->
-	<div id="header" style="width:2180px">
+<div class="gw-w-2180" id="wrap"><!-- 현재 1820px : 2023.02.08 -->
+	<div class="gw-w-2180" id="header">
 		<div class="logo"><a href="../index.html"><img src="../../its2/img/common/img_logo.png" /></a></div>
 		<div class="quick">
 			<ul><li>
 					<a href="../huga_list.html" class="jisi"><b>휴가결재요청 (<font style="color:#FF0000;font-weight:bold;font-family:Verdana"><blink>0</blink></font>)</b></a></u> &nbsp; &nbsp; | &nbsp; &nbsp;
-					<a href="../../its2/work/jisi_list.html?itsid=user043" class="jisi">업무일지 지시사항 (<font style="color:#FF0000;font-weight:bold"><blink>0</blink></font>)</a>
+					<a href="../../its2/work/jisi_list.html?itsid=user043" class="jisi">업무일지 지시사항 (<font class="gw-c-danger gw-fw-bold"><blink>0</blink></font>)</a>
 		 <span>|</span> <a href="#" target="_blank">쇼핑몰 바로가기</a> <span>|</span> <a href="../ITS_memberview.html?ID=user043">회원정보변경</a> <span>|</span> <a href="#">로그아웃</a></div>
 			</li></ul>
 	</div>
@@ -140,16 +145,16 @@ a.under_dev { color:#aaa !important; }
 		<ul>
 			<li class="worker">
 				<dl id="pic_dl">
-					<dt id="picdt" style="background-color:#FFF;border:1px solid #DBDBDB;padding:9px 7px;"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img src="../../its2/img/member/user043.jpg" width="110px" title="수정" style="border:none"></a></dt>
+					<dt id="picdt" style="background-color:#FFF; border:1px solid #DBDBDB; padding:9px 7px"><a href="javascript:ChangeImage('/its/ProfileImage_Change.php?ID=user043');"><img class="gw-b-none" src="../../its2/img/member/user043.jpg" width="110px" title="수정"></a></dt>
 					<dd id="name_id">
 			            <a href="javascript:Box1000('/its/ITS_memberview.php?ID=user043');"> &nbsp;
 				정진우 </a> &nbsp; <span style="color:#0076bd;font-weight:bold;font-family:'Lato',sans-serif">08:45</span>
 					</dd>
 				</dl>
 			</li>
-			<li style="padding-bottom:20px;">
-				<dl style="border:1px solid #d8dcdd;">
-					<dt id="qmenu" style="background:#028a80;border-right:none;color:#fff;font-size:13px">퀵 메뉴 <a href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');" style="color:#b0c6cd"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
+			<li class="gw-pb-20">
+				<dl style="border:1px solid #d8dcdd">
+					<dt id="qmenu" style="background:#028a80; border-right:none; color:#fff; font-size:13px">퀵 메뉴 <a style="color:#b0c6cd" href="javascript:qmenuBox('/its/mbr/quickmenu_update.php');"><span style="font-size:11px;color:#FFFF00;font-weight:normal">[편집]</span></a></dt>
 						
 					<dd style="border-right:none"><a href="../todaywork_list.html">업무일지</a></dd>
 						
@@ -168,7 +173,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#df862e;color:#fff;font-size:13px">업무관리</dt>
+					<dt style="background:#df862e; color:#fff; font-size:13px">업무관리</dt>
                                         <dd><a href="../dissent_list.html" class="user019">소통합시다</a></dd>
 					<dd><a href="../todaywork_list.html">업무일지</a></dd>
 					<dd><a href="../newcrm/index.html">CRM</a></dd>
@@ -186,7 +191,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#278aca;color:#fff;font-size:13px">회 의</dt>
+					<dt style="background:#278aca; color:#fff; font-size:13px">회 의</dt>
 					<dd><a href="../monthly/index.html">월례회의</a></dd>
 					<dd><a href="../sales/index.html">영업본부 주간회의</a></dd>
 					<dd><a href="../tech/index.html">기술지원본부  주간회의</a></dd>
@@ -194,7 +199,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#bb4695;color:#fff;font-size:13px">일정관리</dt>
+					<dt style="background:#bb4695; color:#fff; font-size:13px">일정관리</dt>
 					<dd><a href="../car_reservation.html?month=2026-12&param=2">차량운행 스케쥴</a></dd>
 					<dd><a href="../../its2/car/cardrive_daily.html">차량운행일지</a></dd>
 					<dd><a href="../schedule.html">외부일정 및 휴가</a></dd>
@@ -210,7 +215,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
             <li>
                 <dl>
-                    <dt style="background:#32a56d;color:#fff;font-size:13px">게시판</dt>
+                    <dt style="background:#32a56d; color:#fff; font-size:13px">게시판</dt>
 					<dd><a href="../notice_list.html">사내공지</a></dd>
 					<dd><a href="../free_list.html">칭찬합시다</a></dd>
                     <dd><a href="../jean_list.html">제안/아이디어</a></dd>
@@ -219,7 +224,7 @@ a.under_dev { color:#aaa !important; }
             </li>
 			<li>
 				<dl>
-					<dt style="background:#837b3b;color:#fff;font-size:13px">직원정보</dt>
+					<dt style="background:#837b3b; color:#fff; font-size:13px">직원정보</dt>
 					<dd><a href="#">직원 비상 연락망</a></dd>
 					<dd><a href="../PCinfo.html">직원 PC 사양</a></dd>
 					<dd><a href="../../its2/work/sawoo_dues.html">사우회비관리</a></dd>
@@ -227,13 +232,13 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#0296b6;color:#fff;font-size:13px">고객사 서비스</dt>
+					<dt style="background:#0296b6; color:#fff; font-size:13px">고객사 서비스</dt>
 					<dd><a href="http://itketweb.cafe24.com/hi/login_post.php?id=hi&pw=hi" target="new">샘플병원003 소모품요청</a></dd>
 				</dl>
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#d56e08;color:#fff;font-size:13px">통계자료</dt>
+					<dt style="background:#d56e08; color:#fff; font-size:13px">통계자료</dt>
 					<dd><a href="../ad-insight/index.html">광고인사이트</a></dd>
 					<dd><a href="../../its2/quotation/quot_list2.html">ITKET견적문의 통계</a></dd>
 					<dd><a href="../naver/index.html">키워드광고 분석</a></dd>
@@ -242,7 +247,7 @@ a.under_dev { color:#aaa !important; }
 			</li>
 			<li>
 				<dl>
-					<dt style="background:#769204;color:#fff;font-size:13px">관리자메뉴</dt>
+					<dt style="background:#769204; color:#fff; font-size:13px">관리자메뉴</dt>
 					<dd><a href="../hi/bizCategory.html">샘플병원003 프린터관리</a></dd>
 					<dd><a href="member_list.html">직원정보관리</a></dd>
 				</dl>
@@ -335,10 +340,10 @@ a.btns:hover,active { border:1px solid #111; background-color:#222; color:#fff; 
 select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 -->
 </STYLE>
-<div id="contents1" style="width:2000px;float:left;margin-left:20px;padding:0 10px">
+<div class="gw-w-2000" id="contents1" style="float:left; margin-left:20px; padding:0 10px">
   <TABLE width="100%" border="0" cellpadding="0" cellspacing="0">
      <tr><td height="40"></td></tr>
-     <tr><td style="text-align:center; font-size:30px;padding-bottom:30px"><b><a href="member_list.html">직원정보 관리</a></b></td></tr>
+     <tr><td class="gw-text-center" style="font-size:30px; padding-bottom:30px"><b><a href="member_list.html">직원정보 관리</a></b></td></tr>
      <tr><td height="10"></td></tr>
      <tr><td height="10">
 		<table width="100%" border="0" cellpadding="0" cellspacing="0">
@@ -365,7 +370,7 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 					<option value="tea">기술지원팀</option>
 				</select>
 				&nbsp; &nbsp; &nbsp;
-				<span style="color:#0076bd">※ 노출순서는 1) 노출그룹  2) 노출순서 입니다.</span>
+				<span class="gw-c-link">※ 노출순서는 1) 노출그룹  2) 노출순서 입니다.</span>
 			</td>
 			<td width="20%" align="right">
 			</td>
@@ -403,10 +408,10 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 	<tbody>
 		<tr height="35" style="background-color:#fffde7">
 			<td align="center">1</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=3&ID=user033');" class="navigation">서민호 대표이사</a> ( user033 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=3&ID=user033');" class="navigation">서민호 대표이사</a> ( user033 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">대표이사</td>
-			<td align="center" style="text-align:right; padding-right:20px">대표이사</td>
+			<td class="gw-text-right gw-pr-20" align="center">대표이사</td>
 			<td align="center">대표이사			</td>
 			<td align="center">대표이사</td>
 			<td align="center" style="background-color:#fff3a4">대표이사</td>
@@ -421,17 +426,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; 			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">전사 경영총괄(경영위원회)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">전사 경영총괄(경영위원회)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user033');"><img src="../../its2/img/member/user033_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#fffde7">
 			<td align="center">2</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=99&ID=user031');" class="navigation">정하은 부사장</a> ( user031 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=99&ID=user031');" class="navigation">정하은 부사장</a> ( user031 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">경영지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">부사장</td>
+			<td class="gw-text-right gw-pr-20" align="center">부사장</td>
 			<td align="center">부사장			</td>
 			<td align="center">부사장</td>
 			<td align="center" style="background-color:#fff3a4">부사장</td>
@@ -446,17 +451,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; /,/,/,/,user033			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">전사 경영총괄, 경영지원본부(경영위원회)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">전사 경영총괄, 경영지원본부(경영위원회)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user031');"><img src="../../its2/img/member/user031_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#f4e1c0">
 			<td align="center">3</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=1&ID=user019');" class="navigation">강소영 본부장</a> ( user019 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=1&ID=user019');" class="navigation">강소영 본부장</a> ( user019 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">SM본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">SM본부</td>
+			<td class="gw-text-right gw-pr-20" align="center">SM본부</td>
 			<td align="center">상무			</td>
 			<td align="center">본부장</td>
 			<td align="center" style="background-color:#fff3a4">본부장</td>
@@ -471,17 +476,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; /,/,/,/,user033			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">사내그룹웨어운영,쇼핑몰운영지원,마케팅팀지원(경영위원회)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">사내그룹웨어운영,쇼핑몰운영지원,마케팅팀지원(경영위원회)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user019');"><img src="../../its2/img/member/user019_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#F2F2F2">
 			<td align="center">4</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=81&ID=user008');" class="navigation">윤도윤 팀장</a> ( user008 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=81&ID=user008');" class="navigation">윤도윤 팀장</a> ( user008 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">경영지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">경영지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">경영지원팀</td>
 			<td align="center">부장			</td>
 			<td align="center">팀장</td>
 			<td align="center" style="background-color:#fff3a4">팀장</td>
@@ -496,17 +501,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; /,/,/,user031,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">경영지원팀 총괄(회계,인사,급여,부가세,법인카드,총무)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">경영지원팀 총괄(회계,인사,급여,부가세,법인카드,총무)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user008');"><img src="../../its2/img/member/user008_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#F2F2F2">
 			<td align="center">5</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=130&ID=user028');" class="navigation">황하준 대리</a> ( user028 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=130&ID=user028');" class="navigation">황하준 대리</a> ( user028 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">경영지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">경영지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">경영지원팀</td>
 			<td align="center">대리			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">대리</td>
@@ -521,17 +526,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user008,/,user031,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">경영지원팀(경리.부가세신고,지출결의서,매출정리,오픈마켓정산)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">경영지원팀(경리.부가세신고,지출결의서,매출정리,오픈마켓정산)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user028');"><img src="../../its2/img/member/user028_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#F2F2F2">
 			<td align="center">6</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=147&ID=user006');" class="navigation">장민재 대리</a> ( user006 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=147&ID=user006');" class="navigation">장민재 대리</a> ( user006 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">경영지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">경영지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">경영지원팀</td>
 			<td align="center">대리			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">대리</td>
@@ -546,17 +551,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user008,/,user031,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">경영지원팀(경리.부가세신고,지출결의서,매출정리,오픈마켓정산)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">경영지원팀(경리.부가세신고,지출결의서,매출정리,오픈마켓정산)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user006');"><img src="../../its2/img/member/user006_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#F2F2F2">
 			<td align="center">7</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=153&ID=user007');" class="navigation">한성민 주임</a> ( user007 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=153&ID=user007');" class="navigation">한성민 주임</a> ( user007 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">경영지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">경영지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">경영지원팀</td>
 			<td align="center">주임			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">주임</td>
@@ -571,17 +576,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user008,/,user031,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">경영지원팀(경리.부가세신고,지출결의서,매출정리,오픈마켓정산)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">경영지원팀(경리.부가세신고,지출결의서,매출정리,오픈마켓정산)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user007');"><img src="../../its2/img/member/user007_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#F2F2F2">
 			<td align="center">8</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=33&ID=user009');" class="navigation">장윤서 차장</a> ( user009 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=33&ID=user009');" class="navigation">장윤서 차장</a> ( user009 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">경영지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">경영지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">경영지원팀</td>
 			<td align="center">차장			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">차장</td>
@@ -596,17 +601,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>Y</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user008,/,user031,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">경영지원팀(고객사 납품배송 및 관리)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">경영지원팀(고객사 납품배송 및 관리)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user009');"><img src="../../its2/img/member/user009_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#F2F2F2">
 			<td align="center">9</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=134&ID=user021');" class="navigation">임수빈 과장</a> ( user021 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=134&ID=user021');" class="navigation">임수빈 과장</a> ( user021 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">경영지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">경영지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">경영지원팀</td>
 			<td align="center">과장			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">과장</td>
@@ -621,17 +626,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>Y</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user008,/,user031,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">경영지원팀(법인차량관리,고객사 납품배송,용산구매제품픽업)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">경영지원팀(법인차량관리,고객사 납품배송,용산구매제품픽업)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user021');"><img src="../../its2/img/member/user021_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#fdf1db">
 			<td align="center">10</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=44&ID=user015');" class="navigation">신정은 본부장</a> ( user015 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=44&ID=user015');" class="navigation">신정은 본부장</a> ( user015 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">영업본부</td>
+			<td class="gw-text-right gw-pr-20" align="center">영업본부</td>
 			<td align="center">상무			</td>
 			<td align="center">본부장</td>
 			<td align="center" style="background-color:#fff3a4">본부장</td>
@@ -646,17 +651,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; /,/,/,/,user033			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">영업본부 총괄(경영위원회)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">영업본부 총괄(경영위원회)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user015');"><img src="../../its2/img/member/user015_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#fdf1db">
 			<td align="center">11</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=107&ID=user035');" class="navigation">안준서 이사</a> ( user035 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=107&ID=user035');" class="navigation">안준서 이사</a> ( user035 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">영업기획/기술영업</td>
+			<td class="gw-text-right gw-pr-20" align="center">영업기획/기술영업</td>
 			<td align="center">이사			</td>
 			<td align="center">이사</td>
 			<td align="center" style="background-color:#fff3a4">이사</td>
@@ -671,17 +676,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; /,/,user015,user031,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">기술영업지원, 영업대표 기술교육, 영업본부(경영위원회)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">기술영업지원, 영업대표 기술교육, 영업본부(경영위원회)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user035');"><img src="../../its2/img/member/user035_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#f0d5f8">
 			<td align="center">12</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=61&ID=user038');" class="navigation">황현정 팀장</a> ( user038 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=61&ID=user038');" class="navigation">황현정 팀장</a> ( user038 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">마케팅팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">마케팅팀</td>
 			<td align="center">과장			</td>
 			<td align="center">팀장</td>
 			<td align="center" style="background-color:#fff3a4">팀장</td>
@@ -696,17 +701,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; /,/,user015,user031,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">마케팅팀 총괄 (마케팅, 디자인)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">마케팅팀 총괄 (마케팅, 디자인)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user038');"><img src="../../its2/img/member/user038_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#f0d5f8">
 			<td align="center">13</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=105&ID=user025');" class="navigation">김지민 대리</a> ( user025 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=105&ID=user025');" class="navigation">김지민 대리</a> ( user025 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">마케팅팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">마케팅팀</td>
 			<td align="center">대리			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">대리</td>
@@ -721,17 +726,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user038,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">키워드 광고 관리, 디자인 업무 및 SNS 마케팅 관리
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">키워드 광고 관리, 디자인 업무 및 SNS 마케팅 관리
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user025');"><img src="../../its2/img/member/user025_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#f0d5f8">
 			<td align="center">14</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=151&ID=user043');" class="navigation">정진우 대리</a> ( user043 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=151&ID=user043');" class="navigation">정진우 대리</a> ( user043 )</td>
 			<td align="center">'26/10/01<br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">마케팅팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">마케팅팀</td>
 			<td align="center">대리			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">대리</td>
@@ -746,17 +751,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user038,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">UI/UX, 웹 퍼블리싱, 웹 개발
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">UI/UX, 웹 퍼블리싱, 웹 개발
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user043');"><img src="../../its2/img/member/user043_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#f0d5f8">
 			<td align="center">15</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=138&ID=user041');" class="navigation">김다은 주임</a> ( user041 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=138&ID=user041');" class="navigation">김다은 주임</a> ( user041 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">마케팅팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">마케팅팀</td>
 			<td align="center">주임			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">주임</td>
@@ -771,17 +776,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user038,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">웹디자인 및 프로모션 디자인
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">웹디자인 및 프로모션 디자인
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user041');"><img src="../../its2/img/member/user041_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#d1eaae">
 			<td align="center">16</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=15&ID=user011');" class="navigation">이지훈 팀장</a> ( user011 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=15&ID=user011');" class="navigation">이지훈 팀장</a> ( user011 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">영업지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">영업지원팀</td>
 			<td align="center">차장			</td>
 			<td align="center">팀장</td>
 			<td align="center" style="background-color:#fff3a4">팀장</td>
@@ -796,17 +801,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>Y</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; /,/,user015,user031,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">구매및발주(총판및시장매입)총괄/Vendor사(계약,자료보고)총괄/HP-PPFR총괄
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">구매및발주(총판및시장매입)총괄/Vendor사(계약,자료보고)총괄/HP-PPFR총괄
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user011');"><img src="../../its2/img/member/user011_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#d1eaae">
 			<td align="center">17</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=115&ID=user042');" class="navigation">이민준 대리</a> ( user042 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=115&ID=user042');" class="navigation">이민준 대리</a> ( user042 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">영업지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">영업지원팀</td>
 			<td align="center">대리			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">대리</td>
@@ -821,17 +826,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>Y</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user011,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">구매지원(매입등록,물품입고,창고이동,재고장)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">구매지원(매입등록,물품입고,창고이동,재고장)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user042');"><img src="../../its2/img/member/user042_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#d1eaae">
 			<td align="center">18</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=123&ID=user016');" class="navigation">황서윤 주임</a> ( user016 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=123&ID=user016');" class="navigation">황서윤 주임</a> ( user016 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">영업지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">영업지원팀</td>
 			<td align="center">주임			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">주임</td>
@@ -846,17 +851,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>Y</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user011,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">구매지원(매입등록,물품입고,창고이동,재고장)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">구매지원(매입등록,물품입고,창고이동,재고장)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user016');"><img src="../../its2/img/member/user016_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#b2daa2">
 			<td align="center">19</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=52&ID=user027');" class="navigation">김민재 팀장</a> ( user027 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=52&ID=user027');" class="navigation">김민재 팀장</a> ( user027 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">온라인사업팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">온라인사업팀</td>
 			<td align="center">부장			</td>
 			<td align="center">팀장</td>
 			<td align="center" style="background-color:#fff3a4">팀장</td>
@@ -871,17 +876,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; /,/,user015,user031,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">온라인사업팀 총괄(오픈마켓,온라인마켓,HP BASE제품),Poly,Lenovo 노트북
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">온라인사업팀 총괄(오픈마켓,온라인마켓,HP BASE제품),Poly,Lenovo 노트북
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user027');"><img src="../../its2/img/member/user027_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#b2daa2">
 			<td align="center">20</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=86&ID=user005');" class="navigation">강정은 차장</a> ( user005 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=86&ID=user005');" class="navigation">강정은 차장</a> ( user005 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">온라인사업팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">온라인사업팀</td>
 			<td align="center">차장			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">차장</td>
@@ -896,17 +901,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user027,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">온라인마켓 관리, BNB, BPC, 3DConnexion, surface
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">온라인마켓 관리, BNB, BPC, 3DConnexion, surface
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user005');"><img src="../../its2/img/member/user005_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#b2daa2">
 			<td align="center">21</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=80&ID=user044');" class="navigation">서태현 대리</a> ( user044 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=80&ID=user044');" class="navigation">서태현 대리</a> ( user044 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">온라인사업팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">온라인사업팀</td>
 			<td align="center">대리			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">대리</td>
@@ -921,17 +926,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user027,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">온라인마켓 관리, BNB, BPC, 3DConnexion, 모니터
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">온라인마켓 관리, BNB, BPC, 3DConnexion, 모니터
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user044');"><img src="../../its2/img/member/user044_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#b2daa2">
 			<td align="center">22</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=148&ID=user012');" class="navigation">한유진 대리</a> ( user012 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=148&ID=user012');" class="navigation">한유진 대리</a> ( user012 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">온라인사업팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">온라인사업팀</td>
 			<td align="center">대리			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">대리</td>
@@ -946,17 +951,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user027,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">온라인 마켓관리 및 온라인팀 지원
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">온라인 마켓관리 및 온라인팀 지원
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user012');"><img src="../../its2/img/member/user012_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#c5fcdf">
 			<td align="center">23</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=10&ID=user024');" class="navigation">장지유 팀장</a> ( user024 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=10&ID=user024');" class="navigation">장지유 팀장</a> ( user024 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">ISR팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">ISR팀</td>
 			<td align="center">차장			</td>
 			<td align="center">팀장</td>
 			<td align="center" style="background-color:#fff3a4">팀장</td>
@@ -971,17 +976,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; /,/,user015,user031,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">기존거래처 및 고객사 등급 분류관리 / 데스크탑, 모바일 워크스테이션 영업 및 키워드담당
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">기존거래처 및 고객사 등급 분류관리 / 데스크탑, 모바일 워크스테이션 영업 및 키워드담당
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user024');"><img src="../../its2/img/member/user024_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#c5fcdf">
 			<td align="center">24</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=106&ID=user017');" class="navigation">조상우 차장</a> ( user017 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=106&ID=user017');" class="navigation">조상우 차장</a> ( user017 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">ISR팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">ISR팀</td>
 			<td align="center">차장			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">차장</td>
@@ -996,17 +1001,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user024,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">HPE 서버, GPU서버, AI서버 (Advantech)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">HPE 서버, GPU서버, AI서버 (Advantech)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user017');"><img src="../../its2/img/member/user017_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#c5fcdf">
 			<td align="center">25</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=126&ID=user032');" class="navigation">강미영 과장</a> ( user032 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=126&ID=user032');" class="navigation">강미영 과장</a> ( user032 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">ISR팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">ISR팀</td>
 			<td align="center">과장			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">과장</td>
@@ -1021,17 +1026,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user024,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">기존 A고객사 영업및관리 / HPE,Lenovo 서버,GPU서버 관심 키워드 담당 (집중교육)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">기존 A고객사 영업및관리 / HPE,Lenovo 서버,GPU서버 관심 키워드 담당 (집중교육)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user032');"><img src="../../its2/img/member/user032_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#c5fcdf">
 			<td align="center">26</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=125&ID=user013');" class="navigation">박현우 대리</a> ( user013 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=125&ID=user013');" class="navigation">박현우 대리</a> ( user013 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">ISR팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">ISR팀</td>
 			<td align="center">대리			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">대리</td>
@@ -1046,17 +1051,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user024,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">기존 A고객사 영업및관리 / GstarCAD 영업 및 관리 / HPE, Dell 서버 관심 키워드 담당 (집중교육)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">기존 A고객사 영업및관리 / GstarCAD 영업 및 관리 / HPE, Dell 서버 관심 키워드 담당 (집중교육)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user013');"><img src="../../its2/img/member/user013_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#c5fcdf">
 			<td align="center">27</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=108&ID=user004');" class="navigation">오정훈 대리</a> ( user004 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=108&ID=user004');" class="navigation">오정훈 대리</a> ( user004 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">ISR팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">ISR팀</td>
 			<td align="center">대리			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">대리</td>
@@ -1071,17 +1076,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user024,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">고객사 영업및관리 / 데스크탑, 모바일워크스테이션(부), 내부서포트
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">고객사 영업및관리 / 데스크탑, 모바일워크스테이션(부), 내부서포트
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user004');"><img src="../../its2/img/member/user004_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#c5fcdf">
 			<td align="center">28</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=140&ID=user037');" class="navigation">조은영 주임</a> ( user037 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=140&ID=user037');" class="navigation">조은영 주임</a> ( user037 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">ISR팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">ISR팀</td>
 			<td align="center">주임			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">주임</td>
@@ -1096,17 +1101,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user024,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">고객사 영업및관리 / 내부 서포트
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">고객사 영업및관리 / 내부 서포트
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user037');"><img src="../../its2/img/member/user037_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#c5fcdf">
 			<td align="center">29</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=152&ID=user047');" class="navigation">윤서윤 주임</a> ( user047 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=152&ID=user047');" class="navigation">윤서윤 주임</a> ( user047 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">ISR팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">ISR팀</td>
 			<td align="center">주임			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">주임</td>
@@ -1121,17 +1126,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user024,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">내부 서포트
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">내부 서포트
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user047');"><img src="../../its2/img/member/user047_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#e4d2a4">
 			<td align="center">30</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=35&ID=user003');" class="navigation">강지원 팀장</a> ( user003 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=35&ID=user003');" class="navigation">강지원 팀장</a> ( user003 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">DataScience팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">DataScience팀</td>
 			<td align="center">부장			</td>
 			<td align="center">팀장</td>
 			<td align="center" style="background-color:#fff3a4">팀장</td>
@@ -1146,17 +1151,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; /,/,user015,user031,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">GPU서버, AI서버 (HPE, ASUS, Gigabyte)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">GPU서버, AI서버 (HPE, ASUS, Gigabyte)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user003');"><img src="../../its2/img/member/user003_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#e4d2a4">
 			<td align="center">31</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=6&ID=user010');" class="navigation">서예은 부장</a> ( user010 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=6&ID=user010');" class="navigation">서예은 부장</a> ( user010 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">DataScience팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">DataScience팀</td>
 			<td align="center">부장			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">부장</td>
@@ -1171,17 +1176,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user003,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">기존거래업체관리 / NAS(Synology,QNAP,Seagate Storage) 키워드담당
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">기존거래업체관리 / NAS(Synology,QNAP,Seagate Storage) 키워드담당
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user010');"><img src="../../its2/img/member/user010_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#e4d2a4">
 			<td align="center">32</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=4&ID=user018');" class="navigation">윤준서 부장</a> ( user018 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=4&ID=user018');" class="navigation">윤준서 부장</a> ( user018 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">DataScience팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">DataScience팀</td>
 			<td align="center">부장			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">부장</td>
@@ -1196,17 +1201,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user003,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">Dell, 이중화솔루션, UPS, 전자칠판, 사이니지, HP POLY (화상회의)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">Dell, 이중화솔루션, UPS, 전자칠판, 사이니지, HP POLY (화상회의)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user018');"><img src="../../its2/img/member/user018_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#e4d2a4">
 			<td align="center">33</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=21&ID=user002');" class="navigation">권은영 차장</a> ( user002 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=21&ID=user002');" class="navigation">권은영 차장</a> ( user002 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">영업본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">DataScience팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">DataScience팀</td>
 			<td align="center">차장			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">차장</td>
@@ -1221,17 +1226,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user003,/,user015,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">GPU서버, AI서버 (SuperMicro, Mitac(구. TYAN))
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">GPU서버, AI서버 (SuperMicro, Mitac(구. TYAN))
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user002');"><img src="../../its2/img/member/user002_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#fffde7">
 			<td align="center">34</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=142&ID=user029');" class="navigation">박준호 대표이사</a> ( user029 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=142&ID=user029');" class="navigation">박준호 대표이사</a> ( user029 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">온코어</td>
-			<td align="center" style="text-align:right; padding-right:20px">온코어</td>
+			<td class="gw-text-right gw-pr-20" align="center">온코어</td>
 			<td align="center">대표이사			</td>
 			<td align="center">대표이사</td>
 			<td align="center" style="background-color:#fff3a4">대표이사</td>
@@ -1246,17 +1251,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; /,/,/,/,user033			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">온코어 대표, 온코어총괄(경영위원회)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">온코어 대표, 온코어총괄(경영위원회)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user029');"><img src="../../its2/img/member/user029_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#fffde7">
 			<td align="center">35</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=145&ID=user034');" class="navigation">오유진 이사</a> ( user034 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=145&ID=user034');" class="navigation">오유진 이사</a> ( user034 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">온코어</td>
-			<td align="center" style="text-align:right; padding-right:20px">온코어</td>
+			<td class="gw-text-right gw-pr-20" align="center">온코어</td>
 			<td align="center">이사			</td>
 			<td align="center">이사</td>
 			<td align="center" style="background-color:#fff3a4">이사</td>
@@ -1271,17 +1276,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; 			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">온코어 조달영업총괄(경영위원회)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">온코어 조달영업총괄(경영위원회)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user034');"><img src="../../its2/img/member/user034_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#b6e9ff">
 			<td align="center">36</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=146&ID=user045');" class="navigation">정민호 본부장</a> ( user045 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=146&ID=user045');" class="navigation">정민호 본부장</a> ( user045 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">기술지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">기술지원본부</td>
+			<td class="gw-text-right gw-pr-20" align="center">기술지원본부</td>
 			<td align="center">상무			</td>
 			<td align="center">본부장</td>
 			<td align="center" style="background-color:#fff3a4">본부장</td>
@@ -1296,17 +1301,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; /,/,/,/,user033			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">기술지원본부 총괄(경영위원회)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">기술지원본부 총괄(경영위원회)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user045');"><img src="../../its2/img/member/user045_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#b6e9ff">
 			<td align="center">37</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=136&ID=user030');" class="navigation">안시우 팀장</a> ( user030 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=136&ID=user030');" class="navigation">안시우 팀장</a> ( user030 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">기술지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">기술지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">기술지원팀</td>
 			<td align="center">부장			</td>
 			<td align="center">팀장</td>
 			<td align="center" style="background-color:#fff3a4">팀장</td>
@@ -1321,17 +1326,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; /,/,user045,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">기술지원팀 총괄 (서버,네트워크,유지보수)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">기술지원팀 총괄 (서버,네트워크,유지보수)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user030');"><img src="../../its2/img/member/user030_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#b6e9ff">
 			<td align="center">38</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=79&ID=user022');" class="navigation">서은지 과장</a> ( user022 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=79&ID=user022');" class="navigation">서은지 과장</a> ( user022 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">기술지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">기술지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">기술지원팀</td>
 			<td align="center">과장			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">과장</td>
@@ -1346,17 +1351,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user030,/,user045,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">GPU 서버(정) 및 기술지원+유지보수(서버,워크스테이션,PC,노트북외)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">GPU 서버(정) 및 기술지원+유지보수(서버,워크스테이션,PC,노트북외)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user022');"><img src="../../its2/img/member/user022_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#b6e9ff">
 			<td align="center">39</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=84&ID=user001');" class="navigation">오성민 대리</a> ( user001 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=84&ID=user001');" class="navigation">오성민 대리</a> ( user001 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">기술지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">기술지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">기술지원팀</td>
 			<td align="center">대리			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">대리</td>
@@ -1371,17 +1376,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user030,/,user045,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">UPS(정),유지보수 및 기술지원(서버,워크스테이션,PC,노트북외)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">UPS(정),유지보수 및 기술지원(서버,워크스테이션,PC,노트북외)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user001');"><img src="../../its2/img/member/user001_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#b6e9ff">
 			<td align="center">40</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=85&ID=user023');" class="navigation">조현정 대리</a> ( user023 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=85&ID=user023');" class="navigation">조현정 대리</a> ( user023 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">기술지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">기술지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">기술지원팀</td>
 			<td align="center">대리			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">대리</td>
@@ -1396,17 +1401,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user030,/,user045,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">기술지원+유지보수(서버,워크스테이션,PC,노트북외)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">기술지원+유지보수(서버,워크스테이션,PC,노트북외)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user023');"><img src="../../its2/img/member/user023_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#b6e9ff">
 			<td align="center">41</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=150&ID=user026');" class="navigation">안윤서 주임</a> ( user026 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=150&ID=user026');" class="navigation">안윤서 주임</a> ( user026 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">기술지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">기술지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">기술지원팀</td>
 			<td align="center">주임			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">주임</td>
@@ -1421,17 +1426,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user030,/,user045,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">기술지원+유지보수(서버,워크스테이션,PC,노트북외)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">기술지원+유지보수(서버,워크스테이션,PC,노트북외)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user026');"><img src="../../its2/img/member/user026_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#b6e9ff">
 			<td align="center">42</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=103&ID=user036');" class="navigation">박유진 대리</a> ( user036 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=103&ID=user036');" class="navigation">박유진 대리</a> ( user036 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">기술지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">기술지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">기술지원팀</td>
 			<td align="center">대리			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">대리</td>
@@ -1446,17 +1451,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user030,/,user045,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">더미 텍스트입니다. 실제 내용 대신 표시되는 샘플 문장입니다. 화면 구성 확인용 예시 데이터입니
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user036');"><img src="../../its2/img/member/user036_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#b6e9ff">
 			<td align="center">43</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=139&ID=user020');" class="navigation">한동현 주임</a> ( user020 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=139&ID=user020');" class="navigation">한동현 주임</a> ( user020 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">기술지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">기술지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">기술지원팀</td>
 			<td align="center">주임			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">주임</td>
@@ -1471,17 +1476,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user030,/,user045,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">GPU 서버 및 기술지원+유지보수(서버,워크스테이션,PC,노트북외)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">GPU 서버 및 기술지원+유지보수(서버,워크스테이션,PC,노트북외)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user020');"><img src="../../its2/img/member/user020_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#b6e9ff">
 			<td align="center">44</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=143&ID=user046');" class="navigation">안하윤 프로</a> ( user046 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=143&ID=user046');" class="navigation">안하윤 프로</a> ( user046 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">기술지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">기술지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">기술지원팀</td>
 			<td align="center">프로			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">프로</td>
@@ -1496,17 +1501,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user030,/,user045,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">기술지원+유지보수(서버,워크스테이션,PC,노트북외)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">기술지원+유지보수(서버,워크스테이션,PC,노트북외)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user046');"><img src="../../its2/img/member/user046_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#b6e9ff">
 			<td align="center">45</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=154&ID=user014');" class="navigation">황민서 프로</a> ( user014 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=154&ID=user014');" class="navigation">황민서 프로</a> ( user014 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">기술지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">기술지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">기술지원팀</td>
 			<td align="center">프로			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">프로</td>
@@ -1521,17 +1526,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>I</b></td>
 			<td align="left"> &nbsp; user030,/,user045,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">기술지원+유지보수(서버,워크스테이션,PC,노트북외)
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">기술지원+유지보수(서버,워크스테이션,PC,노트북외)
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user014');"><img src="../../its2/img/member/user014_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#b6e9ff">
 			<td align="center">46</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=119&ID=user039');" class="navigation">조도윤 주임</a> ( user039 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=119&ID=user039');" class="navigation">조도윤 주임</a> ( user039 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">기술지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">기술지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">기술지원팀</td>
 			<td align="center">주임			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">주임</td>
@@ -1546,17 +1551,17 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>O</b></td>
 			<td align="left"> &nbsp; user030,/,user045,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">아이마켓코리아 파견근무(OA부분) _정
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">아이마켓코리아 파견근무(OA부분) _정
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user039');"><img src="../../its2/img/member/user039_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
 	<tbody>
 		<tr height="35" style="background-color:#b6e9ff">
 			<td align="center">47</td>
-			<td style="text-align:left;padding-left:10px"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=135&ID=user040');" class="navigation">이동현 주임</a> ( user040 )</td>
+			<td class="gw-text-left gw-pl-10"><a href="javascript:Box1000('/its/ITS_memberview.php?UID=135&ID=user040');" class="navigation">이동현 주임</a> ( user040 )</td>
 			<td align="center"> - <br><font color="#aaa"></font></td>
 			<td align="center">기술지원본부</td>
-			<td align="center" style="text-align:right; padding-right:20px">기술지원팀</td>
+			<td class="gw-text-right gw-pr-20" align="center">기술지원팀</td>
 			<td align="center">주임			</td>
 			<td align="center">팀원</td>
 			<td align="center" style="background-color:#fff3a4">주임</td>
@@ -1571,7 +1576,7 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 			<td align="center"><b>N</b></td>
 			<td align="center"><b>O</b></td>
 			<td align="left"> &nbsp; user030,/,user045,/,/			</td>
-			<td style="text-align:left;padding-left:5px;font-size:11px;color:#027dbc;work-break: break-all">아이마켓코리아 파견근무(OA부분) _부
+			<td style="work-break: break-all; text-align:left; padding-left:5px; font-size:11px; color:#027dbc">아이마켓코리아 파견근무(OA부분) _부
 			</td>
 			<td align="center" style="background-color:#FFFFFF"><a href="javascript:small_Box1('../StampImage_Change.php?ID=user040');"><img src="../../its2/img/member/user040_stamp.jpg" border="0" width="50px" height="50px"></a></td>
 		</tr>
@@ -1582,7 +1587,7 @@ select.selbox { padding:5px; border:1px solid #bbb; font-size:12px; }
 </div>
 </FORM>
 	<div id="both"></div>
-<div style="background:#FFF; border-top:0px solid #CCC;margin:0 auto">
+<div class="gw-bt-0-solid-gray-300 gw-m-0-auto" style="background:#FFF">
 <div style="height:5px"></div>
 <script language="JavaScript" type="text/JavaScript">
 <!--
@@ -1599,24 +1604,24 @@ function kcpbox(ref) {
 //-->
 </script>
 <div style="width:100%"><table width="100%" height="1" cellpadding="0" cellspacing="0"><tr><td width="100%" height="1" bgcolor="#E4E4E4"></tr></table></div>
-<div style="text-align:left">
-	<table width="1200"  border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200"  border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="12"></td></tr>
 	   <tr><td align="center"><img src="../image/bottom_payment.gif" border="0"><a href="javascript:kcpbox('kcp_desc.php')"><img src="../image/kcp_image.gif" border="0"></a><a href="javascript:escrobox('escro_desc.php')"><img src="../image/bottom_img_21.gif" border="0"></a></td></tr>
 	   <tr><td align="center"><img src="../image/service_card.gif" border="0"></td></tr>
 	   <tr><td height="15"></td></tr>
 	</table>
 </div>
-<div style="text-align:left">
-	<table width="1200" border="0" cellpadding="0" cellspacing="0">
+<div class="gw-text-left">
+	<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 	   <tr><td height="7"></td></tr>
 	   <tr><td width="1200px">
-		<table width="1200px" border="0" cellpadding="0" cellspacing="0">
+		<table class="gw-w-1200" border="0" cellpadding="0" cellspacing="0">
 			<tr>
 				<td width="230" align="center"><a href="http://www.itket.com"><img src="../image/itket_botlogo.gif" border="0"></a></td>
 				<td width="960" valign="top" align="center">
-					<table width="640" border="0" cellpadding="0" cellspacing="0">
-						<tr><td width="445" style="color:#A2A2A2" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
+					<table class="gw-w-640" border="0" cellpadding="0" cellspacing="0">
+						<tr><td class="gw-c-a2a2a2" width="445" align="left"><a href="#" class="company"><img src="../image/bottom_company.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_use.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_person.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;<a href="#" class="company"><img src="../image/bottom_customer.gif" border="0" align="absmiddle"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="wizhtml.html?html=company&page=loc" target="new"><img src="../image/bottom_location.gif" border="0" align="absmiddle"></a>
 						    </td>
 						    <td align="right">
 						</td></tr>
