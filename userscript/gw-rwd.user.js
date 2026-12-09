@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         그룹웨어 새 화면 (반응형)
 // @namespace    https://its.itket.com/groupware-rwd/
-// @version      2026.12.09.2
+// @version      2026.12.09.3
 // @description  사내 그룹웨어(itketweb.cafe24.com)를 휴대폰에 맞는 새 화면으로 보여 줍니다. 내 브라우저에서만 바뀌고 서버·다른 직원 화면은 그대로입니다.
 // @match        https://itketweb.cafe24.com/*
 // @match        http://itketweb.cafe24.com/*
@@ -26,7 +26,7 @@
   if (window.__gwRwdUserscript) return;
   window.__gwRwdUserscript = true;
 
-  var V = '2026120901';
+  var V = '2026120902';
   var BASE = 'https://its.itket.com/groupware-rwd/css/';
 
   function el(tag, attrs) {

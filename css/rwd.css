@@ -26,6 +26,16 @@
   --m-fs-figure: 20px;   /* 요약 숫자 */
 }
 
+/* 본문 기본 표: 원래 고정 폭(default.css 1150px·1149px) 대신 본문 폭을 꽉 채운다 (사용자 지시 2026-12-09, 모든 구간) */
+table#main_tbl {
+    width: 100%;
+}
+table#bbs_tbl {
+    width: 100%;
+    background: #CCC;
+    margin: 0 1px 20px;
+}
+
 /* 휴대폰 글꼴: 원본 리셋(default.css)이 모든 요소에 맑은 고딕을 직접 걸어 휴대폰에서 아무 글꼴로 바뀌므로,
    같은 요소 단위 우선순위로 기기 글꼴 목록을 건다. 페이지가 클래스·id 로 따로 정한 글꼴(Lato 등)은 그대로 */
 @media (max-width: 768px) {
@@ -111,13 +121,19 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
   div#contents2 img:not(table img):not([height]), div#contents_900 img:not(table img):not([height]) { height: auto; }
 }
 
+/* 본문 목록 표: 이름표 list-tbl 을 붙인 표만 본문 폭을 꽉 채운다 (2026-12-09)
+   #contents table 전체에 걸면 버튼 묶음 표·표 안 달력까지 늘어나므로 이름표로만 고른다.
+   상한(max-width) 없이 본문 폭을 따른다 (사용자 결정 2026-12-09). 새 목록 화면은 <table class="list-tbl"> 만 붙이면 된다. */
+@media (min-width: 1025px) {
+  div#contents table.list-tbl, div#contents1 table.list-tbl, div#contents2 table.list-tbl,
+  div#contents_900 table.list-tbl, .rwd-main table.list-tbl { width: 100% !important; }
+  /* 업무일지 읽기 상자(원래 1250·1258·1060px + 좌우 margin 20px): 본문 폭 꽉 채움, 좌우 마진은 #contents 여백으로 대신 */
+  div#todaywork_read_wrap { width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; box-sizing: border-box; }
+}
+
 /* ---------- 노트북 (1025 ~ 1280px) ---------- */
 @media (min-width: 1025px) and (max-width: 1280px) {
-  div#wrap div#side { width: 124px !important; }
-  div#wrap div#side ul li dl dt { font-size: 13px; }
-  div#wrap div#side ul li dl dd { font-size: 12px; padding: 7px 5px !important; }
-  div#wrap div#side ul li.worker img { max-width: 100%; height: auto; }
-  div#wrap div#side ul li.worker dl dt { box-sizing: border-box; }
+  /* 왼쪽 메뉴(#side)는 원래 크기(140px·글자 크기) 그대로 둔다 (사용자 결정 2026-12-09) */
   /* 시즌 장식이 로고·상단 링크와 겹치지 않게 */
   .gw-santa, div#header [class^="gws-"] { display: none !important; }
 }
@@ -193,7 +209,7 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     margin: 0;
     padding: 0 14px 0 12px;
     border: 0;
-    border-radius: 20px;
+    border-radius: 0;
     background: #fdec31;
     box-shadow: 0 1px 3px rgba(0,0,0,.18);
     color: #222;
@@ -970,11 +986,11 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
   table.rwd-rows > * > tr > td:not(:first-child) { flex-shrink: 0; }
 }
 
-/* 서랍 메뉴(#side) 다듬기: 폭 min(320px,85vw), 40px 줄(2026-12-09 44→40), 왼쪽 정렬, 프로필 한 줄, 블록 간격 8px */
+/* 서랍 메뉴(#side) 다듬기: 폭 min(280px,78vw)(2026-12-09 320→280, 글자 14px에 맞춤), 40px 줄(2026-12-09 44→40), 왼쪽 정렬, 프로필 한 줄, 블록 간격 8px */
 @media (max-width: 1024px) {
   div#side {
-    width: min(320px, 85vw) !important;
-    max-width: 85vw;
+    width: min(280px, 78vw) !important;
+    max-width: 78vw;
     padding: 0 0 calc(16px + env(safe-area-inset-bottom)) !important;
     background: #f4f6f9 !important;
   }
@@ -1025,7 +1041,7 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     box-sizing: border-box;
   }
   div#side ul li dl:not(#pic_dl) > dd > a.rwd-current { font-weight: 700 !important; }
-  /* 프로필: 둥근 사진 48px + 이름 · 출근 시간 배지 한 줄 (2026-12-09 사용자 요청: 사진이 작은 네모, 이름과 시간이 어긋나 두 줄로 보이던 것) */
+  /* 프로필: 사진 48px(직각) + 이름 · 출근 시간 배지 한 줄 (2026-12-09 사용자 요청: 사진이 작은 네모, 이름과 시간이 어긋나 두 줄로 보이던 것) */
   div#side dl#pic_dl {
     display: grid !important;
     grid-template-columns: 48px minmax(0, 1fr);
@@ -1038,7 +1054,7 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     height: 48px;
     padding: 0 !important;
     border: 0 !important;
-    border-radius: 50%;
+    border-radius: 0;
     overflow: hidden;
     background: #e9ecf0 !important;
     box-shadow: 0 0 0 1px rgba(0, 0, 0, .06);
@@ -1072,7 +1088,7 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     align-items: center;
     gap: 4px;
     padding: 3px 8px;
-    border-radius: 999px;
+    border-radius: 0;
     background: #e8f2fa;
     color: #0076bd !important;
     font-size: 13px !important;
@@ -1309,7 +1325,7 @@ div#todaywork_list_tbl[style*="padding-top"] { padding-top: 0 !important; }
 /* ===== 외부일정 및 휴가 월 달력 (its/schedule.php, table#schedule_tb → rwd.js schedAgenda) =====
    휴대폰(≤768): 7칸 격자를 날짜별 세로 목록으로. 날짜 머리(12/1 화 + 추가) 아래 [종류 아이콘] 이름 …… 시간 한 줄씩.
    일정 없는 날은 머리만 얇게, 빈 칸(1일 앞·말일 뒤)은 숨김. 원래 격자는 >768 에서 그대로 */
-.rwd-sched-wd { display: none; }
+.rwd-sched-wd, .rwd-sched-cal { display: none; }
 @media (max-width: 768px) {
   /* 제목·월 이동 줄 */
   html.rwd a.sche_title { font-size: var(--m-fs-heading, 18px) !important; }
@@ -1332,7 +1348,7 @@ div#todaywork_list_tbl[style*="padding-top"] { padding-top: 0 !important; }
     padding: 0 !important;
     background: #fff !important;
     border: 1px solid #e3e6eb;
-    border-radius: 6px;
+    border-radius: 0;
     overflow: hidden;
   }
   table#schedule_tb.rwd-sched td.rwd-sched-day > table,
@@ -1387,6 +1403,70 @@ div#todaywork_list_tbl[style*="padding-top"] { padding-top: 0 !important; }
     color: #aaa;
   }
   table#schedule_tb.rwd-sched td.rwd-sched-empty td.rwd-sched-h > img[src*="add_sched"] { order: 2; }
+
+  /* 작은 월 달력 (rwd.js schedCal): 날짜를 누르면 그날만 보기, [전체 목록] 은 모든 날짜 */
+  .rwd-sched-cal { display: block; margin: 0 0 10px; }
+  .rwd-sched-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+    padding: 4px;
+    background: #eef1f5;
+  }
+  .rwd-sched-gwd { padding: 4px 0; text-align: center; font-size: var(--m-fs-caption, 12px); font-weight: 600; color: #666; }
+  .rwd-sched-gwd.rwd-sched-sun, .rwd-sched-gday.rwd-sched-sun b { color: #dd2211; }
+  .rwd-sched-gwd.rwd-sched-sat, .rwd-sched-gday.rwd-sched-sat b { color: #3322dd; }
+  .rwd-sched-gday {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 46px;
+    padding: 4px 0;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: #fff;
+    font: inherit;
+    color: #222;
+    cursor: pointer;
+  }
+  .rwd-sched-gday b { font-size: var(--m-fs-body, 14px); font-weight: 600; line-height: 1; }
+  /* 일정 수: 숫자 배지, 없는 날은 빈 자리 유지 */
+  .rwd-sched-gday::after { content: ''; height: 15px; }
+  .rwd-sched-gday[data-count]::after {
+    content: attr(data-count);
+    min-width: 15px;
+    padding: 0 3px;
+    box-sizing: border-box;
+    background: #0076bd;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 15px;
+    text-align: center;
+  }
+  .rwd-sched-gday.rwd-sched-today { border-color: #6f3c00; }
+  .rwd-sched-gday[aria-pressed="true"] { background: #6f3c00; border-color: #6f3c00; }
+  .rwd-sched-gday[aria-pressed="true"] b { color: #fff !important; }
+  .rwd-sched-gday[aria-pressed="true"][data-count]::after { background: #fff; color: #6f3c00; }
+  .rwd-sched-gday:focus-visible, .rwd-sched-all:focus-visible { outline: 2px solid #0076bd; outline-offset: 1px; }
+  .rwd-sched-all {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 4px;
+    border: 1px solid #d5d9df;
+    border-radius: 0;
+    background: #fff;
+    font: inherit;
+    font-size: var(--m-fs-body, 14px);
+    color: #333;
+    cursor: pointer;
+  }
+  .rwd-sched-all[aria-pressed="true"] { background: #333; border-color: #333; color: #fff; }
+  /* 한 날만 보기: 고른 날 말고는 숨김 */
+  table#schedule_tb.rwd-sched.rwd-sched-one > tbody > tr > td.rwd-sched-day:not(.rwd-sched-on) { display: none !important; }
 
   /* 일정 한 줄: [아이콘] 이름 外 …… 09:00~18:00 */
   table#schedule_tb.rwd-sched td.rwd-sched-ev {
@@ -1531,7 +1611,7 @@ td.page-banner, th.page-banner { padding-left: 0 !important; padding-right: 0 !i
   }
 }
 @media (max-width: 768px) {
-  html.rwd .rwd-filter { padding: 12px !important; border: 1px solid #e3e3e3; border-radius: 8px; background: #fafafa; margin: 0 0 12px !important; width: auto !important; box-sizing: border-box; }
+  html.rwd .rwd-filter { padding: 12px !important; border: 1px solid #e3e3e3; border-radius: 0; background: #fafafa; margin: 0 0 12px !important; width: auto !important; box-sizing: border-box; }
   /* "기간 :" 같은 이름표는 입력칸 위 한 줄 */
   html.rwd .rwd-filter > .rwd-flabel { flex: 0 0 100%; font-size: var(--m-fs-label, 13px) !important; font-weight: 600; color: #555; line-height: 1.2; }
   /* 입력칸: 두 개씩 한 줄 */
@@ -1546,11 +1626,11 @@ td.page-banner, th.page-banner { padding-left: 0 !important; padding-right: 0 !i
   html.rwd .rwd-frange > .rwd-fsep { flex: none; }
   html.rwd .rwd-frange > select { padding: 0 4px 0 8px !important; } /* 360px 에서 "2026년 12월" 이 잘리지 않게 */
   html.rwd .rwd-filter :is(select, input[type="text"], input[type="search"], input[type="date"], input[type="month"], input[type="number"], input[type="tel"], input[type="email"], input:not([type])) {
-    padding: 0 10px !important; border: 1px solid #c8c8c8 !important; border-radius: 6px; background-color: #fff;
+    padding: 0 10px !important; border: 1px solid #c8c8c8 !important; border-radius: 0; background-color: #fff;
   }
   /* 버튼: 맨 아래로 모아 남은 자리를 나눠 채움 (조회·초기화가 한 줄에 같은 폭) */
   html.rwd .rwd-filter > :is(button, input[type="submit"], input[type="button"], input[type="reset"]) {
-    flex: 1 1 0; order: 10; min-width: 72px; padding: 0 12px !important; border-radius: 6px; font-size: var(--m-fs-body, 14px) !important; white-space: nowrap; cursor: pointer;
+    flex: 1 1 0; order: 10; min-width: 72px; padding: 0 12px !important; border-radius: 0; font-size: var(--m-fs-body, 14px) !important; white-space: nowrap; cursor: pointer;
   }
   /* 첫 버튼(대개 조회·검색)은 눈에 띄게 */
   html.rwd .rwd-filter > .rwd-fprimary { background: #333 !important; color: #fff !important; border: 1px solid #333 !important; }
@@ -1558,7 +1638,7 @@ td.page-banner, th.page-banner { padding-left: 0 !important; padding-right: 0 !i
   /* 체크박스·라디오 + 이름표: 누르기 쉬운 칩, 내용 폭만큼 */
   html.rwd .rwd-filter > .rwd-fchk {
     display: inline-flex; align-items: center; gap: 2px; flex: none; min-height: 40px; padding: 0 10px 0 6px;
-    border: 1px solid #d5d5d5; border-radius: 20px; background: #fff; font-size: var(--m-fs-body, 14px) !important; cursor: pointer;
+    border: 1px solid #d5d5d5; border-radius: 0; background: #fff; font-size: var(--m-fs-body, 14px) !important; cursor: pointer;
   }
   html.rwd .rwd-filter > .rwd-fchk:has(:checked) { border-color: #333; background: #f0f0f0; font-weight: 600; }
   html.rwd .rwd-filter > .rwd-fchk input { margin: 0 4px 0 0 !important; }
@@ -1566,4 +1646,178 @@ td.page-banner, th.page-banner { padding-left: 0 !important; padding-right: 0 !i
 }
 @media (max-width: 1024px) {
   html.rwd .rwd-fchk { display: inline-flex; align-items: center; white-space: nowrap; }
+}
+
+/* 메인 주간일정·회의실 예약: 휴대폰에서 월~금 탭으로 한 요일씩 (rwd.js r2, 사용자 요청 2026-12-09)
+   탭 아래 숫자는 그날 일정 수, 오늘은 점으로 표시. PC·태블릿은 탭을 숨기고 5칸 그대로 */
+.rwd-day-tabs { display: none; }
+@media (max-width: 768px) {
+  .rwd-day-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0 0 8px;
+    padding: 4px;
+    background: #eef1f5;
+    border-radius: 0;
+  }
+  .rwd-day-tabs > button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    min-height: 52px;
+    margin: 0;
+    padding: 4px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #555;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .rwd-day-tabs > button > b { font-size: var(--m-fs-body, 15px); font-weight: 700; line-height: 1.2; }
+  .rwd-day-tabs > button > span { font-size: var(--m-fs-caption, 12px); line-height: 1.2; color: #888; font-variant-numeric: tabular-nums; }
+  .rwd-day-tabs > button[aria-selected="true"] { background: #fff; color: #111; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+  .rwd-day-tabs > button[aria-selected="true"] > span { color: #555; }
+  /* 일정 수 배지 (오른쪽 위) */
+  .rwd-day-tabs > button[data-count]::after {
+    content: attr(data-count);
+    position: absolute;
+    top: 3px; right: 4px;
+    min-width: 16px; height: 16px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: 0;
+    background: #0076bd;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+  }
+  /* 오늘: 요일 글자 파란색 + 아래 점 */
+  .rwd-day-tabs > button.rwd-today > b { color: #0076bd; }
+  .rwd-day-tabs > button.rwd-today::before {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: 50%;
+    width: 4px; height: 4px;
+    margin-left: -2px;
+    border-radius: 0;
+    background: #0076bd;
+  }
+  .rwd-day-tabs > button:focus-visible { outline: 2px solid #0076bd; outline-offset: 1px; }
+  /* 카드의 긴 글 2줄 접기(td.rwd-clamp, display:-webkit-box !important)보다 이기도록 선택자를 세게 */
+  table.rwd-cards > thead > tr > th.rwd-day-off,
+  table.rwd-cards > tbody.schedule > tr > td.rwd-day-off,
+  table.rwd-cards > tbody.schedule > tr > td.rwd-day-off.rwd-clamp:not(.rwd-open) { display: none !important; }
+  /* 요일 칸 전체가 한 덩어리라 2줄 접기를 하면 일정이 잘린다 → 요일 칸은 접지 않는다 */
+  table.rwd-cards > tbody.schedule > tr > td.rwd-clamp:not(.rwd-open):not(.rwd-day-off) { display: block !important; -webkit-line-clamp: none; line-clamp: none; overflow: visible; margin-bottom: 0; cursor: auto; }
+}
+
+/* ---------- 카드 아코디언 (rwd.js cardAccordion, 업무일지 목록 등, 사용자 요청 2026-12-09) ----------
+   접힘: 이름 · 소속팀 · 작성 시:분 한 줄 / 펼침: 아래로 나머지 칸(이름표 카드 그대로) */
+@media (max-width: 768px) {
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+    margin-bottom: 6px;
+    padding: 0 12px !important;
+    min-height: 48px;
+    cursor: pointer;
+  }
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row > .rwd-acc-title,
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row > .rwd-acc-sub,
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row > .rwd-acc-aside {
+    order: 0;
+    flex: 0 1 auto;
+    padding: 12px 0 !important;
+    border-bottom: 0 !important;
+  }
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row > .rwd-acc-title::before,
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row > .rwd-acc-sub::before,
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row > .rwd-acc-aside::before { display: none !important; }
+  table.rwd-cards.rwd-acc .rwd-acc-title { order: -1 !important; font-size: 15px; font-weight: 600; }
+  table.rwd-cards.rwd-acc .rwd-acc-title a { font-weight: inherit; }
+  table.rwd-cards.rwd-acc .rwd-acc-sub { font-size: 13px; color: #888; }
+  /* 오른쪽 값: 접혔을 땐 시:분만 */
+  table.rwd-cards.rwd-acc .rwd-acc-aside { margin-left: auto; font-size: 0 !important; color: #666; }
+  table.rwd-cards.rwd-acc .rwd-acc-aside::after { content: attr(data-short); font-size: 13px; font-variant-numeric: tabular-nums; }
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row:not(.rwd-acc-open) > .rwd-acc-aside > * { display: none !important; }
+  /* 펼침 표시 */
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row::after {
+    content: '+';
+    order: 0;
+    flex: none;
+    width: 20px;
+    text-align: center;
+    font-size: 20px;
+    line-height: 1;
+    color: #888;
+  }
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row.rwd-acc-open::after { content: '\2212'; }
+  /* 나머지 칸: 접혔을 땐 숨기고, 펼치면 머리 줄 아래에 이름표 카드 그대로 */
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row > .rwd-acc-more { order: 1; flex: 0 0 100%; display: none !important; }
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row.rwd-acc-open > .rwd-acc-more:not(.rwd-empty) { display: block !important; }
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row.rwd-acc-open > .rwd-acc-more:first-of-type { border-top: 1px solid #eee !important; }
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row.rwd-acc-open { padding-bottom: 6px !important; }
+  /* keep: 펼치면 오른쪽 짧은 값 대신 원문 칸을 나머지 칸과 같은 이름표 줄로 (직원 휴가관리의 휴가현황) */
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row.rwd-acc-open > .rwd-acc-aside.rwd-acc-keep {
+    order: 1;
+    flex: 0 0 100%;
+    margin-left: 0;
+    padding: 6px 0 6px calc(6.5em + 10px) !important;
+    border-bottom: 1px dashed #eee !important;
+    font-size: inherit !important;
+    color: inherit;
+  }
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row.rwd-acc-open > .rwd-acc-aside.rwd-acc-keep::after { content: none; }
+  table.rwd-cards.rwd-acc > * > tr.rwd-acc-row.rwd-acc-open > .rwd-acc-aside.rwd-acc-keep[data-label]::before { display: block !important; }
+  /* 직원 휴가관리: 휴가현황은 이름표를 위에 두는 기존 규칙(leaveTbl td.status)에 맞춰 왼쪽 여백 없이 */
+  table#leaveTbl.rwd-acc > * > tr.rwd-acc-row.rwd-acc-open > .status.rwd-acc-keep { padding-left: 0 !important; }
+  table#leaveTbl.rwd-acc > * > tr.rwd-acc-row:not(.rwd-acc-open) > .status[data-label]::before { display: none !important; }
+}
+
+/* ===== 업무일지 본문 (its2/work·newcrm todaywork_read, rwd.js workLog) =====
+   휴대폰(≤768): <br> 줄을 div.rwd-wl 로 묶어 단계 들여쓰기(--i = 앞 공백 수)·머리 기호 내어쓰기·줄 끝 금액 오른쪽 정렬.
+   글자 굵게(페이지 규칙)는 그대로, 크기만 16px → 15px. 모서리 직각 */
+@media (max-width: 768px) {
+  html.rwd table#todaywork_read_tbl thead tr th { font-size: var(--m-fs-body, 14px) !important; letter-spacing: 3px !important; padding: 10px 8px !important; }
+  /* 이름 줄: text-indent 때문에 둘째 줄이 맨 앞으로 붙던 것 → 여백으로, 핵심 담당업무는 아랫줄 */
+  html.rwd table#todaywork_read_tbl tbody tr th { text-indent: 0 !important; padding: 10px 12px !important; height: auto !important; line-height: 1.45; font-size: var(--m-fs-body, 14px) !important; }
+  html.rwd table#todaywork_read_tbl tbody tr th > font { display: block; margin-top: 4px; font-size: var(--m-fs-caption, 12px) !important; font-weight: 500; }
+  html.rwd table#todaywork_read_tbl tbody tr td { padding: 12px !important; }
+
+  /* 본문 글자: 내용이 많아 휴대폰에서는 13px (사용자 요청 2026-12-09). CRM 정리분·펼침 상세·추가 입력 사항도 같은 크기 */
+  html.rwd .todaywork-daywork-body,
+  html.rwd .todaywork-daywork-body .dw-act-detail-inline,
+  html.rwd .todaywork-daywork-body .dw-act-detail-inline * { font-size: var(--m-fs-label, 13px) !important; line-height: 1.6 !important; }
+  html.rwd table#todaywork_read_tbl tbody tr td { font-size: var(--m-fs-label, 13px); }
+  html.rwd table#todaywork_read_tbl tbody tr td div.line p.line { font-size: var(--m-fs-label, 13px) !important; }
+  html.rwd .todaywork-daywork-body .act-detail-plus { transform: scale(1.2) !important; }
+  .rwd-wlog .rwd-wl {
+    display: flex;
+    align-items: baseline;
+    gap: 0 .35em;
+    padding: 1px 0 1px calc(var(--i, 0) * .4em);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .rwd-wlog .rwd-wl-gap { display: block; height: .6em; padding: 0; }
+  .rwd-wlog .rwd-wl-rule { display: block; height: 0; margin: 8px 0 8px calc(var(--i, 0) * .38em); padding: 0; border-top: 1px dashed #c9c2ad; }
+  .rwd-wlog .rwd-wl-m { flex: none; color: #555; }
+  .rwd-wlog .rwd-wl-t { flex: 1 1 auto; min-width: 0; }
+  /* 큰 항목(맨 앞 "1." "2."): 위 여백·구분선 */
+  .rwd-wlog .rwd-wl-h { margin-top: 12px; padding-top: 10px; border-top: 1px solid #ece6d4; }
+  .rwd-wlog .rwd-wl-h:first-child { margin-top: 0; padding-top: 2px; border-top: 0; }
+  .rwd-wlog .rwd-wl-h .rwd-wl-m, .rwd-wlog .rwd-wl-h .rwd-wl-t { color: #3357a9; }
+  /* 금액 줄: 금액은 첫 줄 오른쪽 끝(float), 품목 글은 옆·아래로 흐름 → 금액만 따로 한 줄 차지하지 않는다 */
+  .rwd-wlog .rwd-wl-amt .rwd-wl-t { display: block; }
+  .rwd-wlog .rwd-amt { float: right; margin-left: .8em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rwd-wlog .rwd-wl-amt { border-bottom: 1px dotted #e3e3e3; }
 }

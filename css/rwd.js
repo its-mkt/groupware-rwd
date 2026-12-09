@@ -547,6 +547,72 @@
     }
   }
 
+  /* 카드 칸 앞뒤 공백 걷기: 게시판 목록 제목 뒤 `</a>&nbsp;&nbsp;<?=$new?>` 처럼 새 글 표시가 비어도 남는
+     &nbsp; 가 줄바꿈된 제목 아래 빈 줄을 만든다 (2026-12-09). 칸 맨 앞·맨 끝 글자만 다루고 중간 공백은 둔다 */
+  function trimEdges(cell) {
+    var WS = /^[\s ]*$/;
+    function edge(last) {
+      var n = last ? cell.lastChild : cell.firstChild;
+      while (n && n.nodeType === 3 && WS.test(n.nodeValue)) { var p = last ? n.previousSibling : n.nextSibling; cell.removeChild(n); n = p; }
+      if (n && n.nodeType === 3) n.nodeValue = last ? n.nodeValue.replace(/[\s ]+$/, '') : n.nodeValue.replace(/^[\s ]+/, '');
+    }
+    edge(true); edge(false);
+  }
+
+  /* 카드 아코디언 (사용자 요청 2026-12-09): 사람마다 카드가 7줄씩 이어지는 목록은 화면이 너무 길어진다.
+     카드로 바뀐 표 중 아래 목록만, 접힌 상태엔 머리 한 줄(제목·보조·오른쪽 값)만 보이고 누르면 나머지 칸을 펼친다
+     - title/sub/aside 는 칸 이름표(data-label). aside 는 접혔을 때 짧게(시:분) 보이도록 data-short 를 단다
+     - 칸 안 링크(이름 → 일지 보기)는 그대로 이동, 그 밖을 누르면 펼침/접힘
+     - short(글) → 접혔을 때 aside 에 보일 짧은 값 (없으면 끝의 시:분)
+     - keep: 펼치면 aside 칸 원문도 이름표 카드 줄로 보인다 / openSingle: 한 건뿐이면 처음부터 펼침 */
+  function shortTime(s) { var m = s.match(/(\d{1,2}):(\d{2})(?::\d{2})?\s*$/); return m ? m[1] + ':' + m[2] : s.trim(); }
+  var CARD_ACC = [
+    { sel: 'table#todaywork_list_tbl', title: '이름', sub: ['소속팀'], aside: '작성시간' },
+    // 직원 휴가관리: 관리자에겐 전 직원(1인 카드 약 630px)이 나온다. 접으면 이름 · 남은 연차
+    { sel: 'table#leaveTbl', title: '이름', sub: [], aside: '휴가현황', keep: true, openSingle: true,
+      short: function (s) { var m = s.match(/연차\s*남은일수\s*:\s*(-?[\d.]+)/); return m ? '남은 연차 ' + (+m[1]) + '일' : ''; } }
+  ];
+  function cardAccordion(scope) {
+    if (window.innerWidth > 768) return;
+    for (var i = 0; i < CARD_ACC.length; i++) {
+      var cf = CARD_ACC[i], t = scope.querySelector(cf.sel);
+      if (!t || !t.classList.contains('rwd-cards')) continue;
+      t.classList.add('rwd-acc');
+      var rows = t.querySelectorAll('tr:not(.rwd-head)'), accRows = [];
+      for (var r = 0; r < rows.length; r++) {
+        var tr = rows[r];
+        if (tr.__rwdAcc) continue;
+        var title = null;
+        for (var c = 0; c < tr.cells.length; c++) {
+          var td = tr.cells[c], lb = td.getAttribute('data-label');
+          td.classList.remove('rwd-acc-title', 'rwd-acc-sub', 'rwd-acc-aside', 'rwd-acc-more');
+          if (lb === cf.title) { td.classList.add('rwd-acc-title'); title = td; }
+          else if (cf.sub.indexOf(lb) >= 0) td.classList.add('rwd-acc-sub');
+          else if (lb === cf.aside) {
+            td.classList.add('rwd-acc-aside');
+            td.classList.toggle('rwd-acc-keep', !!cf.keep);
+            td.setAttribute('data-short', (cf.short || shortTime)(td.textContent || ''));
+          } else td.classList.add('rwd-acc-more');
+        }
+        if (!title) continue; // '등록된 업무일지가 없습니다' 같은 안내 줄
+        tr.__rwdAcc = true;
+        tr.classList.add('rwd-acc-row');
+        tr.setAttribute('aria-expanded', 'false');
+        accRows.push(tr);
+        tr.addEventListener('click', function (ev) {
+          if (window.innerWidth > 768 || ev.target.closest('a, button, input, select, textarea')) return;
+          var open = !this.classList.contains('rwd-acc-open');
+          this.classList.toggle('rwd-acc-open', open);
+          this.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+      if (cf.openSingle && accRows.length === 1 && t.querySelectorAll('tr.rwd-acc-row').length === 1) {
+        accRows[0].classList.add('rwd-acc-open');
+        accRows[0].setAttribute('aria-expanded', 'true');
+      }
+    }
+  }
+
   function cardify(scope) {
     if (window.innerWidth > 768) return;
     var tables = scope.getElementsByTagName('table');
@@ -617,6 +683,7 @@
         }
         for (var e = 0; e < cells.length; e++) {
           cells[e].setAttribute('data-label', labels[place2[e]] || '');
+          trimEdges(cells[e]);
           if ((cells[e].rowSpan || 1) > 1) cells[e].classList.add('rwd-group');
           if (!cellText(cells[e]) && !cells[e].querySelector('img, input, select, button, a')) cells[e].classList.add('rwd-empty');
         }
@@ -1161,6 +1228,53 @@
         show(pick);
       })(ctab, mh, mrow, bar, pick);
     }
+    // r2) 메인 주간일정·회의실 예약(tbody.schedule, 월~금 5칸)은 휴대폰에서 다섯 요일이 세로로 길게 이어지므로
+    //     위에 월~금 탭을 두고 한 요일만 보인다 (사용자 요청 2026-12-09). 기본은 오늘(원본이 오늘 칸에 #E9FDC2 배경), 주말이면 월요일
+    //     숨김은 768px 이하 CSS 에서만 하므로 PC·태블릿은 그대로
+    var stb = scope.querySelectorAll('tbody.schedule');
+    for (k0 = 0; k0 < stb.length; k0++) {
+      var stab = stb[k0].closest('table'), srow = stb[k0].rows[0], shd = stab && stab.tHead && stab.tHead.rows[0];
+      if (!stab || !srow || !shd || srow.cells.length < 2 || shd.cells.length !== srow.cells.length) continue;
+      if (stab.previousElementSibling && stab.previousElementSibling.classList.contains('rwd-day-tabs')) continue;
+      var sbar = doc.createElement('div');
+      sbar.className = 'rwd-day-tabs';
+      sbar.setAttribute('role', 'tablist');
+      var spick = 0;
+      for (var d7 = 0; d7 < srow.cells.length; d7++) if (/e9fdc2/i.test(srow.cells[d7].getAttribute('style') || '')) { spick = d7; break; }
+      (function (srow, shd, sbar, spick) {
+        function show(n) {
+          for (var z = 0; z < srow.cells.length; z++) {
+            srow.cells[z].classList.toggle('rwd-day-off', z !== n);
+            shd.cells[z].classList.toggle('rwd-day-off', z !== n);
+            sbar.children[z].setAttribute('aria-selected', z === n ? 'true' : 'false');
+            sbar.children[z].tabIndex = z === n ? 0 : -1;
+          }
+        }
+        for (var z = 0; z < srow.cells.length; z++) {
+          var hm = shd.cells[z].textContent.replace(/\s+/g, ' ').trim().match(/^(\S)\s*\(?\s*(\d{1,2})\/(\d{1,2})/);
+          var cnt = srow.cells[z].querySelectorAll('dl > dt').length;
+          var bt = doc.createElement('button');
+          bt.type = 'button';
+          bt.setAttribute('role', 'tab');
+          bt.innerHTML = '<b></b><span></span>';
+          bt.firstChild.textContent = hm ? hm[1] : shd.cells[z].textContent.trim().charAt(0);
+          bt.lastChild.textContent = hm ? (+hm[2]) + '/' + (+hm[3]) : '';
+          if (cnt) bt.setAttribute('data-count', cnt);
+          if (z === spick && /e9fdc2/i.test(srow.cells[z].getAttribute('style') || '')) bt.classList.add('rwd-today');
+          bt.setAttribute('aria-label', shd.cells[z].textContent.trim() + (cnt ? ' 일정 ' + cnt + '건' : ' 일정 없음'));
+          bt.onclick = (function (n) { return function () { show(n); }; })(z);
+          bt.onkeydown = function (e) {
+            var i = [].indexOf.call(sbar.children, this), m = srow.cells.length;
+            var j = e.key === 'ArrowRight' ? (i + 1) % m : e.key === 'ArrowLeft' ? (i + m - 1) % m : -1;
+            if (j < 0) return;
+            e.preventDefault(); show(j); sbar.children[j].focus();
+          };
+          sbar.appendChild(bt);
+        }
+        stab.parentNode.insertBefore(sbar, stab);
+        show(spick);
+      })(srow, shd, sbar, spick);
+    }
     // c2) 주소가 깨진 그림(빈 아이콘으로 보임)은 숨긴다
     var bi = scope.querySelectorAll('img');
     for (k0 = 0; k0 < bi.length; k0++) {
@@ -1411,8 +1525,173 @@
           if (ec && ec.querySelector('img')) { ec.classList.add('rwd-sched-ev'); n++; }
         }
         if (!n) td.classList.add('rwd-sched-empty');
+        td.__rwdN = n;
+        td.__rwdD = (dateEl.textContent.match(/\d+\/(\d+)/) || [])[1] || '';
       }
     }
+    schedCal(t);
+  }
+
+  /* 달력 위 작은 월 달력(≤768): 날짜를 누르면 그날 일정만 보인다 → 31일치를 세로로 다 내리지 않아도 된다
+     - 오늘이 있으면 오늘, 없으면 일정 있는 첫날을 먼저 고른다. [전체 목록] 은 원래처럼 모든 날짜 목록
+     - 표에는 rwd-sched-one(한 날만 보기)·rwd-sched-on(고른 날) 표시만 달고 숨김은 rwd.css 가 맡는다 */
+  /* 업무일지 본문(.todaywork-daywork-body, its2/work·newcrm todaywork_read): 휴대폰(≤768)에서 줄 단위 정리
+     - 손으로 친 글이 "앞 공백(2·4·6칸)으로 단계 + <br> 줄바꿈" 이라 좁은 화면에서 넘친 줄이 맨 앞으로 떨어진다
+     - <br> 사이를 div.rwd-wl 한 줄로 묶고, 앞 공백 수는 --i(들여쓰기)로, 머리 기호(1. 1) (1) - · 가.)는 따로 떼어 내어쓰기
+     - 줄 끝 금액(1,000 이상, 쉼표 묶음)은 span.rwd-amt 로 감싸 오른쪽 정렬·줄바꿈 안 함
+     - 블록 요소(div·p·표·펼침 상세)가 든 본문(CRM 자동 정리분)은 건드리지 않는다 */
+  var WL_MARK = /^(\(\d{1,2}\)|\d{1,2}[.)]|[가-하][.)]|[①-⑳]|[-·•*※▶■□○●])[ \u00a0]*/;
+  var WL_AMT = /(-?\d{1,3}(?:,\d{3})+(?:\s*원)?)\s*$/;
+  function workLog(scope) {
+    if (window.innerWidth > 768) return;
+    var bodies = scope.querySelectorAll('.todaywork-daywork-body');
+    for (var i = 0; i < bodies.length; i++) {
+      var body = bodies[i];
+      if (body.__rwdWl) continue;
+      body.__rwdWl = 1;
+      if (body.querySelector('div, p, table, ul, ol, .dw-act-detail-inline, .dw-etc-detail')) continue;
+      if (!body.querySelector('br')) continue;
+      var lines = [[]], nodes = Array.prototype.slice.call(body.childNodes);
+      nodes.forEach(function (n) {
+        if (n.nodeName === 'BR') lines.push([]);
+        else lines[lines.length - 1].push(n);
+      });
+      var frag = doc.createDocumentFragment();
+      lines.forEach(function (ns) {
+        var div = doc.createElement('div');
+        div.className = 'rwd-wl';
+        // 앞 공백 → 들여쓰기 단계
+        while (ns.length && ns[0].nodeType === 3 && !/[^\s\u00a0]/.test(ns[0].textContent)) {
+          div.__lead = (div.__lead || 0) + ns[0].textContent.replace(/[\r\n]/g, '').length;
+          ns.shift();
+        }
+        if (!ns.length) { div.className = 'rwd-wl rwd-wl-gap'; frag.appendChild(div); return; }
+        var first = ns[0];
+        if (first.nodeType === 3) {
+          var lead = first.textContent.replace(/^[\r\n]+/, '').match(/^[ \t\u00a0]*/)[0].length;
+          div.__lead = (div.__lead || 0) + lead;
+          first.textContent = first.textContent.replace(/^[\r\n]+/, '').slice(lead);
+        }
+        if (div.__lead) div.style.setProperty('--i', String(Math.min(div.__lead, 16)));
+        var txt = doc.createElement('span');
+        txt.className = 'rwd-wl-t';
+        if (first.nodeType === 3) {
+          var m = first.textContent.match(WL_MARK);
+          if (m) {
+            var mk = doc.createElement('span');
+            mk.className = 'rwd-wl-m';
+            mk.textContent = m[1];
+            div.appendChild(mk);
+            first.textContent = first.textContent.slice(m[0].length);
+            if (/^\d{1,2}\.$/.test(m[1]) && !div.__lead) div.classList.add('rwd-wl-h');
+          }
+        }
+        ns.forEach(function (n) { txt.appendChild(n); });
+        // 구분선 줄(---- ==== ──── 만): 글자 대신 가는 선 하나 (좁은 화면에서 여러 줄로 꺾이던 것)
+        if (/^[\s ]*[-=─━_~*.·]{5,}[\s ]*$/.test(txt.textContent)) {
+          div.className = 'rwd-wl rwd-wl-rule';
+          div.setAttribute('aria-hidden', 'true');
+          div.textContent = '';
+          frag.appendChild(div);
+          return;
+        }
+        // 줄 끝 금액: 마지막 요소가 금액만 든 span 이면 그대로, 글자 끝이면 떼어 감싼다
+        var last = txt.lastChild;
+        while (last && last.nodeType === 3 && !/[^\s\u00a0]/.test(last.textContent)) last = last.previousSibling;
+        if (last && last.nodeType === 1 && /^\s*-?\d{1,3}(,\d{3})+(\s*원)?\s*$/.test(last.textContent)) {
+          last.classList.add('rwd-amt');
+        } else if (last && last.nodeType === 3 && !/\)\s*$/.test(last.textContent)) {
+          var am = last.textContent.match(WL_AMT);
+          if (am && am.index > 0) {
+            var sp = doc.createElement('span');
+            sp.className = 'rwd-amt';
+            sp.textContent = am[1];
+            last.textContent = last.textContent.slice(0, am.index).replace(/[ \u00a0]+$/, '');
+            last.parentNode.insertBefore(sp, last.nextSibling);
+          }
+        }
+        var amtEl = txt.querySelector('.rwd-amt');
+        if (amtEl && amtEl.parentNode === txt) {
+          // 금액을 맨 앞으로 옮겨 오른쪽에 띄운다(float) → 첫 줄 오른쪽 끝에 붙고 품목 글은 그 옆·아래로 흐른다
+          txt.insertBefore(amtEl, txt.firstChild);
+          div.classList.add('rwd-wl-amt');
+        } else if (amtEl) {
+          amtEl.classList.remove('rwd-amt');
+        }
+        div.appendChild(txt);
+        frag.appendChild(div);
+      });
+      while (frag.lastChild && frag.lastChild.classList.contains('rwd-wl-gap')) frag.removeChild(frag.lastChild);
+      body.textContent = '';
+      body.appendChild(frag);
+      body.classList.add('rwd-wlog');
+    }
+  }
+
+  function schedCal(t) {
+    if (t.__rwdCal) return;
+    t.__rwdCal = 1;
+    var cal = doc.createElement('div');
+    cal.className = 'rwd-sched-cal';
+    var grid = doc.createElement('div');
+    grid.className = 'rwd-sched-grid';
+    grid.setAttribute('role', 'group');
+    grid.setAttribute('aria-label', '날짜 고르기');
+    WD.forEach(function (w, i) {
+      var h = doc.createElement('span');
+      h.className = 'rwd-sched-gwd' + (i === 0 ? ' rwd-sched-sun' : i === 6 ? ' rwd-sched-sat' : '');
+      h.textContent = w;
+      grid.appendChild(h);
+    });
+    var btns = [], days = [], def = -1, firstEv = -1;
+    var trs = t.tBodies[0].rows;
+    for (var r = 0; r < trs.length; r++) {
+      for (var c = 0; c < trs[r].cells.length && c < 7; c++) {
+        var td = trs[r].cells[c];
+        if (!td.classList.contains('rwd-sched-day')) {
+          var pad = doc.createElement('span');
+          pad.className = 'rwd-sched-gpad';
+          grid.appendChild(pad);
+          continue;
+        }
+        var b = doc.createElement('button');
+        b.type = 'button';
+        b.className = 'rwd-sched-gday' + (c === 0 ? ' rwd-sched-sun' : c === 6 ? ' rwd-sched-sat' : '') +
+          (td.classList.contains('rwd-sched-today') ? ' rwd-sched-today' : '');
+        b.innerHTML = '<b>' + td.__rwdD + '</b>';
+        if (td.__rwdN) b.setAttribute('data-count', td.__rwdN);
+        b.setAttribute('aria-label', td.__rwdD + '일 ' + WD[c] + '요일, 일정 ' + (td.__rwdN || 0) + '건');
+        b.setAttribute('aria-pressed', 'false');
+        (function (i) { b.addEventListener('click', function () { pick(i); }); })(days.length);
+        if (td.classList.contains('rwd-sched-today')) def = days.length;
+        if (firstEv < 0 && td.__rwdN) firstEv = days.length;
+        days.push(td);
+        btns.push(b);
+        grid.appendChild(b);
+      }
+    }
+    if (!days.length) return;
+    var all = doc.createElement('button');
+    all.type = 'button';
+    all.className = 'rwd-sched-all';
+    all.textContent = '전체 목록';
+    all.setAttribute('aria-pressed', 'false');
+    all.addEventListener('click', function () {
+      t.classList.remove('rwd-sched-one');
+      days.forEach(function (d) { d.classList.remove('rwd-sched-on'); });
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      all.setAttribute('aria-pressed', 'true');
+    });
+    function pick(i) {
+      t.classList.add('rwd-sched-one');
+      days.forEach(function (d, k) { d.classList.toggle('rwd-sched-on', k === i); });
+      btns.forEach(function (x, k) { x.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      all.setAttribute('aria-pressed', 'false');
+    }
+    cal.appendChild(grid);
+    cal.appendChild(all);
+    t.parentNode.insertBefore(cal, t);
+    pick(def >= 0 ? def : firstEv >= 0 ? firstEv : 0);
   }
 
   /* ---------------- 입력칸 묶음(검색·조회 막대) ---------------- */
@@ -1536,11 +1815,13 @@
       var hd = doc.getElementById('header');
       if (hd && hd.offsetWidth > root.clientWidth + 1) { remember(hd); hd.style.setProperty('width', 'auto', 'important'); }
       schedAgenda(scope);
+      workLog(scope);
       fitBlocks(scope);
       stackPanels(scope);
       flowChecks(scope);
       matrixify(scope);
       cardify(scope);
+      cardAccordion(scope);
       formify(scope);
       rowify(scope);
       filterBars(scope);
