@@ -85,6 +85,28 @@
         }
       }
     } catch (e) {}
+    // 퀵 메뉴 접기·펴기 (서랍 메뉴 ≤1024 에서만, 사용자 요청 2026-12-09)
+    //  - 원본 side.php 는 퀵 메뉴를 항상 펼쳐 두므로 dl.active 는 건드리지 않고 rwd-q-closed 클래스로만 숨긴다 (PC 는 원래대로)
+    //  - 처음엔 접힘, 접기·펴기 상태는 localStorage 에 기억 (원본이 새로고침마다 지우는 menuOpen_* 와 다른 이름). 지금 페이지가 퀵 메뉴에 있으면 펼친다
+    var qdt = doc.getElementById('qmenu'), qdl = qdt && qdt.parentElement;
+    if (qdl && qdl.tagName === 'DL') {
+      var QKEY = 'rwdQmenuClosed';
+      var setQ = function (closed) {
+        qdl.classList.toggle('rwd-q-closed', closed);
+        qdt.setAttribute('aria-expanded', closed ? 'false' : 'true');
+      };
+      // 처음(기억값 없음)엔 접어 둔다 — 다른 분류와 같게 (사용자 요청 2026-12-09). 펼쳐 둔 적이 있으면('0') 펼침
+      var stored = true;
+      try { stored = localStorage.getItem(QKEY) !== '0'; } catch (e) {}
+      setQ(stored && !qdl.querySelector('a.rwd-current'));
+      qdt.setAttribute('role', 'button');
+      qdt.addEventListener('click', function (e) {
+        if (!isMobile() || (e.target.closest && e.target.closest('a'))) return; // [편집] 링크는 그대로
+        var closed = !qdl.classList.contains('rwd-q-closed');
+        setQ(closed);
+        try { localStorage.setItem(QKEY, closed ? '1' : '0'); } catch (e2) {}
+      });
+    }
     var onChange = function () { if (!isMobile()) set(false); };
     if (mq && mq.addEventListener) mq.addEventListener('change', onChange);
     else window.addEventListener('resize', onChange);
@@ -681,6 +703,33 @@
     }
   }
 
+  /* 표 안의 줄바꿈 금지 칸·글자를 풀어 폭 av 안에 들어오면 true. 안 들어오면 원래대로 되돌리고 false */
+  function relaxNowrap(tb, av) {
+    var els = tb.querySelectorAll('th, td, span, a, b, font, nobr, div, label');
+    var changed = [];
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.closest('table') !== tb && el.tagName !== 'NOBR') continue;
+      var ws = getComputedStyle(el).whiteSpace;
+      if (ws !== 'nowrap' && ws !== 'pre') continue;
+      changed.push([el, el.getAttribute('style')]);
+      el.style.setProperty('white-space', 'normal', 'important');
+      el.style.setProperty('word-break', 'keep-all', 'important');
+    }
+    if (changed.length && tb.offsetWidth <= av + 1) {
+      for (var k = 0; k < changed.length; k++) {
+        var e = changed[k][0];
+        if (e.__rwdOrig === undefined) { e.__rwdOrig = changed[k][1]; touched.push(e); }
+      }
+      return true;
+    }
+    for (var j = 0; j < changed.length; j++) {
+      if (changed[j][1] === null) changed[j][0].removeAttribute('style');
+      else changed[j][0].setAttribute('style', changed[j][1]);
+    }
+    return false;
+  }
+
   function fitTables(scope) {
     var tables = Array.prototype.slice.call(scope.getElementsByTagName('table'));
     // 1) 안쪽 표부터: 칸보다 넓은 고정폭 표는 100% 로
@@ -735,7 +784,7 @@
       var boxes = tu.querySelectorAll('div, span, p, font, pre, img, ul, form, label');
       for (var bu = 0; bu < boxes.length; bu++) {
         var bx = boxes[bu];
-        if (bx.querySelector('table') || bx.closest('table') !== tu) continue;
+        if (bx.querySelector('table') || bx.closest('table') !== tu || bx.classList.contains('rwd-banner')) continue; // 배너는 rwd.css 가 맞춤
         if (bx.offsetWidth < Math.min(240, au * 0.6)) continue;
         var bcs = getComputedStyle(bx);
         remember(bx);
@@ -778,6 +827,8 @@
       if (tb.parentElement && tb.parentElement.closest('table')) continue;
       var av = avail(tb);
       if (!av || tb.offsetWidth <= av + 1) continue;
+      // 조금(48px 이하)만 넘치면 줄바꿈 금지(nowrap) 칸을 풀어 본다 — 13~35px 때문에 옆으로 밀어야 하는 표 방지 (2026-12-09 전 페이지 점검)
+      if (tb.offsetWidth - av <= 48 && relaxNowrap(tb, av)) continue;
       var wrap = doc.createElement('div');
       wrap.className = 'rwd-x rwd-x-hint';
       tb.parentNode.insertBefore(wrap, tb);
@@ -883,7 +934,8 @@
     // b) 12px 미만 글자는 12px 로 (읽기 어려움)
     var tw = doc.createTreeWalker(scope, NodeFilter.SHOW_TEXT, null, false), tn, seen = [];
     while ((tn = tw.nextNode())) {
-      if (!tn.nodeValue || tn.nodeValue.trim().length < 2) continue;
+      // 한 글자는 구분 기호(·|>)가 많아 건너뛰되, 경로의 "홈" 같은 한글·영문·숫자 한 글자는 넣는다
+      if (!tn.nodeValue || tn.nodeValue.trim().length < 2 && !/[가-힣A-Za-z0-9]/.test(tn.nodeValue)) continue;
       el0 = tn.parentElement;
       if (!el0 || el0.__rwdFont || el0.closest('#side, .rwdt-view, .rwdt-sheet, script, style, .screen-reader-only, .sr-only')) continue;
       el0.__rwdFont = true; seen.push(el0);
@@ -942,7 +994,30 @@
       el0.style.setProperty('display', 'inline-block', 'important');
       el0.style.setProperty('margin-top', '4px', 'important');
     }
-    // l) 안쪽 여백이 0 인 표 칸은 글자가 옆 칸·화면 끝에 붙으므로 좌우 4px 를 준다
+    // k2) 휴대폰 터치 영역 40px (rwd.css 버튼·입력칸과 같은 기준, 2026-12-09)
+    //     이미지만 든 링크(이전·다음 달 13×19, 검색·글쓰기 gif 등)와 버튼 모양 글자 링크(a.nreg·a.reg·a.creg 등)가
+    //     실제로 40px 보다 작을 때만, 이미지·글자 크기는 두고 누르는 영역만 넓힌다 (배너처럼 큰 이미지 링크는 건드리지 않음)
+    var tl = scope.querySelectorAll('a');
+    for (k0 = 0; k0 < tl.length; k0++) {
+      el0 = tl[k0];
+      if (el0.closest('#side, #header, nav, .rwdt-view, .rwdt-sheet, .rwd-main-tabs, .rwd-cal-tabs')) continue;
+      if (!el0.hasAttribute('href') && !el0.hasAttribute('onclick')) continue;
+      var im0 = el0.children.length === 1 && el0.children[0].tagName === 'IMG' && !el0.textContent.trim() ? el0.children[0] : null;
+      cs0 = getComputedStyle(el0);
+      if (!im0 && !(cs0.display === 'inline-block' && el0.children.length === 0 &&
+          (parseFloat(cs0.borderTopWidth) > 0 || cs0.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(cs0.paddingTop) >= 5))) continue;
+      r0 = (im0 || el0).getBoundingClientRect();
+      if (!r0.width || r0.height >= 39.5) continue;
+      remember(el0);
+      el0.style.setProperty('display', 'inline-flex', 'important');
+      el0.style.setProperty('align-items', 'center', 'important');
+      el0.style.setProperty('justify-content', 'center', 'important');
+      el0.style.setProperty('min-height', '40px', 'important');
+      el0.style.setProperty('box-sizing', 'border-box', 'important');
+      el0.style.setProperty('vertical-align', 'middle', 'important');
+      if (im0) el0.style.setProperty('min-width', '40px', 'important');
+    }
+    // l)안쪽 여백이 0 인 표 칸은 글자가 옆 칸·화면 끝에 붙으므로 좌우 4px 를 준다
     var pc = scope.querySelectorAll('table.rwd-fit > * > tr > td, table.rwd-fit > * > tr > th, table.rwd-keep > * > tr > td');
     for (k0 = 0; k0 < pc.length; k0++) {
       el0 = pc[k0];
@@ -1304,6 +1379,42 @@
     cl.classList.toggle('rwd-open');
   });
 
+  /* 외부일정 및 휴가 월 달력(its/schedule.php, table#schedule_tb): 휴대폰(≤768)에서는 7칸 격자 대신 날짜별 세로 목록
+     - 칸에 표시만 달고(요일 글자 span 하나만 끼움) 모양은 rwd.css 가 맡는다. >768 은 원래 격자(span 은 CSS 로 숨김)
+     - 빈 칸(1일 앞·말일 뒤)은 rwd-sched-pad, 일정 없는 날은 rwd-sched-empty, 오늘은 rwd-sched-today */
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  function schedAgenda(scope) {
+    var t = scope.querySelector('table#schedule_tb');
+    if (!t || !t.tBodies.length) return;
+    t.classList.add('rwd-sched', 'rwd-nocard', 'rwd-keep');
+    var trs = t.tBodies[0].rows;
+    for (var r = 0; r < trs.length; r++) {
+      for (var c = 0; c < trs[r].cells.length; c++) {
+        var td = trs[r].cells[c];
+        if (td.__rwdSched) continue;
+        td.__rwdSched = 1;
+        var inner = td.querySelector('table'), head = inner && inner.rows[0] && inner.rows[0].cells[0];
+        var dateEl = head && head.querySelector('font');
+        if (!dateEl || !/\d+\/\d+/.test(dateEl.textContent)) { td.classList.add('rwd-sched-pad'); continue; }
+        td.classList.add('rwd-sched-day');
+        if (c === 0) td.classList.add('rwd-sched-sun');
+        if (c === 6) td.classList.add('rwd-sched-sat');
+        head.classList.add('rwd-sched-h');
+        var wd = doc.createElement('span');
+        wd.className = 'rwd-sched-wd';
+        wd.textContent = WD[c] || '';
+        dateEl.parentNode.insertBefore(wd, dateEl.nextSibling);
+        if (/TODAY/.test(head.textContent)) td.classList.add('rwd-sched-today');
+        var n = 0;
+        for (var k = 1; k < inner.rows.length; k++) {
+          var ec = inner.rows[k].cells[0];
+          if (ec && ec.querySelector('img')) { ec.classList.add('rwd-sched-ev'); n++; }
+        }
+        if (!n) td.classList.add('rwd-sched-empty');
+      }
+    }
+  }
+
   function run() {
     if (busy) return;
     busy = true;
@@ -1315,6 +1426,7 @@
       // 인라인 !important 로 폭을 고정한 헤더(style="width:1400px !important")는 CSS 로 못 덮으므로 직접 푼다
       var hd = doc.getElementById('header');
       if (hd && hd.offsetWidth > root.clientWidth + 1) { remember(hd); hd.style.setProperty('width', 'auto', 'important'); }
+      schedAgenda(scope);
       fitBlocks(scope);
       stackPanels(scope);
       flowChecks(scope);
@@ -1333,6 +1445,71 @@
     } finally {
       busy = false;
       try { stickyHeads(); } catch (e2) { if (window.console) console.warn('[rwd]', e2); }
+      try { mainTabs(); } catch (e3) { if (window.console) console.warn('[rwd]', e3); }
+    }
+  }
+
+  /* 메인 화면(#contents 에 주간일정·회의실·공지사항 제목 그림이 있는 화면): 휴대폰(≤768)에서 섹션을 탭으로 나눠 하나씩 보여 준다
+     - 오늘(주요일정·외근·휴가·달력) | 주간일정 | 회의실 | 공지사항, 처음엔 '오늘'
+     - #contents 의 직계 자식을 제목 그림(#bbs_img) 기준으로 묶어 data-rwd-tab 을 달고, 숨김은 rwd.css 가 맡는다 (>768 은 원래 화면)
+     - 늦게 끼워지는 요소(rwd-tables.js 의 목록 등)도 run 마다 다시 묶는다 */
+  var MAIN_TABS = [['today', '오늘'], ['week', '주간일정'], ['room', '회의실'], ['notice', '공지사항']];
+  function mainTabs() {
+    var c = doc.getElementById('contents');
+    if (!c) return;
+    var kids = c.children, keyOf = function (el) {
+      var im = el.id === 'bbs_img' && el.querySelector('img'), s = im ? im.getAttribute('src') || '' : '';
+      return /text_notice2\./.test(s) ? 'week' : /text_notice7\./.test(s) ? 'room' : /text_notice\./.test(s) ? 'notice' : '';
+    };
+    var found = 0, i, k;
+    for (i = 0; i < kids.length; i++) if (keyOf(kids[i])) found++;
+    if (found < 3) return;
+    var bar = c.querySelector(':scope > .rwd-main-tabs');
+    if (!bar) {
+      bar = doc.createElement('div');
+      bar.className = 'rwd-main-tabs';
+      bar.setAttribute('role', 'tablist');
+      for (i = 0; i < MAIN_TABS.length; i++) {
+        var b = doc.createElement('button');
+        b.type = 'button';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('data-tab', MAIN_TABS[i][0]);
+        b.textContent = MAIN_TABS[i][1];
+        bar.appendChild(b);
+      }
+      bar.addEventListener('click', function (e) {
+        var t = e.target.closest('button[data-tab]');
+        if (!t) return;
+        c.setAttribute('data-rwd-cur', t.getAttribute('data-tab'));
+        sync();
+        // 아래로 내려가 있었다면 탭 줄 바로 아래(새 섹션의 처음)로 올린다
+        var y = c.getBoundingClientRect().top + window.pageYOffset - (parseFloat(bar.style.top) || 0);
+        if (window.pageYOffset > y) window.scrollTo(0, y);
+        schedule(0);
+      });
+      c.insertBefore(bar, c.firstChild);
+    }
+    if (!c.getAttribute('data-rwd-cur')) c.setAttribute('data-rwd-cur', 'today');
+    var cur = 'today';
+    for (i = 0; i < kids.length; i++) {
+      if (kids[i] === bar) continue;
+      k = keyOf(kids[i]);
+      if (k) cur = k;
+      if (kids[i].getAttribute('data-rwd-tab') !== cur) kids[i].setAttribute('data-rwd-tab', cur);
+    }
+    function sync() {
+      var now = c.getAttribute('data-rwd-cur'), bs = bar.children;
+      for (var j = 0; j < bs.length; j++) bs[j].setAttribute('aria-selected', bs[j].getAttribute('data-tab') === now ? 'true' : 'false');
+    }
+    sync();
+    var on = isMobile() && window.innerWidth <= 768;
+    c.classList.toggle('rwd-tabbed', on);
+    if (on) {
+      // 탭 줄은 위에 붙은 #header 바로 아래에 붙이고, 다른 붙는 줄(주간일정 요일 등)은 탭 줄 아래로
+      var hd = doc.getElementById('header');
+      var top = hd && getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight : 0;
+      bar.style.top = top + 'px';
+      root.style.setProperty('--rwd-head-top', (top + bar.offsetHeight) + 'px');
     }
   }
 
@@ -1442,6 +1619,7 @@
         if (w + mg >= inner - 20) continue;
         // 1.35배로도 꽉 차지 않는 그림은 어중간하게 키우지 않고 원래대로 둔다
         if (el.tagName === 'IMG' && el.naturalWidth * 1.35 < inner - mg - 20) continue;
+        if (el.classList.contains('rwd-banner')) continue; // 배너는 rwd.css 가 맞춤
         remember(el);
         el.style.setProperty('width', mg ? 'calc(100% - ' + Math.round(mg) + 'px)' : '100%', 'important');
         el.style.setProperty('max-width', '100%', 'important');
@@ -1582,7 +1760,7 @@
     var vw = root.clientWidth, imgs = scope.getElementsByTagName('img');
     for (var i = 0; i < imgs.length; i++) {
       var im = imgs[i], cell = im.closest('td, th');
-      if (!cell || im.closest('#side, .rwdt-view, .rwdt-sheet, #header')) continue;
+      if (!cell || im.classList.contains('rwd-banner') || im.closest('#side, .rwdt-view, .rwdt-sheet, #header')) continue;
       if (im.offsetWidth <= cell.clientWidth + 1) continue;
       remember(im);
       im.style.setProperty('max-width', '100%', 'important');
@@ -1633,12 +1811,96 @@
     timer = setTimeout(run, ms == null ? 120 : ms);
   }
 
+  /* 페이지 제목 배너(실제 폭 900px 이상)에 img.rwd-banner 를 붙인다 → 휴대폰에서 제목이 있는 왼쪽만 크게 (rwd.css)
+     감싸는 칸의 class="page-banner" 는 PHP 에 넣었다(2026-12-09). 아직 운영에 올리기 전 화면을 위해 없으면 여기서도 붙인다.
+     500~700px 짜리 옛 제목 띠는 늘리면 깨지므로 제외 */
+  var BANNER_SRC = /\/image\/title\/|(^|\/)img\/[^\/]*(title|head)[^\/]*\.(jpe?g|png|gif|avif|webp)/i;
+  function markBanners() {
+    var all = doc.getElementsByTagName('img'), imgs = [];
+    for (var k = 0; k < all.length; k++) if (BANNER_SRC.test(all[k].getAttribute('src') || '')) imgs.push(all[k]);
+    for (var i = 0; i < imgs.length; i++) (function (im) {
+      var mark = function () {
+        if (im.naturalWidth < 900 || im.classList.contains('rwd-banner')) return;
+        im.classList.add('rwd-banner');
+        // 이미지가 늦게 들어와 다른 맞춤 함수가 먼저 넣은 인라인 높이·폭이 있으면 걷어낸다 (rwd.css 가 맡음)
+        if (/height:\s*auto\s*!important/i.test(im.getAttribute('style') || '')) { im.style.removeProperty('height'); im.style.removeProperty('max-width'); }
+        var p = im.parentElement;
+        while (p && /^(A|FONT|CENTER|B|STRONG)$/.test(p.tagName)) p = p.parentElement;
+        if (p && p !== doc.body && p.id !== 'contents') p.classList.add('page-banner');
+      };
+      if (im.complete) mark(); else im.addEventListener('load', mark);
+    })(imgs[i]);
+  }
+
+  /* ---------------- 터치 기기에서 호버 끄기 (2026-12-09) ----------------
+     손가락으로 누르면 :hover·onmouseover 가 켜진 채 남아 줄 배경·버튼 색이 바뀐 채로 보인다.
+     화면 폭이 아니라 "호버가 안 되는 기기"((hover: none))로 판단한다 — 좁힌 PC 창은 마우스가 있고, 태블릿 가로(>1024)는 터치다.
+     원본 CSS 2천여 곳·PHP <style> 1500여 파일을 고칠 수 없으므로, 읽힌 스타일시트의 :hover 규칙을 @media (hover: hover) 안으로 옮긴다. */
+  var hoverMq = window.matchMedia ? window.matchMedia('(hover: none)') : null;
+  function splitSel(s) {
+    // 괄호 안(:is(a, b))의 쉼표는 나누지 않는다
+    var out = [], depth = 0, cur = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (ch === '(') depth++; else if (ch === ')') depth--;
+      if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+  function moveHoverRules(list) {
+    for (var i = 0; i < list.cssRules.length; i++) {
+      var r = list.cssRules[i];
+      // 묶음 규칙(@media·@supports)만 안으로 — 최신 브라우저는 CSS 중첩 때문에 일반 규칙(type 1)에도 cssRules·insertRule 이 있다
+      if (r.type !== 1 && r.cssRules && r.insertRule && !(r.media && /hover:\s*hover/.test(r.media.mediaText))) { moveHoverRules(r); continue; }
+      if (r.type !== 1 || !/:hover/.test(r.selectorText)) continue;
+      var sels = splitSel(r.selectorText), hov = [], rest = [];
+      for (var k = 0; k < sels.length; k++) (/:hover/.test(sels[k]) ? hov : rest).push(sels[k]);
+      try {
+        if (!rest.length) {
+          var txt = r.cssText;
+          list.deleteRule(i);
+          list.insertRule('@media (hover: hover) {' + txt + '}', i);
+        } else {
+          // "a:hover, a.on { … }" → a.on 은 그대로 두고 a:hover 만 옮긴다
+          var body = r.style.cssText;
+          r.selectorText = rest.join(', ');
+          list.insertRule('@media (hover: hover) {' + hov.join(', ') + ' {' + body + '}}', i + 1);
+          i++;
+        }
+      } catch (e) { /* 브라우저가 못 읽는 선택자는 그대로 둔다 */ }
+    }
+  }
+  // 줄 배경색·이미지를 바꾸는 인라인 호버 (원본 PHP 약 170곳: this.style.background=…, changeTrColor, highlightRow, this.src=…)
+  var INLINE_HOVER = /style\.background(Color)?\s*=|changeTrColor|highlightRow|this\.src\s*=/i;
+  function noHover(force) {
+    if (force !== true && (!hoverMq || !hoverMq.matches)) return;
+    var sheets = doc.styleSheets;
+    for (var i = 0; i < sheets.length; i++) {
+      var sh = sheets[i];
+      if (sh.__rwdNoHover) continue;
+      try { if (!sh.cssRules) continue; } catch (e) { continue; } // 다른 도메인 CSS 는 읽을 수 없다
+      sh.__rwdNoHover = true;
+      moveHoverRules(sh);
+    }
+    var els = doc.querySelectorAll('[onmouseover], [onmouseout]');
+    for (var j = 0; j < els.length; j++) {
+      var el = els[j];
+      if (INLINE_HOVER.test(el.getAttribute('onmouseover') || '') || INLINE_HOVER.test(el.getAttribute('onmouseout') || '')) {
+        el.removeAttribute('onmouseover');
+        el.removeAttribute('onmouseout');
+      }
+    }
+  }
+
   function init() {
+    noHover();
     markPlain();
+    markBanners();
     setupNav();
     run();
     // 이미지·글꼴이 늦게 들어와 폭이 바뀌는 경우
-    window.addEventListener('load', function () { schedule(0); setTimeout(run, 600); });
+    window.addEventListener('load', function () { noHover(); schedule(0); setTimeout(run, 600); });
     // 창 크기 변경이 끝난 뒤 한 번 더 (변경 중간 폭으로 판단한 결과를 바로잡는다)
     var settle = null;
     window.addEventListener('resize', function () { schedule(150); clearTimeout(settle); settle = setTimeout(run, 700); });
@@ -1648,14 +1910,14 @@
       new MutationObserver(function (list) {
         if (busy) return;
         for (var i = 0; i < list.length; i++) {
-          if (list[i].addedNodes.length) { schedule(200); return; }
+          if (list[i].addedNodes.length) { noHover(); schedule(200); return; }
         }
       }).observe(doc.body, { childList: true, subtree: true });
     }
   }
 
   // 점검용 (콘솔에서 window.__gwRwdApi.run() 으로 다시 맞추기)
-  window.__gwRwdApi = { run: run, cardify: cardify, formify: formify, stackPanels: stackPanels };
+  window.__gwRwdApi = { run: run, noHover: noHover, cardify: cardify, formify: formify, stackPanels: stackPanels };
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
   else init();
