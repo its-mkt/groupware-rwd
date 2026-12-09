@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>그룹웨어 새 화면 설치</title>
+<style>
+  :root { --blue: #0076bd; --text: #222; --sub: #666; --line: #e3e6eb; --bg: #f5f6f8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: var(--text); background: var(--bg); }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  p { margin: 0 0 10px; }
+  .lead { color: var(--sub); margin-bottom: 20px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+  ol { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: 8px;
+         background: var(--blue); color: #fff; font-weight: 700; text-decoration: none; margin: 8px 0; }
+  .btn.sub { background: #fff; color: var(--blue); border: 1px solid var(--blue); }
+  .note { font-size: 13px; color: var(--sub); }
+  code { background: var(--bg); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  details { margin-top: 4px; }
+  summary { cursor: pointer; font-weight: 700; min-height: 40px; display: flex; align-items: center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>그룹웨어 새 화면 설치</h1>
+  <p class="lead">휴대폰에 맞게 고친 그룹웨어 화면을 <b>실제 데이터</b>로 써 볼 수 있습니다.
+    내 브라우저에서만 바뀌고, 그룹웨어 서버와 다른 직원 화면은 그대로입니다.</p>
+
+  <div class="card">
+    <h2>1. 확장 앱 설치 (기기마다 한 번)</h2>
+    <details open>
+      <summary>아이폰·아이패드 (Safari)</summary>
+      <ol>
+        <li>App Store 에서 <b>Userscripts</b> 앱 설치 (무료)</li>
+        <li>설정 → Safari → 확장 프로그램 → Userscripts 켜기, 웹사이트 권한은 <code>itketweb.cafe24.com</code> 허용</li>
+      </ol>
+    </details>
+    <details>
+      <summary>안드로이드</summary>
+      <ol>
+        <li><b>Firefox</b> 앱 설치 → 메뉴 → 부가 기능 → <b>Tampermonkey</b> 추가</li>
+        <li>그룹웨어도 Firefox 로 엽니다</li>
+      </ol>
+    </details>
+    <details>
+      <summary>PC (Chrome·Edge)</summary>
+      <ol>
+        <li>확장 스토어에서 <b>Tampermonkey</b> 설치</li>
+        <li>Chrome 은 확장 관리 → Tampermonkey 세부정보에서 <b>사용자 스크립트 허용</b>을 켜야 할 수 있습니다</li>
+      </ol>
+    </details>
+  </div>
+
+  <div class="card">
+    <h2>2. 새 화면 스크립트 설치</h2>
+    <p>아래 버튼을 누르면 확장 앱이 설치 화면을 띄웁니다. <b>설치</b>를 누르세요.</p>
+    <a class="btn" href="gw-rwd.user.js">새 화면 스크립트 설치</a>
+    <p class="note">새 버전이 나오면 확장 앱이 알아서 업데이트합니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>3. 그룹웨어 열기</h2>
+    <a class="btn sub" href="https://itketweb.cafe24.com/its/">그룹웨어 열기 (itketweb.cafe24.com)</a>
+    <p class="note">로그인은 평소처럼 그룹웨어에서 합니다. 비밀번호는 그룹웨어 주소(<code>itketweb.cafe24.com</code>)에만 넣으세요.</p>
+  </div>
+
+  <div class="card">
+    <h2>끄기</h2>
+    <p>확장 앱(Userscripts·Tampermonkey)에서 <b>그룹웨어 새 화면</b> 스크립트를 끄거나 지우면 바로 원래 화면입니다.</p>
+    <p class="note">화면이 이상하면 끄고 알려 주세요 (마케팅팀).</p>
+  </div>
+</main>
+</body>
+</html>
