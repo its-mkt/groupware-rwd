@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         그룹웨어 새 화면 (반응형)
 // @namespace    https://its.itket.com/groupware-rwd/
-// @version      2026.12.09.1
+// @version      2026.12.09.2
 // @description  사내 그룹웨어(itketweb.cafe24.com)를 휴대폰에 맞는 새 화면으로 보여 줍니다. 내 브라우저에서만 바뀌고 서버·다른 직원 화면은 그대로입니다.
 // @match        https://itketweb.cafe24.com/*
 // @match        http://itketweb.cafe24.com/*
@@ -28,14 +28,13 @@
 
   var V = '2026120901';
   var BASE = 'https://its.itket.com/groupware-rwd/css/';
-  var root = document.documentElement;
 
   function el(tag, attrs) {
     var e = document.createElement(tag);
     for (var k in attrs) e.setAttribute(k, attrs[k]);
     return e;
   }
-  function target() { return document.head || root; }
+  function target() { return document.head || document.documentElement; }
 
   function inject() {
     var t = target();
@@ -55,12 +54,18 @@
   // 미리보기와 같이 </head> 끝(그룹웨어 자체 CSS 뒤)에 넣어야 반응형 규칙이 원래 CSS 에 덮이지 않는다.
   // 그래서 <head> 가 다 읽혀 <body> 가 생기는 순간을 기다렸다가 head 맨 끝에 붙인다 (없으면 문서가 읽힌 뒤)
   if (document.body) { inject(); return; }
-  var done = false;
-  var mo = new MutationObserver(function () {
-    if (!done && document.body) { done = true; mo.disconnect(); inject(); }
-  });
-  mo.observe(root, { childList: true, subtree: true });
-  document.addEventListener('DOMContentLoaded', function () {
-    if (!done) { done = true; mo.disconnect(); inject(); }
-  });
+  var done = false, mo = null;
+  function go() {
+    if (done || !document.body) return;
+    done = true;
+    if (mo) mo.disconnect();
+    inject();
+  }
+  // 예비: 문서가 다 읽히면 (아래 감시가 실패해도 반드시 붙도록 먼저 등록)
+  document.addEventListener('DOMContentLoaded', go);
+  // 아주 이른 시점에는 <html> 도 아직 없을 수 있어 항상 있는 document 를 감시한다 (2026-12-09 실측)
+  try {
+    mo = new MutationObserver(go);
+    mo.observe(document, { childList: true, subtree: true });
+  } catch (e) { /* DOMContentLoaded 로 붙는다 */ }
 })();
