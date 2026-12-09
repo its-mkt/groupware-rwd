@@ -1,3 +1,4 @@
+@charset "UTF-8";
 /* ==========================================================================
    그룹웨어 반응형(RWD) 공용 스타일
    - 모든 페이지에 _tools/rwd.js 가 자동으로 연결한다 (원본 CSS 는 건드리지 않음)
@@ -11,6 +12,30 @@
    - 고정 폭 상자(width:1147px 등)는 "원래 폭이 상한, 좁으면 줄어듦(max-width:100%)" 으로 맞춘다.
      넓은 모니터에서 억지로 늘리지 않는다
    ========================================================================== */
+
+/* 휴대폰 글자 규칙 (design/MOBILE-TABLES.md 9장) — 크기 7단계·글꼴 변수.
+   쓰는 곳은 항상 var(--m-fs-x, Npx) 처럼 기본값을 붙인다 (이 정의보다 먼저 읽혀도 같은 크기) */
+:root {
+  --m-font: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --m-fs-caption: 12px;  /* 보조 줄·배지 */
+  --m-fs-label: 13px;    /* 둘째 줄·칩·항목 이름 */
+  --m-fs-body: 14px;     /* 본문·버튼 */
+  --m-fs-title: 15px;    /* 카드 제목 */
+  --m-fs-input: 16px;    /* 입력칸 (16px 미만이면 아이폰이 확대) */
+  --m-fs-heading: 18px;  /* 목록·창 제목 */
+  --m-fs-figure: 20px;   /* 요약 숫자 */
+}
+
+/* 휴대폰 글꼴: 원본 리셋(default.css)이 모든 요소에 맑은 고딕을 직접 걸어 휴대폰에서 아무 글꼴로 바뀌므로,
+   같은 요소 단위 우선순위로 기기 글꼴 목록을 건다. 페이지가 클래스·id 로 따로 정한 글꼴(Lato 등)은 그대로 */
+@media (max-width: 768px) {
+  :where(html.rwd) :is(body, div, span, p, a, li, dt, dd, th, td, table, caption, h1, h2, h3, h4, h5, h6, label, strong, b, em, font, small, legend, input, select, textarea, button) {
+    font-family: var(--m-font, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif);
+  }
+  /* 서랍 분류 막대: 페이지가 #side dl dt 에 불러오지 않는 Pretendard 를 걸어 둠 → 기기 글꼴로 */
+  html.rwd #side dl dt { font-family: var(--m-font, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif); }
+}
+
 
 /* 공통: 햄버거 버튼·오버레이는 데스크톱에서 숨김 */
 .rwd-nav-btn,
@@ -153,6 +178,49 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
   div#header div.logo img { height: 34px !important; width: auto !important; }
   div#header div.logo a { display: inline-block; vertical-align: middle; }
   html:not(.rwd-has-side) div#header div.logo { padding-left: 12px !important; }
+  /* 차량 운행일지 작성 버튼 (header_fit.php, 휴대폰 접속에서만 나옴).
+     원래 500×60px·40px 글자라 로고 옆으로 튀어나간다 → 로고 줄 오른쪽 끝의 알약 버튼으로 줄인다 */
+  div#header div.logo { position: relative; }
+  div#header div.logo a.gw-mobile-banner {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    height: 40px;
+    margin: 0;
+    padding: 0 14px 0 12px;
+    border: 0;
+    border-radius: 20px;
+    background: #fdec31;
+    box-shadow: 0 1px 3px rgba(0,0,0,.18);
+    color: #222;
+    font: 700 var(--m-fs-body, 14px)/1 var(--m-font, sans-serif);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* 자동차 아이콘 (글자색을 따라감) */
+  div#header div.logo a.gw-mobile-banner::before {
+    content: "";
+    flex: none;
+    width: 18px;
+    height: 18px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11h.5A1.5 1.5 0 0 1 21 12.5V17a1 1 0 0 1-1 1h-1v1.5a1.5 1.5 0 0 1-3 0V18H8v1.5a1.5 1.5 0 0 1-3 0V18H4a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 4.5 11zm2.1 0h9.8l-1.2-3.7a.5.5 0 0 0-.5-.3H8.8a.5.5 0 0 0-.5.3zM6.5 15.5a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm11 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11h.5A1.5 1.5 0 0 1 21 12.5V17a1 1 0 0 1-1 1h-1v1.5a1.5 1.5 0 0 1-3 0V18H8v1.5a1.5 1.5 0 0 1-3 0V18H4a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 4.5 11zm2.1 0h9.8l-1.2-3.7a.5.5 0 0 0-.5-.3H8.8a.5.5 0 0 0-.5.3zM6.5 15.5a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5zm11 0a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  div#header div.logo a.gw-mobile-banner:active { background: #f2dc00; transform: translateY(1px); box-shadow: none; }
+  div#header div.logo a.gw-mobile-banner:focus-visible { outline: 2px solid #0076bd; outline-offset: 2px; }
+  /* 좁은 휴대폰(≤374px): 158px 알약이 로고와 닿으므로 보이는 글자만 '운행일지' 로 줄인다
+     (원래 글자는 font-size:0 으로 남겨 화면 읽기 프로그램은 '차량 운행일지 작성' 으로 읽음) */
+  @media (max-width: 374px) {
+    div#header div.logo a.gw-mobile-banner { font-size: 0; gap: 5px; padding: 0 12px 0 10px; }
+    div#header div.logo a.gw-mobile-banner::after { content: "운행일지"; font-size: var(--m-fs-body, 14px); }
+  }
   /* 상단 링크(전자결재·회원정보 등): 로고 아래 한 줄 가로 스크롤 */
   div#header div.quick {
     position: static !important;
@@ -161,7 +229,7 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     /* 가로 스크롤 줄은 끝의 '로그아웃'이 숨어 안 보이므로 줄을 감싼다 */
     white-space: normal;
     line-height: 1.5;
-    font-size: 13px;
+    font-size: var(--m-fs-label, 13px);
     text-align: left !important;
   }
   div#header div.quick::-webkit-scrollbar { display: none; }
@@ -212,17 +280,17 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     width: auto !important;
     box-sizing: border-box;
   }
-  div#side ul li dl dt { font-size: 15px; padding: 13px 10px !important; cursor: pointer; }
-  div#side ul li dl dd { font-size: 14px; padding: 11px 16px !important; }
+  div#side ul li dl dt { font-size: var(--m-fs-title, 15px); padding: 13px 10px !important; cursor: pointer; }
+  div#side ul li dl dd { font-size: var(--m-fs-body, 14px); padding: 11px 16px !important; }
   div#side ul li dl dd a { display: block; }
   /* 서랍 메뉴: 펼칠 수 있는 분류에 +/− 표시, 지금 페이지 메뉴 강조 */
   div#side ul li dl:not(#pic_dl) > dt:not(#qmenu):not(#picdt) { position: relative; }
   div#side ul li dl:not(#pic_dl) > dt:not(#qmenu):not(#picdt)::after {
     content: '+'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
-    font-size: 20px; font-weight: 400; line-height: 1;
+    font-size: var(--m-fs-figure, 20px); font-weight: 400; line-height: 1;
   }
   div#side ul li dl.active:not(#pic_dl) > dt:not(#qmenu):not(#picdt)::after { content: '\2212'; }
-  div#side dd a.rwd-current { color: #0b6bcb !important; font-weight: 700; }
+  div#side dd a.rwd-current { color: #0b6bcb !important; font-weight: 700 !important; }
   div#side dd:has(> a.rwd-current) { background: #eef5fd !important; box-shadow: inset 4px 0 0 #0b6bcb; }
   div#side ul li.worker { margin: 0 12px 16px !important; }
   div#side ul li.worker img { max-width: 160px; }
@@ -287,7 +355,10 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
   html.rwd-has-side:not(.rwd-has-header) body { padding-top: 56px; }
 
   /* ---------- 자주 쓰는 고정폭 요소 ---------- */
-  table#main_tbl, table#bbs_tbl, div#bbs_title, div#bbs_img { width: auto; max-width: 100%; }
+  /* 원래 폭은 두고 화면 폭에서만 자른다 (width:auto 는 표가 내용 폭으로 줄어 칸마다 폭이 달라짐) */
+  table#main_tbl, table#bbs_tbl, div#bbs_title, div#bbs_img { max-width: 100%; }
+  /* 표에만 인라인 margin-left:10px 이 있어 bbs_img 등과 왼쪽 선이 10px 어긋난다 */
+  table#main_tbl[style*="margin-left"], table#bbs_tbl[style*="margin-left"] { margin-left: 0 !important; }
   div#todaywork_list_tbl { width: 100% !important; }
   div#pasing { line-height: 2.6; }
   a.pagenation, a.pagenation_cur { margin: 16px 2px; padding: 9px 12px; }
@@ -312,17 +383,17 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
   /* 폼·카드로 바꾼 표의 표 제목(caption)은 한 줄 전체로 */
   table.rwd-form > caption, table.rwd-cards > caption { display: block; grid-column: 1 / -1; width: auto !important; text-align: left; }
 
-  body { font-size: 13px; }
+  body { font-size: var(--m-fs-label, 13px); }
 
   /* 입력칸 확대 방지: iOS 는 16px 미만이면 포커스 시 확대된다 */
   input[type="text"], input[type="search"], input[type="password"], input[type="email"],
   input[type="number"], input[type="tel"], input[type="date"], input:not([type]),
-  select, textarea { font-size: 16px !important; }
+  select, textarea { font-size: var(--m-fs-input, 16px) !important; }
   input[type="text"], input[type="search"], input[type="password"], input:not([type]),
-  select { min-height: 32px; }
+  select { min-height: 40px; }
 
-  /* 표 안의 버튼·링크 터치 영역 */
-  button, input[type="button"], input[type="submit"], input[type="reset"] { min-height: 32px; }
+  /* 표 안의 버튼·링크 터치 영역 — 휴대폰 터치 기준 40px (서랍 메뉴 44→40 사용자 요청과 같은 값, 2026-12-09 32→40) */
+  button, input[type="button"], input[type="submit"], input[type="reset"] { min-height: 40px; }
 
   /* 제목 줄 + 내용 줄 "칸 나누기" 표 → 세로로 쌓기 (rwd.js 가 칸마다 order 지정) */
   table.rwd-panels { display: flex !important; flex-direction: column; width: 100% !important; height: auto !important; }
@@ -386,7 +457,7 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     background: none !important;
     z-index: auto !important;
     color: #888 !important;
-    font-size: 12px;
+    font-size: var(--m-fs-caption, 12px);
     font-weight: 500;
     line-height: 1.6;
     word-break: keep-all;
@@ -407,7 +478,7 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     margin-top: 14px;
   }
   table.rwd-cards td.rwd-section, table.rwd-cards th.rwd-section {
-    font-size: 15px;
+    font-size: var(--m-fs-title, 15px);
     font-weight: 700;
     border-bottom: 2px solid #ccc !important;
   }
@@ -470,6 +541,12 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
   table.rwd-form > * > tr > :only-child, table.rwd-form > tr > :only-child { grid-column: 1 / -1; }
   table.rwd-form input[type="text"], table.rwd-form input:not([type]), table.rwd-form select { max-width: 100% !important; }
   table.rwd-form textarea { min-height: 120px; }
+  /* 칸에 입력칸이 하나뿐이면 칸 폭을 다 쓴다 (180·190·350px 고정폭이 섞여 들쭉날쭉하던 것, 2026-12-09 전 페이지 점검: 전화상담접수 등)
+     입력칸이 둘 이상 나란히 있는 칸(날짜 ~ 날짜, 앞번호-뒷번호)은 그대로 */
+  table.rwd-form td:not(:has(input:not([type="hidden"]) ~ input:not([type="hidden"]), input ~ select, select ~ input, select ~ select)) > :is(input[type="text"], input:not([type]), input[type="email"], input[type="tel"], input[type="number"], select, textarea) {
+    width: 100% !important;
+    box-sizing: border-box;
+  }
 
   /* 체크박스 선택 격자 → 흐름 배치 */
   table.rwd-flow { display: block !important; width: 100% !important; }
@@ -546,13 +623,13 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     border-right: 0 !important;
     border-top: 0 !important;
     border-bottom: 1px solid #e6e6e6 !important;
-    font-size: 13px;
+    font-size: var(--m-fs-label, 13px);
     line-height: 1.4;
     vertical-align: middle !important;
   }
   table.rwd-matrix > * > tr > td { text-align: right !important; }
   table.rwd-matrix > * > tr > td.rwd-txt { text-align: left !important; }
-  table.rwd-matrix > * > tr > th { text-align: center !important; font-size: 12px; }
+  table.rwd-matrix > * > tr > th { text-align: center !important; font-size: var(--m-fs-caption, 12px); }
   /* 첫 열: 왼쪽에 붙어 있고, 오른쪽 경계선으로 고정됨을 보여 준다 */
   table.rwd-matrix > * > tr > .rwd-stick {
     position: sticky !important;
@@ -611,7 +688,7 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     padding: 8px 12px !important;
     background: #f4f6f9 !important;
     color: #333 !important;
-    font-size: 13px !important;
+    font-size: var(--m-fs-label, 13px) !important;
     font-weight: 700 !important;
     border-bottom: 1px solid #e3e6eb;
   }
@@ -620,7 +697,7 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     display: block;
     padding: 10px 12px;
     color: #999;
-    font-size: 13px;
+    font-size: var(--m-fs-label, 13px);
   }
   tbody.schedule dl#both, tbody.schedule dl:empty { display: none !important; }
   tbody.schedule dl {
@@ -640,7 +717,7 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     width: auto !important;
     margin: 1px 0 0 !important;
     padding: 1px 6px !important;
-    font-size: 12px !important;
+    font-size: var(--m-fs-caption, 12px) !important;
     line-height: 1.5 !important;
     font-weight: 600;
     white-space: nowrap !important;
@@ -661,7 +738,7 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     margin: 0 !important;
     padding: 0 !important;
     border: 0 !important;
-    font-size: 14px !important;
+    font-size: var(--m-fs-body, 14px) !important;
     line-height: 1.45 !important;
     word-break: keep-all;
   }
@@ -674,15 +751,47 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     display: block;
     margin-top: 2px;
     color: #777;
-    font-size: 12px;
+    font-size: var(--m-fs-caption, 12px);
     font-weight: 400;
     line-height: 1.4;
   }
   tbody.schedule dl > dd.date {
     text-align: right !important;
     white-space: nowrap !important;
-    font-size: 13px !important;
+    font-size: var(--m-fs-label, 13px) !important;
     color: #333;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* 메인 주간 일정표 (태블릿 769~1024): 요일 칸이 155px 안팎이라 고정폭(이름 100+여백 10, 시간 75)이 넘쳐
+   시간이 오른쪽 끝으로 밀려 꺾인다 → [종류] 이름 / (이름 아래) 시간 으로, 고정폭·인라인 여백 없앰 */
+@media (min-width: 769px) and (max-width: 1024px) {
+  tbody.schedule dl:not(#both):not(:empty) {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 6px;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 4px 6px !important;
+  }
+  tbody.schedule dl > dt,
+  tbody.schedule dl > dd {
+    float: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    word-break: keep-all;
+  }
+  tbody.schedule dl > dt { white-space: nowrap; }
+  tbody.schedule dl > dd.date {
+    grid-column: 2;
+    text-align: left !important;
+    white-space: nowrap;
+    color: #666;
     font-variant-numeric: tabular-nums;
   }
 }
@@ -698,7 +807,7 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     background: #f4f6f9 !important;
     border: 1px solid #e3e6eb !important;
     border-bottom: 0 !important;
-    font-size: 15px !important;
+    font-size: var(--m-fs-title, 15px) !important;
     font-weight: 700 !important;
     color: #222 !important;
     text-align: left !important;
@@ -706,7 +815,7 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
   }
   table#main_tbl.rwd-panels th.rwd-leave-h[data-count]::after {
     content: attr(data-count);
-    font-size: 12px;
+    font-size: var(--m-fs-caption, 12px);
     font-weight: 600;
     color: #888;
   }
@@ -722,7 +831,7 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     gap: 10px;
     padding: 10px 0 !important;
     border-bottom: 1px solid #f0f1f3;
-    font-size: 14px !important;
+    font-size: var(--m-fs-body, 14px) !important;
     line-height: 1.4 !important;
   }
   table#main_tbl.rwd-panels td.rwd-leave > div:last-child { border-bottom: 0; }
@@ -733,7 +842,7 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     display: block;
     padding: 10px 0;
     color: #999;
-    font-size: 13px;
+    font-size: var(--m-fs-label, 13px);
   }
   /* 달력: 이번 달만, 위 탭으로 바꿔 보기 */
   .rwd-cal-tabs {
@@ -752,13 +861,25 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     border-radius: 0;
     background: #fff;
     color: #555;
-    font-size: 14px;
+    font-size: var(--m-fs-body, 14px);
     font-weight: 600;
     cursor: pointer;
   }
   .rwd-cal-tabs > button:last-child { border-right: 0; }
   .rwd-cal-tabs > button[aria-selected="true"] { background: #333; color: #fff; }
   table#calendar_tbl th.rwd-cal-off, table#calendar_tbl td.rwd-cal-off { display: none !important; }
+  /* 날짜 칸 위아래 여백(원본 padding:10px 0)은 휴대폰에서 0 — 높이는 아래 링크(44px)가 맡는다. PC·태블릿은 원본 그대로 (사용자 요청 2026-12-09) */
+  table#calendar_tbl tbody tr td table tr td { padding: 0 !important; }
+  /* 날짜 링크가 글자 크기(약 40×43)뿐이라 손가락으로 누르기 빠듯 → 칸 전체를 누를 수 있게, 높이 44px 이상 */
+  table#calendar_tbl td > a {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 !important;
+    box-sizing: border-box;
+  }
 }
 
 /* 메인 "오늘 외근·오늘/내일 휴가" 표: 태블릿에서는 외근을 위 전체 폭, 휴가 둘을 아래 반반으로 */
@@ -798,18 +919,19 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
   #side .rwd-quick > a {
     display: flex !important;
     align-items: center;
-    min-height: 44px;
+    min-height: 40px; /* 44→40 (사용자 요청 2026-12-09) */
     margin: 0 !important;
     padding: 0 16px !important;
     border-bottom: 1px solid #e3e6eb;
     border-radius: 0;
     color: #333 !important;
-    font-size: 14px !important;
-    font-weight: 600;
+    font-size: var(--m-fs-body, 14px) !important;
+    font-weight: 400;
     text-decoration: none;
     white-space: nowrap;
     box-sizing: border-box;
   }
+  #side .rwd-quick > a b { font-weight: inherit; } /* 전자결재 미결재건만 굵던 것 → 다른 줄과 같게 (빨간 건수는 그대로) */
   #side .rwd-quick > a:last-child { border-bottom: 0; }
   #side .rwd-quick > a:active { background: #f4f6f9; }
 }
@@ -848,7 +970,7 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
   table.rwd-rows > * > tr > td:not(:first-child) { flex-shrink: 0; }
 }
 
-/* 서랍 메뉴(#side) 다듬기: 폭 min(320px,85vw), 44px 줄, 왼쪽 정렬, 프로필 한 줄, 블록 간격 8px */
+/* 서랍 메뉴(#side) 다듬기: 폭 min(320px,85vw), 40px 줄(2026-12-09 44→40), 왼쪽 정렬, 프로필 한 줄, 블록 간격 8px */
 @media (max-width: 1024px) {
   div#side {
     width: min(320px, 85vw) !important;
@@ -868,15 +990,24 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
   div#side ul li dl:not(#pic_dl) > dt {
     display: flex !important;
     align-items: center;
-    min-height: 44px;
+    min-height: 40px;
     padding: 0 44px 0 16px !important;
     text-align: left !important;
-    font-size: 15px !important;
+    font-size: var(--m-fs-body, 14px) !important; /* 15→14 (사용자 요청 2026-12-09: 서랍 글자가 큼) */
+    font-weight: 600 !important;
     line-height: 1.3 !important;
     border-radius: 0;
   }
   div#side ul li dl > dt#qmenu { gap: 6px; padding-right: 16px !important; }
-  div#side ul li dl > dt#qmenu span { font-size: 12px !important; }
+  div#side ul li dl > dt#qmenu span { font-size: var(--m-fs-caption, 12px) !important; }
+  /* 퀵 메뉴 접기·펴기 (rwd.js setupNav → dl.rwd-q-closed): 다른 분류처럼 오른쪽 −/+ */
+  div#side ul li dl > dt#qmenu { position: relative; padding-right: 44px !important; cursor: pointer; }
+  div#side ul li dl > dt#qmenu::after {
+    content: '\2212'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+    font-size: var(--m-fs-figure, 20px); font-weight: 400; line-height: 1;
+  }
+  div#side ul li dl.rwd-q-closed > dt#qmenu::after { content: '+'; }
+  div#side ul li dl.rwd-q-closed > dd { display: none !important; }
   /* 하위 링크: 줄 전체를 누르게 */
   div#side ul li dl:not(#pic_dl) > dd {
     padding: 0 !important;
@@ -886,12 +1017,14 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
   div#side ul li dl:not(#pic_dl) > dd > a {
     display: flex !important;
     align-items: center;
-    min-height: 44px;
+    min-height: 40px;
     padding: 0 16px 0 24px !important;
-    font-size: 15px !important;
+    font-size: var(--m-fs-body, 14px) !important; /* 15px 굵게 → 14px 보통 (지금 페이지만 굵게) */
+    font-weight: 400 !important;
     line-height: 1.35 !important;
     box-sizing: border-box;
   }
+  div#side ul li dl:not(#pic_dl) > dd > a.rwd-current { font-weight: 700 !important; }
   /* 프로필: 사진 40px + 이름·접속 시간 한 줄 */
   div#side dl#pic_dl {
     display: grid !important;
@@ -914,9 +1047,15 @@ table.rwd-fit > * > tr > th, table.rwd-fit > * > tr > td.rwd-kw { word-break: ke
     padding: 0 !important;
     border: 0 !important;
     text-align: left !important;
-    font-size: 15px !important;
+    font-size: var(--m-fs-title, 15px) !important;
     font-weight: 600;
     line-height: 1.4;
+  }
+  /* 터치 영역 44px (2026-12-09 전 페이지 점검: 이름 링크 높이 21px, [편집] 29×16px 이었음) */
+  div#side dl#pic_dl > dd#name_id a { display: flex; align-items: center; min-height: 44px; }
+  div#side ul li dl > dt#qmenu a {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 44px; min-height: 44px; margin: -12px 0; /* 줄 높이는 그대로 두고 누르는 영역만 넓힘 */
   }
 }
 
@@ -991,7 +1130,7 @@ table.rwd-sticky-cards > tbody > tr:has(> .rwd-sticky-sec) {
   div.sch > .sch_left > form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
   /* 버튼 사이 &nbsp; 글자 간격 대신 gap 으로 (버튼 글자 크기는 버튼 자신의 값) */
   div.sch > .sch_right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0; margin-left: auto; }
-  div.sch > .sch_right > button { font-size: 12px; }
+  div.sch > .sch_right > button { font-size: var(--m-fs-caption, 12px); }
   div.sch select, div.sch input[type="text"], div.sch > .sch_right > button {
     height: 32px !important; margin: 0 !important; box-sizing: border-box; vertical-align: middle;
   }
@@ -1003,19 +1142,21 @@ table.rwd-sticky-cards > tbody > tr:has(> .rwd-sticky-sec) {
 /* 휴대폰: 위 버튼 3개는 남는 폭을 나눠 쓰고, 검색은 격자(날짜 / 부서·직원 / 검색어·검색), 아래 버튼은 같은 폭 */
 @media (max-width: 768px) {
   div.btn:has(> button.btn + button.btn) { display: flex; flex-wrap: wrap; gap: 6px; }
-  div.btn:has(> button.btn + button.btn) > button.btn { flex: 1 1 auto; margin: 0 !important; height: 32px; }
+  div.btn:has(> button.btn + button.btn) > button.btn { flex: 1 1 auto; margin: 0 !important; height: 40px; }
   div.sch:has(> .sch_left + .sch_right) { display: block; }
   div.sch > .sch_left { margin-bottom: 8px; }
   div.sch > .sch_left > form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 6px; }
-  div.sch > .sch_left select, div.sch > .sch_left input[type="text"] { width: 100% !important; min-width: 0; height: 32px !important; padding: 0 6px !important; font-weight: 400 !important; font-size: 14px !important; }
+  div.sch > .sch_left select, div.sch > .sch_left input[type="text"] { width: 100% !important; min-width: 0; height: 40px !important; padding: 0 6px !important; font-weight: 400 !important; font-size: var(--m-fs-body, 14px) !important; }
   div.sch > .sch_left select[name="viewday"] { grid-column: 1 / -1; }
   div.sch > .sch_left select[name="itsid"] { grid-column: 2 / -1; }
   div.sch > .sch_left input[type="text"] { grid-column: 1 / 3; }
   div.sch > .sch_left input[type="image"] { align-self: center; }
+  /* 검색 이미지 버튼(38×24 gif)은 키우면 흐려지므로 위아래 여백으로 터치 영역만 40px */
+  div.sch > .sch_left input[type="image"] { padding: 8px 2px !important; box-sizing: content-box; }
   div.sch > .sch_right { flex-wrap: nowrap; margin-left: 0; }
-  div.sch > .sch_right > button { flex: 1 1 auto; min-width: 0; height: 32px !important; padding: 0 6px !important; white-space: nowrap; }
+  div.sch > .sch_right > button { flex: 1 1 auto; min-width: 0; height: 40px !important; padding: 0 6px !important; white-space: nowrap; }
   div.sch > .sch_right > a { flex: none; }
-  div.sch > .sch_right img { height: 32px; }
+  div.sch > .sch_right img { height: 40px; }
 }
 
 /* 데스크톱(> 1024px): 본문 왼쪽 여백을 본문 상자(#contents / .rwd-main)에 공통으로 준다
@@ -1030,4 +1171,310 @@ table.rwd-sticky-cards > tbody > tr:has(> .rwd-sticky-sec) {
     min-width: 0 !important;
     box-sizing: border-box;
   }
+}
+
+/* ===== 메인 화면 섹션 탭 (휴대폰 ≤768, rwd.js mainTabs) =====
+   오늘 | 주간일정 | 회의실 | 공지사항 — 고른 섹션만 보이고, 탭 줄은 상단 메뉴 아래에 붙는다.
+   달력의 달 탭(칸 나눔 상자)과 구분되게 밑줄형으로 둔다. */
+.rwd-main-tabs { display: none; }
+@media (max-width: 768px) {
+  #contents.rwd-tabbed > .rwd-main-tabs {
+    display: flex;
+    position: sticky;
+    z-index: 30;
+    margin: 0 0 12px;
+    background: #fff;
+    border-bottom: 1px solid #d5d9e0;
+  }
+  #contents.rwd-tabbed > .rwd-main-tabs > button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 4px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: #666;
+    font-size: var(--m-fs-title, 15px);
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  #contents.rwd-tabbed > .rwd-main-tabs > button[aria-selected="true"] {
+    border-bottom-color: #333;
+    color: #222;
+    font-weight: 700;
+  }
+  #contents.rwd-tabbed[data-rwd-cur="today"] > [data-rwd-tab]:not([data-rwd-tab="today"]),
+  #contents.rwd-tabbed[data-rwd-cur="week"] > [data-rwd-tab]:not([data-rwd-tab="week"]),
+  #contents.rwd-tabbed[data-rwd-cur="room"] > [data-rwd-tab]:not([data-rwd-tab="room"]),
+  #contents.rwd-tabbed[data-rwd-cur="notice"] > [data-rwd-tab]:not([data-rwd-tab="notice"]) {
+    display: none !important;
+  }
+}
+
+/* 푸터(회사 로고·약관 링크·회사 정보 그림, 결제·인증 마크) — 휴대폰(≤ 768px)
+   - 로고 위, 링크 아래로 쌓고 가운데 정렬. 링크(그림 글자)는 줄바꿈 + 44px 누르는 높이
+   - 회사 정보 그림(756px, 글자가 그림)은 줄이면 못 읽으므로 원래 크기로 두고 옆으로 밀어 보기
+   - 결제·인증 마크는 가운데로 모아 줄바꿈 */
+@media (max-width: 768px) {
+  td:has(> a > img[src*="itket_botlogo"]),
+  td:has(> a > img[src*="itket_botlogo"]) + td {
+    display: block !important;
+    width: auto !important;
+    text-align: center !important;
+  }
+  td:has(> a > img[src*="itket_botlogo"]) { padding: 16px 0 8px !important; }
+  img[src*="itket_botlogo"] { width: 140px !important; height: auto !important; }
+  td:has(> a > img[src*="itket_botlogo"]) + td table { width: 100% !important; }
+  td:has(> a > img[src*="bottom_company"]) {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    column-gap: 18px;
+    font-size: 0 !important; /* 링크 사이 &nbsp; 간격은 gap 으로 */
+    width: auto !important;
+    padding: 0 12px !important; /* 첫 링크가 화면 왼쪽 끝에 붙지 않게 */
+    box-sizing: border-box;
+  }
+  td:has(> a > img[src*="bottom_company"]) + td { display: none !important; }
+  td:has(> a > img[src*="bottom_company"]) > a { display: inline-flex; align-items: center; min-height: 44px; }
+  td:has(> img[src*="bottom_desc"]) {
+    display: block !important;
+    width: auto !important;
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    text-align: left;
+    margin: 0 12px; /* 링크 줄과 같은 좌우 여백 */
+    padding-bottom: 6px !important;
+  }
+  img[src*="bottom_desc"] { max-width: none !important; width: auto !important; height: auto !important; }
+  td:has(> img[src*="bottom_payment"]) {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 0 8px !important;
+  }
+  img[src*="bottom_payment"] { width: 100% !important; max-width: 634px !important; height: auto !important; }
+  td:has(> img[src*="service_card"]) { padding: 8px !important; }
+}
+
+/* 업무일지·업무지시 목록(todaywork_list·jisi_list): 본문 위 style="padding-top:30px" 빈 여백 제거 (사용자 요청 2026-12-08)
+   배너 아래 공지 상자·표가 바로 이어지게. 원본 HTML 은 그대로 두고 여기서 덮는다 */
+div#todaywork_list_tbl[style*="padding-top"] { padding-top: 0 !important; }
+
+/* ===== 외부일정 및 휴가 월 달력 (its/schedule.php, table#schedule_tb → rwd.js schedAgenda) =====
+   휴대폰(≤768): 7칸 격자를 날짜별 세로 목록으로. 날짜 머리(12/1 화 + 추가) 아래 [종류 아이콘] 이름 …… 시간 한 줄씩.
+   일정 없는 날은 머리만 얇게, 빈 칸(1일 앞·말일 뒤)은 숨김. 원래 격자는 >768 에서 그대로 */
+.rwd-sched-wd { display: none; }
+@media (max-width: 768px) {
+  /* 제목·월 이동 줄 */
+  html.rwd a.sche_title { font-size: var(--m-fs-heading, 18px) !important; }
+  html.rwd td:has(> table#schedule_tb) { padding-left: 0 !important; }
+  html.rwd tr:has(> td > a > img[src*="month_pre"]) > td { padding: 0 4px 6px !important; width: auto !important; white-space: nowrap; }
+  html.rwd tr:has(> td > a > img[src*="month_pre"]) > td img { width: 22px; height: auto; }
+  html.rwd tr:has(> td > a > img[src*="month_pre"]) > td b { font-size: var(--m-fs-title, 15px); }
+  html.rwd a.sche_list { font-size: var(--m-fs-label, 13px); }
+
+  table#schedule_tb.rwd-sched,
+  table#schedule_tb.rwd-sched > tbody,
+  table#schedule_tb.rwd-sched > tbody > tr { display: block !important; width: 100% !important; background: none !important; }
+  table#schedule_tb.rwd-sched > thead { display: none !important; }
+  table#schedule_tb.rwd-sched > tbody > tr > td.rwd-sched-pad { display: none !important; }
+  table#schedule_tb.rwd-sched > tbody > tr > td.rwd-sched-day {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 0 8px;
+    padding: 0 !important;
+    background: #fff !important;
+    border: 1px solid #e3e6eb;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  table#schedule_tb.rwd-sched td.rwd-sched-day > table,
+  table#schedule_tb.rwd-sched td.rwd-sched-day > table > tbody,
+  table#schedule_tb.rwd-sched td.rwd-sched-day > table > tbody > tr { display: block !important; width: 100% !important; }
+  /* 구분선·여백용 빈 줄은 숨김 */
+  table#schedule_tb.rwd-sched td.rwd-sched-day > table > tbody > tr:not(:has(> td.rwd-sched-h, > td.rwd-sched-ev)) { display: none !important; }
+
+  /* 날짜 머리: 12/1 화 (공휴일) TODAY …… [+ 추가] */
+  table#schedule_tb.rwd-sched td.rwd-sched-h {
+    display: flex !important;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    min-height: 44px;
+    height: auto !important;
+    padding: 0 6px 0 12px !important;
+    box-sizing: border-box;
+    background: #f4f6f9 !important;
+    border-bottom: 1px solid #e3e6eb;
+    font-size: 0; /* 사이사이 &nbsp; 공백 없애기 (글자는 아래에서 다시 크기 지정) */
+  }
+  table#schedule_tb.rwd-sched td.rwd-sched-h > font { font-size: var(--m-fs-title, 15px) !important; color: #222 !important; }
+  table#schedule_tb.rwd-sched td.rwd-sched-h > font ~ font[style] { font-size: var(--m-fs-caption, 12px) !important; color: #da3300 !important; }
+  table#schedule_tb.rwd-sched td.rwd-sched-h > .rwd-sched-wd { display: inline; font-size: var(--m-fs-label, 13px); font-weight: 600; color: #666; }
+  table#schedule_tb.rwd-sched td.rwd-sched-sun td.rwd-sched-h > font:first-child,
+  table#schedule_tb.rwd-sched td.rwd-sched-sun .rwd-sched-wd { color: #dd2211 !important; }
+  table#schedule_tb.rwd-sched td.rwd-sched-sat td.rwd-sched-h > font:first-child,
+  table#schedule_tb.rwd-sched td.rwd-sched-sat .rwd-sched-wd { color: #3322dd !important; }
+  table#schedule_tb.rwd-sched td.rwd-sched-h > img[src*="add_sched"] {
+    margin-left: auto;
+    padding: 9px 6px; /* 누르는 자리 넓히기 */
+    box-sizing: content-box;
+  }
+  /* 오늘 */
+  table#schedule_tb.rwd-sched td.rwd-sched-today { border-color: #6f3c00; box-shadow: 0 0 0 1px #6f3c00; }
+  table#schedule_tb.rwd-sched td.rwd-sched-today td.rwd-sched-h { background: #6f3c00 !important; }
+  table#schedule_tb.rwd-sched td.rwd-sched-today td.rwd-sched-h > font:first-child,
+  table#schedule_tb.rwd-sched td.rwd-sched-today .rwd-sched-wd { color: #fff !important; }
+  table#schedule_tb.rwd-sched td.rwd-sched-today td.rwd-sched-h > font[color] { font-size: var(--m-fs-caption, 12px) !important; color: #fff !important; letter-spacing: .04em; }
+  table#schedule_tb.rwd-sched td.rwd-sched-today td.rwd-sched-h > font[color] b { color: inherit !important; }
+  /* 일정 없는 날: 머리만 얇게 */
+  table#schedule_tb.rwd-sched td.rwd-sched-empty td.rwd-sched-h { min-height: 40px; border-bottom: 0; background: #fafbfc !important; }
+  table#schedule_tb.rwd-sched td.rwd-sched-empty td.rwd-sched-h > img[src*="add_sched"] { padding-block: 7px; }
+  table#schedule_tb.rwd-sched td.rwd-sched-empty td.rwd-sched-h > font:first-child { font-size: var(--m-fs-body, 14px) !important; color: #555 !important; }
+  table#schedule_tb.rwd-sched td.rwd-sched-empty.rwd-sched-sun td.rwd-sched-h > font:first-child { color: #dd2211 !important; }
+  table#schedule_tb.rwd-sched td.rwd-sched-empty.rwd-sched-sat td.rwd-sched-h > font:first-child { color: #3322dd !important; }
+  table#schedule_tb.rwd-sched td.rwd-sched-empty td.rwd-sched-h::after {
+    content: '일정 없음';
+    order: 1;
+    font-size: var(--m-fs-caption, 12px);
+    color: #aaa;
+  }
+  table#schedule_tb.rwd-sched td.rwd-sched-empty td.rwd-sched-h > img[src*="add_sched"] { order: 2; }
+
+  /* 일정 한 줄: [아이콘] 이름 外 …… 09:00~18:00 */
+  table#schedule_tb.rwd-sched td.rwd-sched-ev {
+    display: flex !important;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    min-height: 40px;
+    padding: 6px 12px !important;
+    box-sizing: border-box;
+    border-bottom: 1px solid #f0f1f3;
+    font-size: var(--m-fs-body, 14px) !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+  }
+  table#schedule_tb.rwd-sched td.rwd-sched-day > table > tbody > tr:has(> td.rwd-sched-ev):last-of-type > td.rwd-sched-ev,
+  table#schedule_tb.rwd-sched td.rwd-sched-day > table > tbody > tr:has(> td.rwd-sched-ev):not(:has(~ tr > td.rwd-sched-ev)) > td.rwd-sched-ev { border-bottom: 0; }
+  table#schedule_tb.rwd-sched td.rwd-sched-ev > br { display: none; }
+  table#schedule_tb.rwd-sched td.rwd-sched-ev > img { flex: 0 0 auto; }
+  table#schedule_tb.rwd-sched td.rwd-sched-ev > font {
+    margin-left: auto;
+    font-size: var(--m-fs-label, 13px) !important;
+    font-weight: 600 !important;
+    color: #555 !important;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* 당월 통계 표 */
+  table#sum_tbl { border-width: 2px !important; }
+  table#sum_tbl col:first-child { width: 88px !important; }
+  table#sum_tbl tr th { font-size: var(--m-fs-label, 13px) !important; padding: 10px 4px !important; }
+  table#sum_tbl tr td { font-size: var(--m-fs-label, 13px) !important; padding: 10px !important; line-height: 1.5; word-break: keep-all; }
+  html.rwd td:has(> table#sum_tbl) { padding: 12px 0 0 !important; }
+  html.rwd td[style*="font-size:25px"] { padding-left: 0 !important; font-size: var(--m-fs-heading, 18px) !important; }
+}
+
+/* ===== 목록 아래 페이지 번호 (휴대폰 ≤768) =====
+   page_avg 류 함수가 클래스 없이 <a href="...&page=N"> 로 찍는다. 원래 터치 영역이 글자 폭(7×27px)뿐이라
+   한 칸을 최소 28×40px 로 넓힌다 (번호 10개가 360px 폭에 한 줄로 들어가는 크기, 넘치면 다음 줄). 이미지 버튼(이전·다음)은 그대로 */
+@media (max-width: 768px) {
+  html.rwd #contents a[href*="page="]:not(:has(img, button)) {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 40px;
+    padding: 0 4px;
+    margin: 0 1px;
+    box-sizing: border-box;
+    font-size: var(--m-fs-label, 13px) !important;
+    vertical-align: middle;
+  }
+  /* 번호 사이 공백·&nbsp; 가 칸마다 10px 넘게 벌려 한 줄을 넘기므로 감싼 상자의 글자 크기를 0 으로 (번호·현재 쪽은 위·아래에서 되돌림) */
+  html.rwd #contents div[align="center"]:has(> a[href*="page="]) { font-size: 0 !important; }
+  html.rwd #contents div[align="center"]:has(> a[href*="page="]) > font {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 40px;
+    margin: 0 1px;
+    font-size: var(--m-fs-label, 13px) !important;
+    vertical-align: middle;
+  }
+  /* page_avg 의 번호 사이 구분선 "|" (회색 font) 는 휴대폰에서 숨김 */
+  html.rwd #contents div[align="center"]:has(> a[href*="page="]) > font[color="#BEBEBE" i] { display: none; }
+}
+
+/* 페이지 제목 배너: 감싸는 칸 .page-banner (PHP, 2026-12-09) + 배너 그림 img.rwd-banner (rwd.js markBanners, 실제 폭 900px 이상)
+   여백 인라인 스타일(margin·padding)은 PHP 에서 지웠고 여기서 한 가지로 맞춘다.
+   !important: 아직 운영 PHP 에 인라인 여백이 남아 있는 동안에도 같은 모양이 되게 */
+div.page-banner, p.page-banner, h1.page-banner, h2.page-banner, h3.page-banner, li.page-banner {
+  margin: 0 0 20px !important;
+  padding: 0 !important;
+}
+td.page-banner, th.page-banner { padding-left: 0 !important; padding-right: 0 !important; }
+@media (max-width: 1024px) {
+  .page-banner { width: auto !important; max-width: 100%; }
+}
+/* 1170~1300px 배너를 휴대폰 폭으로 줄이면 제목 글자가 원래의 30% 안팎이 되므로,
+   높이를 지키고 제목·설명이 있는 왼쪽 부분만 보이게 자른다 */
+@media (max-width: 768px) {
+  div.page-banner, p.page-banner, h1.page-banner, h2.page-banner, h3.page-banner, li.page-banner { margin-bottom: 12px !important; }
+  .page-banner:has(> img.rwd-banner), .page-banner:has(> a > img.rwd-banner) { text-align: left !important; }
+  img.rwd-banner {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: clamp(80px, 26vw, 120px) !important;
+    object-fit: cover;
+    object-position: left center;
+  }
+}
+
+/* 목록 위 줄: <li style="width:30%;float:left">(월 이동 등) + <li style="width:70%;float:right;text-align:right">(검색 양식·버튼)
+   휴대폰에서 퍼센트 폭 float 가 남아 검색 양식이 오른쪽에 몰리고 글자·입력칸이 겹치거나 버튼이 계단처럼 쌓인다
+   → 한 줄씩, 양식·버튼은 줄바꿈 되는 가로 배치 (2026-12-09 전 페이지 점검: 차량운행일지, CRM 등 같은 꼴 37개 파일) */
+@media (max-width: 768px) {
+  li[style*="float"][style*="%"]:not(#side *):not(#header *) {
+    float: none !important;
+    width: auto !important;
+    text-align: left !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  li[style*="float"][style*="%"]:not(#side *):not(#header *) > form,
+  li[style*="float"][style*="%"]:not(#side *):not(#header *):has(> a ~ a) {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+  li[style*="float"][style*="%"]:not(#side *):not(#header *) > form > input[type="date"],
+  li[style*="float"][style*="%"]:not(#side *):not(#header *) > form > input[type="text"] { flex: 1 1 130px; min-width: 0; }
+  li[style*="float"][style*="%"]:not(#side *):not(#header *) + li[style*="float"][style*="%"] { margin-top: 6px; }
+  /* CRM·광고 화면 맨 위 줄(그룹웨어홈 · 로그아웃): 한 줄로 내려오면서 링크가 글자 높이(13px)만 남으므로 40px */
+  #topmenu li a { display: inline-flex !important; align-items: center; min-height: 40px; }
+}
+
+/* 직원 휴가관리(/its2/work/leave.php) 합계 줄: 페이지 CSS 가 쌍점에 margin-left:-40px 을 줘서
+   휴대폰에서 커진 글자의 항목 이름(휴가이월일수 등)과 값이 겹친다 (2026-12-09 전 페이지 점검) */
+@media (max-width: 1024px) {
+  table#leaveTbl td.status .status-colon { margin-left: 0 !important; }
+  table#leaveTbl td.status .status-label { flex: 0 0 auto !important; min-width: 7em; }
+  /* 카드 화면에서 이 칸은 안에 이름·값 줄이 따로 있어, 칸 이름표(::before)를 왼쪽에 겹치지 말고 위에 둔다 */
+  table#leaveTbl.rwd-cards td.status[data-label]::before { position: static !important; display: block; width: auto !important; margin: 0 0 4px; }
 }

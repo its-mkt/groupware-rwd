@@ -740,7 +740,8 @@
       }
     },
     { // 메인: 오늘 외근일정 (안쪽 표 #sub_tbl)
-      page: /\/its\/(index|main)[^/]*\.html?$/i,
+      // 메인은 /its/ 로도 열리므로 폴더 주소와 .php 도 맞춘다
+      page: /\/its\/((index|main)[^/]*\.(html?|php))?$/i,
       custom: function () {
         var th = $$('th').filter(function (h) { return /외근일정/.test(txt(h)); })[0];
         if (!th) return;
@@ -752,9 +753,9 @@
         var items = $$(':scope > tbody > tr, :scope > tr', sub).filter(function (tr) { return tr.cells.length >= 5; }).map(function (tr) {
           var c = tr.cells, place = c[1].querySelector('a');
           return { people: txt(c[0]).replace(/\s{2,}/g, ' '), names: Array.prototype.map.call(c[0].childNodes, function (n) { return (n.textContent || '').trim(); }).filter(Boolean),
-            place: txt(c[1]), purpose: place ? place.getAttribute('title') || '' : '', placeLink: place, time: txt(c[3]), car: txt(c[4]), carLink: c[4].querySelector('a') };
+            place: txt(c[1]).replace(/[\s,]+$/, ''), purpose: place ? place.getAttribute('title') || '' : '', placeLink: place, time: txt(c[3]), car: txt(c[4]), carLink: c[4].querySelector('a') };
         });
-        var v = document.createElement('section'); v.className = 'rwdt-view';
+        var v = document.createElement('section'); v.className = 'rwdt-view rwdt-outing'; // rwdt-outing: 600~768 에서 2열 (rwd-tables.css)
         v.innerHTML = '<div class="rwdt-head"><h2>' + esc(txt(th)) + '</h2><span class="rwdt-count">' + items.length + '건</span></div>';
         var ul = document.createElement('ul'); ul.className = 'rwdt-list';
         if (!items.length) ul.innerHTML = '<li class="rwdt-empty">오늘 외근 일정이 없습니다</li>';
