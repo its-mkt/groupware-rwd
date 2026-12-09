@@ -1415,6 +1415,115 @@
     }
   }
 
+  /* ---------------- 입력칸 묶음(검색·조회 막대) ---------------- */
+  /* 표 없이 select·input·버튼이 &nbsp; 와 글자("기간 :", "~")로 한 줄에 이어진 묶음을 찾아 rwd-filter 를 단다.
+     배치는 rwd.css 가 맡는다 (≤1024 줄바꿈·간격, ≤768 2열 격자·버튼 한 줄).
+     - 글자 조각은 span 으로 감싼다: 공백(&nbsp;)만 → .rwd-fsp(휴대폰에서 숨김), 기호(~ ∼ - /) → .rwd-fsep, 그 밖 → .rwd-flabel
+     - 입력칸~입력칸 기간 쌍은 span.rwd-frange 로 묶어 한 줄에 둔다
+     - 감싸기만 하므로 데스크톱 화면·폼 전송은 그대로 (되돌릴 필요 없음) */
+  var FILTER_SKIP = '#side, #header, .rwdt-view, .rwdt-sheet, div.sch, table.rwd-form, table.rwd-cards, table.rwd-matrix, table.rwd-panels, table.rwd-sched, li[style*="float"]';
+  function isField(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.tagName === 'SELECT') return true;
+    if (el.tagName !== 'INPUT') return false;
+    return /^(text|search|date|month|number|tel|email|)$/.test(el.getAttribute('type') || '');
+  }
+  function isChk(el) { return !!el && el.tagName === 'INPUT' && (el.type === 'checkbox' || el.type === 'radio'); }
+  function isBtn(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.tagName === 'BUTTON') return true;
+    return el.tagName === 'INPUT' && /^(submit|button|reset|image)$/.test(el.type);
+  }
+  function filterBars(scope) {
+    var ctrls = scope.querySelectorAll('select, input[type="submit"], button');
+    var seen = [], i, j, box;
+    for (i = 0; i < ctrls.length; i++) {
+      box = ctrls[i].parentElement;
+      if (!box || box.__rwdFilterSeen) continue;
+      box.__rwdFilterSeen = true; seen.push(box);
+      if (box.classList.contains('rwd-filter')) continue;
+      if (/^(TR|TABLE|TBODY|THEAD|SELECT|LABEL|A)$/.test(box.tagName) || box.closest(FILTER_SKIP)) continue;
+      var kids = box.childNodes, nField = 0, nBtn = 0, bad = false, textLen = 0;
+      for (j = 0; j < kids.length; j++) {
+        var k = kids[j];
+        if (k.nodeType === 3) { textLen += k.nodeValue.replace(/[\s ]+/g, '').length; continue; }
+        if (k.nodeType !== 1) continue;
+        if (k.tagName === 'INPUT' && k.type === 'hidden') continue;
+        if (isField(k)) { nField++; continue; }
+        if (isBtn(k)) { nBtn++; continue; }
+        if (isChk(k)) continue; // 체크박스·라디오는 뒤의 이름표와 한 덩어리(.rwd-fchk)로 묶는다
+        if (k.tagName === 'LABEL' && !k.querySelector('table, div, ul, select, textarea, input:not([type="checkbox"]):not([type="radio"])')) { textLen += (k.textContent || '').replace(/[\s\u00a0]+/g, '').length; continue; }
+        if (/^(BR|SCRIPT|STYLE|NOSCRIPT|IMG|FONT|SPAN|B|STRONG)$/.test(k.tagName) && !k.querySelector('table, div, ul, input[type="checkbox"], input[type="radio"], textarea')) {
+          if (k.tagName !== 'BR' && k.tagName !== 'SCRIPT' && k.tagName !== 'STYLE') textLen += (k.textContent || '').replace(/[\s\u00a0]+/g, '').length;
+          continue;
+        }
+        bad = true; break; // 표·블록·체크박스·여러 줄 입력이 섞인 묶음은 건드리지 않는다
+      }
+      // 입력칸 2개 이상 + 버튼, 또는 입력칸 3개 이상. 글이 많은 문단(설명문)은 제외
+      if (bad || textLen > 60 || !((nField >= 2 && nBtn >= 1) || nField >= 3)) continue;
+      // 글자 조각 감싸기
+      var nodes = Array.prototype.slice.call(box.childNodes);
+      for (j = 0; j < nodes.length; j++) {
+        var n = nodes[j];
+        if (n.nodeType !== 3 || !n.nodeValue) continue;
+        var t = n.nodeValue.replace(/[\s ]+/g, ' ').trim();
+        if (!t && !/ /.test(n.nodeValue)) continue; // 보통 공백은 그대로
+        var sp = doc.createElement('span');
+        sp.className = !t ? 'rwd-fsp' : /^[~∼〜\-–\/]$/.test(t) ? 'rwd-fsep' : 'rwd-flabel';
+        box.insertBefore(sp, n); sp.appendChild(n);
+      }
+      // 체크박스·라디오 + 이름표(label 또는 글자) → span.rwd-fchk, 체크박스를 감싼 label → .rwd-fchk
+      var el = box.firstElementChild;
+      while (el) {
+        var nxt = el.nextElementSibling;
+        if (el.tagName === 'LABEL' && el.querySelector('input[type="checkbox"], input[type="radio"]')) el.classList.add('rwd-fchk');
+        else if (isChk(el)) {
+          var lb = nxt;
+          while (lb && lb.className === 'rwd-fsp') lb = lb.nextElementSibling;
+          var ck = doc.createElement('span');
+          ck.className = 'rwd-fchk';
+          box.insertBefore(ck, el); ck.appendChild(el);
+          if (lb && (lb.className === 'rwd-flabel' || (lb.tagName === 'LABEL' && !lb.querySelector('input')))) { ck.appendChild(lb); if (lb.className === 'rwd-flabel') lb.className = ''; }
+          nxt = ck.nextElementSibling;
+        }
+        el = nxt;
+      }
+      // 기간 쌍: 입력칸 + 기호 + 입력칸
+      el = box.firstElementChild;
+      while (el) {
+        var nx = el.nextElementSibling;
+        while (nx && nx.className === 'rwd-fsp') nx = nx.nextElementSibling;
+        if (isField(el) && nx && nx.className === 'rwd-fsep') {
+          var nn = nx.nextElementSibling;
+          while (nn && nn.className === 'rwd-fsp') nn = nn.nextElementSibling;
+          if (isField(nn)) {
+            var rg = doc.createElement('span');
+            rg.className = 'rwd-frange';
+            box.insertBefore(rg, el);
+            rg.appendChild(el); rg.appendChild(nx); rg.appendChild(nn);
+            el = rg.nextElementSibling; continue;
+          }
+        }
+        el = el.nextElementSibling;
+      }
+      // 표 칸(td·th)에 flex 를 주면 칸이 표에서 빠지므로 안쪽을 div 로 감싼다
+      if (/^T[DH]$/.test(box.tagName)) {
+        var inner = doc.createElement('div');
+        while (box.firstChild) inner.appendChild(box.firstChild);
+        box.appendChild(inner);
+        inner.__rwdFilterSeen = true; seen.push(inner);
+        box = inner;
+      }
+      box.classList.add('rwd-filter');
+      // 첫 전송 버튼(조회·검색)을 주 버튼으로 표시 — 직접 배경색을 준 버튼은 그대로
+      // 전송(submit) 버튼을 먼저 고르고, 없으면 첫 버튼 ("조건리셋" 같은 일반 버튼이 앞에 있어도 조회가 주 버튼)
+      var pri = box.querySelector(':scope > input[type="submit"], :scope > button:not([type]), :scope > button[type="submit"]');
+      if (!pri) for (el = box.firstElementChild; el; el = el.nextElementSibling) { if (isBtn(el) && el.type !== 'image') { pri = el; break; } }
+      if (pri && !/background/i.test(pri.getAttribute('style') || '')) pri.classList.add('rwd-fprimary');
+    }
+    for (i = 0; i < seen.length; i++) seen[i].__rwdFilterSeen = false;
+  }
+
   function run() {
     if (busy) return;
     busy = true;
@@ -1434,6 +1543,7 @@
       cardify(scope);
       formify(scope);
       rowify(scope);
+      filterBars(scope);
       fitTables(scope);
       if (window.innerWidth <= 768) squeezeGuard(scope);
       fitFlex(scope);
@@ -1832,6 +1942,20 @@
     })(imgs[i]);
   }
 
+  /* 서랍 프로필(사진 · 이름 · 시간): 이름 링크 안 앞뒤 &nbsp; 를 걷어 휴대폰에서 사진·시간과 줄이 맞게 한다 (2026-12-09)
+     PC 는 가운데 정렬이라 양쪽을 같이 걷으면 보이는 위치가 그대로다. 시간 칸에는 rwd.css 가 꾸밀 class 를 붙인다 */
+  function markProfile() {
+    var dd = doc.getElementById('name_id');
+    if (!dd || dd.__rwdProfile) return;
+    dd.__rwdProfile = true;
+    var a = dd.querySelector('a');
+    if (a) for (var n = a.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace(/^[\s\u00a0]+|[\s\u00a0]+$/g, '');
+    var kids = dd.children;
+    for (var k = 0; k < kids.length; k++) {
+      if (kids[k].tagName === 'SPAN' && /^\s*\d{1,2}:\d{2}\s*$/.test(kids[k].textContent)) kids[k].classList.add('rwd-profile-time');
+    }
+  }
+
   /* ---------------- 터치 기기에서 호버 끄기 (2026-12-09) ----------------
      손가락으로 누르면 :hover·onmouseover 가 켜진 채 남아 줄 배경·버튼 색이 바뀐 채로 보인다.
      화면 폭이 아니라 "호버가 안 되는 기기"((hover: none))로 판단한다 — 좁힌 PC 창은 마우스가 있고, 태블릿 가로(>1024)는 터치다.
@@ -1897,6 +2021,7 @@
     noHover();
     markPlain();
     markBanners();
+    markProfile();
     setupNav();
     run();
     // 이미지·글꼴이 늦게 들어와 폭이 바뀌는 경우
